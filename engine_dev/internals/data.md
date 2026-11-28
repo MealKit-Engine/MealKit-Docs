@@ -16,7 +16,7 @@ MEALKIT_TABLE(PropKind, "tables/props.table", 0);
 The macro defines an inline variable whose initializer adds `{row type, path, flags}` to `reflect::moduleTables()`, the list of tables of this module (the game exe or the game DLL). A game DLL hands that list to the editor through its game module.
 The flag `kTableView` marks a view-only table (sounds, effects, icons). It stays out of the content hash, and the editor reads it again at once when it is changed during play.
 
-Why tables are the answer for "many rows of the same shape" is in {engine}`docs/CODING_MODEL.md` ("Many items of the same shape").
+Why tables are the answer for "many rows of the same shape" is in {engine}`docs/CODING_MODEL.md` ("Many items of the same shape"). Tables are only for that: the engine's other data files (input bindings, feedback, animation states, cutscenes, dialogue scripts) have their own line formats, read with the core line reader `text::LineReader` and `text::readBlocks` ({engine}`docs/DECISIONS.md` 2026-11-28).
 
 ## The file format
 

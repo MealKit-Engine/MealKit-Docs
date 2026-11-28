@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-26 14:17+0900\n"
+"POT-Creation-Date: 2026-11-28 13:31+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -46,8 +46,8 @@ msgid "The macro defines an inline variable whose initializer adds `{row type, p
 msgstr "이 매크로는 인라인 변수를 정의하고, 그 초기화가 `{행 타입, 경로, 플래그}`를 이 모듈(게임 exe 또는 게임 DLL)의 표 목록 `reflect::moduleTables()`에 더한다. 게임 DLL은 이 목록을 게임 모듈로 에디터에 넘긴다. `kTableView` 플래그는 화면 전용 표(소리, 효과, 아이콘)를 뜻한다. 콘텐츠 해시 밖에 있고, 플레이 중에 고치면 에디터가 바로 다시 읽는다."
 
 #, python-brace-format
-msgid "Why tables are the answer for \"many rows of the same shape\" is in {engine}`docs/CODING_MODEL.md` (\"Many items of the same shape\")."
-msgstr "\"같은 모양의 행이 여러 개\"의 답이 표인 이유는 {engine}`docs/CODING_MODEL.md`(\"같은 모양의 데이터가 여러 개\")에 있다."
+msgid "Why tables are the answer for \"many rows of the same shape\" is in {engine}`docs/CODING_MODEL.md` (\"Many items of the same shape\"). Tables are only for that: the engine's other data files (input bindings, feedback, animation states, cutscenes, dialogue scripts) have their own line formats, read with the core line reader `text::LineReader` and `text::readBlocks` ({engine}`docs/DECISIONS.md` 2026-11-28)."
+msgstr "\"같은 모양의 행이 많을 때\" 표가 답인 이유는 {engine}`docs/CODING_MODEL.md`(\"같은 모양의 항목이 많을 때\")에 있다. 표는 그 경우에만 쓴다: 엔진의 다른 데이터 파일(입력 바인딩, 연출, 애니메이션 상태, 컷신, 대화 대본)은 각자의 줄 형식이 있고, core의 줄 읽기 `text::LineReader`와 `text::readBlocks`로 읽는다({engine}`docs/DECISIONS.md` 2026-11-28)."
 
 msgid "The file format"
 msgstr "파일 형식"

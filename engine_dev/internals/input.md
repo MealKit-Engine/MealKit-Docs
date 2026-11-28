@@ -1,14 +1,22 @@
 # Input
 
-This page explains how input actions work inside: how the bindings table is read, how keys, mouse and gamepad become action values each frame, and how a player's rebound keys are saved.
+This page explains how input actions work inside: how the bindings file is read, how keys, mouse and gamepad become action values each frame, and how a player's rebound keys are saved.
 How to declare actions in a project is in {doc}`../../manual/input`. The code is in {engine}`engine/src/mealkit/input`.
 
-`input` comes after `debug` and before `audio` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders"). It reads raw state from `platform` (`Input` for keyboard and mouse, `Gamepads` for pads) and tables through `data`.
+`input` comes after `debug` and before `audio` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders"). It reads raw state from `platform` (`Input` for keyboard and mouse, `Gamepads` for pads) and its file with the core line reader.
 Game code never reads keys. The view side reads action values, and the game packs them into its 8-byte `GameInput` for the simulation. Why there is one action mapping for everything is in {engine}`docs/CODING_MODEL.md` ("Input").
 
-## The bindings table
+## The bindings file
 
-Actions are rows of the engine table `assets/input.bindings` ({engine}`engine/src/mealkit/input/Actions.h`). The row id is the action name, and the row type is `input::Action`:
+Actions are blocks of `assets/input.bindings` ({engine}`engine/src/mealkit/input/Actions.h`), format `@format bindings 1`. A block starts with `action <name> [kind]`, and the action's fields follow on indented lines. The fields are those of `input::Action`:
+
+```
+action move Axis2
+  label Move
+  keys W S A D Up Down Left Right
+  pad LeftStick
+```
+
 
 | Field | Meaning |
 |---|---|
@@ -20,10 +28,10 @@ Actions are rows of the engine table `assets/input.bindings` ({engine}`engine/sr
 | `rate` | For `Delta` kinds: amount per second from keys and sticks |
 | `deadzone` | Stick and trigger dead zone (0 to 1, default 0.2) |
 
-The table is read with the same table reader as game tables (`data::loadTable`), so the editor's Tables panel edits it. It is registered as a view-only table (`kTableView`), so it is outside the content hash: every player may use different keys.
+The file is read with the core block reader (`text::readBlocks`), and each block's fields go into an `input::Action` by field name. Double-clicking it in the editor's asset browser opens it in the Text window, which checks it with the same code when saving (`input::checkBindings`). It is outside the content hash: every player may use different keys.
 
-When the table is read, each row is parsed once into a `Bound` entry ({engine}`engine/src/mealkit/input/Actions.cpp`): key names become Win32 virtual key codes (letters and digits are their own codes), mouse and pad names become small enums, and a sign is kept per pad input.
-Unknown names and key lists of the wrong group size are reported in the log. After this, the per-frame update never compares strings.
+When the file is read, each row is parsed once into a `Bound` entry ({engine}`engine/src/mealkit/input/Actions.cpp`): key names become Win32 virtual key codes (letters and digits are their own codes), mouse and pad names become small enums, and a sign is kept per pad input.
+Unknown names and key lists of the wrong group size are reported in the log, with the file and line for format problems. After this, the per-frame update never compares strings.
 
 ## One frame
 
@@ -52,17 +60,18 @@ Reading an empty XInput slot is slow (about 14 µs per slot), so empty slots are
 ## Reloading
 
 Every 0.25 seconds `update` compares the path and write time of `assets/input.bindings` and of the player's file. When one changed, both are read again.
-Actions that were held stay held across the reload, so editing the table during play does not release a key in the middle of a move.
+Actions that were held stay held across the reload, so editing the file during play does not release a key in the middle of a move.
 
 ## Rebound keys
 
-A player's own bindings are in a file in the user settings folder, normally `game::userFolder(...)` + `/input.bindings` (`setUserFile`). It has the same table format, but:
+A player's own bindings are in a file in the user settings folder, normally `game::userFolder(...)` + `/input.bindings` (`setUserFile`). It has the same format, but:
 
-- It holds **only the rows that differ from the project**. A row is the same when `keys`, `mouse`, `pad`, `rate` and `deadzone` are all equal.
+- It holds **only the actions that differ from the project**. An action is the same when `keys`, `mouse`, `pad`, `rate` and `deadzone` are all equal.
 - It holds only those five fields. `kind` and `label` always come from the project, so a game update that changes an action's kind is not undone by an old user file.
-- Rows for actions the project no longer has are ignored.
+- Actions the project no longer has are ignored.
+- A file written before engine 0.9.28 in the old table format (`row <action>` lines) is still read, and is rewritten in the new format the next time it is saved.
 
-`setBinding` changes one action (and keeps its kind and label), `resetBinding` puts back the project value, and `saveUser` writes the file. When every row is back to the default, the file is deleted.
+`setBinding` changes one action (and keeps its kind and label), `resetBinding` puts back the project value, and `saveUser` writes the file. When every action is back to the default, the file is deleted.
 The standard settings screen uses these for its key rows (see {doc}`settings`).
 
 ## Techniques used
@@ -70,12 +79,12 @@ The standard settings screen uses these for its key rows (see {doc}`settings`).
 | Technique | Where | What it does |
 |---|---|---|
 | Action mapping | `input::Actions` | Game code reads named actions, not keys, so rebinding, gamepads and bots use the same path. |
-| Data-driven bindings | `assets/input.bindings`, `data::loadTable` | Actions are table rows, edited in the editor and reloaded while the game runs. |
-| Parse once, read often | `parse` into `Bound` | Names are turned into key codes and enums when the table is read, so each frame only reads numbers. |
+| Data-driven bindings | `assets/input.bindings`, `text::readBlocks` | Actions are blocks of a text file, edited in the editor and reloaded while the game runs. |
+| Parse once, read often | `parse` into `Bound` | Names are turned into key codes and enums when the file is read, so each frame only reads numbers. |
 | Rescaled dead zone | `dead1` | Values inside the dead zone are 0 and values outside are stretched back to 0..1, so there is no jump at the edge. |
 | Radial dead zone | `dead2` | Applies the dead zone to the stick vector's length, which keeps diagonal directions accurate. |
 | Vector length clamp | `Actions::update` for `Axis2` | Limits 2D movement to length 1, so diagonal keys are not faster than one key. |
 | Frame-rate independent deltas | `rate × dt` | Keys and sticks give the same camera speed at any frame rate; mouse movement stays in pixels. |
 | Edge detection | `pressed`, `released` | Compares this frame's state with the previous frame's. |
-| Overlay of user changes | `Impl::load`, `saveUser` | The player file stores only differences and only the binding fields, laid over the project table. |
+| Overlay of user changes | `Impl::load`, `saveUser` | The player file stores only differences and only the binding fields, laid over the project file. |
 | Throttled device polling | `Gamepads` | Empty XInput slots are checked once per second because each check is slow. |

@@ -106,7 +106,7 @@ When a mesh has at most 65,535 vertices, its indices are stored as 16-bit values
 The engine loop ({engine}`engine/src/mealkit/game/GameMain.cpp`, and the editor in the same order) does:
 
 1. `game->buildFrame` fills a `FrameParams` (camera, light, fog) and a `DrawList`.
-2. `Frontend::afterBuildFrame` adds the screen flash from the feedback table and gives the camera to the UI and sound.
+2. `Frontend::afterBuildFrame` adds the screen flash from the feedback file and gives the camera to the UI and sound.
 3. `Renderer::beginFrame`, `DrawList::submit`, the game UI (`ui::System::render`), the debug UI, `Renderer::endFrame`.
 
 Inside the renderer:

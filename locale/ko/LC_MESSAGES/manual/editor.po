@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-13 18:09+0900\n"
+"POT-Creation-Date: 2026-11-28 13:31+0900\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -158,8 +158,11 @@ msgstr "**씬 목록**: **씬 > 씬 목록**에 `assets/scenes`의 씬이 나온
 msgid "**Play from here**: Shift+F5 (the list by the play button) starts a solo game with the player under the editor camera. MkRender asks for the same from its own camera ({doc}`scene_editor`). The scene file does not change."
 msgstr "**여기서 플레이**: Shift+F5(**플레이 버튼 옆 목록**)는 플레이어를 에디터 카메라 아래에 두고 혼자 플레이를 시작한다. MkRender는 자기 카메라에서 같은 것을 요청한다({doc}`scene_editor`). 씬 파일은 바뀌지 않는다."
 
-msgid "**Assets**: the **Assets** tab under the viewport shows the `assets` folders and files. Double-click a scene to open it in MkRender (or here without MkRender); pick a model to show it in Look Dev. Right-click a file and choose **Rename or Move** to change its path; references in scenes, tuning, UI and table files are updated too."
-msgstr "**에셋**: 뷰포트 아래 **에셋** 탭에 `assets` 폴더와 파일이 나온다. 씬을 두 번 누르면 MkRender에서 열리고(MkRender가 없으면 여기서), 모델을 고르면 룩데브에 보인다. 파일을 오른쪽 클릭해 **이름 바꾸기·옮기기**로 경로를 바꾸면 씬·튜닝·UI·표 파일의 참조도 같이 바뀐다."
+msgid "**Assets**: the **Assets** tab under the viewport shows the `assets` folders and files. Double-click a file to open it where it is edited: a scene in MkRender (or here without MkRender), a game table in **Tables**, tuning in **Tuning**, `game.feedback` and effects in **Feedback**, `sounds.events` in **Sound**, a `.ui` screen in MkUI when it is installed, other text files (scripts, strings, bindings, animation states, cutscenes) in the **Text** window, and other files in your system's program for them. Pick a model to show it in Look Dev; the preview beside the list plays sounds and shows the first lines of text files. Right-click a file and choose **Rename or Move** to change its path; references in scenes, tuning, UI and table files are updated too."
+msgstr "**에셋**: 뷰포트 아래 **에셋** 탭이 `assets` 폴더와 파일을 보여 준다. 파일을 더블클릭하면 그 파일을 고치는 곳에서 열린다: 씬은 MkRender(없으면 여기), 게임 표는 **[테이블]**, 튜닝은 **[튜닝]**, `game.feedback`과 효과는 **[연출]**, `sounds.events`는 **[소리]**, `.ui` 화면은 MkUI가 설치돼 있으면 MkUI, 다른 텍스트 파일(대본, 문자열, 바인딩, 애니메이션 상태, 컷신)은 **[텍스트]** 창, 그 밖의 파일은 시스템의 해당 프로그램. 모델을 고르면 Look Dev에 보이고, 목록 옆 미리보기는 소리를 재생하고 텍스트 파일의 앞부분을 보여 준다. 파일을 오른쪽 클릭해 **이름 바꾸기 또는 옮기기**를 고르면 경로가 바뀌고, 씬·튜닝·UI·표 파일의 참조도 함께 고쳐진다."
+
+msgid "**Text**: one tab per text file. **Save** (`Ctrl+S`) writes the file and checks it with the same code the game uses, listing problems with their line under the text; **Revert** goes back to the saved file, and the folder button opens it in your code editor. When the file changes on disk the tab reloads it, or asks when you have edits. Edited tabs are saved before play."
+msgstr "**텍스트**: 텍스트 파일마다 탭 하나. **저장**(`Ctrl+S`)은 파일을 쓰고 게임과 같은 코드로 검사해서 문제를 줄 번호와 함께 텍스트 아래에 보여 준다. **되돌리기**는 저장된 파일로 돌아가고, 폴더 버튼은 코드 편집기에서 연다. 디스크에서 파일이 바뀌면 탭이 다시 읽고, 고친 것이 있으면 묻는다. 고친 탭은 플레이 전에 저장된다."
 
 msgid "**Data**: **Window > Data** gathers tuning, tables, feedback and sounds under one list, with `*` on unsaved documents. **Undo** and **Redo** on the page, or Ctrl+Z and Ctrl+Y while the window has focus, step back through its edits, including deleted rows and reloads. Particle effect files have no undo."
 msgstr "**데이터**: **창 > 데이터**에 튜닝·표·연출·소리가 한 목록으로 모이고, 저장하지 않은 문서에는 `*`가 붙는다. 페이지의 **실행 취소**와 **다시 실행**, 또는 창에 포커스가 있을 때 Ctrl+Z와 Ctrl+Y로 지운 행과 다시 읽기를 포함한 편집을 되돌린다. 파티클 효과 파일은 되돌릴 수 없다."
@@ -181,8 +184,8 @@ msgid "**Sounds** (a Data page): output buses, playing voices and culled plays, 
 msgstr "**소리** (데이터 창의 페이지): 출력 버스, 재생 중인 목소리와 걸러진 재생, 소리 이벤트 미리듣기({doc}`sound` 참고)."
 
 #, python-brace-format
-msgid "**Feedback** (a Data page): the feedback table that turns tick events into sounds, camera shake, screen flash and hit stop (see {doc}`sound`)."
-msgstr "**연출** (데이터 창의 페이지): 틱 이벤트를 소리·카메라 흔들림·화면 번쩍임·화면 정지로 바꾸는 연출 표({doc}`sound` 참고)."
+msgid "**Feedback** (a Data page): the feedback file that turns tick events into sounds, camera shake, screen flash and hit stop (see {doc}`sound`)."
+msgstr "**연출** (데이터 창의 페이지): 틱 이벤트를 소리·카메라 흔들림·화면 번쩍임·화면 정지로 바꾸는 연출 파일({doc}`sound` 참고)."
 
 #, python-brace-format
 msgid "**UI**: previews a game screen (`assets/ui/*.ui`) over the viewport with test view model values (see {doc}`ui`)."

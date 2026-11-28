@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-25 15:50+0900\n"
+"POT-Creation-Date: 2026-11-28 13:31+0900\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -14,7 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 msgid "Assets"
 msgstr "에셋"
@@ -90,19 +90,56 @@ msgstr "**반사 프로브**: 실내나 그늘에서는 유광 표면에 트인 
 msgid "**Point lights**: add a **Point light** object (**Add** in MkRender) for torches, lamps and other local light. Its fields are **Light color**, **Intensity** and **Range (m)** (the light fades to nothing at that distance); the editor shows it as a small box in its color. Each object takes the strongest lights that reach it, 4 by default (**Point lights per object** in the project settings, up to 8). Point lights cast no shadows. Game view code can also add short lights, such as an explosion flash, to `FrameParams::lights` for a few frames (the sandbox lights up every push). `scenes/lights.scene` shows three colored lights at night."
 msgstr "**점광원**: 횃불·등불 같은 국소 조명은 **점광원** 물체(MkRender의 **Add**)로 놓는다. 필드는 **빛 색**, **세기**, **거리 (m)**(그 거리에서 빛이 없어진다)이고, 에디터는 빛 색의 작은 상자로 보여 준다. 물체마다 닿는 빛 중 센 것을 기본 4개 받는다(프로젝트 설정 **물체당 점광원**, 8개까지). 점광원은 그림자를 만들지 않는다. 게임 화면 코드는 폭발 빛 같은 잠깐 빛을 몇 프레임 동안 `FrameParams::lights`에 더할 수 있다(sandbox는 밀칠 때마다 빛난다). `scenes/lights.scene`에 밤의 색 빛 셋이 있다."
 
-#
 msgid "**Sun shadows**: the scene's sun casts soft shadows up to **Shadow distance** (40 m) from the camera, fading out at the end. The project settings choose **Shadow cascades** (2: a sharp map near the camera and a coarser one further away, or 1 for the cheapest) and **Shadow map size** (1024 px per cascade); **Sun shadows** turns them off. Every visible object casts and receives them, including alpha-masked holes; point lights do not cast shadows. On the reference PC the shadow pass should stay under 1.5 ms (`--benchmark` reports it as `shadow`)."
 msgstr "**태양 그림자**: 씬의 태양이 카메라에서 **그림자 거리**(40 m)까지 부드러운 그림자를 드리우고 끝에서 옅어진다. 프로젝트 설정의 **그림자 단계**(2: 카메라 가까이 선명한 맵과 멀리 거친 맵, 가장 싸게는 1)와 **그림자 맵 크기**(단계마다 1024 px)를 고르고, **태양 그림자**로 끈다. 보이는 모든 물체가 그림자를 드리우고 받으며 알파 마스크 구멍도 그대로다. 점광원은 그림자가 없다. 기준 PC에서 그림자 패스는 1.5 ms 안이어야 한다(`--benchmark`가 `shadow`로 보여 준다)."
 
 #, python-brace-format
-msgid "**Skeletal animation**: a model with an armature (exported from Blender with its actions, {doc}`blender`) is a skinned model: up to 64 bones, four bones per vertex, and every action becomes a clip baked at 30 frames per second. MkRender's inspector **Clip** box lists the clips; choosing one stores it in the object's `anim` field and MkRender, the editor and the game loop it (the field is view-only and not part of the content hash; `anim run 0.2` starts 0.2 s into the clip). Game view code picks clips through the animation state table (below), or plays them itself: `asset::samplePose` for a time, `asset::blendPoses` for cross-fades, `asset::skinPalette`, then `DrawList::addSkinned`. Animation is only drawn: hit boxes and game rules use the simulation's shapes. Code under `sim/` that needs a pose (for example an active ragdoll's target) uses `asset::samplePoseTick`, which gives the same bits on every machine. `scenes/anim.scene` shows the sample figure `models/characters/rig_figure.glb` in its rest pose and three clips."
-msgstr "**스켈레탈 애니메이션**: 아마추어가 있는 모델(Blender에서 액션과 함께 내보낸 것, {doc}`blender`)은 스킨 모델이다: 뼈 64개까지, 정점마다 뼈 넷, 액션마다 30 프레임/초로 구운 클립 하나. MkRender 인스펙터의 **Clip** 상자가 클립을 보여 주고, 하나를 고르면 물체의 `anim` 필드에 저장되어 MkRender, 에디터, 게임이 반복 재생한다(화면 전용 필드라 콘텐츠 해시에 들어가지 않는다. `anim run 0.2`는 클립의 0.2초부터). 게임 화면 코드는 애니메이션 상태 테이블(아래)로 클립을 고르거나 직접 재생한다: 시간으로 `asset::samplePose`, 크로스페이드는 `asset::blendPoses`, `asset::skinPalette`, 그다음 `DrawList::addSkinned`다. 애니메이션은 그리기만 한다: 히트 박스와 게임 규칙은 시뮬레이션의 모양을 쓴다. 포즈가 필요한 `sim/` 코드(예: 액티브 래그돌의 목표 자세)는 모든 PC에서 같은 비트를 주는 `asset::samplePoseTick`을 쓴다. `scenes/anim.scene`에 예제 인형 `models/characters/rig_figure.glb`의 쉬는 자세와 클립 셋이 있다."
+msgid "**Skeletal animation**: a model with an armature (exported from Blender with its actions, {doc}`blender`) is a skinned model: up to 64 bones, four bones per vertex, and every action becomes a clip baked at 30 frames per second. MkRender's inspector **Clip** box lists the clips; choosing one stores it in the object's `anim` field and MkRender, the editor and the game loop it (the field is view-only and not part of the content hash; `anim run 0.2` starts 0.2 s into the clip). Game view code picks clips through the animation states (below), or plays them itself: `asset::samplePose` for a time, `asset::blendPoses` for cross-fades, `asset::skinPalette`, then `DrawList::addSkinned`. Animation is only drawn: hit boxes and game rules use the simulation's shapes. Code under `sim/` that needs a pose (for example an active ragdoll's target) uses `asset::samplePoseTick`, which gives the same bits on every machine. `scenes/anim.scene` shows the sample figure `models/characters/rig_figure.glb` in its rest pose and three clips."
+msgstr "**스켈레탈 애니메이션**: 아마추어가 있는 모델(Blender에서 액션과 함께 내보낸 것, {doc}`blender`)은 스킨 모델이다: 뼈 64개까지, 정점마다 뼈 넷, 액션마다 30 프레임/초로 구운 클립 하나. MkRender 인스펙터의 **Clip** 상자가 클립을 보여 주고, 하나를 고르면 물체의 `anim` 필드에 저장되어 MkRender, 에디터, 게임이 반복 재생한다(화면 전용 필드라 콘텐츠 해시에 들어가지 않는다. `anim run 0.2`는 클립의 0.2초부터). 게임 화면 코드는 애니메이션 상태(아래)로 클립을 고르거나 직접 재생한다: 시간으로 `asset::samplePose`, 크로스페이드는 `asset::blendPoses`, `asset::skinPalette`, 그다음 `DrawList::addSkinned`다. 애니메이션은 그리기만 한다: 히트 박스와 게임 규칙은 시뮬레이션의 모양을 쓴다. 포즈가 필요한 `sim/` 코드(예: 액티브 래그돌의 목표 자세)는 모든 PC에서 같은 비트를 주는 `asset::samplePoseTick`을 쓴다. `scenes/anim.scene`에 예제 인형 `models/characters/rig_figure.glb`의 쉬는 자세와 클립 셋이 있다."
 
-msgid "**Animation states**: `assets/tables/animation.table` (the **Tables** panel) says which clip a character plays and when to switch, so idle/run/jump/attack switching is data instead of code. Each row is one state; its id is `<set>.<state>`, where the set is a character kind (`pawn.idle`), and the first row of a set is where it starts. **Clip** is one clip, or a 1D blend `idle 0 walk 1.5 run 4` blended by the **Blend parameter** (for example `speed`). **Transitions** are checked in order and the first one that holds wins: `move if speed > 0.6 and grounded; attack on attack; idle if end` (compare a parameter with `> < >= <= == !=`, `grounded` / `!grounded` for on and off, `end` when a non-looping clip has finished, `on <trigger>` for one-off triggers). **Blend time** cross-fades into the state. **Events** are pairs of a point in the clip's cycle (0 to below 1) and a feedback table row, such as `0.25 Footstep 0.75 Footstep`: the row's sound and effect play at the character. Game view code sets the parameters every frame and calls `asset::updateAnim` and `asset::animPose` (`AnimParams::set(\"speed\", ...)`, `AnimParams::trigger(\"attack\")`); the sandbox pawns use the `pawn` set with `speed`, `grounded` and a `push` trigger. Changes to the file apply while the game runs. Like clips, states are only drawn and never change the game's rules."
-msgstr "**애니메이션 상태**: `assets/tables/animation.table`([테이블] 패널)이 캐릭터가 어떤 클립을 언제 재생하고 바꿀지 정한다. 그래서 대기/달리기/점프/공격 전환이 코드가 아니라 데이터다. 행 하나가 상태 하나이고, 행 id는 `<세트>.<상태>`(세트는 캐릭터 종류, `pawn.idle`)이며 세트의 첫 행에서 시작한다. **Clip**은 클립 하나, 또는 **Blend parameter**(예: `speed`)로 섞는 1D 블렌드 `idle 0 walk 1.5 run 4`다. **Transitions**는 순서대로 검사해 처음 맞는 것이 이긴다: `move if speed > 0.6 and grounded; attack on attack; idle if end` (파라미터를 `> < >= <= == !=`로 비교, 켜고 끄는 값은 `grounded` / `!grounded`, 반복하지 않는 클립이 끝나면 `end`, 한 번짜리 트리거는 `on <트리거>`). **Blend time**은 상태로 들어갈 때 섞는 시간이다. **Events**는 클립 주기 안의 위치(0 이상 1 미만)와 피드백 테이블 행의 쌍(`0.25 Footstep 0.75 Footstep`)이고, 그 행의 소리와 효과가 캐릭터 위치에서 난다. 게임 화면 코드는 매 프레임 파라미터를 넣고 `asset::updateAnim`과 `asset::animPose`를 부른다(`AnimParams::set(\"speed\", ...)`, `AnimParams::trigger(\"attack\")`). sandbox의 Pawn은 `speed`, `grounded`, `push` 트리거로 `pawn` 세트를 쓴다. 파일을 고치면 게임이 도는 중에도 바로 반영된다. 클립처럼 상태도 보이기만 하고 게임 규칙은 바꾸지 않는다."
+msgid "**Animation states**: one file per character kind, `assets/animation/<set>.anim` (the set is the file name, for example `pawn.anim`), says which clip a character plays and when to switch, so idle/run/jump/attack switching is data instead of code. Double-click it in the **Assets** panel to edit it in the **Text** window, which checks it when you save. Each `state` block is one state, and the first one is where the set starts:"
+msgstr "**애니메이션 상태**: 캐릭터 종류마다 파일 하나, `assets/animation/<세트>.anim`(세트는 파일 이름, 예: `pawn.anim`)이 캐릭터가 어떤 클립을 언제 재생하고 바꿀지 정한다. 그래서 대기/달리기/점프/공격 전환이 코드가 아니라 데이터다. [에셋] 패널에서 더블클릭하면 [텍스트] 창에서 고치고, 저장할 때 검사한다. `state` 블록 하나가 상태 하나이고, 첫 상태에서 세트가 시작한다:"
 
-msgid "**Blend spaces, IK and root motion**: a state with a **Blend parameter 2** is a 2D blend space: **Clip** lists `clip x y` triples (`idle 0 0 walk 0 1 left -1 1`) and the clips are mixed by how close the two parameters are to each point. **Root motion** names a root joint (`hips`) in a state: the clip's horizontal travel is taken out of the pose, so the character stays where the game put it, and `asset::animRootDelta` gives the travel of the last update. Add it to an `asset::RootOffset` (it eases back to zero) and draw the model displaced by it; the game's own movement never reads it. `asset::MotionWarp::make(clipTravel, wantedTravel)` turns and stretches that travel so a melee swing lands on its target. **Two-bone IK** (feet on terrain, hands on objects, aiming) is set up in `assets/tables/ik.table`: row id `<set>.<chain>` and the joint names **Root**, **Mid**, **Tip** (thigh, knee, ankle), an optional **Pole** direction the knee bends towards, a default **Weight** and the **Ankle** height above the sole. Game view code finds the chain with `asset::IkChains::find`, picks a target (`asset::groundTarget` for a foot, with the terrain height under it) and calls `asset::solveTwoBone` on the pose before drawing. All three are view side only and never change the game's rules."
-msgstr "**블렌드 공간, IK, 루트 모션**: **블렌드 파라미터 2**가 있는 상태는 2D 블렌드 공간이다. **클립**에 `클립 x y` 세 값씩 적고(`idle 0 0 walk 0 1 left -1 1`), 두 파라미터가 각 점에 가까운 정도로 클립을 섞는다. 상태의 **루트 모션**에 루트 관절 이름(`hips`)을 적으면 클립의 수평 이동이 포즈에서 빠져서 캐릭터는 게임이 놓은 자리에 머물고, `asset::animRootDelta`가 마지막 갱신의 이동량을 준다. 이 값을 `asset::RootOffset`에 더하고(0으로 서서히 돌아온다) 모델을 그만큼 옮겨 그린다. 게임의 실제 이동은 이 값을 읽지 않는다. `asset::MotionWarp::make(클립이동, 원하는이동)`은 그 이동을 돌리고 늘려서 근접 공격이 목표에 닿게 한다. **투 본 IK**(지형 위의 발, 물건 위의 손, 조준)는 `assets/tables/ik.table`에서 정한다: 행 id는 `<세트>.<체인>`, 관절 이름 **Root**, **Mid**, **Tip**(허벅지, 무릎, 발목), 무릎이 굽는 쪽 **Pole** 방향(선택), 기본 **Weight**, 발바닥 위 **Ankle** 높이. 게임 뷰 코드가 `asset::IkChains::find`로 체인을 찾고, 목표를 정하고(발은 그 아래 지형 높이로 `asset::groundTarget`), 그리기 전에 포즈에 `asset::solveTwoBone`을 부른다. 셋 다 뷰 쪽에서만 쓰이고 게임 규칙은 바꾸지 않는다."
+msgid ""
+"@format anim 1\n"
+"\n"
+"state idle\n"
+"  clip idle\n"
+"  -> move if speed > 0.6 and grounded\n"
+"  -> attack on attack\n"
+"\n"
+"state move\n"
+"  blend speed\n"
+"    idle 0\n"
+"    walk 1.5\n"
+"    run 4\n"
+"  blendIn 0.2\n"
+"  event 0.25 Footstep\n"
+"  event 0.75 Footstep\n"
+"  -> idle if speed < 0.4\n"
+msgstr ""
+"@format anim 1\n"
+"\n"
+"state idle\n"
+"  clip idle\n"
+"  -> move if speed > 0.6 and grounded\n"
+"  -> attack on attack\n"
+"\n"
+"state move\n"
+"  blend speed\n"
+"    idle 0\n"
+"    walk 1.5\n"
+"    run 4\n"
+"  blendIn 0.2\n"
+"  event 0.25 Footstep\n"
+"  event 0.75 Footstep\n"
+"  -> idle if speed < 0.4\n"
+
+msgid "`clip` plays one clip; `blend <parameter>` followed by indented `clip value` lines blends clips by a parameter (for example `speed`). `->` lines are transitions, checked in order, and the first one that holds wins: compare a parameter with `> < >= <= == !=`, `grounded` / `!grounded` for on and off, `end` when a non-looping clip has finished, join conditions with `and`, or `on <trigger>` for one-off triggers. `blendIn` cross-fades into the state, `loop false` plays a clip once, `speed` changes the playback speed. `event <point> <reaction>` plays a feedback reaction at the character at that point of the clip's cycle (0 to below 1): the reaction's sound and effect. Game view code sets the parameters every frame and calls `asset::updateAnim` and `asset::animPose` (`AnimParams::set(\"speed\", ...)`, `AnimParams::trigger(\"attack\")`); the sandbox pawns use the `pawn` set with `speed`, `grounded` and a `push` trigger. Changes to the files apply while the game runs. Like clips, states are only drawn and never change the game's rules."
+msgstr "`clip`은 클립 하나를 재생한다. `blend <파라미터>` 아래에 `클립 값` 줄을 들여 쓰면 파라미터(예: `speed`)로 클립을 섞는다. `->` 줄은 전환이고 순서대로 검사해 처음 맞는 것이 이긴다: 파라미터를 `> < >= <= == !=`로 비교, 켜고 끄는 값은 `grounded` / `!grounded`, 반복하지 않는 클립이 끝나면 `end`, 조건은 `and`로 잇고, 한 번짜리 트리거는 `on <트리거>`. `blendIn`은 상태로 들어갈 때 섞는 시간, `loop false`는 클립을 한 번만 재생, `speed`는 재생 속도다. `event <위치> <연출>`은 클립 주기의 그 위치(0 이상 1 미만)에서 캐릭터 위치에 연출을 낸다: 그 연출의 소리와 효과. 게임 화면 코드는 매 프레임 파라미터를 넣고 `asset::updateAnim`과 `asset::animPose`를 부른다(`AnimParams::set(\"speed\", ...)`, `AnimParams::trigger(\"attack\")`). sandbox의 Pawn은 `speed`, `grounded`, `push` 트리거로 `pawn` 세트를 쓴다. 파일을 고치면 게임이 도는 중에도 바로 반영된다. 클립처럼 상태도 보이기만 하고 게임 규칙은 바꾸지 않는다."
+
+msgid "**Blend spaces, IK and root motion**: `blend <x> <y>` with two parameters makes a 2D blend space: the indented lines are `clip x y` (`idle 0 0`, `walk 0 1`, `left -1 1`) and the clips are mixed by how close the two parameters are to each point. `rootMotion <joint>` names a root joint (`hips`) in a state: the clip's horizontal travel is taken out of the pose, so the character stays where the game put it, and `asset::animRootDelta` gives the travel of the last update. Add it to an `asset::RootOffset` (it eases back to zero) and draw the model displaced by it; the game's own movement never reads it. `asset::MotionWarp::make(clipTravel, wantedTravel)` turns and stretches that travel so a melee swing lands on its target. **Two-bone IK** (feet on terrain, hands on objects, aiming) is set up in `assets/tables/ik.table`: row id `<set>.<chain>` and the joint names **Root**, **Mid**, **Tip** (thigh, knee, ankle), an optional **Pole** direction the knee bends towards, a default **Weight** and the **Ankle** height above the sole. Game view code finds the chain with `asset::IkChains::find`, picks a target (`asset::groundTarget` for a foot, with the terrain height under it) and calls `asset::solveTwoBone` on the pose before drawing. All three are view side only and never change the game's rules."
+msgstr "**블렌드 공간, IK, 루트 모션**: 파라미터 둘로 `blend <x> <y>`를 쓰면 2D 블렌드 공간이다. 들여 쓴 줄은 `클립 x y`(`idle 0 0`, `walk 0 1`, `left -1 1`)이고, 두 파라미터가 각 점에 가까운 정도로 클립을 섞는다. 상태에 `rootMotion <관절>`로 루트 관절(`hips`)을 적으면 클립의 수평 이동이 포즈에서 빠져서 캐릭터는 게임이 놓은 자리에 머물고, `asset::animRootDelta`가 마지막 갱신의 이동량을 준다. 이 값을 `asset::RootOffset`에 더하고(0으로 서서히 돌아온다) 모델을 그만큼 옮겨 그린다. 게임의 실제 이동은 이 값을 읽지 않는다. `asset::MotionWarp::make(클립이동, 원하는이동)`은 그 이동을 돌리고 늘려서 근접 공격이 목표에 닿게 한다. **투 본 IK**(지형 위의 발, 물건 위의 손, 조준)는 `assets/tables/ik.table`에서 정한다: 행 id는 `<세트>.<체인>`, 관절 이름 **Root**, **Mid**, **Tip**(허벅지, 무릎, 발목), 무릎이 굽는 쪽 **Pole** 방향(선택), 기본 **Weight**, 발바닥 위 **Ankle** 높이. 게임 뷰 코드가 `asset::IkChains::find`로 체인을 찾고, 목표를 정하고(발은 그 아래 지형 높이로 `asset::groundTarget`), 그리기 전에 포즈에 `asset::solveTwoBone`을 부른다. 셋 다 뷰 쪽에서만 쓰이고 게임 규칙은 바꾸지 않는다."
 
 #, python-brace-format
 msgid "**Material features** are set per material in Blender's MealKit material panel ({doc}`blender`): outline, wind sway, rim light and dissolve. A model can mix materials with and without features. **View > View Mode > Material Features** in the editor shows which material uses which feature."
@@ -115,7 +152,6 @@ msgstr "**물체마다의 값**은 게임이 도는 동안 바뀐다: 흰색 번
 msgid "`scenes/styles.scene` in the engine folder shows all of it; the graphics tests draw it with each lighting model."
 msgstr "엔진 폴더의 `scenes/styles.scene`이 이 모두를 보여 주고, 그래픽 시험이 조명 모델마다 그린다."
 
-#
 msgid "**Post processing and color grading**: the scene is drawn in HDR and one full-screen pass turns it into the picture: AgX tone mapping (the same family as Blender's default view, so colors match what you saw in Blender), exposure, bloom around light brighter than **Bloom threshold**, a color LUT, vignette, film grain, chromatic aberration and FXAA anti-aliasing. The values belong to the scene: the **Post-processing** section of MkRender's **Environment** window edits them and the scene file keeps them as `post` lines (view-only, not part of the content hash). To grade colors, press **Grading capture**: MkRender saves the view without a LUT to `art/grading/<scene>.png` with a neutral `neutral.cube`. Grade the picture in DaVinci Resolve, Photoshop or another tool, export a 3D `.cube` LUT (32 points is best; other sizes are resampled) into `assets/lut/`, and pick it under **Color LUT**; a changed file is picked up again while the editor is open. Players can turn bloom, film grain, chromatic aberration and anti-aliasing off in the settings, and the color-blind modes are folded into the same LUT. The pass should stay under 1 ms on the reference PC (`--benchmark` reports it as `post`). `scenes/post.scene` uses every effect with the sample LUT `lut/warm.cube`."
 msgstr "**포스트 프로세싱과 색 보정**: 장면은 HDR로 그려지고 전체 화면 패스 하나가 그림으로 바꾼다: AgX 톤 매핑(Blender 기본 보기와 같은 계열이라 Blender에서 본 색과 맞는다), 노출, **블룸 문턱**보다 밝은 빛 둘레의 블룸, 색 보정 LUT, 비네트, 필름 그레인, 색수차, FXAA 안티에일리어싱. 값은 씬에 속한다: MkRender **Environment** 창의 **Post-processing** 구역에서 고치고 씬 파일에는 `post` 줄로 남는다(화면 전용, 콘텐츠 해시에 들어가지 않는다). 색을 보정하려면 **Grading capture**를 누른다: MkRender가 화면을 LUT 없이 `art/grading/<씬>.png`로, 중립 `neutral.cube`와 함께 저장한다. DaVinci Resolve·Photoshop 등에서 그림을 보정하고 3D `.cube` LUT(32칸이 가장 좋고 다른 크기는 다시 뽑는다)로 `assets/lut/`에 내보낸 뒤 **Color LUT**에서 고른다. 열려 있는 동안 바뀐 파일은 다시 읽는다. 플레이어는 설정에서 블룸, 필름 그레인, 색수차, 안티에일리어싱을 끌 수 있고, 색각 이상 보정은 같은 LUT에 겹친다. 기준 PC에서 이 패스는 1 ms 안이어야 한다(`--benchmark`가 `post`로 보여 준다). `scenes/post.scene`이 예제 LUT `lut/warm.cube`와 모든 효과를 쓴다."
 
@@ -125,14 +161,30 @@ msgstr "카메라와 컷신"
 msgid "**Virtual cameras**: add a **Virtual camera** object (**Add** in MkRender) for each way the game can be seen. The camera brain shows the active camera with the highest **Priority** and blends to a new one over its **Blend time** (`EaseInOut`, `Linear` or `Cut`). **Body kind** decides where it stands: `ThirdPerson` is a spring arm behind the target that the player turns and that pulls in when a wall is in between, `FirstPerson` sits at the target's eyes, `TopDown` looks down at a fixed angle, `Orbit` circles the target (or its own position) at **Orbit speed**, `Rail` moves along the objects named in **Rail path** to the point closest to the target, `Fixed` stays where it is placed, and `Free` is a spectator camera. **Follow target** and **Look-at target** are object names; an empty follow target means the Pawn the player possesses. **Dead zone** and **Follow damping** keep the camera calm while the target moves a little. A **Field of view** of 0 uses the player's setting. Without any active camera the game's own default camera is used (the sandbox: a third-person camera from `view.tuning`)."
 msgstr "**가상 카메라**: 게임을 보는 방법마다 **가상 카메라** 물체를 하나씩 둔다(MkRender의 **Add**). 카메라 브레인이 켜진 카메라 중 **우선순위**가 가장 높은 것을 보여 주고, 새 카메라로는 그 카메라의 **섞는 시간** 동안(`EaseInOut`, `Linear`, `Cut`) 섞어 넘어간다. **몸체 종류**가 서는 자리를 정한다: `ThirdPerson`은 대상 뒤의 스프링 암으로 플레이어가 돌리고 사이에 벽이 있으면 당겨지고, `FirstPerson`은 대상의 눈 위치, `TopDown`은 정해진 각도로 내려다보고, `Orbit`은 대상(없으면 자기 위치)을 **도는 속도**로 돌고, `Rail`은 **레일 경로**에 적은 물체들을 따라 대상에 가장 가까운 점으로 가고, `Fixed`는 놓은 자리에 있고, `Free`는 관전 카메라다. **따라갈 대상**과 **바라볼 대상**은 물체 이름이고, 따라갈 대상이 비면 플레이어가 조종 중인 Pawn이다. **데드존**과 **따라가기 감쇠**는 대상이 조금 움직일 때 카메라를 차분하게 한다. **시야각**이 0이면 플레이어 설정을 쓴다. 켜진 카메라가 없으면 게임의 기본 카메라를 쓴다(sandbox: `view.tuning`의 3인칭 카메라)."
 
-msgid "Game code never moves the camera itself. Game view code keeps one `camera::Brain`, gives it the player's look and zoom input, the possessed Pawn's position, the feedback table's shake and a wall ray every frame (`BrainInput`), and only switches cameras with `setActive(name, on)` and `setPriority(name, value)`. The sandbox turns on the arena's `results` camera when the match reaches its results."
-msgstr "게임 코드는 카메라를 직접 움직이지 않는다. 게임 화면 코드는 `camera::Brain` 하나를 두고 매 프레임 플레이어의 회전·줌 입력, 조종 중인 Pawn 위치, 피드백 테이블의 흔들림, 벽 검사 광선을 넘기며(`BrainInput`), 카메라는 `setActive(이름, 켜기)`와 `setPriority(이름, 값)`로 바꾸기만 한다. sandbox는 매치가 결과 단계에 이르면 아레나의 `results` 카메라를 켠다."
+msgid "Game code never moves the camera itself. Game view code keeps one `camera::Brain`, gives it the player's look and zoom input, the possessed Pawn's position, the feedback shake and a wall ray every frame (`BrainInput`), and only switches cameras with `setActive(name, on)` and `setPriority(name, value)`. The sandbox turns on the arena's `results` camera when the match reaches its results."
+msgstr "게임 코드는 카메라를 직접 움직이지 않는다. 게임 화면 코드는 `camera::Brain` 하나를 두고 매 프레임 플레이어의 회전·줌 입력, 조종 중인 Pawn 위치, 연출 흔들림, 벽 검사 광선을 넘기며(`BrainInput`), 카메라는 `setActive(이름, 켜기)`와 `setPriority(이름, 값)`로 바꾸기만 한다. sandbox는 매치가 결과 단계에 이르면 아레나의 `results` 카메라를 켠다."
 
-msgid "**Cutscenes** are camera animations made in Blender: animate a camera and export it as glTF into `assets/models/` (for example `models/cutscenes/intro.glb`). MealKit only plays them back; there is no timeline editor. Each row of `assets/tables/cutscenes.table` (the **Tables** panel) is one cutscene: **File**, the **Animation name** (empty for the first), **Blend from/back to the game camera** times, whether player input is blocked, and **Events**, pairs of a time in seconds and a feedback table row (`0 CutsceneStart 2.5 Whoosh`). Game view code calls `Brain::playCutscene(cutscenes, \"intro\")`. In multiplayer, start a shared cutscene from something the simulation decides (a tick event or a match phase), so every player sees it on the same tick; the simulation keeps running and only input is held back. The sandbox plays `intro` during the countdown. Solo staging, like a camera on your own death, can start at once on the view side."
-msgstr "**컷신**은 Blender에서 만든 카메라 애니메이션이다: 카메라를 움직여 glTF로 `assets/models/`에 내보낸다(예: `models/cutscenes/intro.glb`). MealKit은 재생만 하고 타임라인 편집기는 없다. `assets/tables/cutscenes.table`([테이블] 패널)의 행 하나가 컷신 하나다: **파일**, **애니메이션 이름**(비면 첫 번째), 게임 카메라에서 들어가고 돌아가는 섞는 시간, 플레이어 입력을 막을지, **이벤트**(초 단위 시간과 피드백 테이블 행의 쌍, `0 CutsceneStart 2.5 Whoosh`). 게임 화면 코드는 `Brain::playCutscene(cutscenes, \"intro\")`를 부른다. 멀티플레이에서 함께 보는 컷신은 시뮬레이션이 정한 것(틱 이벤트나 매치 단계)에서 시작해 모든 플레이어가 같은 틱에 보게 한다. 시뮬레이션은 계속 돌고 입력만 막힌다. sandbox는 카운트다운 동안 `intro`를 재생한다. 내 죽음을 비추는 카메라 같은 혼자 보는 연출은 화면 쪽에서 바로 시작해도 된다."
+msgid "**Cutscenes** are camera animations made in Blender: animate a camera and export it as glTF into `assets/models/` (for example `models/cutscenes/intro.glb`). MealKit only plays them back; there is no timeline editor. Each cutscene is one file, `assets/cutscenes/<name>.cutscene` (the name is the file name), edited in the **Text** window:"
+msgstr "**컷신**은 Blender에서 만든 카메라 애니메이션이다: 카메라를 움직여 glTF로 `assets/models/`에 내보낸다(예: `models/cutscenes/intro.glb`). MealKit은 재생만 하고 타임라인 편집기는 없다. 컷신 하나가 파일 하나, `assets/cutscenes/<이름>.cutscene`(이름은 파일 이름)이고 [텍스트] 창에서 고친다:"
 
-msgid "**Previewing in the editor**: select a virtual camera in MkRender and choose **Editor > Look through selected camera** to see the editor's viewport through it (in edit mode there is no Pawn to follow, so a follow camera stands where it is placed). **View > Preview Cutscene** plays a row of the cutscene table in the viewport, with its event sounds, and returns to the editor camera at the end. Esc, or looking around with the right mouse button, stops either preview."
-msgstr "**에디터에서 미리 보기**: MkRender에서 가상 카메라를 고르고 **Editor > Look through selected camera**를 고르면 에디터 뷰포트가 그 카메라 시점이 된다(편집 모드에는 따라갈 Pawn이 없어서 따라가는 카메라는 놓은 자리에 선다). **창 > 컷신 미리보기**는 컷신 테이블의 행 하나를 이벤트 소리와 함께 뷰포트에서 재생하고, 끝나면 에디터 카메라로 돌아온다. Esc를 누르거나 오른쪽 버튼으로 둘러보면 미리 보기가 멈춘다."
+msgid ""
+"@format cutscene 1\n"
+"file models/cutscenes/intro.glb\n"
+"blendOut 0.6\n"
+"event 0 CutsceneStart\n"
+"event 2.5 Whoosh\n"
+msgstr ""
+"@format cutscene 1\n"
+"file models/cutscenes/intro.glb\n"
+"blendOut 0.6\n"
+"event 0 CutsceneStart\n"
+"event 2.5 Whoosh\n"
+
+msgid "`file` is the glTF file, `clip` the animation name (leave it out for the first), `blendIn` and `blendOut` the blend times from and back to the game camera, `blockInput false` lets players keep moving, and each `event <seconds> <reaction>` plays a feedback reaction. Game view code calls `Brain::playCutscene(cutscenes, \"intro\")`. In multiplayer, start a shared cutscene from something the simulation decides (a tick event or a match phase), so every player sees it on the same tick; the simulation keeps running and only input is held back. The sandbox plays `intro` during the countdown. Solo staging, like a camera on your own death, can start at once on the view side."
+msgstr "`file`은 glTF 파일, `clip`은 애니메이션 이름(첫 번째면 빼도 된다), `blendIn`과 `blendOut`은 게임 카메라에서 들어가고 돌아가는 섞는 시간, `blockInput false`면 플레이어가 계속 움직일 수 있고, `event <초> <연출>` 줄마다 연출을 낸다. 게임 화면 코드는 `Brain::playCutscene(cutscenes, \"intro\")`를 부른다. 멀티플레이에서 함께 보는 컷신은 시뮬레이션이 정한 것(틱 이벤트나 매치 단계)에서 시작해 모든 플레이어가 같은 틱에 보게 한다. 시뮬레이션은 계속 돌고 입력만 막힌다. sandbox는 카운트다운 동안 `intro`를 재생한다. 내 죽음을 비추는 카메라 같은 혼자 보는 연출은 화면 쪽에서 바로 시작해도 된다."
+
+msgid "**Previewing in the editor**: select a virtual camera in MkRender and choose **Editor > Look through selected camera** to see the editor's viewport through it (in edit mode there is no Pawn to follow, so a follow camera stands where it is placed). **View > Preview Cutscene** plays a cutscene in the viewport, with its event sounds, and returns to the editor camera at the end. Esc, or looking around with the right mouse button, stops either preview."
+msgstr "**에디터에서 미리 보기**: MkRender에서 가상 카메라를 고르고 **Editor > Look through selected camera**를 고르면 에디터 뷰포트가 그 카메라 시점이 된다(편집 모드에는 따라갈 Pawn이 없어서 따라가는 카메라는 놓은 자리에 선다). **창 > 컷신 미리보기**는 컷신 하나를 이벤트 소리와 함께 뷰포트에서 재생하고, 끝나면 에디터 카메라로 돌아온다. Esc를 누르거나 오른쪽 버튼으로 둘러보면 미리 보기가 멈춘다."
 
 msgid "Asset budget"
 msgstr "에셋 예산"
@@ -274,6 +326,15 @@ msgstr "정의 데이터 표 `assets/tables/*.table`"
 msgid "Tables panel, or a spreadsheet through CSV"
 msgstr "[표] 패널, 또는 CSV로 스프레드시트에서"
 
+msgid "Data with its own shape (animation states, cutscenes, input bindings, feedback, dialogue scripts)"
+msgstr "자기 모양이 있는 데이터(애니메이션 상태, 컷신, 입력 바인딩, 연출, 대화 대본)"
+
+msgid "Its own text file (`assets/animation/`, `assets/cutscenes/`, `assets/input.bindings`, `assets/game.feedback`, `assets/dialogue/`)"
+msgstr "자기 텍스트 파일(`assets/animation/`, `assets/cutscenes/`, `assets/input.bindings`, `assets/game.feedback`, `assets/dialogue/`)"
+
+msgid "Text window (double-click in Assets), Feedback panel for feedback"
+msgstr "[텍스트] 창([에셋]에서 더블클릭), 연출은 [연출] 패널"
+
 msgid "Values that are only seen (camera, colors, effects)"
 msgstr "보이기만 하는 값 (카메라, 색, 효과)"
 
@@ -369,6 +430,6 @@ msgstr "예제는 한국어와 영어에 Pretendard(SIL Open Font License)를 �
 msgid "Content hash"
 msgstr "콘텐츠 해시"
 
-msgid "When the scene's collision data, model files, tuning values or simulation tables change, the content hash changes. Peers using different data are refused when they connect. View tuning and display-only tables are not included."
-msgstr "씬 충돌 데이터, 모델 파일, 튜닝 값, 시뮬레이션 표가 바뀌면 콘텐츠 해시가 바뀐다. 다른 데이터를 쓰는 피어는 접속이 거부된다. 화면용 튜닝과 화면 전용 표는 들어가지 않는다."
+msgid "When the scene's collision data, model files, tuning values, simulation tables or dialogue scripts (`assets/dialogue/`) change, the content hash changes. Peers using different data are refused when they connect. View tuning and display-only tables are not included."
+msgstr "씬 충돌 데이터, 모델 파일, 튜닝 값, 시뮬레이션 표, 대화 대본(`assets/dialogue/`)이 바뀌면 콘텐츠 해시가 바뀐다. 다른 데이터를 쓰는 피어는 접속이 거부된다. 화면용 튜닝과 화면 전용 표는 들어가지 않는다."
 

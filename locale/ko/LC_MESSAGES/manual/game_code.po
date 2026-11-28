@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-15 01:24+0900\n"
+"POT-Creation-Date: 2026-11-28 13:31+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -366,8 +366,8 @@ msgid "world.events.push(makeEvent(EventKind::Jump, player, p.position, 0.0f)); 
 msgstr "world.events.push(makeEvent(EventKind::Jump, player, p.position, 0.0f)); // sim/ 안\n"
 
 #, python-brace-format
-msgid "`sim/` only writes events and never reads them, so they are not part of the state or the hash. `step()` clears them at the start of each tick. The game declares its event type with `MEALKIT_STRUCT` and its kinds with `MEALKIT_ENUM` and names it as `EventType` in `GameSession`; the feedback table then picks sounds, shake and flashes by kind ({doc}`sound`, \"Feedback table\")."
-msgstr "`sim/`은 이벤트를 쓰기만 하고 읽지 않으므로 이벤트는 상태와 해시에 들어가지 않는다. `step()`이 틱마다 처음에 비운다. 게임은 이벤트 타입을 `MEALKIT_STRUCT`로, 종류를 `MEALKIT_ENUM`으로 선언하고 `GameSession`에서 `EventType`으로 알린다. 그러면 연출 표가 종류별로 소리·흔들림·번쩍임을 고른다({doc}`sound` \"연출 표\")."
+msgid "`sim/` only writes events and never reads them, so they are not part of the state or the hash. `step()` clears them at the start of each tick. The game declares its event type with `MEALKIT_STRUCT` and its kinds with `MEALKIT_ENUM` and names it as `EventType` in `GameSession`; the feedback file then picks sounds, shake and flashes by kind ({doc}`sound`, \"Feedback file\")."
+msgstr "`sim/`은 이벤트를 쓰기만 하고 읽지 않으므로 이벤트는 상태와 해시에 들어가지 않는다. `step()`이 틱마다 처음에 비운다. 게임은 이벤트 타입을 `MEALKIT_STRUCT`로, 종류를 `MEALKIT_ENUM`으로 선언하고 `GameSession`에서 `EventType`으로 알린다. 그러면 연출 파일이 종류별로 소리·흔들림·번쩍임을 고른다({doc}`sound` \"연출 파일\")."
 
 msgid "Running the match: GameSession"
 msgstr "매치 진행: GameSession"

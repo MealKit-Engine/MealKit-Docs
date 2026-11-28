@@ -147,7 +147,7 @@ world.events.push(makeEvent(EventKind::Jump, player, p.position, 0.0f)); // in s
 ```
 
 `sim/` only writes events and never reads them, so they are not part of the state or the hash. `step()` clears them at the start of each tick.
-The game declares its event type with `MEALKIT_STRUCT` and its kinds with `MEALKIT_ENUM` and names it as `EventType` in `GameSession`; the feedback table then picks sounds, shake and flashes by kind ({doc}`sound`, "Feedback table").
+The game declares its event type with `MEALKIT_STRUCT` and its kinds with `MEALKIT_ENUM` and names it as `EventType` in `GameSession`; the feedback file then picks sounds, shake and flashes by kind ({doc}`sound`, "Feedback file").
 
 ## Running the match: GameSession
 

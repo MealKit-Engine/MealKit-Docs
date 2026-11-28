@@ -3,21 +3,21 @@
 **Goal**: a new button the player presses that changes the game (push, use, throw).
 **From**: the sandbox sample's push (`samples/sandbox`).
 
-Input travels in four steps: the binding table names the action, the view reads the action and packs it into the 8-byte tick input, lockstep sends those bytes to every peer, and `sim/` reads the bytes. The simulation never looks at keys or actions.
+Input travels in four steps: the bindings file names the action, the view reads the action and packs it into the 8-byte tick input, lockstep sends those bytes to every peer, and `sim/` reads the bytes. The simulation never looks at keys or actions.
 
 ## 1. Add the action and its keys
 
-`assets/input.bindings` is a table (edit it in the editor's [Tables] panel). One row per action, with the keys and pad buttons that trigger it:
+`assets/input.bindings` has one block per action (double-click it in the editor's Assets panel to edit it in the Text window), with the keys and pad buttons that trigger it:
 
 % from: samples/sandbox/assets/input.bindings
 ```text
-row push
-label Push
-mouse Left
-pad RightTrigger X
+action push
+  label Push
+  mouse Left
+  pad RightTrigger X
 ```
 
-The row's `label` is what the settings screen shows when the player rebinds it.
+The action's `label` is what the settings screen shows when the player rebinds it.
 
 ## 2. Give it a bit in the tick input
 

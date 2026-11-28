@@ -49,7 +49,7 @@ The engine fixes the project layout, so tools find files without settings and so
 | Folder | What goes there |
 |---|---|
 | `source/` | Game code (`sim/`, `view/`, `app/`) |
-| `assets/` | Only what ships with the game. Directly inside it: the kind folders `scenes/ prefabs/ models/ textures/ sounds/ effects/ ui/ fonts/ tables/ strings/ lut/ probes/ terrain/` and the fixed files `game.tuning`, `view.tuning`, `input.bindings`, `feedback.table`, `sounds.events`. Subfolders inside a kind folder are free |
+| `assets/` | Only what ships with the game. Directly inside it: the kind folders `scenes/ prefabs/ models/ textures/ sounds/ effects/ ui/ fonts/ tables/ strings/ lut/ probes/ terrain/ animation/ cutscenes/ dialogue/` and the fixed files `game.tuning`, `view.tuning`, `input.bindings`, `game.feedback`, `sounds.events`. Subfolders inside a kind folder are free |
 | `art/` | Source files of external tools (`.blend`, Penpot, PSD, audio projects). Not shipped, not in the content hash |
 | `modules/` | Modules, one folder per module: source modules ({doc}`modules`) and the engine modules the game is built with ({doc}`../engine_dev/engine_modules`) |
 | `third_party/` | The game's own libraries: one folder per library with its original `LICENSE` and a `mealkit.txt` |

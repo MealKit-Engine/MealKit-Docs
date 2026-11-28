@@ -5,22 +5,23 @@ Which keys, mouse buttons and gamepad inputs drive an action is data, so players
 
 ## Bindings
 
-Actions live in `assets/input.bindings`, an engine table edited in the Tables panel (or through CSV). Each row is one action, and the row id is the action name:
+Actions live in `assets/input.bindings`. Double-click it in the editor's **Assets** panel to edit it in the **Text** window, which checks it when you save. Each action is a block: `action <name>`, an optional kind, and the action's fields on indented lines:
 
 ```text
-row move
-kind Axis2
-label Move
-keys W S A D Up Down Left Right
-pad LeftStick
+@format bindings 1
 
-row jump
-label Jump
-keys Space
-pad A
+action move Axis2
+  label Move
+  keys W S A D Up Down Left Right
+  pad LeftStick
+
+action jump
+  label Jump
+  keys Space
+  pad A
 ```
 
-| Columns | Meaning |
+| Fields | Meaning |
 |---|---|
 | `kind` | `Button` (pressed or not), `Axis` (-1 to 1), `Axis2` (2D, length at most 1), `Delta` and `Delta2` (amount this frame, for turning a camera or zooming) |
 | `label` | The name players see in the settings screen |
@@ -55,5 +56,5 @@ Gamepads are only read while the game window has focus (in the editor, while the
 
 ## Player bindings
 
-Keys a player changes are saved in the user folder (`%LOCALAPPDATA%\<game>\input.bindings` on Windows), holding only the rows that differ from the project. They are applied on top of the project file, so a game update that adds actions keeps the player's other keys.
+Keys a player changes are saved in the user folder (`%LOCALAPPDATA%\<game>\input.bindings` on Windows), holding only the actions that differ from the project. They are applied on top of the project file, so a game update that adds actions keeps the player's other keys.
 The Keys tab of the settings screen changes them (see {doc}`settings`).

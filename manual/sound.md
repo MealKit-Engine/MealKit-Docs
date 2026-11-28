@@ -114,12 +114,25 @@ Physics impact sounds come from `PhysicsWorld::setContactEvents`; the contacts c
 
 Window > Data, Sounds page, and Window > Debug, Sounds page, in the MealKit editor shows the output buses with level meters and volume, the playing voices (mixed or virtual, audibility, distance), the most recently culled plays and why (cooldown, voice limit, missing clip ...), and a preview of the selected event. Events are edited in MkAudio.
 
-## Feedback table
+## Feedback file
 
-`assets/feedback.table` maps **tick events** to reactions. Game code passes every tick event to `ctx.feedback.trigger(event, localPlayer)` and does nothing else.
-The event type is a `MEALKIT_STRUCT` whose first `MEALKIT_ENUM` field is the event kind. A row's id is the kind name (`Push`); more rows for the same kind take a suffix (`Push.local`).
+`assets/game.feedback` maps **tick events** to reactions. Game code passes every tick event to `ctx.feedback.trigger(event, localPlayer)` and does nothing else.
+The event type is a `MEALKIT_STRUCT` whose first `MEALKIT_ENUM` field is the event kind. Each reaction is a block named after the kind (`reaction Push`), with its fields on indented lines; more reactions for the same kind take a suffix (`reaction Push.local`):
 
-| Columns | Meaning |
+```text
+@format feedback 1
+
+reaction Push
+  sound push
+  shake 0.12
+  shakeSeconds 0.2
+
+reaction Push.local
+  players local
+  flash 0.06
+```
+
+| Fields | Meaning |
 |---|---|
 | `players` | Whose events: `any`, `local` (the player of this window) or `others` |
 | `strengthFrom`, `strengthFull` | An event field that scales the reaction, and its value at full strength (empty is always full) |
@@ -135,11 +148,11 @@ The event type is a `MEALKIT_STRUCT` whose first `MEALKIT_ENUM` field is the eve
 
 ### Feedback panel
 
-Window > Data, Feedback page, lists the game's event kinds and their rows. Edits are saved automatically and a playing game picks them up at once. **Preview** plays the rows of the selected kind right now, even while editing.
+Window > Data, Feedback page, lists the game's event kinds and their reactions. Edits are saved automatically and a playing game picks them up at once (the file can also be edited in the **Text** window). **Preview** plays the reactions of the selected kind right now, even while editing.
 
 ### Particle effects
 
 A particle effect is a burst of glowing or soft particles, one file per effect: `assets/effects/<name>.fx`.
 Open **Effects** at the bottom of the Feedback panel to choose an effect or make a new one, change its values (count, lifetime, direction and spread, speed, gravity, drag, size and color from start to end, softness, spin, additive) and press **Preview Effect** to play it at the camera focus.
-The values are saved automatically. Put the effect name in a row's `effect` column to play it on that event. View code can also play one directly with `ctx.feedback.playEffect(name, position)`.
+The values are saved automatically. Put the effect name in a reaction's `effect` field to play it on that event. View code can also play one directly with `ctx.feedback.playEffect(name, position)`.
 Particles are view side only and freeze during hit stop.

@@ -42,4 +42,4 @@ How tools use the connection is in {doc}`../reference/tool_contract`.
 
 ## Files tools share
 
-Tools read and write the project's files, so every MealKit text file (tables, tuning, scenes, `.ui` screens, string tables, `mealkit.project`) has a **format line** after its comment header, for example `@format table 1`. Keep that line when you edit a file by hand. When a format changes, the engine and the tools read the older versions and write the new one.
+Tools read and write the project's files, so every MealKit text file (tables, tuning, scenes, `.ui` screens, string tables, bindings, feedback, animation states, cutscenes, dialogue scripts, `mealkit.project`) has a **format line** after its comment header, for example `@format table 1`. Keep that line when you edit a file by hand. When a format changes, the engine and the tools read the older versions and write the new one.

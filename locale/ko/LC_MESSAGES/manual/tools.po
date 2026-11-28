@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-26 18:30+0900\n"
+"POT-Creation-Date: 2026-11-28 13:31+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -83,6 +83,6 @@ msgstr "도구가 연결을 쓰는 방법은 {doc}`../reference/tool_contract`�
 msgid "Files tools share"
 msgstr "도구가 같이 쓰는 파일"
 
-msgid "Tools read and write the project's files, so every MealKit text file (tables, tuning, scenes, `.ui` screens, string tables, `mealkit.project`) has a **format line** after its comment header, for example `@format table 1`. Keep that line when you edit a file by hand. When a format changes, the engine and the tools read the older versions and write the new one."
-msgstr "도구가 프로젝트 파일을 읽고 쓰므로, 모든 MealKit 텍스트 파일(표, 튜닝, 씬, `.ui` 화면, 문자열 표, `mealkit.project`)에는 주석 머리 다음에 **형식 줄**이 있다(예: `@format table 1`). 파일을 손으로 고칠 때 이 줄을 지우지 않는다. 형식이 바뀌면 엔진과 도구는 예전 버전을 읽고 새 버전으로 쓴다."
+msgid "Tools read and write the project's files, so every MealKit text file (tables, tuning, scenes, `.ui` screens, string tables, bindings, feedback, animation states, cutscenes, dialogue scripts, `mealkit.project`) has a **format line** after its comment header, for example `@format table 1`. Keep that line when you edit a file by hand. When a format changes, the engine and the tools read the older versions and write the new one."
+msgstr "도구가 프로젝트 파일을 읽고 쓰므로, 모든 MealKit 텍스트 파일(표, 튜닝, 씬, `.ui` 화면, 문자열 표, 바인딩, 연출, 애니메이션 상태, 컷신, 대화 대본, `mealkit.project`)에는 주석 머리 다음에 **형식 줄**이 있다(예: `@format table 1`). 파일을 손으로 고칠 때 이 줄을 지우지 않는다. 형식이 바뀌면 엔진과 도구는 예전 버전을 읽고 새 버전으로 쓴다."
 

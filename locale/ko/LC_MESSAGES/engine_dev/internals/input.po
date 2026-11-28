@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 13:15+0900\n"
+"POT-Creation-Date: 2026-11-28 13:31+0900\n"
 "PO-Revision-Date: 2026-10-19 13:15+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -20,19 +20,30 @@ msgid "Input"
 msgstr "입력"
 
 #, python-brace-format
-msgid "This page explains how input actions work inside: how the bindings table is read, how keys, mouse and gamepad become action values each frame, and how a player's rebound keys are saved. How to declare actions in a project is in {doc}`../../manual/input`. The code is in {engine}`engine/src/mealkit/input`."
-msgstr "이 페이지는 입력 액션이 안에서 어떻게 돌아가는지 설명한다: 바인딩 표를 어떻게 읽는지, 키·마우스·게임패드가 매 프레임 어떻게 액션 값이 되는지, 플레이어가 바꾼 키를 어떻게 저장하는지. 프로젝트에 액션을 정하는 법은 {doc}`../../manual/input`에 있다. 코드는 {engine}`engine/src/mealkit/input`에 있다."
+msgid "This page explains how input actions work inside: how the bindings file is read, how keys, mouse and gamepad become action values each frame, and how a player's rebound keys are saved. How to declare actions in a project is in {doc}`../../manual/input`. The code is in {engine}`engine/src/mealkit/input`."
+msgstr "이 페이지는 입력 액션이 안에서 어떻게 돌아가는지 설명한다: 바인딩 파일을 어떻게 읽는지, 키·마우스·게임패드가 매 프레임 어떻게 액션 값이 되는지, 플레이어가 바꾼 키를 어떻게 저장하는지. 프로젝트에 액션을 정하는 법은 {doc}`../../manual/input`에 있다. 코드는 {engine}`engine/src/mealkit/input`에 있다."
 
 #, python-brace-format
-msgid "`input` comes after `debug` and before `audio` in the folder order of {engine}`docs/CODING_MODEL.md` (\"Dependencies between engine folders\"). It reads raw state from `platform` (`Input` for keyboard and mouse, `Gamepads` for pads) and tables through `data`. Game code never reads keys. The view side reads action values, and the game packs them into its 8-byte `GameInput` for the simulation. Why there is one action mapping for everything is in {engine}`docs/CODING_MODEL.md` (\"Input\")."
-msgstr "`input`은 {engine}`docs/CODING_MODEL.md`(\"엔진 폴더 사이 의존\")의 폴더 순서에서 `debug` 다음, `audio` 앞이다. `platform`에서 날 상태(키보드·마우스는 `Input`, 패드는 `Gamepads`)를 읽고, 표는 `data`로 읽는다. 게임 코드는 키를 읽지 않는다. 화면 쪽이 액션 값을 읽고, 게임이 그 값을 8바이트 `GameInput`으로 묶어 시뮬레이션에 보낸다. 모든 것에 입력 액션 매핑 하나를 쓰는 이유는 {engine}`docs/CODING_MODEL.md`(\"입력\")에 있다."
+msgid "`input` comes after `debug` and before `audio` in the folder order of {engine}`docs/CODING_MODEL.md` (\"Dependencies between engine folders\"). It reads raw state from `platform` (`Input` for keyboard and mouse, `Gamepads` for pads) and its file with the core line reader. Game code never reads keys. The view side reads action values, and the game packs them into its 8-byte `GameInput` for the simulation. Why there is one action mapping for everything is in {engine}`docs/CODING_MODEL.md` (\"Input\")."
+msgstr "`input`은 {engine}`docs/CODING_MODEL.md`(\"엔진 폴더 사이 의존\")의 폴더 순서에서 `debug` 다음, `audio` 앞이다. `platform`에서 날 상태(키보드·마우스는 `Input`, 패드는 `Gamepads`)를 읽고, 파일은 core의 줄 읽기로 읽는다. 게임 코드는 키를 읽지 않는다. 화면 쪽이 액션 값을 읽고, 게임이 그 값을 8바이트 `GameInput`으로 묶어 시뮬레이션에 보낸다. 모든 것에 입력 액션 매핑 하나를 쓰는 이유는 {engine}`docs/CODING_MODEL.md`(\"입력\")에 있다."
 
-msgid "The bindings table"
-msgstr "바인딩 표"
+msgid "The bindings file"
+msgstr "바인딩 파일"
 
 #, python-brace-format
-msgid "Actions are rows of the engine table `assets/input.bindings` ({engine}`engine/src/mealkit/input/Actions.h`). The row id is the action name, and the row type is `input::Action`:"
-msgstr "액션은 엔진 표 `assets/input.bindings`의 행이다({engine}`engine/src/mealkit/input/Actions.h`). 행 id가 액션 이름이고, 행 타입은 `input::Action`이다:"
+msgid "Actions are blocks of `assets/input.bindings` ({engine}`engine/src/mealkit/input/Actions.h`), format `@format bindings 1`. A block starts with `action <name> [kind]`, and the action's fields follow on indented lines. The fields are those of `input::Action`:"
+msgstr "액션은 `assets/input.bindings`의 블록이다({engine}`engine/src/mealkit/input/Actions.h`, 형식 `@format bindings 1`). 블록은 `action <이름> [종류]`로 시작하고, 액션의 필드가 들여 쓴 줄로 이어진다. 필드는 `input::Action`의 것이다:"
+
+msgid ""
+"action move Axis2\n"
+"  label Move\n"
+"  keys W S A D Up Down Left Right\n"
+"  pad LeftStick\n"
+msgstr ""
+"action move Axis2\n"
+"  label Move\n"
+"  keys W S A D Up Down Left Right\n"
+"  pad LeftStick\n"
 
 msgid "Field"
 msgstr "필드"
@@ -82,12 +93,12 @@ msgstr "`deadzone`"
 msgid "Stick and trigger dead zone (0 to 1, default 0.2)"
 msgstr "스틱과 트리거의 데드존(0~1, 기본 0.2)"
 
-msgid "The table is read with the same table reader as game tables (`data::loadTable`), so the editor's Tables panel edits it. It is registered as a view-only table (`kTableView`), so it is outside the content hash: every player may use different keys."
-msgstr "표는 게임 표와 같은 표 읽기(`data::loadTable`)로 읽으므로, 에디터 [표] 패널이 고친다. 보기 전용 표(`kTableView`)로 등록해서 콘텐츠 해시 밖이다: 플레이어마다 다른 키를 써도 된다."
+msgid "The file is read with the core block reader (`text::readBlocks`), and each block's fields go into an `input::Action` by field name. Double-clicking it in the editor's asset browser opens it in the Text window, which checks it with the same code when saving (`input::checkBindings`). It is outside the content hash: every player may use different keys."
+msgstr "파일은 core의 블록 읽기(`text::readBlocks`)로 읽고, 블록마다 필드를 이름으로 `input::Action`에 넣는다. 에디터 에셋 창에서 더블클릭하면 [텍스트] 창에서 열리고, 저장할 때 같은 코드로 검사한다(`input::checkBindings`). 콘텐츠 해시 밖이라 플레이어마다 다른 키를 써도 된다."
 
 #, python-brace-format
-msgid "When the table is read, each row is parsed once into a `Bound` entry ({engine}`engine/src/mealkit/input/Actions.cpp`): key names become Win32 virtual key codes (letters and digits are their own codes), mouse and pad names become small enums, and a sign is kept per pad input. Unknown names and key lists of the wrong group size are reported in the log. After this, the per-frame update never compares strings."
-msgstr "표를 읽을 때 행마다 한 번 `Bound` 항목으로 해석한다({engine}`engine/src/mealkit/input/Actions.cpp`): 키 이름은 Win32 가상 키 코드가 되고(영문자와 숫자는 그 문자가 곧 코드), 마우스·패드 이름은 작은 enum이 되고, 패드 입력마다 부호를 남긴다. 모르는 이름과 묶음 크기가 틀린 키 목록은 로그에 알린다. 그 뒤로 프레임마다의 갱신은 문자열을 비교하지 않는다."
+msgid "When the file is read, each row is parsed once into a `Bound` entry ({engine}`engine/src/mealkit/input/Actions.cpp`): key names become Win32 virtual key codes (letters and digits are their own codes), mouse and pad names become small enums, and a sign is kept per pad input. Unknown names and key lists of the wrong group size are reported in the log, with the file and line for format problems. After this, the per-frame update never compares strings."
+msgstr "파일을 읽을 때 액션마다 한 번 `Bound` 항목으로 해석한다({engine}`engine/src/mealkit/input/Actions.cpp`): 키 이름은 Win32 가상 키 코드가 되고(영문자와 숫자는 그 문자가 곧 코드), 마우스·패드 이름은 작은 enum이 되고, 패드 입력마다 부호를 남긴다. 모르는 이름과 묶음 크기가 틀린 키 목록은 로그에 알리고, 형식 문제는 파일과 줄도 알린다. 그 뒤로 프레임마다의 갱신은 문자열을 비교하지 않는다."
 
 msgid "One frame"
 msgstr "한 프레임"
@@ -130,27 +141,30 @@ msgstr "`Gamepads`({engine}`engine/src/mealkit/platform/Gamepad.h`)는 플랫폼
 msgid "Reloading"
 msgstr "다시 읽기"
 
-msgid "Every 0.25 seconds `update` compares the path and write time of `assets/input.bindings` and of the player's file. When one changed, both are read again. Actions that were held stay held across the reload, so editing the table during play does not release a key in the middle of a move."
-msgstr "0.25초마다 `update`가 `assets/input.bindings`와 플레이어 파일의 경로와 수정 시각을 비교한다. 하나가 바뀌었으면 둘 다 다시 읽는다. 누르고 있던 액션은 다시 읽어도 눌린 채로 남아서, 플레이 중에 표를 고쳐도 움직이던 키가 풀리지 않는다."
+msgid "Every 0.25 seconds `update` compares the path and write time of `assets/input.bindings` and of the player's file. When one changed, both are read again. Actions that were held stay held across the reload, so editing the file during play does not release a key in the middle of a move."
+msgstr "0.25초마다 `update`가 `assets/input.bindings`와 플레이어 파일의 경로와 수정 시각을 비교한다. 하나가 바뀌었으면 둘 다 다시 읽는다. 누르고 있던 액션은 다시 읽어도 눌린 채로 남아서, 플레이 중에 파일을 고쳐도 움직이던 키가 풀리지 않는다."
 
 msgid "Rebound keys"
 msgstr "바꾼 키"
 
-msgid "A player's own bindings are in a file in the user settings folder, normally `game::userFolder(...)` + `/input.bindings` (`setUserFile`). It has the same table format, but:"
-msgstr "플레이어가 바꾼 바인딩은 사용자 설정 폴더의 파일, 보통 `game::userFolder(...)` + `/input.bindings`에 있다(`setUserFile`). 표 형식은 같지만:"
+msgid "A player's own bindings are in a file in the user settings folder, normally `game::userFolder(...)` + `/input.bindings` (`setUserFile`). It has the same format, but:"
+msgstr "플레이어가 바꾼 바인딩은 사용자 설정 폴더의 파일, 보통 `game::userFolder(...)` + `/input.bindings`에 있다(`setUserFile`). 형식은 같지만:"
 
-msgid "It holds **only the rows that differ from the project**. A row is the same when `keys`, `mouse`, `pad`, `rate` and `deadzone` are all equal."
-msgstr "**프로젝트와 다른 행만** 담는다. `keys`, `mouse`, `pad`, `rate`, `deadzone`이 모두 같으면 같은 행이다."
+msgid "It holds **only the actions that differ from the project**. An action is the same when `keys`, `mouse`, `pad`, `rate` and `deadzone` are all equal."
+msgstr "**프로젝트와 다른 액션만** 담는다. `keys`, `mouse`, `pad`, `rate`, `deadzone`이 모두 같으면 같은 액션이다."
 
 msgid "It holds only those five fields. `kind` and `label` always come from the project, so a game update that changes an action's kind is not undone by an old user file."
 msgstr "그 다섯 필드만 담는다. `kind`와 `label`은 언제나 프로젝트에서 오므로, 게임 업데이트가 액션 종류를 바꿔도 예전 사용자 파일이 되돌리지 않는다."
 
-msgid "Rows for actions the project no longer has are ignored."
-msgstr "프로젝트에 더는 없는 액션의 행은 무시한다."
+msgid "Actions the project no longer has are ignored."
+msgstr "프로젝트에 더는 없는 액션은 무시한다."
+
+msgid "A file written before engine 0.9.28 in the old table format (`row <action>` lines) is still read, and is rewritten in the new format the next time it is saved."
+msgstr "엔진 0.9.28 전에 예전 표 형식(`row <액션>` 줄)으로 쓴 파일도 읽고, 다음에 저장할 때 새 형식으로 다시 쓴다."
 
 #, python-brace-format
-msgid "`setBinding` changes one action (and keeps its kind and label), `resetBinding` puts back the project value, and `saveUser` writes the file. When every row is back to the default, the file is deleted. The standard settings screen uses these for its key rows (see {doc}`settings`)."
-msgstr "`setBinding`은 액션 하나를 바꾸고(종류와 이름은 그대로 둔다), `resetBinding`은 프로젝트 값으로 되돌리고, `saveUser`는 파일을 쓴다. 모든 행이 기본값으로 돌아오면 파일을 지운다. 표준 설정 화면의 키 줄이 이것을 쓴다({doc}`settings` 참고)."
+msgid "`setBinding` changes one action (and keeps its kind and label), `resetBinding` puts back the project value, and `saveUser` writes the file. When every action is back to the default, the file is deleted. The standard settings screen uses these for its key rows (see {doc}`settings`)."
+msgstr "`setBinding`은 액션 하나를 바꾸고(종류와 이름은 그대로 둔다), `resetBinding`은 프로젝트 값으로 되돌리고, `saveUser`는 파일을 쓴다. 모든 액션이 기본값으로 돌아오면 파일을 지운다. 표준 설정 화면의 키 줄이 이것을 쓴다({doc}`settings` 참고)."
 
 msgid "Techniques used"
 msgstr "쓰인 기법"
@@ -176,11 +190,11 @@ msgstr "게임 코드는 키가 아니라 이름 있는 액션을 읽으므로, 
 msgid "Data-driven bindings"
 msgstr "데이터로 정하는 바인딩"
 
-msgid "`assets/input.bindings`, `data::loadTable`"
-msgstr "`assets/input.bindings`, `data::loadTable`"
+msgid "`assets/input.bindings`, `text::readBlocks`"
+msgstr "`assets/input.bindings`, `text::readBlocks`"
 
-msgid "Actions are table rows, edited in the editor and reloaded while the game runs."
-msgstr "액션은 표의 행이고, 에디터에서 고치고 게임이 도는 중에 다시 읽는다."
+msgid "Actions are blocks of a text file, edited in the editor and reloaded while the game runs."
+msgstr "액션은 텍스트 파일의 블록이고, 에디터에서 고치고 게임이 도는 중에 다시 읽는다."
 
 msgid "Parse once, read often"
 msgstr "한 번 해석하고 자주 읽기"
@@ -188,8 +202,8 @@ msgstr "한 번 해석하고 자주 읽기"
 msgid "`parse` into `Bound`"
 msgstr "`Bound`로 `parse`"
 
-msgid "Names are turned into key codes and enums when the table is read, so each frame only reads numbers."
-msgstr "표를 읽을 때 이름을 키 코드와 enum으로 바꿔서, 프레임마다 숫자만 읽는다."
+msgid "Names are turned into key codes and enums when the file is read, so each frame only reads numbers."
+msgstr "파일을 읽을 때 이름을 키 코드와 enum으로 바꿔서, 프레임마다 숫자만 읽는다."
 
 msgid "Rescaled dead zone"
 msgstr "다시 편 데드존"
@@ -242,8 +256,8 @@ msgstr "사용자 변경 덮어씌우기"
 msgid "`Impl::load`, `saveUser`"
 msgstr "`Impl::load`, `saveUser`"
 
-msgid "The player file stores only differences and only the binding fields, laid over the project table."
-msgstr "플레이어 파일은 다른 점과 바인딩 필드만 저장하고, 프로젝트 표 위에 덮는다."
+msgid "The player file stores only differences and only the binding fields, laid over the project file."
+msgstr "플레이어 파일은 다른 점과 바인딩 필드만 저장하고, 프로젝트 파일 위에 덮는다."
 
 msgid "Throttled device polling"
 msgstr "간격을 둔 장치 확인"

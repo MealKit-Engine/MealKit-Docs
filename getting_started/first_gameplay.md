@@ -53,7 +53,7 @@ if (p.mover.grounded) {
 ```
 
 - The rule reads only the state, the tuning and this tick's input (`intent`), so every peer computes the same result. `setMoverVelocity` works the same whichever movement mode the body uses.
-- The air jump pushes the same `Jump` tick event as a ground jump, so the jump sound and effects from the feedback table play with no view code. To give it its own sound, add a kind to `MEALKIT_ENUM(EventKind, ...)` and a row for it in the Feedback panel ({doc}`../manual/sound`).
+- The air jump pushes the same `Jump` tick event as a ground jump, so the jump sound and effects from the feedback file play with no view code. To give it its own sound, add a kind to `MEALKIT_ENUM(EventKind, ...)` and a reaction for it in the Feedback panel ({doc}`../manual/sound`).
 - AI characters go through the same `movePawn`, so they follow the new rule too.
 
 ## 4. Build and try it in the editor

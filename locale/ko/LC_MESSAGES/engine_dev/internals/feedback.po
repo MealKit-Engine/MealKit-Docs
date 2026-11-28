@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 19:18+0900\n"
+"POT-Creation-Date: 2026-11-28 13:31+0900\n"
 "PO-Revision-Date: 2026-10-19 13:15+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -20,19 +20,28 @@ msgid "Feedback"
 msgstr "연출"
 
 #, python-brace-format
-msgid "This page explains how the feedback table turns simulation events into sound, camera shake, screen flash and hit stop. How to write the table is in {doc}`../../manual/sound` (section \"Feedback table\"). The code is in {engine}`engine/src/mealkit/feedback`."
-msgstr "이 페이지는 연출 표가 시뮬레이션 이벤트를 소리, 카메라 흔들림, 화면 번쩍임, 화면 정지로 바꾸는 방법을 설명한다. 표 쓰는 법은 {doc}`../../manual/sound`(\"Feedback table\" 절)에 있다. 코드는 {engine}`engine/src/mealkit/feedback`에 있다."
+msgid "This page explains how the feedback file turns simulation events into sound, camera shake, screen flash and hit stop. How to write the file is in {doc}`../../manual/sound` (section \"Feedback\"). The code is in {engine}`engine/src/mealkit/feedback`."
+msgstr "이 페이지는 연출 파일이 시뮬레이션 이벤트를 소리, 카메라 흔들림, 화면 번쩍임, 화면 정지로 바꾸는 방법을 설명한다. 파일 쓰는 법은 {doc}`../../manual/sound`(\"Feedback\" 절)에 있다. 코드는 {engine}`engine/src/mealkit/feedback`에 있다."
 
 #, python-brace-format
-msgid "`feedback` comes after `ui` and before `settings` in the folder order of {engine}`docs/CODING_MODEL.md` (\"Dependencies between engine folders\"). It plays sounds through `audio` and reads event values through reflection (`core`). Everything here is view side. The simulation only pushes tick events; the view calls `ctx.feedback.trigger(event, localPlayer)` for each one, and the table decides what happens. The design is in {engine}`docs/CODING_MODEL.md` (\"Attaching sound, effects, and shake to simulation events\")."
-msgstr "`feedback`은 {engine}`docs/CODING_MODEL.md`(\"엔진 폴더 사이 의존\")의 폴더 순서에서 `ui` 다음, `settings` 앞이다. `audio`로 소리를 내고, 필드 선언(`core`)으로 이벤트 값을 읽는다. 여기 있는 것은 모두 화면 쪽이다. 시뮬레이션은 틱 이벤트를 넣기만 하고, 화면이 이벤트마다 `ctx.feedback.trigger(event, localPlayer)`를 부르고, 무엇을 할지는 표가 정한다. 설계는 {engine}`docs/CODING_MODEL.md`(\"시뮬레이션 이벤트에 소리·효과·흔들림 붙이기\")에 있다."
+msgid "`feedback` comes after `ui` and before `settings` in the folder order of {engine}`docs/CODING_MODEL.md` (\"Dependencies between engine folders\"). It plays sounds through `audio` and reads event values through reflection (`core`). Everything here is view side. The simulation only pushes tick events; the view calls `ctx.feedback.trigger(event, localPlayer)` for each one, and the file decides what happens. The design is in {engine}`docs/CODING_MODEL.md` (\"Attaching sound, effects, and shake to simulation events\")."
+msgstr "`feedback`은 {engine}`docs/CODING_MODEL.md`(\"엔진 폴더 사이 의존\")의 폴더 순서에서 `ui` 다음, `settings` 앞이다. `audio`로 소리를 내고, 필드 선언(`core`)으로 이벤트 값을 읽는다. 여기 있는 것은 모두 화면 쪽이다. 시뮬레이션은 틱 이벤트를 넣기만 하고, 화면이 이벤트마다 `ctx.feedback.trigger(event, localPlayer)`를 부르고, 무엇을 할지는 파일이 정한다. 설계는 {engine}`docs/CODING_MODEL.md`(\"시뮬레이션 이벤트에 소리·효과·흔들림 붙이기\")에 있다."
 
-msgid "The table"
-msgstr "표"
+msgid "The file"
+msgstr "파일"
 
 #, python-brace-format
-msgid "`assets/feedback.table` has one `feedback::Reaction` row per reaction ({engine}`engine/src/mealkit/feedback/Feedback.h`):"
-msgstr "`assets/feedback.table`에는 연출마다 `feedback::Reaction` 행이 하나 있다({engine}`engine/src/mealkit/feedback/Feedback.h`):"
+msgid "`assets/game.feedback` (`@format feedback 1`) has one block per reaction: `reaction <name>`, then indented lines with the fields of `feedback::Reaction` ({engine}`engine/src/mealkit/feedback/Feedback.h`):"
+msgstr "`assets/game.feedback`(`@format feedback 1`)에는 연출마다 블록이 하나 있다: `reaction <이름>` 다음에 `feedback::Reaction`의 필드를 들여 쓴 줄로 적는다({engine}`engine/src/mealkit/feedback/Feedback.h`):"
+
+msgid ""
+"reaction Push\n"
+"  sound push\n"
+"  shake 0.12\n"
+msgstr ""
+"reaction Push\n"
+"  sound push\n"
+"  shake 0.12\n"
 
 msgid "Fields"
 msgstr "필드"
@@ -43,8 +52,8 @@ msgstr "뜻"
 msgid "`players`"
 msgstr "`players`"
 
-msgid "`any`, `local` or `others`: whose events this row reacts to"
-msgstr "`any`, `local`, `others`: 이 행이 누구의 이벤트에 반응하나"
+msgid "`any`, `local` or `others`: whose events this reaction reacts to"
+msgstr "`any`, `local`, `others`: 이 연출이 누구의 이벤트에 반응하나"
 
 msgid "`strengthFrom`, `strengthFull`"
 msgstr "`strengthFrom`, `strengthFull`"
@@ -82,18 +91,18 @@ msgstr "`hitStop`"
 msgid "Seconds the view freezes"
 msgstr "화면이 멈추는 초"
 
-msgid "The table is view-only, outside the content hash. `Player::update` checks its write time every 0.25 seconds and reads it again when it changed, so an edit shows during play."
-msgstr "표는 보기 전용이라 콘텐츠 해시 밖이다. `Player::update`가 0.25초마다 수정 시각을 보고 바뀌었으면 다시 읽으므로, 플레이 중에 고친 것이 바로 보인다."
+msgid "The file is view-only, outside the content hash. `Player::update` checks its write time every 0.25 seconds and reads it again when it changed, so an edit shows during play."
+msgstr "파일은 보기 전용이라 콘텐츠 해시 밖이다. `Player::update`가 0.25초마다 수정 시각을 보고 바뀌었으면 다시 읽으므로, 플레이 중에 고친 것이 바로 보인다."
 
-msgid "Matching a row"
-msgstr "행 맞추기"
+msgid "Matching a reaction"
+msgstr "연출 맞추기"
 
 #, python-brace-format
-msgid "An event is any `MEALKIT_STRUCT`. Its **kind** is the value name of its first `MEALKIT_ENUM` field, for example `Hit` or `Fall` (`kindName` in {engine}`engine/src/mealkit/feedback/Feedback.cpp`). A row reacts when its id is the kind (`Fall`) or starts with the kind and a dot (`Fall.local`), so one kind can have several rows, for example one for the local player and one for everyone else."
-msgstr "이벤트는 아무 `MEALKIT_STRUCT`다. 이벤트의 **종류**는 첫 `MEALKIT_ENUM` 필드의 값 이름이다. 예를 들어 `Hit`이나 `Fall`({engine}`engine/src/mealkit/feedback/Feedback.cpp`의 `kindName`). 행 id가 종류(`Fall`)이거나 종류와 점으로 시작하면(`Fall.local`) 그 행이 반응한다. 그래서 한 종류에 여러 행을 둘 수 있다. 예를 들어 로컬 플레이어용 하나, 나머지 모두용 하나."
+msgid "An event is any `MEALKIT_STRUCT`. Its **kind** is the value name of its first `MEALKIT_ENUM` field, for example `Hit` or `Fall` (`kindName` in {engine}`engine/src/mealkit/feedback/Feedback.cpp`). A reaction reacts when its name is the kind (`Fall`) or starts with the kind and a dot (`Fall.local`), so one kind can have several reactions, for example one for the local player and one for everyone else."
+msgstr "이벤트는 아무 `MEALKIT_STRUCT`다. 이벤트의 **종류**는 첫 `MEALKIT_ENUM` 필드의 값 이름이다. 예를 들어 `Hit`이나 `Fall`({engine}`engine/src/mealkit/feedback/Feedback.cpp`의 `kindName`). 연출 이름이 종류(`Fall`)이거나 종류와 점으로 시작하면(`Fall.local`) 그 연출이 반응한다. 그래서 한 종류에 여러 연출을 둘 수 있다. 예를 들어 로컬 플레이어용 하나, 나머지 모두용 하나."
 
-msgid "For each matching row, `trigger`:"
-msgstr "맞는 행마다 `trigger`는:"
+msgid "For each matching reaction, `trigger`:"
+msgstr "맞는 연출마다 `trigger`는:"
 
 msgid "Checks `players`: it reads the event's `player` field and compares it with the local player number."
 msgstr "`players`를 확인한다: 이벤트의 `player` 필드를 읽어 로컬 플레이어 번호와 비교한다."
@@ -107,8 +116,8 @@ msgstr "`positionFrom`(`Vec3` 필드)에서 위치를 읽는다. 없으면 위�
 msgid "Fires the reaction: plays the sound (3D when positioned, with `soundParam` set to the raw field value), adds a shake, adds a flash and extends the hit stop."
 msgstr "연출을 낸다: 소리를 내고(위치가 있으면 3D, `soundParam`에 필드 값 그대로), 흔들림을 더하고, 번쩍임을 더하고, 화면 정지를 늘린다."
 
-msgid "Event fields are found by name through reflection (`reflect::resolvePath`), so the table works with any event type the game declares, and the engine needs no code per game."
-msgstr "이벤트 필드는 필드 선언으로 이름으로 찾으므로(`reflect::resolvePath`), 게임이 선언한 어느 이벤트 타입에도 표가 동작하고 엔진에 게임마다의 코드가 필요 없다."
+msgid "Event fields are found by name through reflection (`reflect::resolvePath`), so the file works with any event type the game declares, and the engine needs no code per game."
+msgstr "이벤트 필드는 필드 선언으로 이름으로 찾으므로(`reflect::resolvePath`), 게임이 선언한 어느 이벤트 타입에도 파일이 동작하고 엔진에 게임마다의 코드가 필요 없다."
 
 msgid "Camera shake"
 msgstr "카메라 흔들림"
@@ -144,20 +153,20 @@ msgstr "화면 정지"
 msgid "`hitStop()` is true until the latest hit stop ends. While it is true, the game's view stops its own clock, interpolation and effects. **The simulation does not stop.** Lockstep peers must keep running the same ticks, so a pause in the simulation would desync. Only the picture freezes for a moment."
 msgstr "`hitStop()`은 가장 늦은 화면 정지가 끝날 때까지 true다. true인 동안 게임 화면 쪽은 자기 시계, 보간, 효과를 멈춘다. **시뮬레이션은 멈추지 않는다.** 락스텝 피어는 같은 틱을 계속 돌아야 하므로, 시뮬레이션을 멈추면 디싱크된다. 그림만 잠깐 멈춘다."
 
-msgid "`setAccessibility(shake, flash, hitStop)` comes from the player settings (the settings service calls it): the shake offset and the flash amount are multiplied by 0..1, and `hitStop()` stays false when hit stop is off. The table itself is not changed."
-msgstr "`setAccessibility(shake, flash, hitStop)`는 플레이어 설정에서 온다(설정 서비스가 부른다): 흔들림 값과 번쩍임 양에 0..1을 곱하고, 화면 정지를 끄면 `hitStop()`이 늘 false다. 표 자체는 바뀌지 않는다."
+msgid "`setAccessibility(shake, flash, hitStop)` comes from the player settings (the settings service calls it): the shake offset and the flash amount are multiplied by 0..1, and `hitStop()` stays false when hit stop is off. The file itself is not changed."
+msgstr "`setAccessibility(shake, flash, hitStop)`는 플레이어 설정에서 온다(설정 서비스가 부른다): 흔들림 값과 번쩍임 양에 0..1을 곱하고, 화면 정지를 끄면 `hitStop()`이 늘 false다. 파일 자체는 바뀌지 않는다."
 
 msgid "Editor support"
 msgstr "에디터 지원"
 
-msgid "`preview(kind, position)` fires a row at full strength, for the preview in the editor's Feedback panel."
-msgstr "`preview(kind, position)`는 에디터 [연출] 패널의 미리보기용으로 행 하나를 최대 세기로 낸다."
+msgid "`preview(kind, position)` fires a reaction at full strength, for the preview in the editor's Feedback panel."
+msgstr "`preview(kind, position)`는 에디터 [연출] 패널의 미리보기용으로 연출 하나를 최대 세기로 낸다."
 
-msgid "`reload()` reads the table at once after the editor saves it, and `clear()` removes running shakes, flashes and hit stop when play stops."
-msgstr "`reload()`는 에디터가 저장한 뒤 표를 바로 다시 읽고, `clear()`는 플레이를 멈출 때 진행 중인 흔들림·번쩍임·화면 정지를 지운다."
+msgid "`reload()` reads the file at once after the editor saves it, and `clear()` removes running shakes, flashes and hit stop when play stops."
+msgstr "`reload()`는 에디터가 저장한 뒤 파일을 바로 다시 읽고, `clear()`는 플레이를 멈출 때 진행 중인 흔들림·번쩍임·화면 정지를 지운다."
 
-msgid "`rowIds()` lists the rows for the panel."
-msgstr "`rowIds()`가 패널에 행을 나열한다."
+msgid "`rowIds()` lists the reaction names for the panel."
+msgstr "`rowIds()`가 패널에 연출 이름을 나열한다."
 
 msgid "Techniques used"
 msgstr "쓰인 기법"
@@ -174,8 +183,8 @@ msgstr "하는 일"
 msgid "Data-driven reactions"
 msgstr "데이터로 정하는 연출"
 
-msgid "`assets/feedback.table`"
-msgstr "`assets/feedback.table`"
+msgid "`assets/game.feedback`"
+msgstr "`assets/game.feedback`"
 
 msgid "What an event looks and sounds like is data, edited during play without code changes."
 msgstr "이벤트가 어떻게 보이고 들리는지가 데이터라서, 코드를 고치지 않고 플레이 중에 고친다."
@@ -189,14 +198,14 @@ msgstr "`readFloat`, `readVec3`, `kindName`"
 msgid "Reads the kind, player, strength and position from any event type by field name."
 msgstr "어느 이벤트 타입이든 필드 이름으로 종류, 플레이어, 세기, 위치를 읽는다."
 
-msgid "Row id prefix matching"
-msgstr "행 id 앞부분 맞추기"
+msgid "Name prefix matching"
+msgstr "이름 앞부분 맞추기"
 
 msgid "`Player::trigger`"
 msgstr "`Player::trigger`"
 
-msgid "`Kind` and `Kind.suffix` rows let one event kind have several reactions."
-msgstr "`Kind`와 `Kind.suffix` 행으로 한 이벤트 종류에 연출을 여럿 둔다."
+msgid "`Kind` and `Kind.suffix` reactions let one event kind have several reactions."
+msgstr "`Kind`와 `Kind.suffix` 연출로 한 이벤트 종류에 연출을 여럿 둔다."
 
 msgid "Strength normalization"
 msgstr "세기 정규화"
@@ -204,8 +213,8 @@ msgstr "세기 정규화"
 msgid "`trigger`"
 msgstr "`trigger`"
 
-msgid "Divides an event field by a full-strength value and clamps it, so one row scales from light to heavy hits."
-msgstr "이벤트 필드를 최대 세기 값으로 나누고 잘라서, 한 행이 가벼운 타격부터 무거운 타격까지 맞춰 커진다."
+msgid "Divides an event field by a full-strength value and clamps it, so one reaction scales from light to heavy hits."
+msgstr "이벤트 필드를 최대 세기 값으로 나누고 잘라서, 한 연출이 가벼운 타격부터 무거운 타격까지 맞춰 커진다."
 
 msgid "Quadratic decay"
 msgstr "제곱 감쇠"

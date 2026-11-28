@@ -3,7 +3,7 @@
 **Goal**: a sound, a particle effect and a camera shake when something happens in the match (a push, a hit, a goal).
 **From**: the sandbox sample's push (`samples/sandbox`).
 
-The simulation doesn't play sounds. It writes a **tick event**, and the feedback table maps event kinds to sounds, effects, shake and flashes. No view code is needed per event.
+The simulation doesn't play sounds. It writes a **tick event**, and the feedback file maps event kinds to sounds, effects, shake and flashes. No view code is needed per event.
 
 ## 1. Name the event kind
 
@@ -25,18 +25,18 @@ Where the thing happens, push one event with who did it, where, and one value:
 
 Events are cleared every tick and aren't part of the state, so they don't change the hash.
 
-## 3. Map it in the feedback table
+## 3. Map it in the feedback file
 
-`assets/feedback.table` (the editor's [Feedback] panel) says what each kind does. A row named after the kind applies to everyone; `Push.local` applies only to the player who did it:
+`assets/game.feedback` (the editor's [Feedback] panel) says what each kind does. A reaction named after the kind applies to everyone; `Push.local` applies only to the player who did it:
 
-% from: samples/sandbox/assets/feedback.table
+% from: samples/sandbox/assets/game.feedback
 ```text
-row Push
-sound push
-effect spark
-shake 0.12
-shakeSeconds 0.2
-shakeRange 14
+reaction Push
+  sound push
+  effect spark
+  shake 0.12
+  shakeSeconds 0.2
+  shakeRange 14
 ```
 
-`sound push` is an event in `assets/sounds.events` (made in MkAudio) and `effect spark` is `assets/effects/spark.fx`. The game's `GameSession` already passes every tick event to the table with `ctx.feedback.trigger`, so a new event needs only steps 1 to 3.
+`sound push` is an event in `assets/sounds.events` (made in MkAudio) and `effect spark` is `assets/effects/spark.fx`. The game's `GameSession` already passes every tick event to the feedback file with `ctx.feedback.trigger`, so a new event needs only steps 1 to 3.

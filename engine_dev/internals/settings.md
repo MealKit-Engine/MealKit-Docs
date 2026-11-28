@@ -76,7 +76,7 @@ When another button action uses the same keys, the row is marked with a warning.
 After `settings.rebind`, the row waits for the next key press:
 
 - `Escape` cancels. `Escape` and `Enter` themselves cannot be bound, because they operate the menus.
-- Any other key with a name becomes the action's only key. The new binding is saved at once to the player's `input.bindings` file, which holds only rows that differ from the project.
+- Any other key with a name becomes the action's only key. The new binding is saved at once to the player's `input.bindings` file, which holds only the actions that differ from the project.
 
 Resetting the keys tab puts every action back to the project's bindings and saves the player file (which removes it when nothing differs).
 

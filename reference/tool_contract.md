@@ -30,7 +30,12 @@ row hit
 | `project` | `mealkit.project` |
 | `tuning` | `assets/game.tuning`, `assets/view.tuning` |
 | `settings` | the player's `settings.ini` |
-| `table` | `assets/tables/*.table`, `assets/input.bindings`, `assets/feedback.table` |
+| `table` | `assets/tables/*.table` (rows of the same shape only) |
+| `bindings` | `assets/input.bindings` and the player's changed bindings |
+| `feedback` | `assets/game.feedback` |
+| `anim` | `assets/animation/*.anim` |
+| `cutscene` | `assets/cutscenes/*.cutscene` |
+| `dialogue` | `assets/dialogue/*.dialogue` (read by the `dialogue` source module) |
 | `scene` | `assets/scenes/*.scene` (version 2) |
 | `ui` | `assets/ui/*.ui` |
 | `strings` | `assets/strings/<language>.txt` |

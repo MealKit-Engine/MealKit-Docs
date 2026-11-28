@@ -20,8 +20,8 @@ Definition table
 Deterministic simulation
 : A simulation that gives bit-for-bit the same result from the same inputs on every PC, compiler and operating system.
 
-Feedback table
-: `assets/feedback.table`: rows that turn tick events into sounds, camera shake, screen flash and hit stop. Edited in the editor's Feedback panel.
+Feedback file
+: `assets/game.feedback`: reactions that turn tick events into sounds, camera shake, screen flash and hit stop. Edited in the editor's Feedback panel.
 
 Export (release build)
 : Making the release folder `export/<os>/<game>/` that is given to players.
