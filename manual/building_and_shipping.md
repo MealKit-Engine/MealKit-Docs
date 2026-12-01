@@ -21,6 +21,15 @@ The shipped exe stays a single static file and never links the editor. Dear ImGu
 - Result: `export\windows\<game>\` (or `export\windows\<game>-<version>\` when `exportVersionFolder` is on in `mealkit.project`) with `<game>.exe`, `<game>.pak`, `build.txt`, `steam_api64.dll` and `THIRD_PARTY_NOTICES.txt` (plus `steam_appid.txt` when the app ID is 480). Distribute the whole folder.
 - `build.txt` records the engine version, the project's git commit (with `+` when files were modified) and the content hash of the pack. `<game>.exe --help` prints it, and bug reports include it.
 
+## Android export
+
+Android builds are made on Linux with the Android NDK; the game runs as a full-screen landscape app on phones with Vulkan 1.1 (arm64).
+
+- Tools: the NDK, Android SDK build-tools and a platform, and a JDK. Put them in `~/.local/share/MealKit/tools/android-sdk` and `~/.local/share/MealKit/tools/jdk`, or set `ANDROID_HOME` (or `ANDROID_NDK_HOME`) and `JAVA_HOME`.
+- From the command line: `pwsh build.ps1 -Config AndroidExport` in the project folder. The Linux Release build cooks the pack first.
+- Result: `export/android/<game>.apk`, signed with a debug key made on the first export. Install it with `adb install -r export/android/<game>.apk`.
+- Touch works like a mouse: tapping clicks, dragging one finger moves the mouse, a second finger is the right button. The back button is Esc. On-screen controls for playing are not there yet.
+
 (build-profiles)=
 ## Build profiles
 

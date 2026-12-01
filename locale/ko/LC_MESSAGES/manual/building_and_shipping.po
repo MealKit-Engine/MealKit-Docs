@@ -169,3 +169,21 @@ msgstr "실행 파일 예산은 모든 플랫폼에서 에셋을 빼고 5 MB다.
 msgid "To see what takes the space, run `tools\\size_report.ps1` of the engine after an export (`-Project <project folder>` for your game). It reads the linker map the export writes beside the executable and lists the size of each library and module (Windows and Linux)."
 msgstr "무엇이 용량을 차지하는지 보려면 익스포트한 뒤 엔진의 `tools\\size_report.ps1`을 실행한다(게임은 `-Project <프로젝트 폴더>`). 익스포트가 실행 파일 옆에 쓰는 링커 맵을 읽어 라이브러리와 모듈별 크기를 보여 준다(Windows와 Linux)."
 
+
+msgid "Android export"
+msgstr "Android 내보내기"
+
+msgid "Android builds are made on Linux with the Android NDK; the game runs as a full-screen landscape app on phones with Vulkan 1.1 (arm64)."
+msgstr "Android 빌드는 Linux에서 Android NDK로 만든다. 게임은 Vulkan 1.1을 지원하는 휴대폰(arm64)에서 가로 전체 화면 앱으로 실행된다."
+
+msgid "Tools: the NDK, Android SDK build-tools and a platform, and a JDK. Put them in `~/.local/share/MealKit/tools/android-sdk` and `~/.local/share/MealKit/tools/jdk`, or set `ANDROID_HOME` (or `ANDROID_NDK_HOME`) and `JAVA_HOME`."
+msgstr "도구: NDK, Android SDK build-tools와 platform, JDK. `~/.local/share/MealKit/tools/android-sdk`와 `~/.local/share/MealKit/tools/jdk`에 두거나, `ANDROID_HOME`(또는 `ANDROID_NDK_HOME`)과 `JAVA_HOME`을 설정한다."
+
+msgid "From the command line: `pwsh build.ps1 -Config AndroidExport` in the project folder. The Linux Release build cooks the pack first."
+msgstr "명령줄: 프로젝트 폴더에서 `pwsh build.ps1 -Config AndroidExport`. 먼저 Linux Release 빌드가 팩을 굽는다."
+
+msgid "Result: `export/android/<game>.apk`, signed with a debug key made on the first export. Install it with `adb install -r export/android/<game>.apk`."
+msgstr "결과: `export/android/<game>.apk`. 첫 내보내기 때 만든 디버그 키로 서명된다. `adb install -r export/android/<game>.apk`로 설치한다."
+
+msgid "Touch works like a mouse: tapping clicks, dragging one finger moves the mouse, a second finger is the right button. The back button is Esc. On-screen controls for playing are not there yet."
+msgstr "터치는 마우스처럼 동작한다. 탭은 클릭, 한 손가락 드래그는 마우스 이동, 두 번째 손가락은 오른쪽 버튼이다. 뒤로 버튼은 Esc다. 플레이용 화면 컨트롤은 아직 없다."
