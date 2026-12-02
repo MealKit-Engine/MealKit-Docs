@@ -279,6 +279,33 @@ msgstr "`--record-inputs`(창 있는 게임에도 있다)는 확정된 입력과
 msgid "A game project gets `<name>_headless` by putting `MEALKIT_HEADLESS_GAME(class)` in `source/app/Headless.cpp` (`mealkit/game/Headless.h`, coding model \"Headless entry point\")."
 msgstr "게임 프로젝트는 `source/app/Headless.cpp`에 `MEALKIT_HEADLESS_GAME(클래스)`를 두면 `<이름>_headless`가 생긴다(`mealkit/game/Headless.h`, 코딩 방식 \"헤드리스 진입점\")."
 
+msgid "Voice chat"
+msgstr "음성 채팅"
+
+msgid "Voice chat is the opt-in engine module `voice` (view side only: nothing in it enters the simulation, the state hash or a tick, and a lost voice packet never affects the match). Audio is captured at 48 kHz, passed through a noise gate, encoded with Opus at 24 kbps with in-band error correction and silence suppression, and sent over the match's own connection, so direct UDP voice is encrypted like everything else and Steam and EOS use their own transports. Clients send one stream to the host and the host forwards it to the others."
+msgstr "음성 채팅은 선택 엔진 모듈 `voice`입니다(뷰 쪽 전용: 시뮬레이션, 상태 해시, 틱에는 아무것도 들어가지 않고, 음성 패킷이 사라져도 매치에는 영향이 없습니다). 소리를 48 kHz로 캡처해 노이즈 게이트를 거치고, Opus 24 kbps(대역 내 오류 정정과 무음 억제 포함)로 인코딩해 매치와 같은 연결로 보냅니다. 그래서 직접 UDP 음성도 다른 패킷처럼 암호화되고 Steam과 EOS는 각자의 전송을 씁니다. 클라이언트는 호스트에게 한 줄기만 보내고 호스트가 나머지에게 전달합니다."
+
+msgid "To use it in a game, add `voice` to the project's modules and hold one `voice::Service` in the game session. Call `update` every frame with the network session, the audio engine, `settings.values().voice`, the push-to-talk action state and the user folder. `speaking(player)` and `localSpeaking()` drive a speaking icon (the coop sample draws a green dot on the name tag), and `debugText()` prints levels, loss and jitter for a debug window."
+msgstr "게임에서 쓰려면 프로젝트 모듈에 `voice`를 추가하고 게임 세션에 `voice::Service` 하나를 둡니다. 매 프레임 네트워크 세션, 오디오 엔진, `settings.values().voice`, 눌러서 말하기 액션 상태, 사용자 폴더를 넘겨 `update`를 부릅니다. `speaking(player)`와 `localSpeaking()`으로 말하는 아이콘을 그리고(coop 샘플은 이름표에 초록 점을 그립니다), `debugText()`는 디버그 창에 레벨, 손실, 지터를 보여 줍니다."
+
+msgid "Players choose in the Audio tab of the settings screen: **Voice chat** (Off, Push to talk, Voice activation), **Microphone** and **Microphone volume**. Voice is **off by default**: nothing is captured or sent until the player turns it on. Add an input action named `voice_talk` to `assets/input.bindings` for push-to-talk; a player without a microphone can still listen."
+msgstr "플레이어는 설정 화면의 소리 탭에서 **음성 채팅**(끔, 눌러서 말하기, 음성 감지), **마이크**, **마이크 볼륨**을 고릅니다. 음성은 **기본으로 꺼져** 있어서 플레이어가 켜기 전에는 캡처도 전송도 없습니다. 눌러서 말하기에는 `assets/input.bindings`에 `voice_talk` 입력 액션을 추가합니다. 마이크가 없는 플레이어도 들을 수는 있습니다."
+
+msgid "**Team channel**: send with `update(..., teamHeld)` on a second action. The game sets each player's group on the host with `LockstepSession::setVoiceGroup(player, group)`, and the host forwards team packets only to the sender's group, so a client cannot listen in."
+msgstr "**팀 채널**: 두 번째 액션으로 `update(..., teamHeld)`를 불러 보냅니다. 게임이 호스트에서 `LockstepSession::setVoiceGroup(player, group)`으로 각 플레이어의 그룹을 정하면, 호스트는 팀 패킷을 보낸 사람과 같은 그룹에게만 전달하므로 클라이언트가 엿들을 수 없습니다."
+
+msgid "**Proximity**: `setProximity(true, maxDistance)` plays every talker from their own place in the world, panned and quieter with distance, silent beyond `maxDistance`. Give each speaker's position every frame with `setSpeakerPosition`; the listener is the camera, as for every 3D sound."
+msgstr "**근접 음성**: `setProximity(true, maxDistance)`를 켜면 말하는 사람마다 월드의 자기 위치에서 소리가 나고, 거리에 따라 좌우로 치우치고 작아지며 `maxDistance` 밖에서는 들리지 않습니다. 매 프레임 `setSpeakerPosition`으로 각 말하는 사람의 위치를 넘기면 되고, 청취자는 다른 3D 소리처럼 카메라입니다."
+
+msgid "**Mute and block**: `setPlayerVolume` and `muteSlot` act on one talker. `block(name)` keeps a name in `voice_blocked.txt` in the user folder (one name per line). The host can silence a player with `LockstepSession::setVoiceMuted(player, true)`: that player's voice is neither forwarded nor heard, and their client is told. This is a net control message, never a simulation command."
+msgstr "**음소거와 차단**: `setPlayerVolume`과 `muteSlot`은 한 사람에게만 작용합니다. `block(name)`은 사용자 폴더의 `voice_blocked.txt`에 이름을 한 줄씩 기록합니다. 호스트는 `LockstepSession::setVoiceMuted(player, true)`로 한 플레이어를 조용하게 만들 수 있습니다. 그 사람의 음성은 전달되지도 들리지도 않고 클라이언트에는 알려 줍니다. 이것은 네트워크 제어 메시지이며 시뮬레이션 명령이 아닙니다."
+
+msgid "**Cost**: one active talker is about 3.1 KB/s of voice packets (63 bytes, 50 per second), about 5.8 KB/s on the wire with the session header, encryption and IP/UDP. The host's upload is that times the talkers times (players - 1), and it is separate from the 10 KB/s input budget. `--benchmark` prints the row. Silence costs almost nothing. Nothing is recorded or stored."
+msgstr "**비용**: 말하는 사람 한 명은 음성 패킷으로 약 3.1 KB/s(63바이트씩 초당 50개), 세션 헤더와 암호화와 IP/UDP까지 합치면 전송 구간에서 약 5.8 KB/s입니다. 호스트의 업로드는 이 값에 말하는 사람 수와 (플레이어 수 - 1)을 곱한 값이며 10 KB/s 입력 예산과는 별개입니다. `--benchmark`가 이 줄을 출력합니다. 무음은 거의 비용이 들지 않습니다. 아무것도 녹음하거나 저장하지 않습니다."
+
+msgid "Not done yet: Android (the `RECORD_AUDIO` permission and capture) and the browser. Steam and EOS voice paths use the same packets but have not been tried with real accounts."
+msgstr "아직 안 한 것: Android(`RECORD_AUDIO` 권한과 캡처)와 브라우저입니다. Steam과 EOS 음성 경로는 같은 패킷을 쓰지만 실제 계정으로는 시험하지 못했습니다."
+
 msgid "Steamworks"
 msgstr "Steamworks"
 

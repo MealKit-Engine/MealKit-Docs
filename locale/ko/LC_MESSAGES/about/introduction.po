@@ -163,9 +163,9 @@ msgstr "기본 설정의 성능 예산은 {doc}`../manual/performance`에 있다
 msgid "Voice chat"
 msgstr "보이스 챗"
 
-#, python-format
-msgid "Voice chat is not in the engine core. For friends playing together, **Discord calls are recommended**. The runtime cost is small (encoding takes 1–2% of one CPU core, about 3 KB/s per speaker), but the development cost (microphones, echo cancellation) is large. If it becomes necessary, **Steam Voice will be added as an optional module** on top of Steamworks."
-msgstr "보이스 챗은 엔진 코어에 넣지 않았다. 친구끼리는 **디스코드 통화를 권장**한다. 실행 비용은 작지만(인코딩은 CPU 코어 하나의 1~2%, 말하는 사람당 약 3 KB/s), 마이크·에코 제거 등 개발 비용이 크다. 필요해지면 Steamworks 위에 **Steam Voice를 선택 모듈로** 붙인다."
+#, python-brace-format
+msgid "Voice chat is the opt-in engine module `voice`: a game that does not add it pays nothing in size or bandwidth. Players talk with push-to-talk or voice activation, in an everyone channel or a team channel, optionally heard from where each talker stands. Voice is off until the player turns it on, never touches the simulation or the match hashes, and runs over the same encrypted connection as the match. One active talker costs about 3.1 KB/s of voice packets, about 5.8 KB/s on the wire with the headers (measured, `--benchmark` prints it). Windows and Linux are supported; Android and the browser are not yet. {doc}`../manual/multiplayer` explains how a game uses it."
+msgstr "보이스 챗은 선택 엔진 모듈 `voice`다. 넣지 않은 게임은 크기도 대역폭도 쓰지 않는다. 눌러서 말하기나 음성 감지로 말하고, 전체 채널과 팀 채널이 있으며, 원하면 말하는 사람이 서 있는 위치에서 들린다. 플레이어가 켜기 전에는 꺼져 있고, 시뮬레이션과 매치 해시에는 닿지 않으며, 매치와 같은 암호화 연결로 간다. 말하는 사람 한 명의 비용은 음성 패킷 약 3.1 KB/s, 헤더까지 전송 구간에서는 약 5.8 KB/s다(측정값, `--benchmark`가 출력한다). Windows와 Linux를 지원하고 Android와 브라우저는 아직이다. 게임에서 쓰는 방법은 {doc}`../manual/multiplayer`에 있다."
 
 msgid "What's next"
 msgstr "다음 단계"

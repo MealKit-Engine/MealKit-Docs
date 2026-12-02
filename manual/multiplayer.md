@@ -159,6 +159,24 @@ Direct UDP connections (LAN, IP and port) are encrypted and authenticated by def
 - Set `netEncrypt` to `false` in `mealkit.project` to turn it off. Every player must use the same setting: a peer with it off can't connect to one with it on.
 - `LockstepSession::setRoomSecret(code)` (before `host` or `join`) mixes an invite code or password into the key exchange. Only people who know it can join or pose as the host. Without a secret the connection is encrypted but a man in the middle isn't ruled out.
 
+## Voice chat
+
+Voice chat is the opt-in engine module `voice` (view side only: nothing in it enters the simulation, the state hash or a tick, and a lost voice packet never affects the match). Audio is captured at 48 kHz, passed through a noise gate, encoded with Opus at 24 kbps with in-band error correction and silence suppression, and sent over the match's own connection, so direct UDP voice is encrypted like everything else and Steam and EOS use their own transports. Clients send one stream to the host and the host forwards it to the others.
+
+To use it in a game, add `voice` to the project's modules and hold one `voice::Service` in the game session. Call `update` every frame with the network session, the audio engine, `settings.values().voice`, the push-to-talk action state and the user folder. `speaking(player)` and `localSpeaking()` drive a speaking icon (the coop sample draws a green dot on the name tag), and `debugText()` prints levels, loss and jitter for a debug window.
+
+Players choose in the Audio tab of the settings screen: **Voice chat** (Off, Push to talk, Voice activation), **Microphone** and **Microphone volume**. Voice is **off by default**: nothing is captured or sent until the player turns it on. Add an input action named `voice_talk` to `assets/input.bindings` for push-to-talk; a player without a microphone can still listen.
+
+**Team channel**: send with `update(..., teamHeld)` on a second action. The game sets each player's group on the host with `LockstepSession::setVoiceGroup(player, group)`, and the host forwards team packets only to the sender's group, so a client cannot listen in.
+
+**Proximity**: `setProximity(true, maxDistance)` plays every talker from their own place in the world, panned and quieter with distance, silent beyond `maxDistance`. Give each speaker's position every frame with `setSpeakerPosition`; the listener is the camera, as for every 3D sound.
+
+**Mute and block**: `setPlayerVolume` and `muteSlot` act on one talker. `block(name)` keeps a name in `voice_blocked.txt` in the user folder (one name per line). The host can silence a player with `LockstepSession::setVoiceMuted(player, true)`: that player's voice is neither forwarded nor heard, and their client is told. This is a net control message, never a simulation command.
+
+**Cost**: one active talker is about 3.1 KB/s of voice packets (63 bytes, 50 per second), about 5.8 KB/s on the wire with the session header, encryption and IP/UDP. The host's upload is that times the talkers times (players - 1), and it is separate from the 10 KB/s input budget. `--benchmark` prints the row. Silence costs almost nothing. Nothing is recorded or stored.
+
+Not done yet: Android (the `RECORD_AUDIO` permission and capture) and the browser. Steam and EOS voice paths use the same packets but have not been tried with real accounts.
+
 ## Steamworks
 
 Valve's terms do not allow the Steamworks SDK in the repository. Download it yourself and CMake detects it.

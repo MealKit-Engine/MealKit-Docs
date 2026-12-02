@@ -44,9 +44,7 @@ The performance budget of the default settings is in {doc}`../manual/performance
 
 ## Voice chat
 
-Voice chat is not in the engine core. For friends playing together, **Discord calls are recommended**.
-The runtime cost is small (encoding takes 1–2% of one CPU core, about 3 KB/s per speaker), but the development cost (microphones, echo cancellation) is large.
-If it becomes necessary, **Steam Voice will be added as an optional module** on top of Steamworks.
+Voice chat is the opt-in engine module `voice`: a game that does not add it pays nothing in size or bandwidth. Players talk with push-to-talk or voice activation, in an everyone channel or a team channel, optionally heard from where each talker stands. Voice is off until the player turns it on, never touches the simulation or the match hashes, and runs over the same encrypted connection as the match. One active talker costs about 3.1 KB/s of voice packets, about 5.8 KB/s on the wire with the headers (measured, `--benchmark` prints it). Windows and Linux are supported; Android and the browser are not yet. {doc}`../manual/multiplayer` explains how a game uses it.
 
 ## What's next
 
