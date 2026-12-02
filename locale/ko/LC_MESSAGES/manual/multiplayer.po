@@ -418,3 +418,15 @@ msgstr "sandbox_headless.exe --dedicated --host 27015 --players 6 --auto-start 2
 msgid "The server keeps slot 0 and plays nobody, so clients are players 1 to 7 (`--players` is at most 7) and the game must treat slot 0 as a player who is not connected. It is not listed in the lobby and starts the match by itself once `--auto-start` clients have joined. One process runs one match and exits when the last client leaves. There is no host migration: when the server closes or dies, the match ends for everyone. All clients still run the whole simulation, so a dedicated server removes the host's input-delay advantage and the NAT problem but does not stop cheating or hide information."
 msgstr "서버는 슬롯 0을 차지하고 아무도 플레이하지 않으므로 클라이언트는 플레이어 1~7이 되고(`--players`는 최대 7) 게임은 슬롯 0을 접속하지 않은 플레이어로 다뤄야 한다. 로비 목록에 나오지 않고 `--auto-start` 명의 클라이언트가 들어오면 스스로 매치를 시작한다. 프로세스 하나가 매치 하나를 돌리고 마지막 클라이언트가 나가면 끝난다. 호스트 이전은 없다: 서버가 닫히거나 죽으면 모두의 매치가 끝난다. 모든 클라이언트가 여전히 전체 시뮬레이션을 돌리므로, 전용 서버는 호스트의 입력 지연 이점과 NAT 문제를 없애지만 치팅을 막거나 정보를 숨기지는 않는다."
 
+msgid "Encrypted connections"
+msgstr "암호화된 연결"
+
+msgid "Direct UDP connections (LAN, IP and port) are encrypted and authenticated by default: each connection runs an X25519 key exchange, then every packet is sealed with XChaCha20-Poly1305. Tampered, forged and replayed packets are dropped, and the lockstep packets inside don't change, so the match and its hashes are the same with or without it. Each packet grows by 21 bytes. Steam and EOS relays already protect their traffic and are not wrapped."
+msgstr "직접 UDP 연결(LAN, IP와 포트)은 기본으로 암호화되고 인증됩니다. 연결마다 X25519 키 교환을 하고, 모든 패킷을 XChaCha20-Poly1305로 봉인합니다. 변조·위조·재전송된 패킷은 버려지며, 안쪽 락스텝 패킷은 바뀌지 않으므로 켜든 끄든 매치와 해시는 같습니다. 패킷마다 21바이트가 늘어납니다. Steam과 EOS 릴레이는 이미 자체 보호가 있어 감싸지 않습니다."
+
+msgid "Set `netEncrypt` to `false` in `mealkit.project` to turn it off. Every player must use the same setting: a peer with it off can't connect to one with it on."
+msgstr "`mealkit.project`에서 `netEncrypt`를 `false`로 하면 끌 수 있습니다. 모든 플레이어가 같은 설정이어야 합니다. 꺼진 쪽은 켜진 쪽에 연결할 수 없습니다."
+
+msgid "`LockstepSession::setRoomSecret(code)` (before `host` or `join`) mixes an invite code or password into the key exchange. Only people who know it can join or pose as the host. Without a secret the connection is encrypted but a man in the middle isn't ruled out."
+msgstr "`LockstepSession::setRoomSecret(code)`(`host`나 `join` 전에 호출)는 초대 코드나 비밀번호를 키 교환에 섞습니다. 아는 사람만 참가하거나 방장 행세를 할 수 있습니다. 비밀이 없으면 암호화는 되지만 중간자 공격은 막지 못합니다."
+

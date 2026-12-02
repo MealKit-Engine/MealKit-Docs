@@ -152,6 +152,13 @@ sandbox_headless.exe --help
 - A game project gets `<name>_headless` by putting `MEALKIT_HEADLESS_GAME(class)` in `source/app/Headless.cpp` (`mealkit/game/Headless.h`, coding model "Headless entry point").
 
 (steamworks)=
+## Encrypted connections
+
+Direct UDP connections (LAN, IP and port) are encrypted and authenticated by default: each connection runs an X25519 key exchange, then every packet is sealed with XChaCha20-Poly1305. Tampered, forged and replayed packets are dropped, and the lockstep packets inside don't change, so the match and its hashes are the same with or without it. Each packet grows by 21 bytes. Steam and EOS relays already protect their traffic and are not wrapped.
+
+- Set `netEncrypt` to `false` in `mealkit.project` to turn it off. Every player must use the same setting: a peer with it off can't connect to one with it on.
+- `LockstepSession::setRoomSecret(code)` (before `host` or `join`) mixes an invite code or password into the key exchange. Only people who know it can join or pose as the host. Without a secret the connection is encrypted but a man in the middle isn't ruled out.
+
 ## Steamworks
 
 Valve's terms do not allow the Steamworks SDK in the repository. Download it yourself and CMake detects it.
