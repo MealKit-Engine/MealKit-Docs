@@ -21,12 +21,13 @@ jobs:
           path: engine
           sparse-checkout: |
             VERSION
-            samples/*/sim/
-            samples/*/view/
-            samples/*/app/
-            samples/*/assets/*.table
-            samples/*/assets/*.bindings
+            samples.lock
+            tools/*.ps1
           sparse-checkout-cone-mode: false
+      # The reference samples live in their own repos; samples.lock pins them
+      - name: Fetch the locked samples
+        shell: pwsh
+        run: if (Test-Path engine/samples.lock) { engine/tools/sample.ps1 sync }
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
