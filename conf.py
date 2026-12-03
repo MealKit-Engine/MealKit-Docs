@@ -20,7 +20,7 @@ extensions = [
 # Only source Markdown (MyST) is read as documents
 source_suffix = {".md": "markdown"}
 root_doc = "index"
-exclude_patterns = ["_build", ".venv", "README.md", "LICENSE.md", "CLAUDE.md", "tools", "locale", ".github", ".claude"]
+exclude_patterns = ["_build", ".venv", "README.md", "LICENSE.md", "CLAUDE.md", "tools", "locale", ".github", ".claude", "engine"]
 
 myst_enable_extensions = ["deflist", "colon_fence"]
 myst_heading_anchors = 3
