@@ -114,6 +114,7 @@ MEALKIT_ENUM(EventKind, u8, Push, Bounce, Spawn);
 | `MEALKIT_VIEWMODEL(Name)` | The same, and it is registered as a view model for game screen UI. |
 | `MEALKIT_FIELD(Type, name, default, label)` | A member with a default value and an editor label. |
 | `MEALKIT_VIEW_FIELD`, `MEALKIT_FIELD_FLAGS` | A field with flags: `kFieldView` leaves it out of the content hash, `kFieldReadOnly` shows it without a widget. |
+| `MEALKIT_ROUND_FIELD(Type, name, default, label)` | Simulation state that lasts one round: `reflect::resetRoundFields(value)` puts every such field back to its default. |
 | `MEALKIT_ARRAY(Type, count, name, label)` | A `std::array` field. `MEALKIT_LIST` adds a count field next to it for UI lists. |
 | `MEALKIT_ENUM(Name, Underlying, A, B, ...)` | An `enum class` whose value names appear in files and the editor. Values count up from 0. |
 | `MEALKIT_TABLE(Row, path, flags)` | Registers a definition data table with a `MEALKIT_STRUCT` row type. |

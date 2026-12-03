@@ -271,6 +271,12 @@ msgstr "`MEALKIT_VIEW_FIELD`, `MEALKIT_FIELD_FLAGS`"
 msgid "A field with flags: `kFieldView` leaves it out of the content hash, `kFieldReadOnly` shows it without a widget."
 msgstr "플래그가 있는 필드: `kFieldView`는 콘텐츠 해시에서 빼고, `kFieldReadOnly`는 위젯 없이 보여 준다."
 
+msgid "`MEALKIT_ROUND_FIELD(Type, name, default, label)`"
+msgstr "`MEALKIT_ROUND_FIELD(Type, name, default, label)`"
+
+msgid "Simulation state that lasts one round: `reflect::resetRoundFields(value)` puts every such field back to its default."
+msgstr "한 라운드 동안만 유지되는 시뮬레이션 상태: `reflect::resetRoundFields(value)`가 이런 필드를 모두 기본값으로 되돌린다."
+
 msgid "`MEALKIT_ARRAY(Type, count, name, label)`"
 msgstr "`MEALKIT_ARRAY(Type, count, name, label)`"
 
