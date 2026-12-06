@@ -4,7 +4,7 @@ Scenes are edited in **MkRender**, a separate program built on the engine's rend
 
 ## Opening a scene
 
-- In the MealKit editor: **Tools > MkRender** opens the project. **Scene > Open in MkRender**, **Open in MkRender** in **Scene > Scenes**, or double-clicking a scene in **Assets** opens that scene. Install MkRender like other tools ({doc}`tools`); without it, the editor opens the scene itself to look at and play.
+- In the MealKit editor: **Tools > MkRender** opens the project. **Scene > Open in MkRender**, or double-clicking a scene in **Assets** (or right-click > **Open With > MkRender**), opens that scene. Install MkRender like other tools ({doc}`tools`); without it, the editor opens the scene itself in the viewport to look at and play.
 - In MkRender: **File > Open project...** or **File > Project scenes**. A `.gltf`/`.glb` file opens in a new scene as one decoration, to look at a model.
 - MkRender reads the project's object kinds from `build/editor/kinds.txt`, which the editor writes when it loads the game code (or `<game>_headless --write-kinds`). Field names, typed fields and the **Add** menu come from it; without it, game kinds' fields are edited as text.
 

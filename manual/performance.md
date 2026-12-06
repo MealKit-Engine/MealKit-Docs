@@ -40,7 +40,7 @@ The same numbers appear in other places:
 
 - **`F1` overlay** in development builds: one item per line ({doc}`debug_ui`).
 - **Log**: a `perf: ...` line every two seconds in automated runs (`--exit-tick` or `--frames`), so a bot run leaves its numbers in the log.
-- **Editor status bar**: the frame rate while editing; in play mode the players, tick, simulation time per tick, active physics bodies and sync state.
+- **Editor status bar**: the frame rate at the right end (click it for the **Profiler**); in play mode also the players, tick, simulation time per tick, active physics bodies and sync state.
 
 With vsync on, the frame rate stops at the monitor's rate and the frame time hides spare time. Measure with `--vsync 0` (or press `V` in the game).
 

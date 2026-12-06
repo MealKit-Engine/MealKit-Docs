@@ -87,7 +87,7 @@ Window options (`--bot`, `--vsync`, `--fps`, `--size`, `--debug`, `--mute`, `--d
 | `--ui` | Start with the UI tab in front (the screen list; screens are edited in the MkUI Designer) |
 | `--ui-check` | Compare the screens exported from Penpot with Penpot's layout boxes, print `UI-CHECK` lines and exit (exit code 2 on a difference; with `--lang` for the text language) |
 | `--ui-render <ui/x.ui> <png>` | Draw one screen at half its board size, save it and exit (pixel comparison with the Penpot preview) |
-| `--lookdev`, `--lookdev-model <model>` | Open the look dev window at start, showing that model (as if picked in Assets) ({doc}`../manual/editor`) |
+| `--lookdev`, `--lookdev-model <model>` | Open the look dev preview at start, showing that model, for automated captures (the preview is not in the Window menu; look dev is in MkRender, {doc}`../manual/scene_editor`) |
 | `--look-through <id>` | Look through that virtual camera at start |
 | `--tool-path <folder>` | Also look for MealKit tools in this folder (repeatable; a tool you are building) ({doc}`../manual/tools`) |
 | `--list-tools` | Print the tools the Tools menu finds and exit (no window) |

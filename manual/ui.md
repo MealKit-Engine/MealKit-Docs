@@ -189,7 +189,7 @@ Mouse input over a widget or a filled panel does not reach the game. On screens 
 
 ## Editing screens in MkUI
 
-Screens are edited in the **MkUI Designer**, a separate tool from the MkUI repository (like the audio tool). Install it in `%LOCALAPPDATA%\MealKit\tools\ui\` or add its folder in **Settings > Tools**; it then appears in the **Tools** menu. **Window > UI** in the editor lists the screens in `assets/ui` with **Open in MkUI**, and the **Open MkUI** command opens it with the project. Saved screens reload in a running game at once.
+Screens are edited in the **MkUI Designer**, a separate tool from the MkUI repository (like the audio tool). Install it in `%LOCALAPPDATA%\MealKit\tools\ui\` or add its folder in **Settings > Tools**; it then appears in the **Tools** menu. In the editor, double-click a screen in **Assets** (or right-click it > **Open With > MkUI**) to open it, and the **Open MkUI** command opens the tool with the project. Saved screens reload in a running game at once.
 
 - **Files, Tree, Source**: pick a screen; the tree and the source text edit the same file, with comments and order kept. **New screen** writes `ui/<name>.ui` with an empty 1920×1080 board.
 - **Preview**: draws the screen as the game does, at a chosen resolution and language. The wheel zooms, the middle button pans, `F` fits. Click a box to select it, drag it to move it, drag its handles to resize it (`Shift` snaps to 10 units). With **Interact** on, buttons, sliders and inputs work and their actions are listed under **Problems**.
@@ -199,6 +199,6 @@ Screens are edited in the **MkUI Designer**, a separate tool from the MkUI repos
 
 `MkUI.exe --project <folder> --file ui/menu.ui` opens a screen directly.
 
-## The UI tab while playing
+## Checking screens while playing
 
-During play, **Window > UI** lists the game's open screens with their live view model values, and binding errors (fields the view model doesn't have) in red. The same errors appear in the editor's problem list.
+The editor has no UI window. To see a running game's screens with their live view model values, use MkUI's **Values > From a running game** (above). Binding errors (fields the view model doesn't have) are written to the editor's console as warnings.

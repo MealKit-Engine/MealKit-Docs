@@ -3,17 +3,17 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version:  MealKit\n"
+"Project-Id-Version: MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-25 15:48+0900\n"
+"POT-Creation-Date: 2026-12-06 21:08+0900\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
-"Language: ko\n"
 "Language-Team: Korean\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Performance"
@@ -165,8 +165,8 @@ msgstr "**`F1` 오버레이**(개발 빌드): 항목마다 한 줄({doc}`debug_u
 msgid "**Log**: a `perf: ...` line every two seconds in automated runs (`--exit-tick` or `--frames`), so a bot run leaves its numbers in the log."
 msgstr "**로그**: 자동 실행(`--exit-tick` 또는 `--frames`)에서 2초마다 `perf: ...` 한 줄. 봇 실행이 로그에 숫자를 남긴다."
 
-msgid "**Editor status bar**: the frame rate while editing; in play mode the players, tick, simulation time per tick, active physics bodies and sync state."
-msgstr "**에디터 상태 표시줄**: 편집 중에는 프레임 수, 플레이 모드에서는 플레이어, 틱, 틱당 시뮬레이션 시간, 활성 물리 바디 수, 동기 상태."
+msgid "**Editor status bar**: the frame rate at the right end (click it for the **Profiler**); in play mode also the players, tick, simulation time per tick, active physics bodies and sync state."
+msgstr "**에디터 상태 표시줄**: 오른쪽 끝의 프레임 수(누르면 **프로파일러**), 플레이 모드에서는 플레이어, 틱, 틱당 시뮬레이션 시간, 활성 물리 바디 수, 동기 상태도."
 
 msgid "With vsync on, the frame rate stops at the monitor's rate and the frame time hides spare time. Measure with `--vsync 0` (or press `V` in the game)."
 msgstr "수직 동기를 켜면 프레임 수가 모니터 주사율에서 멈추고 프레임 시간에 남는 시간이 가려진다. `--vsync 0`으로(게임에서는 `V`) 잰다."
@@ -229,7 +229,6 @@ msgstr "패스별 GPU 시간과 그 예산, 넘으면 `OVER`"
 msgid "GPU budget per pass"
 msgstr "패스별 GPU 예산"
 
-#
 msgid "The 8 ms GPU frame is split into budgets per kind of work, so an artist knows how much room a feature has. The values are in `mealkit.project` (**Project > Settings**) and will be corrected from measurements on the reference PC:"
 msgstr "8 ms GPU 프레임을 작업 종류별 예산으로 나눠, 아티스트가 기능마다 얼마나 쓸 수 있는지 알게 한다. 값은 `mealkit.project`(**프로젝트 > 설정**)에 있고, 기준 PC 실측으로 고친다:"
 
@@ -325,4 +324,3 @@ msgstr "프로파일 빌드는 프로파일러가 붙었을 때만 수집하고(
 
 msgid "`MEALKIT_FRAME_MARK()` marks the end of a frame. Both macros are in `mealkit/core/Profile.h`."
 msgstr "`MEALKIT_FRAME_MARK()`는 프레임 끝을 표시한다. 두 매크로는 `mealkit/core/Profile.h`에 있다."
-
