@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 21:08+0900\n"
+"POT-Creation-Date: 2026-12-06 22:14+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: ko <LL@li.org>\n"
@@ -259,8 +259,8 @@ msgstr "엔진은 한 번에 최대 `audioVoices`개(프로젝트 설정, 기본
 msgid "Sounds panel"
 msgstr "[소리] 패널"
 
-msgid "Window > Data, Sounds page, and Window > More Diagnostics > Sound Monitor in the MealKit editor show the output buses with level meters and volume, the playing voices (mixed or virtual, audibility, distance), the most recently culled plays and why (cooldown, voice limit, missing clip ...), and a preview of the selected event. Events are edited in MkAudio."
-msgstr "MealKit 에디터의 창 > 데이터의 소리 페이지와 창 > 진단 더 보기 > 사운드 모니터는 출력 버스의 레벨 미터와 볼륨, 재생 중인 목소리(섞는 중·가상, 들리는 크기, 거리), 최근에 끊긴 재생과 이유(쿨다운, 목소리 상한, 없는 클립 등), 고른 이벤트의 미리 듣기를 보여 준다. 이벤트는 MkAudio에서 고친다."
+msgid "Assets > Data > Sounds, and Window > More Diagnostics > Sound Monitor in the MealKit editor show the output buses with level meters and volume, the playing voices (mixed or virtual, audibility, distance), the most recently culled plays and why (cooldown, voice limit, missing clip ...), and a preview of the selected event. Events are edited in MkAudio."
+msgstr "MealKit 에디터의 에셋 > 데이터 > 소리와 창 > 진단 더 보기 > 사운드 모니터는 출력 버스의 레벨 미터와 볼륨, 재생 중인 목소리(섞는 중·가상, 들리는 크기, 거리), 최근에 끊긴 재생과 이유(쿨다운, 목소리 상한, 없는 클립 등), 고른 이벤트의 미리 듣기를 보여 준다. 이벤트는 MkAudio에서 고친다."
 
 msgid "Feedback file"
 msgstr "연출 파일 (Feedback file)"
@@ -354,8 +354,8 @@ msgstr "**화면 정지는 화면만 멈춘다.** 시뮬레이션은 다른 플�
 msgid "Feedback panel"
 msgstr "[연출] 패널"
 
-msgid "Window > Data, Feedback page, lists the game's event kinds and their reactions. Edits are saved automatically and a playing game picks them up at once (the file can also be edited in the **Text** window). **Preview** plays the reactions of the selected kind right now, even while editing."
-msgstr "[보기] > [연출]은 게임의 이벤트 종류와 그 연출들을 보여 준다. 고치면 자동으로 저장되고 플레이 중인 게임에 바로 반영된다(파일은 **[텍스트]** 창에서도 고칠 수 있다). **[미리듣기]**는 고른 종류의 연출을 지금 한 번 낸다(편집 중에도 된다)."
+msgid "Assets > Data > Feedback lists the game's event kinds and their reactions. Edits are saved automatically and a playing game picks them up at once (the file can also be edited in the **Text** window). **Preview** plays the reactions of the selected kind right now, even while editing."
+msgstr "에셋 > 데이터 > 연출은 게임의 이벤트 종류와 그 연출들을 보여 준다. 고치면 자동으로 저장되고 플레이 중인 게임에 바로 반영된다(파일은 **텍스트** 창에서도 고칠 수 있다). **미리듣기**는 고른 종류의 연출을 지금 한 번 낸다(편집 중에도 된다)."
 
 msgid "Particle effects"
 msgstr "파티클 효과"

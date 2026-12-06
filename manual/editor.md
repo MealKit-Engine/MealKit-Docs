@@ -10,49 +10,50 @@ The general-purpose editor `MealKitEditor` runs the game in play mode, edits tun
 | Wheel / middle drag | Move forward and back / pan |
 | `Ctrl+S` | Save data (tuning, tables, project settings) |
 | `Ctrl+O` | Open a scene to look at and play |
-| `Ctrl+Z` / `Ctrl+Y` | Undo / redo in the Data window |
+| `Ctrl+Z` / `Ctrl+Y` | Undo / redo in the data document in front |
 | `F5` | Play / back to editing (`Esc` goes to the game, for its pause menu) |
 | `Ctrl+R` / `Ctrl+B` | Build game code (hot reload) / release build. If the engine changed while the editor is open, the build can't replace the engine the editor is using: the editor offers **Save, Restart and Rebuild**, which closes it, builds the engine in a console window and opens the project again |
 | `Ctrl+T` | Show or hide the Tables panel |
 
 ## Panels
 
-- **Layout**: **Assets** is on the left, the viewport and **Modules** share the center as tabs, the console and other diagnostics are under them, and **Data** is on the right. **Window > Layout** picks Edit, Play, Build, Sounds or Data and resets the layout.
-- **Window menu**: every dockable window is listed here and only here: the layouts, then Viewport, Assets, Data and Modules, then Console, Build Output and Profiler, with rarely used windows under **More Diagnostics**. Window titles have no icons.
+- **Layout**: **Assets** is on the left, the viewport, **Modules** and open data documents share the center as tabs, the console and other diagnostics are under them, and the **Inspector** is on the right with **Simulation State** behind it. **Window > Layout** picks Edit, Play, Build, Sounds or Data and resets the layout.
+- **Window menu**: every dockable window is listed here and only here: the layouts, then Viewport, Assets, Inspector and Modules, then Console, Build Output, Profiler and Simulation State, with rarely used windows under **More Diagnostics**. Window titles have no icons.
 - **Maximize**: double-click any docked window's tab to make it fill the editor, with the other windows hidden; double-click the tab again to bring the layout back. The windows keep their places.
 - **Command palette**: Ctrl+P finds commands, scenes, tools, assets, table rows and tuning values. Letters can have gaps, and Korean initial consonants work.
 - **Compact rows**: **Preferences > Interface** tightens rows so more fits on small screens.
-- **Viewport tab**: the viewport is a tab. Drag other windows, such as **Data**, next to it to switch between them, or dock it elsewhere. It can't float: let go outside a dock and it returns to the center. Starting play brings it to the front.
+- **Viewport tab**: the viewport is a tab. Drag other windows, such as the **Inspector**, next to it to switch between them, or dock it elsewhere. It can't float: let go outside a dock and it returns to the center. Starting play brings it to the front.
 - **Settings**: **Project > Settings...** gathers project settings, preferences, tools and keyboard shortcuts under one list. Modules have their own window, **Window > Modules** (see {doc}`modules`).
 - **Unsaved list**: when something is unsaved, click `Unsaved: N` in the status bar to save or revert each document.
 - **Table views**: on a table page, filter rows, click a column header to sort, and edit the chosen row in the list below. Sorting only changes the view, not the file.
 - **Find Uses**: right-click a file in **Assets** to list the text files that name it.
-- **Used by / Uses**: the details of a selected file list the text files that name it (and the project settings, if they do) and, for a scene, table or other text file, the assets it names. Click a line to open or select that file.
+- **Used by / Uses**: the Inspector, for a selected file, lists the text files that name it (and the project settings, if they do) and, for a scene, table or other text file, the assets it names. Click a line to open or select that file.
 - **Saved layouts**: **Window > Layout** saves the current layout under a name. The **Window** menu also turns windows on and off; playing reopens the viewport.
-- **State graphs**: in **Window > More Diagnostics > Simulation State**, add a field path to graph it while playing.
+- **Watch and graphs**: in **Window > Simulation State**, right-click a field and choose **Pin to Watch** to keep it at the top with its value (the list is kept for the next play), or **Watch as Graph**, or type a field path to graph it while playing.
 - **Console**: **Window > Console** shows engine and game log lines. What is wrong right now (missing models, models over budget, missing row references) is written to it once as a warning or an error, and again only if it is fixed and breaks later; there is no separate problem list. The info, warning and error buttons filter the lines, the search box finds a line, and the trash button empties the console. Drag over lines to select them, then press Ctrl+C or right-click > **Copy**.
 - **Notices**: messages also appear at the bottom right of the viewport. Failures stay until you close them; click one to open the build output or the console. The bell in the status bar lists the messages that already left the viewport, with the number not yet looked at. While playing, the menu bar turns brown and the viewport gets an orange frame.
 - **Status bar**: shows only what needs a look: running tasks (click for their progress, **Cancel** and **Output**), unsaved work, the play state, the hint for the item under the mouse, the messages bell and the fps.
 - **Command palette**: press Ctrl+P (or **Window > Command Palette**) and type part of a command, scene or tool name, in English or Korean. Use the arrow keys and Enter to run it.
 - **Preferences**: **Project > Settings, Preferences page** sets the camera speed, text size, autosave interval, code editor and what each file type opens with. The window layout is kept per project in `build\editor\layout.ini`. Press F1 for the list of keyboard shortcuts.
-- **Viewport toolbar**: the row along the top of the viewport switches the floor grid, perspective or orthographic, the view mode and the camera speed. Click the axis cube at the top right of the picture to look from that side.
+- **Viewport toolbar**: the row along the top of the viewport switches the floor grid and perspective or orthographic, and **Open in MkRender** opens the scene there. View modes, the pixel inspector and the camera speed are MkRender's (see {doc}`tools`). While playing, the left of the row shows the play status. Click the axis cube at the top right of the picture to look from that side.
 - **Camera**: the wheel moves toward the point under the mouse, and the toolbar switches between perspective and orthographic. Ctrl+1 to Ctrl+9 save camera bookmarks for the scene; 1 to 9 go back to them.
 - **Profiler**: **Window > Profiler** (or click the fps number in the status bar) graphs the CPU and GPU frame time, simulation tick, draw calls and network traffic of the last 30 seconds against the budgets in the roadmap. Values over budget turn red.
 - **Jump to code**: click a blue `file(line)` line in the build output or the console to open it in the code editor set in Preferences (VS Code by default).
 - **Scenes**: **Scene > Open...** (`Ctrl+O`) opens a scene to look at and play, and **Scene > Recent Scenes** reopens the scenes you used last in this project. **Scene > Open in MkRender** edits the open scene; the start scene is set in **Project > Settings** (`scene`).
 - **Play from here**: Shift+F5 (the list by the play button) starts a solo game with the player under the editor camera. MkRender asks for the same from its own camera ({doc}`scene_editor`). The scene file does not change.
-- **Assets**: the **Assets** window on the left shows the `assets` folder as one tree of folders and files, whatever the panel's shape, with a search row above it and **Favorites** first when you have some. Models and images show a small picture. Click a file to show its details under the tree (drag the gap between them to share the height): a model's picture, a sound's player, the first lines of a text file, and **Used by / Uses**. Double-click a file to open it: a scene in MkRender (or in the viewport without MkRender), a game table, tuning, `game.feedback`, effects or `sounds.events` in **Data**, a `.ui` screen in MkUI, and text and other files in your system's default app (or in the code editor, if **Preferences** says so for text). Right-click a file for **Open With** (**This Editor** / **Data Window**, MkRender, MkUI, **Code Editor**, **System Default App**) and **Always Open .ext Files With**, which keeps the choice for that file type; the same per-type choices are in **Project > Settings, Preferences page, Open files with**. **Rename or Move** changes a file's path; references in scenes, tuning, UI and table files are updated too.
-- **Text**: **Open as Text** in a text file's details opens it in the editor's **Text** window, one tab per file. **Save** (`Ctrl+S`) writes the file and checks it with the same code the game uses, listing problems with their line under the text; **Revert** goes back to the saved file, and the folder button opens it in your code editor. When the file changes on disk the tab reloads it, or asks when you have edits. Edited tabs are saved before play.
-- **Data**: **Window > Data** gathers tuning, tables, feedback and sounds under one list, with `*` on unsaved documents. **Undo** and **Redo** on the page, or Ctrl+Z and Ctrl+Y while the window has focus, step back through its edits, including deleted rows and reloads. Particle effect files have no undo.
-- **Diagnostics**: **Window** opens Console, Build Output and Profiler; **More Diagnostics** has Memory, Sound Monitor, Simulation State, Tests and Balance.
-- **Tuning** (a Data page): two pages. Game holds the values the simulation reads (`assets/game.tuning`); during solo play changes apply at once. Display holds the values that are only seen (`assets/view.tuning`); changes apply at once in every player window, even with several players.
+- **Assets**: the **Assets** window on the left shows the `assets` folder as one tree of folders and files, whatever the panel's shape, with a search row above it and **Favorites** first when you have some. Above the files, **Data** lists the data documents (tuning, tables, feedback, effects, sounds); click one to open it as a tab beside the viewport. Click a file to show its details in the **Inspector**: the picture of a model or image, a sound's player, the first lines of a text file, and **Used by / Uses**. Double-click a file to open it: a scene in MkRender (or in the viewport without MkRender), a game table, tuning, `game.feedback`, effects or `sounds.events` as a data document tab, a `.ui` screen in MkUI, and text and other files in your system's default app (or in the code editor, if **Preferences** says so for text). Right-click a file for **Open With** (**This Editor** / **Data Window**, MkRender, MkUI, **Code Editor**, **System Default App**) and **Always Open .ext Files With**, which keeps the choice for that file type; the same per-type choices are in **Project > Settings, Preferences page, Open files with**. **Rename or Move** changes a file's path; references in scenes, tuning, UI and table files are updated too.
+- **Text**: **Open as Text** in a text file's details (Inspector) opens it in the editor's **Text** window, one tab per file. **Save** (`Ctrl+S`) writes the file and checks it with the same code the game uses, listing problems with their line under the text; **Revert** goes back to the saved file, and the folder button opens it in your code editor. When the file changes on disk the tab reloads it, or asks when you have edits. Edited tabs are saved before play.
+- **Data documents**: tuning, tables, feedback, effects and sounds open from **Assets > Data** as tabs beside the viewport, several at once, with `*` on unsaved documents. **Undo** and **Redo** at the top of the tab, or Ctrl+Z and Ctrl+Y while it has focus, step back through its edits, including deleted rows and reloads. Particle effect files have no undo.
+- **Inspector**: the right column shows the properties of what you picked last: a file in **Assets**, or the selected row of the table tab in front (click any cell to choose its row).
+- **Diagnostics**: **Window** opens Console, Build Output, Profiler and Simulation State; **More Diagnostics** has Memory, Sound Monitor, Tests and Balance.
+- **Tuning** (a data document): two pages. Game holds the values the simulation reads (`assets/game.tuning`); during solo play changes apply at once. Display holds the values that are only seen (`assets/view.tuning`); changes apply at once in every player window, even with several players.
 - **Tuning presets (A/B)**: the **+** button saves the current values as a preset, `assets/game.<name>.tuning` beside the file (**Balance** can compare it in bot matches). Pick a preset (or **(file)**) for **A** and **B**, then **Show A** / **Show B** puts that set's values in place; while playing they apply at once, so two feels can be tried back to back. **Compare with: File** marks the fields that differ from the saved file instead of from the defaults, and **Only changed** then lists just those.
-- **Tables** (a Data page): the game's definition tables (`assets/tables/*.table`) and the engine's input bindings table as a spreadsheet, CSV import and export. Playing saves edited tables first.
-- **Sounds** (a Data page): output buses, playing voices and culled plays, and a preview of sound events (see {doc}`sound`).
-- **Feedback** (a Data page): the feedback file that turns tick events into sounds, camera shake, screen flash and hit stop (see {doc}`sound`).
+- **Tables** (a data document): the game's definition tables (`assets/tables/*.table`) and the engine's input bindings table as a spreadsheet, CSV import and export. Playing saves edited tables first.
+- **Sounds** (a data document): output buses, playing voices and culled plays, and a preview of sound events (see {doc}`sound`).
+- **Feedback** (a data document): the feedback file that turns tick events into sounds, camera shake, screen flash and hit stop (see {doc}`sound`).
 - **Game screens**: `.ui` screens are made and previewed in MkUI, not in the editor (see {doc}`ui`).
 - **Look dev and cutscene previews**: these are in MkRender ({doc}`scene_editor`).
-- **Simulation State** (in More Diagnostics): the simulation state declared with `MEALKIT_FIELD` while playing.
+- **Simulation State**: the simulation state declared with `MEALKIT_FIELD` while playing. It sits behind the Inspector and comes to the front when play starts; stopping brings the Inspector back.
 - **Project Settings**: `mealkit.project` (Project > Settings).
 - **Folder layout**: when a project opens, the editor runs the layout check in the background and lists misplaced files (see {doc}`projects`).
 - **Build**: the Build menu runs the project's `build.bat Editor` and `build.bat Export` in the background and shows the log.
@@ -60,7 +61,7 @@ The general-purpose editor `MealKitEditor` runs the game in play mode, edits tun
 
 ## View modes
 
-The **View Mode** list on the viewport toolbar colors the viewport by what costs time, so artists can see what is expensive:
+The **View Mode** list on MkRender's viewport toolbar colors the view by what costs time, so artists can see what is expensive:
 
 | Mode | Shows |
 |---|---|
@@ -84,9 +85,9 @@ The **View Mode** list on the viewport toolbar colors the viewport by what costs
 
 The last ten modes (Base Color to Texel Density) show one part of the lighting or one texture property at a time, so a technical artist can check a look. They need the PBR lighting model's terms: with toon or unlit lighting they still show the PBR values.
 
-View modes apply to the scene view and are left out of shipped builds.
+View modes are a look-dev tool: they are in MkRender, not in the editor's viewport, and are left out of shipped builds.
 
-Pixel Inspector at the bottom of the **View Mode** list reads single pixels for a technical artist: while it is on, the left button over the viewport shows the pixel under it (dragging keeps reading) as the HDR color before post-processing, the color after exposure, its luminance and the final sRGB value. The readout sits at the bottom of the viewport, on the side away from the pixel. The final color is read from the screen, so anything drawn over the viewport (a panel, the axis cube) shows in it; the HDR values do not. `--pixel x,y` reads one window pixel every frame (for captures).
+Pixel Inspector at the bottom of MkRender's **View Mode** list reads single pixels for a technical artist: while it is on, the left button over the viewport shows the pixel under it (dragging keeps reading) as the HDR color before post-processing, the color after exposure, its luminance and the final sRGB value. The readout sits at the bottom of the viewport, on the side away from the pixel. The final color is read from the screen, so anything drawn over the viewport (a panel, the axis cube) shows in it; the HDR values do not. The editor's `--pixel x,y` still reads one window pixel every frame (for captures).
 
 ## GPU capture
 
