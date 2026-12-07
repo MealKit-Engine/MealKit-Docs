@@ -216,6 +216,99 @@ end
 - A file's own animation hides a theme animation of the same name. A component brings its own animations with it, unless the screen using it defines one with that name. An unknown name plays nothing.
 - A line in the `animate` block that is wrong (a missing value, an unknown line, a duration of 0) and an animation that animates nothing are reported with the file and line.
 
+## Components with parameters, slots and parts
+
+A widget in MkUI is a behaviour line on an ordinary node, so a "control template" is just a [component](#a-screen-file) that you write once and use many times. Three small pieces let one component serve many places. There is no separate template language, and no template is attached to a widget kind on its own.
+
+### Parameters
+
+A component declares parameters above its `board`, with an optional default, and uses them as `@name` in its text:
+
+```text
+# assets/ui/components/slider.ui
+param field value01
+param color #3B6FE0
+param label
+board slider 320 28
+  size 320 28
+  fill #FFFFFF26
+  slider @field 0 1 0.01
+  frame sliderFill
+    size fill fill
+    widthRatio @field
+    fill @color
+  end
+  text caption
+    content @label
+  end
+end
+```
+
+The screen that uses it gives values with `with` lines right after the `use` line:
+
+```text
+use volume ui/components/slider.ui
+  with field volume
+  with color #E0A23B
+  with label Sound level
+end
+```
+
+- A `param` with no default is required: a `use` without its `with` line is an error with the file and line. Opened by itself, a component shows a required parameter by its name.
+- `@name` is replaced only when it is a whole word, in any line of the component, including `style`, `when` and `animate` lines. It happens when the file is read, so it costs nothing while playing. An `@name` that no `param` declares, a `with` for a parameter the component does not have, and a `param` below the board are errors.
+- `with` takes the rest of its line as the value (`with label Sound level`). Blank lines and comments may sit between `with` lines. After them come `set` lines and child nodes.
+
+### Slots
+
+A `slot` line marks the node of a component that the children of a `use` block go into:
+
+```text
+# assets/ui/components/card.ui
+param title
+board card 400 hug
+  layout column
+  text head
+    content @title
+  end
+  frame body
+    slot
+    layout column
+    gap 8
+  end
+end
+```
+
+```text
+use settings ui/components/card.ui
+  with title Settings
+  text note
+    content Volume
+  end
+end
+```
+
+- A component has one slot. The children are added after what the slot node already holds. A component without a slot keeps the older behaviour: the children go at the end of the component's root.
+- A component that uses another component cannot pass its own slot on; give the inner component's `use` block the children instead.
+
+### Slider and scroll bar thumbs
+
+The runtime does not draw a slider's handle or a scroll bar for you. A `thumb` line marks a node that does:
+
+```text
+frame sliderThumb
+  size 28 28
+  radius 14
+  fill #FFFFFF
+  thumb
+end
+```
+
+- Inside a slider, `thumb` moves the node along the inner width of its parent to the slider's value. Inside a scroll area's bar (a node next to the scroll area, or inside it), `thumb scrollArea` names the scroll area: the thumb takes the share of the bar that the view is of the content, sits at the scroll position, and is hidden while the content fits.
+- `thumb` with no name follows the nearest slider or scroll area around the node. Give a name when the thumb lives elsewhere, such as a bar placed beside the scroll area. A name that is no slider or scroll area is reported on the screen's error list.
+- Thumbs are only drawn: a click on the slider track still sets the value, and the scroll area scrolls with the wheel, touch and gamepad. Dragging the bar's thumb is not supported yet.
+
+The MkUI Designer's Library has a Slider with a thumb and a Scroll area with a bar.
+
 ## Designing in Penpot
 
 [Penpot](https://penpot.app) is the source of the game's screens: a designer draws them there, and the MealKit plugin turns each screen board into a `.ui` file. The plugin comes with the MkUI Designer (see [Editing screens in MkUI](#editing-screens-in-mkui)), which serves it, so nothing is installed besides Penpot and the Designer.
