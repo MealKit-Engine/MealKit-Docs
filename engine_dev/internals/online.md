@@ -18,6 +18,7 @@ Why there is one layer instead of calling platform SDKs directly is in {engine}`
 | Lobby | `createLobby(maxMembers)`, `joinLobby(id)`, `leaveLobby()`, `inviteFriends()`, `lobbyState()`, `isLobbyOwner()`, `lobbyId()`, `lobbyMemberCount()`, `lobbyOwnerAddress()` |
 | Invites | `takeJoinRequest()`: a lobby the player accepted an invite to, or 0 |
 | Connection | `createTransport()`: a `net::Transport` that sends through the platform's relay, or `nullptr` |
+| Progress | `setProgressFile(path)`, `setProgressEnabled(bool)`, `unlockAchievement(id)`, `achievementUnlocked(id)`, `syncAchievements()`, `setStat(name, value)`, `stat(name)`, `submitScore(board, score)`, `requestLeaderboard(board, count)`, `leaderboard(board)` |
 
 A lobby moves through `LobbyState`: `None` → `Creating` or `Joining` → `InLobby`, or `Failed`.
 
@@ -61,6 +62,18 @@ Players then connect by IP address with `net::UdpTransport`, as the command line
 - `send` calls `SendMessageToUser` with the flags unreliable, no Nagle delay and restart of broken sessions. Lockstep handles lost packets itself by sending unconfirmed inputs again in every packet ({engine}`engine/src/mealkit/net/Lockstep.h`), so unreliable messages are enough.
 - `receive` takes up to 64 messages from channel 0 at once into a queue and hands them out one by one.
 - Every session request is accepted. The real check happens in the lockstep session, which compares the build and content hashes and refuses a peer that differs.
+
+## Achievements, stats and leaderboards
+
+The calls in the Progress row are written once, in `OnlineProgress.cpp`, and compiled into every build ({engine}`docs/DECISIONS.md` 2026-12-07). The shared part keeps the unlocked ids, the stats and the best score of each board, and writes them to the progress file (`online.progress` in the user folder, format `online-progress`, one `achievement`, `stat` or `score` line each) every time something changes. With no platform, `available()` is false, so a leaderboard is the one local score.
+
+When `available()` is true the shared part also calls four private hooks, which each backend implements: `platformUnlock`, `platformSetStat` (with the previous value), `platformSubmitScore` and `platformLeaderboard` (which fills a `Leaderboard` later and sets its state).
+
+- **Steam**: `SetAchievement` and `SetStat`, then one `StoreStats` per `update()`. A leaderboard is found or created (high to low) with `FindOrCreateLeaderboard`; a score goes up with `KeepBest`, and a request downloads the top entries and then the entry around the user. Each operation is a `BoardRequest` that lives in `requests` and is cancelled by `shutdown()`.
+- **EOS**: `EOS_Achievements_UnlockAchievements`, and `EOS_Stats_IngestStat` for stats (only the increase) and for scores (the stat named like the board). A request calls `QueryLeaderboardRanks`, then copies the records by index and the own record by user id.
+- **None**: the hooks do nothing and are never called.
+
+`setProgressEnabled(false)` makes every call a no-op; `GameMain.cpp` does it for replays, shadow runs and the rewind test, so a re-run of the same ticks cannot unlock twice. Only the game's view and app code calls these functions, which keeps them out of the simulation and its hash.
 
 ## How the game uses it
 

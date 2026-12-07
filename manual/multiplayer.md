@@ -223,6 +223,26 @@ Epic's terms do not allow the EOS SDK in the repository either. EOS lobbies and 
 - Joining a match only needs the simulation data to match. Model files count only by their physics hulls, so textures, materials and per-platform cooking don't split players.
 
 (browser-multiplayer)=
+## Achievements, stats and leaderboards
+
+Game code (view and app code, never the simulation) unlocks achievements, keeps stats and posts scores through `online::Service`, which it finds with `services::find<online::Service>()`:
+
+```cpp
+if (auto* online = services::find<online::Service>()) {
+    online->unlockAchievement("first_win");   // true only the first time
+    online->setStat("kills", totalKills);     // call it when the value changes
+    online->submitScore("arena", bestScore);  // only a better score counts
+    online->requestLeaderboard("arena", 10);  // then read online->leaderboard("arena") each frame until state is Ready
+}
+```
+
+- The names are single words (no spaces): the achievement id, the stat name and the leaderboard name your platform knows. A Steam achievement is its API name; an EOS achievement is its id.
+- Every call also works without a platform. Unlocks, stats and best scores are kept in `online.progress` in the user folder, and a leaderboard then shows this PC's best score. With Steam or EOS the same calls are sent to the platform too, and unlocks made offline are sent the next time the player logs in.
+- Condition logic stays in your game: watch the simulation's events from view code and call `unlockAchievement` there. Nothing is unlocked while a replay is watched, in `--shadow` runs and in the rewind test.
+- Steam: create the achievements, stats and leaderboards in the Steamworks partner site. A leaderboard that does not exist yet is created, sorted high to low.
+- EOS: create the achievements and stats in the Epic Developer Portal. Set each stat to **Sum** (only increases are sent), and for a leaderboard make a stat with the same name as the board, aggregated as **Max**. The loaded entries may lack names, and the own rank is found only when the player is in the loaded entries.
+- Stats are 32-bit integers. Console trophies are not part of the engine (they are in private repositories because of their SDK terms).
+
 ## Browser multiplayer
 
 A browser has no UDP, so players of a web build meet on a **relay server**: `tools/relay.py` in the engine folder (Python 3.8 or later, nothing to install). The relay passes the packets of one room's players to each other; the host is still one of the players.
