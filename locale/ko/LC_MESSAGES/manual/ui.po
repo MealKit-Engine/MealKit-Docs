@@ -389,6 +389,46 @@ msgstr "`on hide` 모양이 있는 화면을 `ui.close`로 닫으면 그 노드�
 msgid "Only drawing values blend (fill, stroke, radius, shadow, opacity, brightness, color, tint), as for the other states."
 msgstr "다른 상태와 같이 그리기 값만 섞인다(fill, stroke, radius, shadow, opacity, brightness, color, tint)."
 
+msgid "Conditions on values"
+msgstr "값에 따른 조건"
+
+msgid "`when` applies a property line while a view model field holds a condition. It blends in and out with the node's `transition`, like a state:"
+msgstr "`when`은 뷰 모델 필드가 조건을 만족하는 동안 속성 줄을 적용한다. 상태처럼 노드의 `transition`에 따라 섞여 들어오고 나간다:"
+
+msgid ""
+"frame bar\n"
+"  fill $accent\n"
+"  transition 0.2\n"
+"  when {hp} < 0.25 fill #C03030\n"
+"  when {hp} < 0.25 opacity 0.8\n"
+"  when {mode} == ranked tint $accent\n"
+"  when {online} opacity 1\n"
+"end\n"
+msgstr ""
+"frame bar\n"
+"  fill $accent\n"
+"  transition 0.2\n"
+"  when {hp} < 0.25 fill #C03030\n"
+"  when {hp} < 0.25 opacity 0.8\n"
+"  when {mode} == ranked tint $accent\n"
+"  when {online} opacity 1\n"
+"end\n"
+
+msgid "The form is `when {field} <op> <value> <property line>`, with `<op>` one of `==`, `!=`, `<`, `<=`, `>`, `>=`. A field alone (`when {online} ...`) asks whether it is true: not zero, not empty."
+msgstr "형식은 `when {필드} <연산자> <값> <속성 줄>`이고 연산자는 `==`, `!=`, `<`, `<=`, `>`, `>=` 중 하나다. 필드만 쓰면(`when {online} ...`) 참인지 묻는다: 0이 아니고 비어 있지 않은 것."
+
+msgid "The value is a number, `true` or `false`, or a word. A word compares with `==` and `!=` only and has no spaces; quotes around it are allowed."
+msgstr "값은 숫자, `true`/`false`, 또는 낱말이다. 낱말은 `==`와 `!=`로만 비교하고 공백이 없어야 하며 따옴표로 감싸도 된다."
+
+msgid "There is one field and one value. There is no `and`, `or`, arithmetic or comparison of two fields: the game puts such a result in a bool field of the view model and the screen asks for that."
+msgstr "필드 하나와 값 하나만 쓴다. `and`, `or`, 산술, 두 필드의 비교는 없다. 그런 결과는 게임이 뷰 모델의 bool 필드에 담고 화면은 그 필드를 묻는다."
+
+msgid "A node can hold four different conditions. Lines with the same condition share one; when more than one condition holds, the one that appeared later in the node wins for a property both set. A field the view model lacks does not hold, and is reported like other binding errors."
+msgstr "한 노드에는 서로 다른 조건을 네 개까지 둘 수 있다. 같은 조건의 줄은 하나를 함께 쓰고, 조건이 여럿 만족되면 같은 속성은 노드에 먼저 나온 조건보다 나중에 나온 조건이 이긴다. 뷰 모델에 없는 필드는 만족하지 않은 것으로 보며, 다른 바인딩 오류처럼 알린다."
+
+msgid "The line is any property line a state can hold, but not `on`, `when`, `style` or `id`. In a [style](#styles), `when` lines merge with the node's by condition and property."
+msgstr "줄은 상태가 담을 수 있는 속성 줄이면 되지만 `on`, `when`, `style`, `id`는 안 된다. [스타일](#styles) 안의 `when` 줄은 조건과 속성별로 노드의 줄과 합쳐진다."
+
 msgid "Designing in Penpot"
 msgstr "Penpot에서 디자인하기"
 

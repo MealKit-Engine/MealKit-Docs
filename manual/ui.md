@@ -159,6 +159,27 @@ end
 - Closing a screen with `ui.close` does the same for every node with an `on hide` look: the screen is closed for the game at once (`isOpen` says no), but it is drawn until the looks are done, and it takes no mouse, keyboard or actions meanwhile. A screen with no `on hide` line closes immediately, as before.
 - Only drawing values blend (fill, stroke, radius, shadow, opacity, brightness, color, tint), as for the other states.
 
+### Conditions on values
+
+`when` applies a property line while a view model field holds a condition. It blends in and out with the node's `transition`, like a state:
+
+```text
+frame bar
+  fill $accent
+  transition 0.2
+  when {hp} < 0.25 fill #C03030
+  when {hp} < 0.25 opacity 0.8
+  when {mode} == ranked tint $accent
+  when {online} opacity 1
+end
+```
+
+- The form is `when {field} <op> <value> <property line>`, with `<op>` one of `==`, `!=`, `<`, `<=`, `>`, `>=`. A field alone (`when {online} ...`) asks whether it is true: not zero, not empty.
+- The value is a number, `true` or `false`, or a word. A word compares with `==` and `!=` only and has no spaces; quotes around it are allowed.
+- There is one field and one value. There is no `and`, `or`, arithmetic or comparison of two fields: the game puts such a result in a bool field of the view model and the screen asks for that.
+- A node can hold four different conditions. Lines with the same condition share one; when more than one condition holds, the one that appeared later in the node wins for a property both set. A field the view model lacks does not hold, and is reported like other binding errors.
+- The line is any property line a state can hold, but not `on`, `when`, `style` or `id`. In a [style](#styles), `when` lines merge with the node's by condition and property.
+
 ## Designing in Penpot
 
 [Penpot](https://penpot.app) is the source of the game's screens: a designer draws them there, and the MealKit plugin turns each screen board into a `.ui` file. The plugin comes with the MkUI Designer (see [Editing screens in MkUI](#editing-screens-in-mkui)), which serves it, so nothing is installed besides Penpot and the Designer.
