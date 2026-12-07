@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 13:16+0900\n"
+"POT-Creation-Date: 2026-12-07 14:15+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -289,6 +289,20 @@ msgstr "`src $이름`"
 msgid "an image file"
 msgstr "이미지 파일"
 
+msgid "`map <name> <value> <result>`"
+msgstr "`map <이름> <값> <결과>`"
+
+#, python-brace-format
+msgid "`{field:map name}` in a text"
+msgstr "글 안의 `{field:map 이름}`"
+
+msgid "the strings key (or plain text) shown for that value; a `*` value takes any other; one line per value"
+msgstr "그 값에 보여 줄 문자열 키(또는 그냥 글). `*` 값은 나머지 모두를 받는다. 값마다 한 줄"
+
+#, python-brace-format
+msgid "A `map` turns a view model value into text without a field of its own for it: `map rank 1 rank.gold`, `map rank 2 rank.silver`, `map rank * rank.other` and `{rank:map rank}` in a text show the strings text of `rank.gold`, `rank.silver` or `rank.other`. A number matches as it is written (`1`, not `1.0`); a bool is `1` or `0`; a text or enum name matches as it is. A value no line holds shows as it is, and a map the theme does not have is reported. For a look instead of a text, use [`when`](#conditions-on-values), which compares the same values."
+msgstr "`map`은 값마다 필드를 따로 만들지 않고 뷰 모델 값을 글로 바꾼다: `map rank 1 rank.gold`, `map rank 2 rank.silver`, `map rank * rank.other`를 두고 글에 `{rank:map rank}`를 쓰면 `rank.gold`, `rank.silver`, `rank.other`의 문자열 글이 나온다. 숫자는 쓴 그대로 맞고(`1.0`이 아니라 `1`), bool은 `1` 또는 `0`이며, 글과 열거 이름은 그대로 맞는다. 어느 줄에도 없는 값은 그대로 보이고, 테마에 없는 맵은 오류로 알린다. 글이 아니라 모양이 필요하면 같은 값을 비교하는 [`when`](#conditions-on-values)을 쓴다."
+
 msgid "A `$name` that is not a resource of that kind keeps its old meaning, so `fill $accent` is still the color `accent`. A paint cannot share a name with a color; a paint, font or image defined twice is reported with the theme file and line."
 msgstr "그 종류의 리소스가 아닌 `$이름`은 예전 뜻을 그대로 지니므로, `fill $accent`는 여전히 색 `accent`다. 페인트는 색과 이름을 나눠 쓸 수 없고, 페인트·글꼴·이미지를 두 번 정의하면 테마 파일과 줄 번호와 함께 알린다."
 
@@ -395,6 +409,7 @@ msgstr "값에 따른 조건"
 msgid "`when` applies a property line while a view model field holds a condition. It blends in and out with the node's `transition`, like a state:"
 msgstr "`when`은 뷰 모델 필드가 조건을 만족하는 동안 속성 줄을 적용한다. 상태처럼 노드의 `transition`에 따라 섞여 들어오고 나간다:"
 
+#, python-brace-format
 msgid ""
 "frame bar\n"
 "  fill $accent\n"
@@ -414,6 +429,7 @@ msgstr ""
 "  when {online} opacity 1\n"
 "end\n"
 
+#, python-brace-format
 msgid "The form is `when {field} <op> <value> <property line>`, with `<op>` one of `==`, `!=`, `<`, `<=`, `>`, `>=`. A field alone (`when {online} ...`) asks whether it is true: not zero, not empty."
 msgstr "형식은 `when {필드} <연산자> <값> <속성 줄>`이고 연산자는 `==`, `!=`, `<`, `<=`, `>`, `>=` 중 하나다. 필드만 쓰면(`when {online} ...`) 참인지 묻는다: 0이 아니고 비어 있지 않은 것."
 
@@ -435,6 +451,7 @@ msgstr "애니메이션"
 msgid "An animation moves some drawing values between two numbers or colors over time, again and again if it should. It goes in `assets/ui/theme.ui` (for every screen) or above a file's `board`, like a style, and a node starts it with `play`:"
 msgstr "애니메이션은 그리기 값 몇 가지를 두 숫자나 색 사이에서 시간에 따라 움직이고, 원하면 되풀이한다. `assets/ui/theme.ui`(모든 화면용)나 파일의 `board` 위에 스타일처럼 두고, 노드는 `play`로 시작시킨다:"
 
+#, python-brace-format
 msgid ""
 "animate pulse\n"
 "  opacity 0.6 1\n"
@@ -728,6 +745,20 @@ msgstr "`{field}`, `{field:n0}`, `{field:f1}`, `{field:time}`, `{field:pct}`"
 
 msgid "A value inside text: as is, thousands separators, decimals, minutes:seconds, percent"
 msgstr "글자 안의 값: 그대로, 천 단위 구분, 소수 자리, 분:초, 퍼센트"
+
+#, python-brace-format
+msgid "`{field|text}`"
+msgstr "`{field|글}`"
+
+#, python-brace-format
+msgid "In text: `text` is shown when the view model has no such field (no error is reported); `{score:n0|0}` also works"
+msgstr "글 안에서: 뷰 모델에 그런 필드가 없으면 `글`을 보여 준다(오류는 알리지 않는다). `{score:n0|0}`도 된다"
+
+msgid "`widthRatio field range <min> <max>`, `opacityField field range <min> <max>`"
+msgstr "`widthRatio field range <최소> <최대>`, `opacityField field range <최소> <최대>`"
+
+msgid "The number is mapped from that range to 0 to 1 first (cut at both ends), so a health of 0 to 100 can drive a bar or a fade without a second field"
+msgstr "숫자를 먼저 그 범위에서 0~1로 옮기므로(양 끝은 자른다) 0~100의 체력이 필드를 하나 더 만들지 않고도 막대나 서서히 사라짐을 움직인다"
 
 msgid "`visible [!]field`, `disabled field`, `widthRatio field`, `colorField field`"
 msgstr "`visible [!]field`, `disabled field`, `widthRatio field`, `colorField field`"

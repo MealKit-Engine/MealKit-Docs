@@ -110,7 +110,9 @@ end
 | `shadow <name> <dx> <dy> <blur> <spread> <color>` | `shadow $name` | one shadow; a name written again adds another, and all of them apply |
 | `font <name> <file>` | `font $name` | a file name in `assets/fonts` |
 | `image <name> <assets path>` | `src $name` | an image file |
+| `map <name> <value> <result>` | `{field:map name}` in a text | the strings key (or plain text) shown for that value; a `*` value takes any other; one line per value |
 
+- A `map` turns a view model value into text without a field of its own for it: `map rank 1 rank.gold`, `map rank 2 rank.silver`, `map rank * rank.other` and `{rank:map rank}` in a text show the strings text of `rank.gold`, `rank.silver` or `rank.other`. A number matches as it is written (`1`, not `1.0`); a bool is `1` or `0`; a text or enum name matches as it is. A value no line holds shows as it is, and a map the theme does not have is reported. For a look instead of a text, use [`when`](#conditions-on-values), which compares the same values.
 - A `$name` that is not a resource of that kind keeps its old meaning, so `fill $accent` is still the color `accent`. A paint cannot share a name with a color; a paint, font or image defined twice is reported with the theme file and line.
 - Resources work wherever the line works: in [styles](#styles) and in `on <state>` lines. They are replaced when the file is read, so they cost nothing while playing.
 - Resources are only in the theme for now, not in a screen file. A different look for the whole game is a different `theme.ui`.
@@ -302,6 +304,8 @@ for (const mealkit::ui::Action& a : ctx.ui.actions())
 | In the `.ui` | Meaning |
 |---|---|
 | `{field}`, `{field:n0}`, `{field:f1}`, `{field:time}`, `{field:pct}` | A value inside text: as is, thousands separators, decimals, minutes:seconds, percent |
+| `{field\|text}` | In text: `text` is shown when the view model has no such field (no error is reported); `{score:n0\|0}` also works |
+| `widthRatio field range <min> <max>`, `opacityField field range <min> <max>` | The number is mapped from that range to 0 to 1 first (cut at both ends), so a health of 0 to 100 can drive a bar or a fade without a second field |
 | `visible [!]field`, `disabled field`, `widthRatio field`, `colorField field` | Show or hide, disable a widget, scale the width by 0 to 1 (health bars), take the color from a field |
 | `src {field}` | On an image: the PNG path comes from a string field (portraits, card art that change at runtime); an empty string draws nothing. With `size hug` the image keeps its own size |
 | `scaleField field` | Scales the node's box about its centre by a number (1 = as laid out); world UI templates use it for per-instance sizes |
