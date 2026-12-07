@@ -37,7 +37,7 @@ The scale is `min(width / board width, height / board height) × UI scale`. The 
 | Look | `fill <color>` or `fill linear\|radial x0 y0 x1 y1 <color> <color>`, `stroke <width> <color>`, `radius` (one value or one per corner), `shadow <dx> <dy> <blur> <spread> <color>` (several allowed) |
 | Images | `src ui/icon.png`, `slice <left> <top> <right> <bottom>` (9-slice), `tint <color>` |
 | Text | `key <strings key>` or `content <text>`, `font`, `fontSize`, `color`, `letterSpacing`, `lineHeight`, `textAlign`, `verticalAlign`, `underline`, `strike`, `transform`, `wrap word\|syllable\|none`, `overflow ellipsis`, `maxLines`, `squeeze` (a line wider than the box is squeezed sideways to fit), `outline <width> [color]` (an outline outside the glyphs; without a color the text's own, which makes it bolder), `skew <degrees>` (slanted like italics, -60 to 60, positive leans the tops right; for fonts without an italic face), `span <tag> <property> <value> ...` |
-| States | `on hover\|pressed\|focus\|disabled\|checked <property line>`, `transition <seconds>` |
+| States | `on hover\|pressed\|focus\|disabled\|checked <property line>`, `transition ...` (see [State transitions](#state-transitions)) |
 | Styles | `style <name> [name...]` (see [Styles](#styles)) |
 | Board lines | `navigation` (keyboard and gamepad focus, for menus), `firstFocus <node>`, `back <action>` |
 | Other | `id <Penpot shape id>` (written by the plugin; the layout check finds nodes by it) |
@@ -114,6 +114,32 @@ end
 - A `$name` that is not a resource of that kind keeps its old meaning, so `fill $accent` is still the color `accent`. A paint cannot share a name with a color; a paint, font or image defined twice is reported with the theme file and line.
 - Resources work wherever the line works: in [styles](#styles) and in `on <state>` lines. They are replaced when the file is read, so they cost nothing while playing.
 - Resources are only in the theme for now, not in a screen file. A different look for the whole game is a different `theme.ui`.
+
+## State transitions
+
+`on <state>` lines change a node while the state is on (under the mouse, focused, pressed ...). `transition` says how the change blends in and out:
+
+```text
+frame card
+  fill $button
+  on hover fill $buttonHover
+  on hover opacity 1
+  opacity 0.8
+  transition 0.15 easeOut
+  transition opacity 0.4 delay 0.1
+end
+```
+
+| Line | Meaning |
+|---|---|
+| `transition <seconds> [ease] [delay <seconds>]` | every property blends in this time; without a line it is 0.1 seconds, linear |
+| `transition <property> <seconds> [ease] [delay <seconds>]` | one property of its own: `fill`, `stroke`, `radius`, `shadow`, `opacity`, `brightness`, `color` or `tint` |
+
+- `ease` is `linear` (the default), `easeIn` (slow first), `easeOut` (slow at the end) or `easeInOut`. The curves are fixed; there is no custom curve.
+- `delay` holds the start for that long; the time runs after it. It applies in both directions, going into the state and out of it.
+- A property line wins over the general line for that property; the same property written again replaces the earlier line. Both work in [styles](#styles) (a style's property line is merged by property).
+- A node with no per-property line blends exactly as before; a node with one keeps a little more state while it is on screen.
+- Shadows do not fade: the shadow list of the state replaces the plain one half way through its time.
 
 ## Designing in Penpot
 

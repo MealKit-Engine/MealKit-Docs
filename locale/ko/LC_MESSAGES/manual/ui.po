@@ -8,15 +8,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 21:08+0900\n"
+"POT-Creation-Date: 2026-12-07 13:16+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: ko <LL@li.org>\n"
 "Language: ko\n"
+"Language-Team: ko <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Game UI"
@@ -115,8 +115,8 @@ msgstr "`key <문자열 키>` 또는 `content <글자>`, `font`, `fontSize`, `co
 msgid "States"
 msgstr "상태"
 
-msgid "`on hover|pressed|focus|disabled|checked <property line>`, `transition <seconds>`"
-msgstr "`on hover|pressed|focus|disabled|checked <속성 줄>`, `transition <초>`"
+msgid "`on hover|pressed|focus|disabled|checked <property line>`, `transition ...` (see [State transitions](#state-transitions))"
+msgstr "`on hover|pressed|focus|disabled|checked <속성 줄>`, `transition ...`([상태 전환](#state-transitions) 참고)"
 
 msgid "Styles"
 msgstr "스타일"
@@ -297,6 +297,64 @@ msgstr "리소스는 그 줄이 쓰이는 곳이면 어디서나 된다: [스타
 
 msgid "Resources are only in the theme for now, not in a screen file. A different look for the whole game is a different `theme.ui`."
 msgstr "리소스는 아직 테마에만 있고 화면 파일에는 쓸 수 없다. 게임 전체의 모양을 바꾸려면 `theme.ui`를 바꾼다."
+
+msgid "State transitions"
+msgstr "상태 전환"
+
+msgid "`on <state>` lines change a node while the state is on (under the mouse, focused, pressed ...). `transition` says how the change blends in and out:"
+msgstr "`on <상태>` 줄은 상태가 켜져 있는 동안(마우스 아래, 포커스, 눌림 ...) 노드를 바꾼다. `transition`은 그 변화가 어떻게 섞여 들어가고 나오는지를 정한다:"
+
+msgid ""
+"frame card\n"
+"  fill $button\n"
+"  on hover fill $buttonHover\n"
+"  on hover opacity 1\n"
+"  opacity 0.8\n"
+"  transition 0.15 easeOut\n"
+"  transition opacity 0.4 delay 0.1\n"
+"end\n"
+msgstr ""
+"frame card\n"
+"  fill $button\n"
+"  on hover fill $buttonHover\n"
+"  on hover opacity 1\n"
+"  opacity 0.8\n"
+"  transition 0.15 easeOut\n"
+"  transition opacity 0.4 delay 0.1\n"
+"end\n"
+
+msgid "Line"
+msgstr "줄"
+
+msgid "Meaning"
+msgstr "뜻"
+
+msgid "`transition <seconds> [ease] [delay <seconds>]`"
+msgstr "`transition <초> [이징] [delay <초>]`"
+
+msgid "every property blends in this time; without a line it is 0.1 seconds, linear"
+msgstr "모든 속성이 이 시간에 섞인다. 줄이 없으면 0.1초, 직선이다"
+
+msgid "`transition <property> <seconds> [ease] [delay <seconds>]`"
+msgstr "`transition <속성> <초> [이징] [delay <초>]`"
+
+msgid "one property of its own: `fill`, `stroke`, `radius`, `shadow`, `opacity`, `brightness`, `color` or `tint`"
+msgstr "속성 하나만의 값: `fill`, `stroke`, `radius`, `shadow`, `opacity`, `brightness`, `color`, `tint`"
+
+msgid "`ease` is `linear` (the default), `easeIn` (slow first), `easeOut` (slow at the end) or `easeInOut`. The curves are fixed; there is no custom curve."
+msgstr "`이징`은 `linear`(기본), `easeIn`(처음이 느림), `easeOut`(끝이 느림), `easeInOut` 중 하나다. 곡선은 정해져 있고 직접 만드는 곡선은 없다."
+
+msgid "`delay` holds the start for that long; the time runs after it. It applies in both directions, going into the state and out of it."
+msgstr "`delay`는 그만큼 시작을 붙들어 두고, 시간은 그 뒤에 흐른다. 상태로 들어갈 때와 나올 때 모두 적용된다."
+
+msgid "A property line wins over the general line for that property; the same property written again replaces the earlier line. Both work in [styles](#styles) (a style's property line is merged by property)."
+msgstr "속성 줄은 그 속성에서 일반 줄보다 앞서고, 같은 속성을 다시 쓰면 앞의 줄을 바꾼다. 둘 다 [스타일](#styles) 안에서 쓸 수 있다(스타일의 속성 줄은 속성별로 합쳐진다)."
+
+msgid "A node with no per-property line blends exactly as before; a node with one keeps a little more state while it is on screen."
+msgstr "속성별 줄이 없는 노드는 전과 똑같이 섞이고, 있는 노드는 화면에 있는 동안 상태를 조금 더 가진다."
+
+msgid "Shadows do not fade: the shadow list of the state replaces the plain one half way through its time."
+msgstr "그림자는 서서히 변하지 않는다. 상태의 그림자 목록이 시간의 중간에서 기본 목록을 대신한다."
 
 msgid "Designing in Penpot"
 msgstr "Penpot에서 디자인하기"
@@ -509,9 +567,6 @@ msgstr ""
 msgid "In the `.ui`"
 msgstr "`.ui`에서"
 
-msgid "Meaning"
-msgstr "뜻"
-
 #, python-brace-format
 msgid "`{field}`, `{field:n0}`, `{field:f1}`, `{field:time}`, `{field:pct}`"
 msgstr "`{field}`, `{field:n0}`, `{field:f1}`, `{field:time}`, `{field:pct}`"
@@ -652,3 +707,4 @@ msgstr "플레이 중 화면 확인"
 
 msgid "The editor has no UI window. To see a running game's screens with their live view model values, use MkUI's **Values > From a running game** (above). Binding errors (fields the view model doesn't have) are written to the editor's console as warnings."
 msgstr "에디터에는 UI 창이 없다. 실행 중인 게임의 화면과 실시간 뷰모델 값은 MkUI의 **Values > From a running game**(위)으로 본다. 바인딩 오류(뷰모델에 없는 필드)는 에디터 콘솔에 경고로 적힌다."
+
