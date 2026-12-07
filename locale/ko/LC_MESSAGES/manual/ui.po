@@ -356,6 +356,39 @@ msgstr "속성별 줄이 없는 노드는 전과 똑같이 섞이고, 있는 노
 msgid "Shadows do not fade: the shadow list of the state replaces the plain one half way through its time."
 msgstr "그림자는 서서히 변하지 않는다. 상태의 그림자 목록이 시간의 중간에서 기본 목록을 대신한다."
 
+msgid "Showing and hiding"
+msgstr "나타나기와 사라지기"
+
+msgid "Two more states are not input: `on show` is the look a node starts from when it appears, `on hide` the look it ends in when it goes."
+msgstr "입력이 아닌 상태가 둘 더 있다. `on show`는 노드가 나타날 때 시작하는 모양이고, `on hide`는 노드가 사라질 때 끝나는 모양이다."
+
+msgid ""
+"frame toast\n"
+"  visible hasToast\n"
+"  transition 0.25 easeOut\n"
+"  on show opacity 0\n"
+"  on hide opacity 0\n"
+"end\n"
+msgstr ""
+"frame toast\n"
+"  visible hasToast\n"
+"  transition 0.25 easeOut\n"
+"  on show opacity 0\n"
+"  on hide opacity 0\n"
+"end\n"
+
+msgid "A node appears when its screen opens, when `visible` turns on, or when a list adds a row. It blends from the `on show` look to its normal look with the node's `transition`."
+msgstr "노드는 화면이 열릴 때, `visible`이 켜질 때, 목록에 행이 더해질 때 나타난다. `on show` 모양에서 보통 모양으로, 노드의 `transition`에 따라 섞여 온다."
+
+msgid "When `visible` turns off, a node with an `on hide` look stays and takes its place until it has blended to that look, then it is gone. If `visible` turns on again meanwhile, it blends back without showing again."
+msgstr "`visible`이 꺼지면 `on hide` 모양이 있는 노드는 그 모양으로 다 섞일 때까지 제 자리에 남고, 그다음 사라진다. 그 사이에 `visible`이 다시 켜지면 다시 나타나는 모양을 거치지 않고 되돌아온다."
+
+msgid "Closing a screen with `ui.close` does the same for every node with an `on hide` look: the screen is closed for the game at once (`isOpen` says no), but it is drawn until the looks are done, and it takes no mouse, keyboard or actions meanwhile. A screen with no `on hide` line closes immediately, as before."
+msgstr "`on hide` 모양이 있는 화면을 `ui.close`로 닫으면 그 노드들이 똑같이 움직인다. 게임에는 화면이 곧바로 닫힌 것으로 보이지만(`isOpen`이 아니라고 답한다) 모양이 끝날 때까지 그려지고, 그동안 마우스·키보드·액션을 받지 않는다. `on hide` 줄이 없는 화면은 전과 같이 곧바로 닫힌다."
+
+msgid "Only drawing values blend (fill, stroke, radius, shadow, opacity, brightness, color, tint), as for the other states."
+msgstr "다른 상태와 같이 그리기 값만 섞인다(fill, stroke, radius, shadow, opacity, brightness, color, tint)."
+
 msgid "Designing in Penpot"
 msgstr "Penpot에서 디자인하기"
 

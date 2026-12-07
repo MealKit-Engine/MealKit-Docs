@@ -141,6 +141,24 @@ end
 - A node with no per-property line blends exactly as before; a node with one keeps a little more state while it is on screen.
 - Shadows do not fade: the shadow list of the state replaces the plain one half way through its time.
 
+### Showing and hiding
+
+Two more states are not input: `on show` is the look a node starts from when it appears, `on hide` the look it ends in when it goes.
+
+```text
+frame toast
+  visible hasToast
+  transition 0.25 easeOut
+  on show opacity 0
+  on hide opacity 0
+end
+```
+
+- A node appears when its screen opens, when `visible` turns on, or when a list adds a row. It blends from the `on show` look to its normal look with the node's `transition`.
+- When `visible` turns off, a node with an `on hide` look stays and takes its place until it has blended to that look, then it is gone. If `visible` turns on again meanwhile, it blends back without showing again.
+- Closing a screen with `ui.close` does the same for every node with an `on hide` look: the screen is closed for the game at once (`isOpen` says no), but it is drawn until the looks are done, and it takes no mouse, keyboard or actions meanwhile. A screen with no `on hide` line closes immediately, as before.
+- Only drawing values blend (fill, stroke, radius, shadow, opacity, brightness, color, tint), as for the other states.
+
 ## Designing in Penpot
 
 [Penpot](https://penpot.app) is the source of the game's screens: a designer draws them there, and the MealKit plugin turns each screen board into a `.ui` file. The plugin comes with the MkUI Designer (see [Editing screens in MkUI](#editing-screens-in-mkui)), which serves it, so nothing is installed besides Penpot and the Designer.
