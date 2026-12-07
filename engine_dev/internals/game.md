@@ -1,7 +1,7 @@
 # Game
 
 This page explains how the game folder works inside: the boundary between the engine and game code, the main loop of the shipped exe, the simulation runner, headless runs, input recordings and the small data services (tuning, project settings, match start data, saves, performance numbers).
-The code is in {engine}`engine/src/mealkit/game`. `game` is the last engine folder before `editor` in the layer order ({engine}`docs/CODING_MODEL.md` "Dependencies between engine folders"), so it may include every other engine folder, and only the editor includes it.
+The code is in {engine}`modules/game`. `game` is the last engine folder before `editor` in the layer order ({engine}`docs/CODING_MODEL.md` "Dependencies between engine folders"), so it may include every other engine folder, and only the editor includes it.
 
 Part of the folder belongs to the engine core (`mealkit_core`), which runs without a window: `GameInstance.h`, `GameContext.h`, `GameData`, `GameOptions`, `Headless`, `InputRecord`, `ProjectSettings`, `Save`, `Loadout.h`, `WorldSnapshot.h`, `SimDebug.h` and `Simulation.h`.
 The rest needs the screen side and is only in the windowed engine: `Frontend`, `GameMain` and `FrameStats` ({engine}`engine/CMakeLists.txt`).
@@ -10,7 +10,7 @@ How to use these from a game is in {doc}`../../manual/projects`, {doc}`../../man
 
 ## The game code boundary
 
-A game implements one class, `game::GameInstance` ({engine}`engine/src/mealkit/game/GameInstance.h`), usually `app/GameSession`. It is one match: it runs the deterministic simulation, reads local input, moves the camera and fills the draw list.
+A game implements one class, `game::GameInstance` ({engine}`modules/game/include/mealkit/game/GameInstance.h`), usually `app/GameSession`. It is one match: it runs the deterministic simulation, reads local input, moves the camera and fills the draw list.
 
 | Function | Called |
 |---|---|
@@ -24,7 +24,7 @@ A game implements one class, `game::GameInstance` ({engine}`engine/src/mealkit/g
 | `setTuning`, `stateView`, `debug` | By the editor: live tuning, the State panel, and pause and rewind. |
 | `debugUi` | Inside the Dear ImGui frame, in development builds and the editor. |
 
-The engine passes a `game::GameContext` ({engine}`engine/src/mealkit/game/GameContext.h`) to each call. It holds references to the engine services the screen side uses: window, renderer, models, lockstep session, the match service, audio, feedback, input actions, strings, game UI and player settings.
+The engine passes a `game::GameContext` ({engine}`modules/game/include/mealkit/game/GameContext.h`) to each call. It holds references to the engine services the screen side uses: window, renderer, models, lockstep session, the match service, audio, feedback, input actions, strings, game UI and player settings.
 It also holds values the engine sets every frame: the viewport, whether the game may read the keyboard and mouse, the display tuning and the user folder.
 The game does not keep the context, and `sim/` never receives it: the simulation only gets `World&`. The reasons are in {engine}`docs/CODING_MODEL.md` "How to access engine features".
 
@@ -45,7 +45,7 @@ A game's `app/main.cpp` is one line:
 MEALKIT_GAME_MAIN(sandbox::GameSession, sandbox::Headless)
 ```
 
-The macro writes `main` ({engine}`engine/src/mealkit/game/GameMain.h`). If the arguments contain `--headless`, it calls the headless entry point; otherwise it calls `game::runGame` ({engine}`engine/src/mealkit/game/GameMain.cpp`).
+The macro writes `main` ({engine}`modules/game/include/mealkit/game/GameMain.h`). If the arguments contain `--headless`, it calls the headless entry point; otherwise it calls `game::runGame` ({engine}`modules/game/src/mealkit/game/GameMain.cpp`).
 `gameMainSpec` also takes the headless class's `defaults` function, so the windowed exe and the headless binary get the same default port and player count from the game's project settings. A `static_assert` checks that both classes use the same `ProjectSettingsType`.
 
 `runGame` starts in this order:
@@ -84,18 +84,18 @@ The exe waits one more second before closing, so peers receive the last tick.
 
 ## Build information
 
-{engine}`engine/src/mealkit/game/BuildInfo.h` describes the running build: the game version (`version` in `mealkit.project`), the git commit of the project folder (`+` when files are changed) and the simulation version. `cmake/BuildInfo.cmake` writes them into `mealkit_build_info.h` on every build, rewriting the file only when it changes. The simulation version hashes the game version and every file that reaches the simulation, with line endings made LF and paths made relative, so another OS or compiler gets the same value from the same sources.
+{engine}`modules/game/include/mealkit/game/BuildInfo.h` describes the running build: the game version (`version` in `mealkit.project`), the git commit of the project folder (`+` when files are changed) and the simulation version. `cmake/BuildInfo.cmake` writes them into `mealkit_build_info.h` on every build, rewriting the file only when it changes. The simulation version hashes the game version and every file that reaches the simulation, with line endings made LF and paths made relative, so another OS or compiler gets the same value from the same sources.
 Only game targets see that header, so the engine macros that expand in game code (`MEALKIT_GAME_MAIN`, `MEALKIT_GAME_MODULE`, `MEALKIT_HEADLESS_GAME`) read it through `MEALKIT_THIS_BUILD` and pass it to the engine (`GameMainSpec::build`, `GameModule::build`). The exe logs it at start and shows the version in the window title.
 
 ## Match service
 
-`game::MatchService` ({engine}`engine/src/mealkit/game/MatchService.h`) owns the lockstep session and is what a game's menus call through `ctx.match`: `playOffline`, `host`, `hostOnline`, `join`, `joinOnline`, `start`, `returnToLobby`, `leave`, `setBrowsing` and `rooms`. The exe, editor play and player windows each create one; the command line uses the same calls.
+`game::MatchService` ({engine}`modules/game/include/mealkit/game/MatchService.h`) owns the lockstep session and is what a game's menus call through `ctx.match`: `playOffline`, `host`, `hostOnline`, `join`, `joinOnline`, `start`, `returnToLobby`, `leave`, `setBrowsing` and `rooms`. The exe, editor play and player windows each create one; the command line uses the same calls.
 `phase()` maps the session state to what the screen flow needs (menu, opening an online lobby, connecting, lobby, running, ended). `update` runs the online service, opens the session when an online lobby is ready (owner hosts on the platform relay, others join it), joins an accepted invite from the menu, updates the session, announces a hosted lobby on the LAN, and refreshes the room list while browsing.
 The default player name is the online account name, otherwise the computer's user name (`userName()`); a game can set another with `ctx.session.setLocalName`.
 
 ## Frontend
 
-`game::Frontend` ({engine}`engine/src/mealkit/game/Frontend.h`) is the set of screen services that every windowed host of a match owns: the shipped exe, editor play and the editor's player windows. Each one calls it in the same order, so input, UI and settings behave the same everywhere.
+`game::Frontend` ({engine}`modules/game/include/mealkit/game/Frontend.h`) is the set of screen services that every windowed host of a match owns: the shipped exe, editor play and the editor's player windows. Each one calls it in the same order, so input, UI and settings behave the same everywhere.
 
 It owns the input actions and gamepads, the game strings, the game UI system, the player settings service and the live display tuning. Audio and feedback are owned by the host, because the editor also uses them for its Sound and Feedback previews.
 
@@ -110,7 +110,7 @@ The editor passes `nullptr` for the display window, so player settings such as w
 
 ## The simulation runner
 
-`game::Simulation<World>` ({engine}`engine/src/mealkit/game/Simulation.h`) runs the game's `World` at a fixed tick. The game's `GameSession` gets one from its base class `game::SimulationGame<World>` ({engine}`engine/src/mealkit/game/SimulationGame.h`), which also implements the `GameInstance` functions that only report the simulation, so a game writes only `start`, `stop`, `update` and `buildFrame`. It is a template, so the game's world type is known at compile time and the class is `final`.
+`game::Simulation<World>` ({engine}`modules/game/include/mealkit/game/Simulation.h`) runs the game's `World` at a fixed tick. The game's `GameSession` gets one from its base class `game::SimulationGame<World>` ({engine}`modules/game/include/mealkit/game/SimulationGame.h`), which also implements the `GameInstance` functions that only report the simulation, so a game writes only `start`, `stop`, `update` and `buildFrame`. It is a template, so the game's world type is known at compile time and the class is `final`.
 
 The world must have `state` (a `MEALKIT_STRUCT` with a `tick` field), `physics`, `events`, `step(const net::TickInputs&)` and `hash()`, and for `SimulationGame` also `tuning` and `setTuning(const Tuning&)`. A `static_assert` refuses a state that contains `std::string`: names belong in tuning or scene data, and the state uses ids.
 
@@ -160,11 +160,11 @@ Resuming or stepping past the end returns to the live snapshot.
 
 `modifyWorlds` changes the real and shadow worlds the same way (for example a live tuning change) and clears the history, because old inputs would no longer reproduce the new state.
 
-The editor controls all of this through `game::SimDebug` ({engine}`engine/src/mealkit/game/SimDebug.h`): `timeline` (first, live and viewed tick, paused, memory used), `setPaused`, `stepOnce`, `seek`, `shadow` and `replayError`. `GameInstance::debug()` returns the runner, or `nullptr` if the game has none.
+The editor controls all of this through `game::SimDebug` ({engine}`modules/game/include/mealkit/game/SimDebug.h`): `timeline` (first, live and viewed tick, paused, memory used), `setPaused`, `stepOnce`, `seek`, `shadow` and `replayError`. `GameInstance::debug()` returns the runner, or `nullptr` if the game has none.
 
 ## World snapshots
 
-`game::WorldSnapshot` ({engine}`engine/src/mealkit/game/WorldSnapshot.h`) is the tick, the hash at save time, the declared state as bytes, and the physics snapshot.
+`game::WorldSnapshot` ({engine}`modules/game/include/mealkit/game/WorldSnapshot.h`) is the tick, the hash at save time, the declared state as bytes, and the physics snapshot.
 
 - `saveSnapshot` writes the state field by field with `reflect::saveStruct` and saves Jolt's state with `physics.save`.
 - `loadSnapshot` reads them back and returns `false` if the bytes do not fit or the hash after restoring differs from the saved hash.
@@ -174,7 +174,7 @@ The hash check on load makes undeclared state visible at once instead of a silen
 
 ## Headless runs
 
-`game::runHeadless<Game>` ({engine}`engine/src/mealkit/game/Headless.h`) runs a match with no window, renderer or audio. Input always comes from the game's bot function. It is used for the CI determinism comparison, rule tests and network tests.
+`game::runHeadless<Game>` ({engine}`modules/game/include/mealkit/game/Headless.h`) runs a match with no window, renderer or audio. Input always comes from the game's bot function. It is used for the CI determinism comparison, rule tests and network tests.
 
 A game writes a class in `app/Headless.cpp` and the line `MEALKIT_HEADLESS_GAME(sandbox::Headless)`. The class gives `World`, `TuningType`, `kTickDt`, `startWorld` and `botInput`, and optionally `ProjectSettingsType`, `botCommands`, `botLoadout` and `defaults`. `GameSession` uses the same `startWorld` and `botInput`, so the headless match is the windowed match without a screen.
 
@@ -192,7 +192,7 @@ At the exit tick it prints the same `FINAL` and `SHADOW` lines as the exe. How t
 
 ## Learning-agent environment
 
-`--gym` on a headless exe ({engine}`engine/src/mealkit/game/Gym.h`) turns the match into a gym-style environment for a trainer written in any language. The exe reads one JSON object per line on stdin and answers with one JSON line on stdout. Engine log lines start with `[`, so skip lines that do not start with `{`.
+`--gym` on a headless exe ({engine}`modules/game/include/mealkit/game/Gym.h`) turns the match into a gym-style environment for a trainer written in any language. The exe reads one JSON object per line on stdin and answers with one JSON line on stdout. Engine log lines start with `[`, so skip lines that do not start with `{`.
 
 ```text
 {"cmd":"reset","seed":7}                -> {"ok":true,"tick":0,"hash":"..","obs":[[..]],"reward":[..],"done":false}
@@ -207,7 +207,7 @@ The game declares what an agent sees and does with optional static functions on 
 
 ## Input recordings and hash logs
 
-{engine}`engine/src/mealkit/game/InputRecord.h` writes two kinds of files.
+{engine}`modules/game/include/mealkit/game/InputRecord.h` writes two kinds of files.
 
 - **Hash log** (`--hash-log`): one line per tick, `<tick> <hash in 16 hex digits>`. If two runs write the same file, their states were equal on every tick.
 - **Input recording** (`--record-inputs`): the confirmed inputs and the state hash of every tick. `--replay-inputs` runs them again and compares.
@@ -223,7 +223,7 @@ Feeding one recorded file to every build, instead of running bots on each, is wh
 
 ## Match data and tuning
 
-{engine}`engine/src/mealkit/game/GameData.h` loads what a match is made of, the same way in the exe, the headless binary and the editor.
+{engine}`modules/game/include/mealkit/game/GameData.h` loads what a match is made of, the same way in the exe, the headless binary and the editor.
 
 - `loadMatchData` is the one call that loads a match: the project settings (found next to the exe, or given by the editor), the game's `game.*` values, the scene (a given scene, a given file, or the start scene; a built-in arena if there is no file), the tuning, and the content hash. The game types come in a `GameTypes` value: `gameTypes(module)` for the exe and the editor, the game class for the headless binary. Because the exe, the headless binary, editor play and the player windows all call it, they cannot pass different things to the hash.
 - `loadTuning` reads `assets/game.tuning` (or a given path) into the game's tuning type. A missing file keeps the declared defaults and logs a warning.
@@ -234,7 +234,7 @@ The display tuning is not in the content hash, so it can change during a multipl
 
 ## Project settings
 
-`game::ProjectSettings` ({engine}`engine/src/mealkit/game/ProjectSettings.h`) is the engine part of `mealkit.project`: name, engine folder and version, start scene, icon, creation date, sound voices, default language, the simulation tick rate (`tickRate`, hashed), the automatic input delay (`inputDelayAuto`, `inputDelayMinMs`, `inputDelayMaxMs`), the GPU budget per pass for the benchmark report (`gpuBudget*Ms`) and the asset budgets per model kind (`budget*`, passed to `ModelCache::setBudgets` through `modelBudgets`).
+`game::ProjectSettings` ({engine}`modules/game/include/mealkit/game/ProjectSettings.h`) is the engine part of `mealkit.project`: name, engine folder and version, start scene, icon, creation date, sound voices, default language, the simulation tick rate (`tickRate`, hashed), the automatic input delay (`inputDelayAuto`, `inputDelayMinMs`, `inputDelayMaxMs`), the GPU budget per pass for the benchmark report (`gpuBudget*Ms`) and the asset budgets per model kind (`budget*`, passed to `ModelCache::setBudgets` through `modelBudgets`).
 `applyTickRate` makes the project's tick rate the process tick rate (`reflect::setTickRate`, 10 to 120) before any time field is read: `loadMatchData`, `loadGameProject` callers and the editor's project loading call it. `tickDt()` and `msToTicks()` convert with it; the headless loop and the example's `GameSession` take the tick length from `tickDt()`, and `--delay` is in milliseconds. A game adds its own struct, saved in the file with the `game.` prefix.
 
 The file uses the same `path value` lines as tuning files, and the reader also accepts old `key=value` lines. Loading keeps three things the engine cannot type-check:
@@ -249,7 +249,7 @@ See {doc}`../../manual/projects`.
 
 ## Match start data
 
-{engine}`engine/src/mealkit/game/Loadout.h` sends values a player brings into a match, such as a chosen character.
+{engine}`modules/game/include/mealkit/game/Loadout.h` sends values a player brings into a match, such as a chosen character.
 In the lobby the screen side calls `setLoadout(session, value)`. The host fixes everyone's data when the match starts and sends it to all peers. `startWorld` reads it with `readLoadout(match, player, value)` and copies it into the world state, so it is part of the hash and snapshots.
 
 The value is sent with `memcpy`, so the type must be trivially copyable (no strings, containers or pointers), checked by `static_assert`. With its 4-byte header it must fit in `net::kMaxLoadoutBytes` (128).
@@ -257,7 +257,7 @@ The header is the FNV-1a hash of the type name, so data of another type is refus
 
 ## Saves
 
-{engine}`engine/src/mealkit/game/Save.h` saves progress that lives outside a match (unlocks, statistics) as one `MEALKIT_STRUCT`, in `saves/<name>.save` in the user folder.
+{engine}`modules/game/include/mealkit/game/Save.h` saves progress that lives outside a match (unlocks, statistics) as one `MEALKIT_STRUCT`, in `saves/<name>.save` in the user folder.
 
 - The file is text: a comment line with the type name, `version <n>`, then `path value` lines.
 - Reading drops fields the type no longer has and leaves missing fields at their defaults. A file with a lower version is passed to the game's `migrate` function first, which can rewrite the lines. A newer version is read with a warning.
@@ -268,11 +268,11 @@ The simulation never reads save data. See {doc}`../../manual/settings`.
 
 ## Performance numbers
 
-`game::FrameStats` ({engine}`engine/src/mealkit/game/FrameStats.h`) collects the numbers each subsystem measures with its own `stats()`: frame time, simulation time per tick, tick, players, round trip time and bandwidth, desync, draw calls and instances, GPU time per pass, and sound voices.
+`game::FrameStats` ({engine}`modules/game/include/mealkit/game/FrameStats.h`) collects the numbers each subsystem measures with its own `stats()`: frame time, simulation time per tick, tick, players, round trip time and bandwidth, desync, draw calls and instances, GPU time per pass, and sound voices.
 `update(dt, sources)` is called every frame. It adds up the renderer's GPU times every frame. When a period ends (0.25 seconds by default) it averages the frame and GPU times, keeps the worst frame and the 99th percentile frame (`frameMsPercentile`), reads every source that is not `nullptr`, and returns `true`.
 With a renderer it also reads the process memory (platform layer `processMemory`) and the GPU memory (`Renderer::gpuMemory`, a driver query, so once per period).
 
-`game::Benchmark` ({engine}`engine/src/mealkit/game/Benchmark.h`) is the `--benchmark` mode of the shipped exe. `runGame` turns on the bot, a fixed seed and vsync off before the loop starts.
+`game::Benchmark` ({engine}`modules/game/src/mealkit/game/Benchmark.h`) is the `--benchmark` mode of the shipped exe. `runGame` turns on the bot, a fixed seed and vsync off before the loop starts.
 Every frame the loop passes the frame time, whether a match is running and the `FrameStats` sample that just ended (if any). After the warm-up it keeps every frame time (for the 1% worst frame over the whole run) and weights each sample by its length.
 When the time is up, `report` writes the text with the GPU budget table from `mealkit.project` and `summaryLine` the `BENCHMARK` line. It builds on `FrameStats` instead of reading the subsystems again, because `takeSimMsPerTick` may only have one reader.
 
@@ -321,5 +321,5 @@ The algorithms and patterns behind the parts above, with where to find them in t
 | Lossless round trip of unknown data | `loadProjectFile` / `saveProjectFile` | Keeps `game.*` lines, unknown keys and the header comment as text and writes them back unchanged. |
 | Type-tagged binary blob | `setLoadout` / `readLoadout` | The first 4 bytes are a hash of the type name, so a value of another type is refused. |
 | Schema migration | `readSave` with `SaveMigrate` | A version number in the file lets the game rewrite old lines before they are read by name. |
-| Atomic file replace | `writeTextFile` in {engine}`engine/src/mealkit/platform/win32/Paths.cpp` | Writes a temporary file and renames it over the target, and keeps a `.bak` of the previous save. |
+| Atomic file replace | `writeTextFile` in {engine}`engine/core/platform/src/mealkit/platform/win32/Paths.cpp` | Writes a temporary file and renames it over the target, and keeps a `.bak` of the previous save. |
 | Periodic averaging | `FrameStats::update` | Averages frame time over 0.25 seconds and keeps the worst frame, so all displays read one sample. |

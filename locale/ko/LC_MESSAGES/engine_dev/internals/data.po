@@ -23,15 +23,15 @@ msgid "Data"
 msgstr "데이터"
 
 #, python-brace-format
-msgid "This page explains how definition tables are read and written: the `.table` file format, row references, CSV import and export, and the content hash of tables. `data` is the last folder on the simulation side of the layer order, after `sim` and before the view side (see \"Dependencies between engine folders\" in {engine}`docs/CODING_MODEL.md`). It is below the game boundary (`game`), so the game, the editor, the content hash and the engine's own tables all read tables with the same functions. How to make and edit tables is in {doc}`../../manual/assets`. The code is in {engine}`engine/src/mealkit/data`."
-msgstr "이 페이지는 정의 데이터 표를 어떻게 읽고 쓰는지 설명한다: `.table` 파일 형식, 행 참조, CSV 가져오기·내보내기, 표의 콘텐츠 해시. `data`는 계층 순서에서 시뮬레이션 쪽 마지막 폴더로, `sim` 다음이고 화면 쪽 앞이다({engine}`docs/CODING_MODEL.md`의 \"엔진 폴더 사이 의존\" 참고). 게임 경계(`game`)보다 아래라서, 게임·에디터·콘텐츠 해시·엔진 자체의 표가 모두 같은 함수로 표를 읽는다. 표를 만들고 고치는 법은 {doc}`../../manual/assets`에 있다. 코드는 {engine}`engine/src/mealkit/data`에 있다."
+msgid "This page explains how definition tables are read and written: the `.table` file format, row references, CSV import and export, and the content hash of tables. `data` is the last folder on the simulation side of the layer order, after `sim` and before the view side (see \"Dependencies between engine folders\" in {engine}`docs/CODING_MODEL.md`). It is below the game boundary (`game`), so the game, the editor, the content hash and the engine's own tables all read tables with the same functions. How to make and edit tables is in {doc}`../../manual/assets`. The code is in {engine}`modules/data`."
+msgstr "이 페이지는 정의 데이터 표를 어떻게 읽고 쓰는지 설명한다: `.table` 파일 형식, 행 참조, CSV 가져오기·내보내기, 표의 콘텐츠 해시. `data`는 계층 순서에서 시뮬레이션 쪽 마지막 폴더로, `sim` 다음이고 화면 쪽 앞이다({engine}`docs/CODING_MODEL.md`의 \"엔진 폴더 사이 의존\" 참고). 게임 경계(`game`)보다 아래라서, 게임·에디터·콘텐츠 해시·엔진 자체의 표가 모두 같은 함수로 표를 읽는다. 표를 만들고 고치는 법은 {doc}`../../manual/assets`에 있다. 코드는 {engine}`modules/data`에 있다."
 
 msgid "Declaring a table"
 msgstr "표 선언"
 
 #, python-brace-format
-msgid "A table is a list of rows of one type, such as weapons, items or enemy kinds. The row type is a `MEALKIT_STRUCT`, and `MEALKIT_TABLE` registers it with a file path ({engine}`engine/src/mealkit/core/Reflect.h`):"
-msgstr "표는 무기, 아이템, 적 종류처럼 한 타입의 행 목록이다. 행 타입은 `MEALKIT_STRUCT`이고, `MEALKIT_TABLE`이 그것을 파일 경로와 함께 등록한다({engine}`engine/src/mealkit/core/Reflect.h`):"
+msgid "A table is a list of rows of one type, such as weapons, items or enemy kinds. The row type is a `MEALKIT_STRUCT`, and `MEALKIT_TABLE` registers it with a file path ({engine}`engine/core/core/include/mealkit/core/Reflect.h`):"
+msgstr "표는 무기, 아이템, 적 종류처럼 한 타입의 행 목록이다. 행 타입은 `MEALKIT_STRUCT`이고, `MEALKIT_TABLE`이 그것을 파일 경로와 함께 등록한다({engine}`engine/core/core/include/mealkit/core/Reflect.h`):"
 
 #, python-brace-format
 msgid ""
@@ -77,8 +77,8 @@ msgstr ""
 "...\n"
 
 #, python-brace-format
-msgid "`readTableText` ({engine}`engine/src/mealkit/data/Tables.cpp`) reads it line by line:"
-msgstr "`readTableText`({engine}`engine/src/mealkit/data/Tables.cpp`)가 한 줄씩 읽는다:"
+msgid "`readTableText` ({engine}`modules/data/src/mealkit/data/Tables.cpp`) reads it line by line:"
+msgstr "`readTableText`({engine}`modules/data/src/mealkit/data/Tables.cpp`)가 한 줄씩 읽는다:"
 
 msgid "Empty lines and lines starting with `#` are skipped."
 msgstr "빈 줄과 `#`으로 시작하는 줄은 건너뛴다."
@@ -106,8 +106,8 @@ msgid "Loading in a game"
 msgstr "게임에서 불러오기"
 
 #, python-brace-format
-msgid "`data::loadTable(table)` ({engine}`engine/src/mealkit/data/Tables.h`) is the typed entry point for game `app/` code:"
-msgstr "`data::loadTable(table)`({engine}`engine/src/mealkit/data/Tables.h`)이 게임 `app/` 코드용 타입 있는 입구다:"
+msgid "`data::loadTable(table)` ({engine}`modules/data/include/mealkit/data/Tables.h`) is the typed entry point for game `app/` code:"
+msgstr "`data::loadTable(table)`({engine}`modules/data/include/mealkit/data/Tables.h`)이 게임 `app/` 코드용 타입 있는 입구다:"
 
 msgid "It finds the registered path of the row type in the module's table list (or uses the path given)."
 msgstr "모듈의 표 목록에서 행 타입으로 등록한 경로를 찾는다(경로를 주면 그것을 쓴다)."
@@ -159,8 +159,8 @@ msgid "Content hash"
 msgstr "콘텐츠 해시"
 
 #, python-brace-format
-msgid "`data::hashTables` adds every simulation table (not `kTableView`) to the content hash: its path, the row count, and each row's id and values. Fields declared with `MEALKIT_VIEW_FIELD` are left out, so view-only values in a simulation table can differ between peers. `game::contentHash` ({engine}`engine/src/mealkit/game/GameData.cpp`) calls it, and `net::LockstepSession` refuses peers whose content hash differs (see {doc}`net`)."
-msgstr "`data::hashTables`는 모든 시뮬레이션 표(`kTableView`가 아닌 것)를 콘텐츠 해시에 넣는다: 경로, 행 수, 행마다 id와 값. `MEALKIT_VIEW_FIELD`로 선언한 필드는 빼므로, 시뮬레이션 표 안의 화면 전용 값은 피어마다 달라도 된다. `game::contentHash`({engine}`engine/src/mealkit/game/GameData.cpp`)가 이것을 부르고, `net::LockstepSession`은 콘텐츠 해시가 다른 피어를 거부한다({doc}`net` 참고)."
+msgid "`data::hashTables` adds every simulation table (not `kTableView`) to the content hash: its path, the row count, and each row's id and values. Fields declared with `MEALKIT_VIEW_FIELD` are left out, so view-only values in a simulation table can differ between peers. `game::contentHash` ({engine}`modules/game/src/mealkit/game/GameData.cpp`) calls it, and `net::LockstepSession` refuses peers whose content hash differs (see {doc}`net`)."
+msgstr "`data::hashTables`는 모든 시뮬레이션 표(`kTableView`가 아닌 것)를 콘텐츠 해시에 넣는다: 경로, 행 수, 행마다 id와 값. `MEALKIT_VIEW_FIELD`로 선언한 필드는 빼므로, 시뮬레이션 표 안의 화면 전용 값은 피어마다 달라도 된다. `game::contentHash`({engine}`modules/game/src/mealkit/game/GameData.cpp`)가 이것을 부르고, `net::LockstepSession`은 콘텐츠 해시가 다른 피어를 거부한다({doc}`net` 참고)."
 
 msgid "Techniques used"
 msgstr "쓰인 기법"

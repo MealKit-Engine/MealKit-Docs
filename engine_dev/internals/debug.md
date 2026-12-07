@@ -1,7 +1,7 @@
 # Debug
 
 This page explains how Dear ImGui is connected to the engine's window and renderer, and how the F1 overlay of development builds works.
-How to write debug windows for a game is in {doc}`../../manual/debug_ui`. The code is in {engine}`engine/src/mealkit/debug`.
+How to write debug windows for a game is in {doc}`../../manual/debug_ui`. The code is in {engine}`modules/debug`.
 
 `debug` comes after `online` and before `input` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders"). It uses `platform` (the window) and `render` (the device and the command list).
 Debug UI is only for development tools; game UI is a different system (see {doc}`ui`). Why the two are separate is in {engine}`docs/CODING_MODEL.md` ("UI written in code").
@@ -21,9 +21,9 @@ The engine target passes `MEALKIT_DEBUG_UI=1` and the ImGui include path on to t
 
 ## ImGuiLayer
 
-`debug::ImGuiLayer` ({engine}`engine/src/mealkit/debug/ImGuiLayer.h`) connects Dear ImGui to a MealKit `Window` and `Renderer`. The window side (ImGui's Win32 backend) is in the platform layer ({engine}`engine/src/mealkit/platform/ImGuiPlatform.h`), and the drawing side (ImGui's DX12 backend) is in the RHI backend (`rhi::imguiInit`, `imguiRender` in {engine}`engine/src/mealkit/rhi/Rhi.h`), so the layer itself calls no OS or graphics API.
+`debug::ImGuiLayer` ({engine}`modules/debug/include/mealkit/debug/ImGuiLayer.h`) connects Dear ImGui to a MealKit `Window` and `Renderer`. The window side (ImGui's Win32 backend) is in the platform layer ({engine}`engine/core/platform/include/mealkit/platform/ImGuiPlatform.h`), and the drawing side (ImGui's DX12 backend) is in the RHI backend (`rhi::imguiInit`, `imguiRender` in {engine}`modules/rhi/include/mealkit/rhi/Rhi.h`), so the layer itself calls no OS or graphics API.
 
-`init` ({engine}`engine/src/mealkit/debug/ImGuiLayer.cpp`):
+`init` ({engine}`modules/debug/src/mealkit/debug/ImGuiLayer.cpp`):
 
 1. Creates the ImGui context with keyboard navigation and docking. When an ini path is given, window positions are saved there (the editor does this, the game overlay does not).
 2. Reads the window's DPI scale and scales the style and the fonts by it. The style is ImGui's dark style with MealKit's own colors and rounding.
@@ -42,7 +42,7 @@ Each frame:
 
 ## The F1 overlay
 
-In a development game exe, the engine's main loop ({engine}`engine/src/mealkit/game/GameMain.cpp`) owns one `ImGuiLayer`:
+In a development game exe, the engine's main loop ({engine}`modules/game/src/mealkit/game/GameMain.cpp`) owns one `ImGuiLayer`:
 
 - It is created the first time `F1` is pressed, or at start with `--debug-ui`. Creating it reads fonts, so a session that never opens the overlay does not pay for it.
 - `F1` shows and hides it. While it is shown and ImGui wants the keyboard or the mouse (`WantCaptureKeyboard`, `WantCaptureMouse`), the game does not get that input.

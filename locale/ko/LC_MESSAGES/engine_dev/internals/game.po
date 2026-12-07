@@ -23,8 +23,8 @@ msgid "Game"
 msgstr "게임"
 
 #, python-brace-format
-msgid "This page explains how the game folder works inside: the boundary between the engine and game code, the main loop of the shipped exe, the simulation runner, headless runs, input recordings and the small data services (tuning, project settings, match start data, saves, performance numbers). The code is in {engine}`engine/src/mealkit/game`. `game` is the last engine folder before `editor` in the layer order ({engine}`docs/CODING_MODEL.md` \"Dependencies between engine folders\"), so it may include every other engine folder, and only the editor includes it."
-msgstr "이 페이지는 game 폴더가 안에서 어떻게 돌아가는지 설명한다: 엔진과 게임 코드 사이의 경계, 출시 exe의 메인 루프, 시뮬레이션 실행기, 헤드리스 실행, 입력 기록, 그리고 작은 데이터 서비스들(튜닝, 프로젝트 설정, 매치 시작 데이터, 세이브, 성능 숫자). 코드는 {engine}`engine/src/mealkit/game`에 있다. `game`은 폴더 순서에서 `editor` 바로 앞의 엔진 폴더라({engine}`docs/CODING_MODEL.md` \"엔진 폴더 사이 의존\"), 다른 엔진 폴더를 모두 include할 수 있고 이것을 include하는 것은 에디터뿐이다."
+msgid "This page explains how the game folder works inside: the boundary between the engine and game code, the main loop of the shipped exe, the simulation runner, headless runs, input recordings and the small data services (tuning, project settings, match start data, saves, performance numbers). The code is in {engine}`modules/game`. `game` is the last engine folder before `editor` in the layer order ({engine}`docs/CODING_MODEL.md` \"Dependencies between engine folders\"), so it may include every other engine folder, and only the editor includes it."
+msgstr "이 페이지는 game 폴더가 안에서 어떻게 돌아가는지 설명한다: 엔진과 게임 코드 사이의 경계, 출시 exe의 메인 루프, 시뮬레이션 실행기, 헤드리스 실행, 입력 기록, 그리고 작은 데이터 서비스들(튜닝, 프로젝트 설정, 매치 시작 데이터, 세이브, 성능 숫자). 코드는 {engine}`modules/game`에 있다. `game`은 폴더 순서에서 `editor` 바로 앞의 엔진 폴더라({engine}`docs/CODING_MODEL.md` \"엔진 폴더 사이 의존\"), 다른 엔진 폴더를 모두 include할 수 있고 이것을 include하는 것은 에디터뿐이다."
 
 #, python-brace-format
 msgid "Part of the folder belongs to the engine core (`mealkit_core`), which runs without a window: `GameInstance.h`, `GameContext.h`, `GameData`, `GameOptions`, `Headless`, `InputRecord`, `ProjectSettings`, `Save`, `Loadout.h`, `WorldSnapshot.h`, `SimDebug.h` and `Simulation.h`. The rest needs the screen side and is only in the windowed engine: `Frontend`, `GameMain` and `FrameStats` ({engine}`engine/CMakeLists.txt`)."
@@ -38,8 +38,8 @@ msgid "The game code boundary"
 msgstr "게임 코드 경계"
 
 #, python-brace-format
-msgid "A game implements one class, `game::GameInstance` ({engine}`engine/src/mealkit/game/GameInstance.h`), usually `app/GameSession`. It is one match: it runs the deterministic simulation, reads local input, moves the camera and fills the draw list."
-msgstr "게임은 클래스 하나, `game::GameInstance`({engine}`engine/src/mealkit/game/GameInstance.h`)를 구현한다. 보통 `app/GameSession`이다. 이것이 한 판이다: 결정론 시뮬레이션을 돌리고, 로컬 입력을 읽고, 카메라를 움직이고, 그리기 목록을 채운다."
+msgid "A game implements one class, `game::GameInstance` ({engine}`modules/game/include/mealkit/game/GameInstance.h`), usually `app/GameSession`. It is one match: it runs the deterministic simulation, reads local input, moves the camera and fills the draw list."
+msgstr "게임은 클래스 하나, `game::GameInstance`({engine}`modules/game/include/mealkit/game/GameInstance.h`)를 구현한다. 보통 `app/GameSession`이다. 이것이 한 판이다: 결정론 시뮬레이션을 돌리고, 로컬 입력을 읽고, 카메라를 움직이고, 그리기 목록을 채운다."
 
 msgid "Function"
 msgstr "함수"
@@ -102,8 +102,8 @@ msgid "Inside the Dear ImGui frame, in development builds and the editor."
 msgstr "Dear ImGui 프레임 안에서, 개발 빌드와 에디터에서."
 
 #, python-brace-format
-msgid "The engine passes a `game::GameContext` ({engine}`engine/src/mealkit/game/GameContext.h`) to each call. It holds references to the engine services the screen side uses: window, renderer, models, lockstep session, the match service, audio, feedback, input actions, strings, game UI and player settings. It also holds values the engine sets every frame: the viewport, whether the game may read the keyboard and mouse, the display tuning and the user folder. The game does not keep the context, and `sim/` never receives it: the simulation only gets `World&`. The reasons are in {engine}`docs/CODING_MODEL.md` \"How to access engine features\"."
-msgstr "엔진은 호출마다 `game::GameContext`({engine}`engine/src/mealkit/game/GameContext.h`)를 넘긴다. 화면 쪽이 쓰는 엔진 서비스의 참조를 갖는다: 창, 렌더러, 모델, 락스텝 세션, 매치 서비스, 소리, 연출, 입력 액션, 문자열, 게임 UI, 플레이어 설정. 엔진이 매 프레임 정하는 값도 갖는다: 뷰포트, 게임이 키보드·마우스를 읽어도 되는지, 화면용 튜닝, 사용자 폴더. 게임은 컨텍스트를 보관하지 않고, `sim/`은 받지 않는다: 시뮬레이션은 `World&`만 받는다. 이유는 {engine}`docs/CODING_MODEL.md` \"엔진 기능에 어떻게 접근하나\"."
+msgid "The engine passes a `game::GameContext` ({engine}`modules/game/include/mealkit/game/GameContext.h`) to each call. It holds references to the engine services the screen side uses: window, renderer, models, lockstep session, the match service, audio, feedback, input actions, strings, game UI and player settings. It also holds values the engine sets every frame: the viewport, whether the game may read the keyboard and mouse, the display tuning and the user folder. The game does not keep the context, and `sim/` never receives it: the simulation only gets `World&`. The reasons are in {engine}`docs/CODING_MODEL.md` \"How to access engine features\"."
+msgstr "엔진은 호출마다 `game::GameContext`({engine}`modules/game/include/mealkit/game/GameContext.h`)를 넘긴다. 화면 쪽이 쓰는 엔진 서비스의 참조를 갖는다: 창, 렌더러, 모델, 락스텝 세션, 매치 서비스, 소리, 연출, 입력 액션, 문자열, 게임 UI, 플레이어 설정. 엔진이 매 프레임 정하는 값도 갖는다: 뷰포트, 게임이 키보드·마우스를 읽어도 되는지, 화면용 튜닝, 사용자 폴더. 게임은 컨텍스트를 보관하지 않고, `sim/`은 받지 않는다: 시뮬레이션은 `World&`만 받는다. 이유는 {engine}`docs/CODING_MODEL.md` \"엔진 기능에 어떻게 접근하나\"."
 
 msgid "The same game class is used in two ways:"
 msgstr "같은 게임 클래스를 두 가지로 쓴다:"
@@ -131,8 +131,8 @@ msgid "MEALKIT_GAME_MAIN(sandbox::GameSession, sandbox::Headless)\n"
 msgstr "MEALKIT_GAME_MAIN(sandbox::GameSession, sandbox::Headless)\n"
 
 #, python-brace-format
-msgid "The macro writes `main` ({engine}`engine/src/mealkit/game/GameMain.h`). If the arguments contain `--headless`, it calls the headless entry point; otherwise it calls `game::runGame` ({engine}`engine/src/mealkit/game/GameMain.cpp`). `gameMainSpec` also takes the headless class's `defaults` function, so the windowed exe and the headless binary get the same default port and player count from the game's project settings. A `static_assert` checks that both classes use the same `ProjectSettingsType`."
-msgstr "매크로가 `main`을 만든다({engine}`engine/src/mealkit/game/GameMain.h`). 인자에 `--headless`가 있으면 헤드리스 진입점을 부르고, 아니면 `game::runGame`({engine}`engine/src/mealkit/game/GameMain.cpp`)을 부른다. `gameMainSpec`은 헤드리스 클래스의 `defaults` 함수도 받으므로, 창 있는 exe와 헤드리스 실행 파일이 게임의 프로젝트 설정에서 같은 기본 포트와 인원을 얻는다. 두 클래스가 같은 `ProjectSettingsType`을 쓰는지 `static_assert`가 확인한다."
+msgid "The macro writes `main` ({engine}`modules/game/include/mealkit/game/GameMain.h`). If the arguments contain `--headless`, it calls the headless entry point; otherwise it calls `game::runGame` ({engine}`modules/game/src/mealkit/game/GameMain.cpp`). `gameMainSpec` also takes the headless class's `defaults` function, so the windowed exe and the headless binary get the same default port and player count from the game's project settings. A `static_assert` checks that both classes use the same `ProjectSettingsType`."
+msgstr "매크로가 `main`을 만든다({engine}`modules/game/include/mealkit/game/GameMain.h`). 인자에 `--headless`가 있으면 헤드리스 진입점을 부르고, 아니면 `game::runGame`({engine}`modules/game/src/mealkit/game/GameMain.cpp`)을 부른다. `gameMainSpec`은 헤드리스 클래스의 `defaults` 함수도 받으므로, 창 있는 exe와 헤드리스 실행 파일이 게임의 프로젝트 설정에서 같은 기본 포트와 인원을 얻는다. 두 클래스가 같은 `ProjectSettingsType`을 쓰는지 `static_assert`가 확인한다."
 
 msgid "`runGame` starts in this order:"
 msgstr "`runGame`은 이 순서로 시작한다:"
@@ -201,22 +201,22 @@ msgid "Build information"
 msgstr "빌드 정보"
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/game/BuildInfo.h` describes the running build: the game version (`version` in `mealkit.project`), the git commit of the project folder (`+` when files are changed) and the simulation version. `cmake/BuildInfo.cmake` writes them into `mealkit_build_info.h` on every build, rewriting the file only when it changes. The simulation version hashes the game version and every file that reaches the simulation, with line endings made LF and paths made relative, so another OS or compiler gets the same value from the same sources. Only game targets see that header, so the engine macros that expand in game code (`MEALKIT_GAME_MAIN`, `MEALKIT_GAME_MODULE`, `MEALKIT_HEADLESS_GAME`) read it through `MEALKIT_THIS_BUILD` and pass it to the engine (`GameMainSpec::build`, `GameModule::build`). The exe logs it at start and shows the version in the window title."
-msgstr "{engine}`engine/src/mealkit/game/BuildInfo.h`는 지금 빌드를 설명한다: 게임 버전(`mealkit.project`의 `version`), 프로젝트 폴더의 git 커밋(고친 파일이 있으면 `+`), 시뮬레이션 버전. `cmake/BuildInfo.cmake`가 빌드마다 `mealkit_build_info.h`에 쓰고, 바뀔 때만 파일을 다시 쓴다. 시뮬레이션 버전은 게임 버전과 시뮬레이션에 닿는 모든 파일을 줄바꿈을 LF로, 경로를 상대 경로로 맞춰 해시하므로 같은 소스면 다른 OS나 컴파일러에서도 같은 값이다. 이 헤더는 게임 타깃만 보므로, 게임 코드에서 펼쳐지는 엔진 매크로(`MEALKIT_GAME_MAIN`, `MEALKIT_GAME_MODULE`, `MEALKIT_HEADLESS_GAME`)가 `MEALKIT_THIS_BUILD`로 읽어 엔진에 넘긴다(`GameMainSpec::build`, `GameModule::build`). exe는 시작할 때 로그에 남기고 창 제목에 버전을 보인다."
+msgid "{engine}`modules/game/include/mealkit/game/BuildInfo.h` describes the running build: the game version (`version` in `mealkit.project`), the git commit of the project folder (`+` when files are changed) and the simulation version. `cmake/BuildInfo.cmake` writes them into `mealkit_build_info.h` on every build, rewriting the file only when it changes. The simulation version hashes the game version and every file that reaches the simulation, with line endings made LF and paths made relative, so another OS or compiler gets the same value from the same sources. Only game targets see that header, so the engine macros that expand in game code (`MEALKIT_GAME_MAIN`, `MEALKIT_GAME_MODULE`, `MEALKIT_HEADLESS_GAME`) read it through `MEALKIT_THIS_BUILD` and pass it to the engine (`GameMainSpec::build`, `GameModule::build`). The exe logs it at start and shows the version in the window title."
+msgstr "{engine}`modules/game/include/mealkit/game/BuildInfo.h`는 지금 빌드를 설명한다: 게임 버전(`mealkit.project`의 `version`), 프로젝트 폴더의 git 커밋(고친 파일이 있으면 `+`), 시뮬레이션 버전. `cmake/BuildInfo.cmake`가 빌드마다 `mealkit_build_info.h`에 쓰고, 바뀔 때만 파일을 다시 쓴다. 시뮬레이션 버전은 게임 버전과 시뮬레이션에 닿는 모든 파일을 줄바꿈을 LF로, 경로를 상대 경로로 맞춰 해시하므로 같은 소스면 다른 OS나 컴파일러에서도 같은 값이다. 이 헤더는 게임 타깃만 보므로, 게임 코드에서 펼쳐지는 엔진 매크로(`MEALKIT_GAME_MAIN`, `MEALKIT_GAME_MODULE`, `MEALKIT_HEADLESS_GAME`)가 `MEALKIT_THIS_BUILD`로 읽어 엔진에 넘긴다(`GameMainSpec::build`, `GameModule::build`). exe는 시작할 때 로그에 남기고 창 제목에 버전을 보인다."
 
 msgid "Match service"
 msgstr "매치 서비스"
 
 #, python-brace-format
-msgid "`game::MatchService` ({engine}`engine/src/mealkit/game/MatchService.h`) owns the lockstep session and is what a game's menus call through `ctx.match`: `playOffline`, `host`, `hostOnline`, `join`, `joinOnline`, `start`, `returnToLobby`, `leave`, `setBrowsing` and `rooms`. The exe, editor play and player windows each create one; the command line uses the same calls. `phase()` maps the session state to what the screen flow needs (menu, opening an online lobby, connecting, lobby, running, ended). `update` runs the online service, opens the session when an online lobby is ready (owner hosts on the platform relay, others join it), joins an accepted invite from the menu, updates the session, announces a hosted lobby on the LAN, and refreshes the room list while browsing. The default player name is the online account name, otherwise the computer's user name (`userName()`); a game can set another with `ctx.session.setLocalName`."
-msgstr "`game::MatchService`({engine}`engine/src/mealkit/game/MatchService.h`)는 락스텝 세션을 갖고, 게임의 메뉴가 `ctx.match`로 부르는 것이다: `playOffline`, `host`, `hostOnline`, `join`, `joinOnline`, `start`, `returnToLobby`, `leave`, `setBrowsing`, `rooms`. 출시 exe, 에디터 플레이, 참가 창이 하나씩 만들고, 명령줄도 같은 함수를 쓴다. `phase()`는 세션 상태를 화면 흐름에 필요한 단계로 바꾼다(메뉴, 온라인 로비 여는 중, 접속 중, 로비, 매치 중, 끊김). `update`는 온라인 서비스를 돌리고, 온라인 로비가 준비되면 세션을 열고(방장은 플랫폼 릴레이로 호스트, 나머지는 참가), 메뉴에서 수락한 초대로 들어가고, 세션을 갱신하고, 연 로비를 LAN에 알리고, 찾는 동안 방 목록을 새로 만든다. 기본 플레이어 이름은 온라인 계정 이름, 없으면 컴퓨터의 사용자 이름(`userName()`)이고, 게임이 `ctx.session.setLocalName`으로 바꿀 수 있다."
+msgid "`game::MatchService` ({engine}`modules/game/include/mealkit/game/MatchService.h`) owns the lockstep session and is what a game's menus call through `ctx.match`: `playOffline`, `host`, `hostOnline`, `join`, `joinOnline`, `start`, `returnToLobby`, `leave`, `setBrowsing` and `rooms`. The exe, editor play and player windows each create one; the command line uses the same calls. `phase()` maps the session state to what the screen flow needs (menu, opening an online lobby, connecting, lobby, running, ended). `update` runs the online service, opens the session when an online lobby is ready (owner hosts on the platform relay, others join it), joins an accepted invite from the menu, updates the session, announces a hosted lobby on the LAN, and refreshes the room list while browsing. The default player name is the online account name, otherwise the computer's user name (`userName()`); a game can set another with `ctx.session.setLocalName`."
+msgstr "`game::MatchService`({engine}`modules/game/include/mealkit/game/MatchService.h`)는 락스텝 세션을 갖고, 게임의 메뉴가 `ctx.match`로 부르는 것이다: `playOffline`, `host`, `hostOnline`, `join`, `joinOnline`, `start`, `returnToLobby`, `leave`, `setBrowsing`, `rooms`. 출시 exe, 에디터 플레이, 참가 창이 하나씩 만들고, 명령줄도 같은 함수를 쓴다. `phase()`는 세션 상태를 화면 흐름에 필요한 단계로 바꾼다(메뉴, 온라인 로비 여는 중, 접속 중, 로비, 매치 중, 끊김). `update`는 온라인 서비스를 돌리고, 온라인 로비가 준비되면 세션을 열고(방장은 플랫폼 릴레이로 호스트, 나머지는 참가), 메뉴에서 수락한 초대로 들어가고, 세션을 갱신하고, 연 로비를 LAN에 알리고, 찾는 동안 방 목록을 새로 만든다. 기본 플레이어 이름은 온라인 계정 이름, 없으면 컴퓨터의 사용자 이름(`userName()`)이고, 게임이 `ctx.session.setLocalName`으로 바꿀 수 있다."
 
 msgid "Frontend"
 msgstr "Frontend"
 
 #, python-brace-format
-msgid "`game::Frontend` ({engine}`engine/src/mealkit/game/Frontend.h`) is the set of screen services that every windowed host of a match owns: the shipped exe, editor play and the editor's player windows. Each one calls it in the same order, so input, UI and settings behave the same everywhere."
-msgstr "`game::Frontend`({engine}`engine/src/mealkit/game/Frontend.h`)는 매치를 띄우는 창 있는 주인마다 갖는 화면 쪽 서비스 묶음이다: 출시 exe, 에디터 플레이, 에디터의 참가 창. 모두 같은 순서로 부르므로 입력, UI, 설정이 어디서나 똑같이 동작한다."
+msgid "`game::Frontend` ({engine}`modules/game/include/mealkit/game/Frontend.h`) is the set of screen services that every windowed host of a match owns: the shipped exe, editor play and the editor's player windows. Each one calls it in the same order, so input, UI and settings behave the same everywhere."
+msgstr "`game::Frontend`({engine}`modules/game/include/mealkit/game/Frontend.h`)는 매치를 띄우는 창 있는 주인마다 갖는 화면 쪽 서비스 묶음이다: 출시 exe, 에디터 플레이, 에디터의 참가 창. 모두 같은 순서로 부르므로 입력, UI, 설정이 어디서나 똑같이 동작한다."
 
 msgid "It owns the input actions and gamepads, the game strings, the game UI system, the player settings service and the live display tuning. Audio and feedback are owned by the host, because the editor also uses them for its Sound and Feedback previews."
 msgstr "입력 액션과 게임패드, 게임 문자열, 게임 UI 시스템, 플레이어 설정 서비스, 실시간 화면용 튜닝을 갖는다. 소리와 연출은 주인이 갖는다. 에디터가 [소리]·[연출] 미리보기에도 쓰기 때문이다."
@@ -246,8 +246,8 @@ msgid "The simulation runner"
 msgstr "시뮬레이션 실행기"
 
 #, python-brace-format
-msgid "`game::Simulation<World>` ({engine}`engine/src/mealkit/game/Simulation.h`) runs the game's `World` at a fixed tick. The game's `GameSession` gets one from its base class `game::SimulationGame<World>` ({engine}`engine/src/mealkit/game/SimulationGame.h`), which also implements the `GameInstance` functions that only report the simulation, so a game writes only `start`, `stop`, `update` and `buildFrame`. It is a template, so the game's world type is known at compile time and the class is `final`."
-msgstr "`game::Simulation<World>`({engine}`engine/src/mealkit/game/Simulation.h`)는 게임의 `World`를 고정 틱으로 돌린다. 게임의 `GameSession`은 기반 클래스 `game::SimulationGame<World>`({engine}`engine/src/mealkit/game/SimulationGame.h`)에서 하나를 받는다. 이 기반 클래스가 시뮬레이션을 보고만 하는 `GameInstance` 함수도 구현하므로 게임은 `start`, `stop`, `update`, `buildFrame`만 쓴다. 템플릿이라 게임의 월드 타입을 컴파일 시간에 알고, 클래스는 `final`이다."
+msgid "`game::Simulation<World>` ({engine}`modules/game/include/mealkit/game/Simulation.h`) runs the game's `World` at a fixed tick. The game's `GameSession` gets one from its base class `game::SimulationGame<World>` ({engine}`modules/game/include/mealkit/game/SimulationGame.h`), which also implements the `GameInstance` functions that only report the simulation, so a game writes only `start`, `stop`, `update` and `buildFrame`. It is a template, so the game's world type is known at compile time and the class is `final`."
+msgstr "`game::Simulation<World>`({engine}`modules/game/include/mealkit/game/Simulation.h`)는 게임의 `World`를 고정 틱으로 돌린다. 게임의 `GameSession`은 기반 클래스 `game::SimulationGame<World>`({engine}`modules/game/include/mealkit/game/SimulationGame.h`)에서 하나를 받는다. 이 기반 클래스가 시뮬레이션을 보고만 하는 `GameInstance` 함수도 구현하므로 게임은 `start`, `stop`, `update`, `buildFrame`만 쓴다. 템플릿이라 게임의 월드 타입을 컴파일 시간에 알고, 클래스는 `final`이다."
 
 msgid "The world must have `state` (a `MEALKIT_STRUCT` with a `tick` field), `physics`, `events`, `step(const net::TickInputs&)` and `hash()`, and for `SimulationGame` also `tuning` and `setTuning(const Tuning&)`. A `static_assert` refuses a state that contains `std::string`: names belong in tuning or scene data, and the state uses ids."
 msgstr "월드에는 `state`(`tick` 필드가 있는 `MEALKIT_STRUCT`), `physics`, `events`, `step(const net::TickInputs&)`, `hash()`가 있어야 하고, `SimulationGame`에는 `tuning`과 `setTuning(const Tuning&)`도 필요하다. `std::string`이 든 상태는 `static_assert`가 막는다: 이름은 튜닝이나 씬 데이터에 두고, 상태는 id를 쓴다."
@@ -326,15 +326,15 @@ msgid "`modifyWorlds` changes the real and shadow worlds the same way (for examp
 msgstr "`modifyWorlds`는 진짜 월드와 그림자 월드를 똑같이 바꾸고(예: 실시간 튜닝 변경) 기록을 비운다. 예전 입력으로는 새 상태가 재현되지 않기 때문이다."
 
 #, python-brace-format
-msgid "The editor controls all of this through `game::SimDebug` ({engine}`engine/src/mealkit/game/SimDebug.h`): `timeline` (first, live and viewed tick, paused, memory used), `setPaused`, `stepOnce`, `seek`, `shadow` and `replayError`. `GameInstance::debug()` returns the runner, or `nullptr` if the game has none."
-msgstr "에디터는 이 모두를 `game::SimDebug`({engine}`engine/src/mealkit/game/SimDebug.h`)로 조작한다: `timeline`(처음·현재·보이는 틱, 일시정지, 쓰는 메모리), `setPaused`, `stepOnce`, `seek`, `shadow`, `replayError`. `GameInstance::debug()`가 실행기를 돌려주고, 게임에 없으면 `nullptr`이다."
+msgid "The editor controls all of this through `game::SimDebug` ({engine}`modules/game/include/mealkit/game/SimDebug.h`): `timeline` (first, live and viewed tick, paused, memory used), `setPaused`, `stepOnce`, `seek`, `shadow` and `replayError`. `GameInstance::debug()` returns the runner, or `nullptr` if the game has none."
+msgstr "에디터는 이 모두를 `game::SimDebug`({engine}`modules/game/include/mealkit/game/SimDebug.h`)로 조작한다: `timeline`(처음·현재·보이는 틱, 일시정지, 쓰는 메모리), `setPaused`, `stepOnce`, `seek`, `shadow`, `replayError`. `GameInstance::debug()`가 실행기를 돌려주고, 게임에 없으면 `nullptr`이다."
 
 msgid "World snapshots"
 msgstr "월드 스냅샷"
 
 #, python-brace-format
-msgid "`game::WorldSnapshot` ({engine}`engine/src/mealkit/game/WorldSnapshot.h`) is the tick, the hash at save time, the declared state as bytes, and the physics snapshot."
-msgstr "`game::WorldSnapshot`({engine}`engine/src/mealkit/game/WorldSnapshot.h`)은 틱, 저장할 때의 해시, 바이트로 된 선언한 상태, 물리 스냅샷이다."
+msgid "`game::WorldSnapshot` ({engine}`modules/game/include/mealkit/game/WorldSnapshot.h`) is the tick, the hash at save time, the declared state as bytes, and the physics snapshot."
+msgstr "`game::WorldSnapshot`({engine}`modules/game/include/mealkit/game/WorldSnapshot.h`)은 틱, 저장할 때의 해시, 바이트로 된 선언한 상태, 물리 스냅샷이다."
 
 msgid "`saveSnapshot` writes the state field by field with `reflect::saveStruct` and saves Jolt's state with `physics.save`."
 msgstr "`saveSnapshot`은 상태를 `reflect::saveStruct`로 필드마다 쓰고, Jolt 상태를 `physics.save`로 저장한다."
@@ -349,8 +349,8 @@ msgid "Headless runs"
 msgstr "헤드리스 실행"
 
 #, python-brace-format
-msgid "`game::runHeadless<Game>` ({engine}`engine/src/mealkit/game/Headless.h`) runs a match with no window, renderer or audio. Input always comes from the game's bot function. It is used for the CI determinism comparison, rule tests and network tests."
-msgstr "`game::runHeadless<Game>`({engine}`engine/src/mealkit/game/Headless.h`)은 창, 렌더러, 소리 없이 매치를 돌린다. 입력은 항상 게임의 봇 함수에서 온다. CI 결정론 비교, 규칙 시험, 네트워크 시험에 쓴다."
+msgid "`game::runHeadless<Game>` ({engine}`modules/game/include/mealkit/game/Headless.h`) runs a match with no window, renderer or audio. Input always comes from the game's bot function. It is used for the CI determinism comparison, rule tests and network tests."
+msgstr "`game::runHeadless<Game>`({engine}`modules/game/include/mealkit/game/Headless.h`)은 창, 렌더러, 소리 없이 매치를 돌린다. 입력은 항상 게임의 봇 함수에서 온다. CI 결정론 비교, 규칙 시험, 네트워크 시험에 쓴다."
 
 msgid "A game writes a class in `app/Headless.cpp` and the line `MEALKIT_HEADLESS_GAME(sandbox::Headless)`. The class gives `World`, `TuningType`, `kTickDt`, `startWorld` and `botInput`, and optionally `ProjectSettingsType`, `botCommands`, `botLoadout` and `defaults`. `GameSession` uses the same `startWorld` and `botInput`, so the headless match is the windowed match without a screen."
 msgstr "게임은 `app/Headless.cpp`에 클래스 하나와 `MEALKIT_HEADLESS_GAME(sandbox::Headless)` 한 줄을 쓴다. 클래스는 `World`, `TuningType`, `kTickDt`, `startWorld`, `botInput`을 주고, 선택으로 `ProjectSettingsType`, `botCommands`, `botLoadout`, `defaults`를 준다. `GameSession`도 같은 `startWorld`와 `botInput`을 쓰므로, 헤드리스 매치는 화면만 없는 창 있는 매치다."
@@ -381,8 +381,8 @@ msgstr "끝 틱에서 exe와 같은 `FINAL`·`SHADOW` 줄을 출력한다. 실�
 msgid "Learning-agent environment"
 msgstr "학습 에이전트 환경"
 
-msgid "`--gym` on a headless exe ({engine}`engine/src/mealkit/game/Gym.h`) turns the match into a gym-style environment for a trainer written in any language. The exe reads one JSON object per line on stdin and answers with one JSON line on stdout. Engine log lines start with `[`, so skip lines that do not start with `{`."
-msgstr "헤드리스 exe의 `--gym`({engine}`engine/src/mealkit/game/Gym.h`)은 매치를 어떤 언어로 만든 학습기와 붙일 수 있는 gym 방식 환경으로 바꾼다. exe는 stdin에서 한 줄에 JSON 객체 하나를 읽고 stdout에 JSON 한 줄로 답한다. 엔진 로그 줄은 `[`로 시작하니 `{`로 시작하지 않는 줄은 건너뛴다."
+msgid "`--gym` on a headless exe ({engine}`modules/game/include/mealkit/game/Gym.h`) turns the match into a gym-style environment for a trainer written in any language. The exe reads one JSON object per line on stdin and answers with one JSON line on stdout. Engine log lines start with `[`, so skip lines that do not start with `{`."
+msgstr "헤드리스 exe의 `--gym`({engine}`modules/game/include/mealkit/game/Gym.h`)은 매치를 어떤 언어로 만든 학습기와 붙일 수 있는 gym 방식 환경으로 바꾼다. exe는 stdin에서 한 줄에 JSON 객체 하나를 읽고 stdout에 JSON 한 줄로 답한다. 엔진 로그 줄은 `[`로 시작하니 `{`로 시작하지 않는 줄은 건너뛴다."
 
 #, python-brace-format
 msgid ""
@@ -407,8 +407,8 @@ msgid "Input recordings and hash logs"
 msgstr "입력 기록과 해시 로그"
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/game/InputRecord.h` writes two kinds of files."
-msgstr "{engine}`engine/src/mealkit/game/InputRecord.h`는 두 종류의 파일을 쓴다."
+msgid "{engine}`modules/game/include/mealkit/game/InputRecord.h` writes two kinds of files."
+msgstr "{engine}`modules/game/include/mealkit/game/InputRecord.h`는 두 종류의 파일을 쓴다."
 
 msgid "**Hash log** (`--hash-log`): one line per tick, `<tick> <hash in 16 hex digits>`. If two runs write the same file, their states were equal on every tick."
 msgstr "**해시 로그**(`--hash-log`): 틱마다 한 줄, `<틱> <16진 16자리 해시>`. 두 실행이 같은 파일을 쓰면 모든 틱에서 상태가 같았다."
@@ -430,8 +430,8 @@ msgid "Match data and tuning"
 msgstr "매치 데이터와 튜닝"
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/game/GameData.h` loads what a match is made of, the same way in the exe, the headless binary and the editor."
-msgstr "{engine}`engine/src/mealkit/game/GameData.h`는 매치를 이루는 것을 exe, 헤드리스 실행 파일, 에디터에서 같은 방법으로 읽는다."
+msgid "{engine}`modules/game/include/mealkit/game/GameData.h` loads what a match is made of, the same way in the exe, the headless binary and the editor."
+msgstr "{engine}`modules/game/include/mealkit/game/GameData.h`는 매치를 이루는 것을 exe, 헤드리스 실행 파일, 에디터에서 같은 방법으로 읽는다."
 
 msgid "`loadMatchData` is the one call that loads a match: the project settings (found next to the exe, or given by the editor), the game's `game.*` values, the scene (a given scene, a given file, or the start scene; a built-in arena if there is no file), the tuning, and the content hash. The game types come in a `GameTypes` value: `gameTypes(module)` for the exe and the editor, the game class for the headless binary. Because the exe, the headless binary, editor play and the player windows all call it, they cannot pass different things to the hash."
 msgstr "`loadMatchData`는 매치를 읽는 단 하나의 호출이다: 프로젝트 설정(exe 옆에서 찾거나 에디터가 넘긴다), 게임의 `game.*` 값, 씬(넘긴 씬, 넘긴 파일, 또는 시작 씬. 파일이 없으면 기본 아레나), 튜닝, 콘텐츠 해시. 게임 타입은 `GameTypes` 값으로 받는다: exe와 에디터는 `gameTypes(module)`, 헤드리스 실행 파일은 게임 클래스에서. exe, 헤드리스 실행 파일, 에디터 플레이, 참가 창이 모두 이것을 부르므로 해시에 서로 다른 것을 넘길 수 없다."
@@ -453,8 +453,8 @@ msgid "Project settings"
 msgstr "프로젝트 설정"
 
 #, python-brace-format
-msgid "`game::ProjectSettings` ({engine}`engine/src/mealkit/game/ProjectSettings.h`) is the engine part of `mealkit.project`: name, engine folder and version, start scene, icon, creation date, sound voices, default language, the simulation tick rate (`tickRate`, hashed), the automatic input delay (`inputDelayAuto`, `inputDelayMinMs`, `inputDelayMaxMs`), the GPU budget per pass for the benchmark report (`gpuBudget*Ms`) and the asset budgets per model kind (`budget*`, passed to `ModelCache::setBudgets` through `modelBudgets`). `applyTickRate` makes the project's tick rate the process tick rate (`reflect::setTickRate`, 10 to 120) before any time field is read: `loadMatchData`, `loadGameProject` callers and the editor's project loading call it. `tickDt()` and `msToTicks()` convert with it; the headless loop and the example's `GameSession` take the tick length from `tickDt()`, and `--delay` is in milliseconds. A game adds its own struct, saved in the file with the `game.` prefix."
-msgstr "`game::ProjectSettings`({engine}`engine/src/mealkit/game/ProjectSettings.h`)는 `mealkit.project`의 엔진 부분이다: 이름, 엔진 폴더와 버전, 시작 씬, 아이콘, 만든 날, 소리 목소리 수, 기본 언어, 시뮬레이션 틱레이트(`tickRate`, 해시에 들어감), 입력 지연 자동 조절(`inputDelayAuto`, `inputDelayMinMs`, `inputDelayMaxMs`), 벤치마크 보고서의 패스별 GPU 예산(`gpuBudget*Ms`), 모델 종류별 에셋 예산(`budget*`, `modelBudgets`로 `ModelCache::setBudgets`에 넘긴다). `applyTickRate`는 시간 필드를 읽기 전에 프로젝트 틱레이트를 프로세스 틱레이트(`reflect::setTickRate`, 10~120)로 정한다: `loadMatchData`, `loadGameProject`를 부르는 곳, 에디터의 프로젝트 열기가 부른다. `tickDt()`와 `msToTicks()`가 이것으로 바꾼다. 헤드리스 루프와 예제의 `GameSession`은 틱 길이를 `tickDt()`에서 받고, `--delay`는 밀리초다. 게임은 자기 구조체를 더하고, 파일에는 `game.` 접두사로 저장된다."
+msgid "`game::ProjectSettings` ({engine}`modules/game/include/mealkit/game/ProjectSettings.h`) is the engine part of `mealkit.project`: name, engine folder and version, start scene, icon, creation date, sound voices, default language, the simulation tick rate (`tickRate`, hashed), the automatic input delay (`inputDelayAuto`, `inputDelayMinMs`, `inputDelayMaxMs`), the GPU budget per pass for the benchmark report (`gpuBudget*Ms`) and the asset budgets per model kind (`budget*`, passed to `ModelCache::setBudgets` through `modelBudgets`). `applyTickRate` makes the project's tick rate the process tick rate (`reflect::setTickRate`, 10 to 120) before any time field is read: `loadMatchData`, `loadGameProject` callers and the editor's project loading call it. `tickDt()` and `msToTicks()` convert with it; the headless loop and the example's `GameSession` take the tick length from `tickDt()`, and `--delay` is in milliseconds. A game adds its own struct, saved in the file with the `game.` prefix."
+msgstr "`game::ProjectSettings`({engine}`modules/game/include/mealkit/game/ProjectSettings.h`)는 `mealkit.project`의 엔진 부분이다: 이름, 엔진 폴더와 버전, 시작 씬, 아이콘, 만든 날, 소리 목소리 수, 기본 언어, 시뮬레이션 틱레이트(`tickRate`, 해시에 들어감), 입력 지연 자동 조절(`inputDelayAuto`, `inputDelayMinMs`, `inputDelayMaxMs`), 벤치마크 보고서의 패스별 GPU 예산(`gpuBudget*Ms`), 모델 종류별 에셋 예산(`budget*`, `modelBudgets`로 `ModelCache::setBudgets`에 넘긴다). `applyTickRate`는 시간 필드를 읽기 전에 프로젝트 틱레이트를 프로세스 틱레이트(`reflect::setTickRate`, 10~120)로 정한다: `loadMatchData`, `loadGameProject`를 부르는 곳, 에디터의 프로젝트 열기가 부른다. `tickDt()`와 `msToTicks()`가 이것으로 바꾼다. 헤드리스 루프와 예제의 `GameSession`은 틱 길이를 `tickDt()`에서 받고, `--delay`는 밀리초다. 게임은 자기 구조체를 더하고, 파일에는 `game.` 접두사로 저장된다."
 
 msgid "The file uses the same `path value` lines as tuning files, and the reader also accepts old `key=value` lines. Loading keeps three things the engine cannot type-check:"
 msgstr "파일은 튜닝 파일과 같은 `경로 값` 줄을 쓰고, 읽기는 예전 `키=값` 줄도 받는다. 읽을 때 엔진이 타입을 확인할 수 없는 세 가지를 남겨 둔다:"
@@ -476,8 +476,8 @@ msgid "Match start data"
 msgstr "매치 시작 데이터"
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/game/Loadout.h` sends values a player brings into a match, such as a chosen character. In the lobby the screen side calls `setLoadout(session, value)`. The host fixes everyone's data when the match starts and sends it to all peers. `startWorld` reads it with `readLoadout(match, player, value)` and copies it into the world state, so it is part of the hash and snapshots."
-msgstr "{engine}`engine/src/mealkit/game/Loadout.h`는 고른 캐릭터처럼 플레이어가 매치에 가져가는 값을 보낸다. 로비에서 화면 쪽이 `setLoadout(session, value)`를 부른다. 호스트가 매치를 시작할 때 모두의 데이터를 확정해 모든 피어에 보낸다. `startWorld`가 `readLoadout(match, player, value)`로 읽어 월드 상태에 복사하므로, 해시와 스냅샷에 들어간다."
+msgid "{engine}`modules/game/include/mealkit/game/Loadout.h` sends values a player brings into a match, such as a chosen character. In the lobby the screen side calls `setLoadout(session, value)`. The host fixes everyone's data when the match starts and sends it to all peers. `startWorld` reads it with `readLoadout(match, player, value)` and copies it into the world state, so it is part of the hash and snapshots."
+msgstr "{engine}`modules/game/include/mealkit/game/Loadout.h`는 고른 캐릭터처럼 플레이어가 매치에 가져가는 값을 보낸다. 로비에서 화면 쪽이 `setLoadout(session, value)`를 부른다. 호스트가 매치를 시작할 때 모두의 데이터를 확정해 모든 피어에 보낸다. `startWorld`가 `readLoadout(match, player, value)`로 읽어 월드 상태에 복사하므로, 해시와 스냅샷에 들어간다."
 
 #, python-brace-format
 msgid "The value is sent with `memcpy`, so the type must be trivially copyable (no strings, containers or pointers), checked by `static_assert`. With its 4-byte header it must fit in `net::kMaxLoadoutBytes` (128). The header is the FNV-1a hash of the type name, so data of another type is refused and the default stays. The data is also written into input recordings, so a replay starts with the same choices. See {doc}`../../manual/multiplayer`."
@@ -487,8 +487,8 @@ msgid "Saves"
 msgstr "세이브"
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/game/Save.h` saves progress that lives outside a match (unlocks, statistics) as one `MEALKIT_STRUCT`, in `saves/<name>.save` in the user folder."
-msgstr "{engine}`engine/src/mealkit/game/Save.h`는 매치 밖에 남는 진행 데이터(해금, 통계)를 `MEALKIT_STRUCT` 하나로, 사용자 폴더의 `saves/<이름>.save`에 저장한다."
+msgid "{engine}`modules/game/include/mealkit/game/Save.h` saves progress that lives outside a match (unlocks, statistics) as one `MEALKIT_STRUCT`, in `saves/<name>.save` in the user folder."
+msgstr "{engine}`modules/game/include/mealkit/game/Save.h`는 매치 밖에 남는 진행 데이터(해금, 통계)를 `MEALKIT_STRUCT` 하나로, 사용자 폴더의 `saves/<이름>.save`에 저장한다."
 
 msgid "The file is text: a comment line with the type name, `version <n>`, then `path value` lines."
 msgstr "파일은 글자다: 타입 이름이 든 주석 줄, `version <n>`, 그 뒤 `경로 값` 줄."
@@ -510,12 +510,12 @@ msgid "Performance numbers"
 msgstr "성능 숫자"
 
 #, python-brace-format
-msgid "`game::FrameStats` ({engine}`engine/src/mealkit/game/FrameStats.h`) collects the numbers each subsystem measures with its own `stats()`: frame time, simulation time per tick, tick, players, round trip time and bandwidth, desync, draw calls and instances, GPU time per pass, and sound voices. `update(dt, sources)` is called every frame. It adds up the renderer's GPU times every frame. When a period ends (0.25 seconds by default) it averages the frame and GPU times, keeps the worst frame and the 99th percentile frame (`frameMsPercentile`), reads every source that is not `nullptr`, and returns `true`. With a renderer it also reads the process memory (platform layer `processMemory`) and the GPU memory (`Renderer::gpuMemory`, a driver query, so once per period)."
-msgstr "`game::FrameStats`({engine}`engine/src/mealkit/game/FrameStats.h`)는 각 하위 시스템이 자기 `stats()`로 잰 숫자를 모은다: 프레임 시간, 틱당 시뮬레이션 시간, 틱, 플레이어, 왕복 시간과 대역폭, 디싱크, 드로우 콜과 인스턴스, 패스별 GPU 시간, 소리 목소리. `update(dt, sources)`는 매 프레임 부른다. 렌더러의 GPU 시간은 매 프레임 더한다. 주기(기본 0.25초)가 끝나면 프레임 시간과 GPU 시간의 평균을 내고, 가장 긴 프레임과 99번째 백분위 프레임(`frameMsPercentile`)을 남기고, `nullptr`가 아닌 출처를 모두 읽고 `true`를 돌려준다. 렌더러가 있으면 프로세스 메모리(플랫폼 계층 `processMemory`)와 GPU 메모리(`Renderer::gpuMemory`, 드라이버 질의라 주기마다 한 번)도 읽는다."
+msgid "`game::FrameStats` ({engine}`modules/game/include/mealkit/game/FrameStats.h`) collects the numbers each subsystem measures with its own `stats()`: frame time, simulation time per tick, tick, players, round trip time and bandwidth, desync, draw calls and instances, GPU time per pass, and sound voices. `update(dt, sources)` is called every frame. It adds up the renderer's GPU times every frame. When a period ends (0.25 seconds by default) it averages the frame and GPU times, keeps the worst frame and the 99th percentile frame (`frameMsPercentile`), reads every source that is not `nullptr`, and returns `true`. With a renderer it also reads the process memory (platform layer `processMemory`) and the GPU memory (`Renderer::gpuMemory`, a driver query, so once per period)."
+msgstr "`game::FrameStats`({engine}`modules/game/include/mealkit/game/FrameStats.h`)는 각 하위 시스템이 자기 `stats()`로 잰 숫자를 모은다: 프레임 시간, 틱당 시뮬레이션 시간, 틱, 플레이어, 왕복 시간과 대역폭, 디싱크, 드로우 콜과 인스턴스, 패스별 GPU 시간, 소리 목소리. `update(dt, sources)`는 매 프레임 부른다. 렌더러의 GPU 시간은 매 프레임 더한다. 주기(기본 0.25초)가 끝나면 프레임 시간과 GPU 시간의 평균을 내고, 가장 긴 프레임과 99번째 백분위 프레임(`frameMsPercentile`)을 남기고, `nullptr`가 아닌 출처를 모두 읽고 `true`를 돌려준다. 렌더러가 있으면 프로세스 메모리(플랫폼 계층 `processMemory`)와 GPU 메모리(`Renderer::gpuMemory`, 드라이버 질의라 주기마다 한 번)도 읽는다."
 
 #, python-brace-format
-msgid "`game::Benchmark` ({engine}`engine/src/mealkit/game/Benchmark.h`) is the `--benchmark` mode of the shipped exe. `runGame` turns on the bot, a fixed seed and vsync off before the loop starts. Every frame the loop passes the frame time, whether a match is running and the `FrameStats` sample that just ended (if any). After the warm-up it keeps every frame time (for the 1% worst frame over the whole run) and weights each sample by its length. When the time is up, `report` writes the text with the GPU budget table from `mealkit.project` and `summaryLine` the `BENCHMARK` line. It builds on `FrameStats` instead of reading the subsystems again, because `takeSimMsPerTick` may only have one reader."
-msgstr "`game::Benchmark`({engine}`engine/src/mealkit/game/Benchmark.h`)는 출시 exe의 `--benchmark` 모드다. `runGame`이 루프를 시작하기 전에 봇, 고정 시드, 수직동기 끔을 켠다. 루프는 매 프레임 프레임 시간, 매치가 도는지, 방금 끝난 `FrameStats` 묶음(있으면)을 넘긴다. 데우기 시간 뒤로는 모든 프레임 시간을 남기고(실행 전체의 1% 최악 프레임용) 묶음마다 그 길이로 가중한다. 시간이 다 되면 `report`가 `mealkit.project`의 GPU 예산 표와 함께 글자를 쓰고 `summaryLine`이 `BENCHMARK` 줄을 쓴다. 하위 시스템을 다시 읽지 않고 `FrameStats` 위에 만든 것은 `takeSimMsPerTick`을 읽는 곳이 하나여야 하기 때문이다."
+msgid "`game::Benchmark` ({engine}`modules/game/src/mealkit/game/Benchmark.h`) is the `--benchmark` mode of the shipped exe. `runGame` turns on the bot, a fixed seed and vsync off before the loop starts. Every frame the loop passes the frame time, whether a match is running and the `FrameStats` sample that just ended (if any). After the warm-up it keeps every frame time (for the 1% worst frame over the whole run) and weights each sample by its length. When the time is up, `report` writes the text with the GPU budget table from `mealkit.project` and `summaryLine` the `BENCHMARK` line. It builds on `FrameStats` instead of reading the subsystems again, because `takeSimMsPerTick` may only have one reader."
+msgstr "`game::Benchmark`({engine}`modules/game/src/mealkit/game/Benchmark.h`)는 출시 exe의 `--benchmark` 모드다. `runGame`이 루프를 시작하기 전에 봇, 고정 시드, 수직동기 끔을 켠다. 루프는 매 프레임 프레임 시간, 매치가 도는지, 방금 끝난 `FrameStats` 묶음(있으면)을 넘긴다. 데우기 시간 뒤로는 모든 프레임 시간을 남기고(실행 전체의 1% 최악 프레임용) 묶음마다 그 길이로 가중한다. 시간이 다 되면 `report`가 `mealkit.project`의 GPU 예산 표와 함께 글자를 쓰고 `summaryLine`이 `BENCHMARK` 줄을 쓴다. 하위 시스템을 다시 읽지 않고 `FrameStats` 위에 만든 것은 `takeSimMsPerTick`을 읽는 곳이 하나여야 하기 때문이다."
 
 #, python-brace-format
 msgid "`line()` joins the items with ` | ` for the window title and the `perf:` log, and `lines()` puts one item per line for the `F1` overlay. The editor status bar uses the same class. `takeSimMsPerTick` empties its average when read, so only `FrameStats` calls it, and every display shows the same numbers. See {doc}`../../manual/performance` and {engine}`docs/CODING_MODEL.md` \"Collecting and showing performance numbers\"."
@@ -765,8 +765,8 @@ msgid "Atomic file replace"
 msgstr "원자적 파일 교체"
 
 #, python-brace-format
-msgid "`writeTextFile` in {engine}`engine/src/mealkit/platform/win32/Paths.cpp`"
-msgstr "{engine}`engine/src/mealkit/platform/win32/Paths.cpp`의 `writeTextFile`"
+msgid "`writeTextFile` in {engine}`engine/core/platform/src/mealkit/platform/win32/Paths.cpp`"
+msgstr "{engine}`engine/core/platform/src/mealkit/platform/win32/Paths.cpp`의 `writeTextFile`"
 
 msgid "Writes a temporary file and renames it over the target, and keeps a `.bak` of the previous save."
 msgstr "임시 파일에 쓰고 대상 위로 이름을 바꾸며, 직전 세이브는 `.bak`으로 남긴다."

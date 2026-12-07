@@ -23,8 +23,8 @@ msgid "Core"
 msgstr "코어"
 
 #, python-brace-format
-msgid "This page explains how the core folder works inside: the basic types, logging, time, math, deterministic math, random numbers, hashing and field declarations. Core is the base of the engine. Together with `platform` it is the first group in the folder order, and the two may include each other; every other folder comes after them (see \"Dependencies between engine folders\" in {engine}`docs/CODING_MODEL.md`). The code is in {engine}`engine/src/mealkit/core`."
-msgstr "이 페이지는 코어 폴더가 안에서 어떻게 돌아가는지 설명한다: 기본 타입, 로그, 시간, 수학, 결정론 수학, 난수, 해시, 필드 선언. 코어는 엔진의 바탕이다. `platform`과 함께 폴더 순서의 첫 묶음이고, 둘은 서로 include할 수 있다. 다른 폴더는 모두 그 뒤에 온다({engine}`docs/CODING_MODEL.md`의 \"엔진 폴더 사이 의존\"). 코드는 {engine}`engine/src/mealkit/core`에 있다."
+msgid "This page explains how the core folder works inside: the basic types, logging, time, math, deterministic math, random numbers, hashing and field declarations. Core is the base of the engine. Together with `platform` it is the first group in the folder order, and the two may include each other; every other folder comes after them (see \"Dependencies between engine folders\" in {engine}`docs/CODING_MODEL.md`). The code is in {engine}`engine/core/core`."
+msgstr "이 페이지는 코어 폴더가 안에서 어떻게 돌아가는지 설명한다: 기본 타입, 로그, 시간, 수학, 결정론 수학, 난수, 해시, 필드 선언. 코어는 엔진의 바탕이다. `platform`과 함께 폴더 순서의 첫 묶음이고, 둘은 서로 include할 수 있다. 다른 폴더는 모두 그 뒤에 온다({engine}`docs/CODING_MODEL.md`의 \"엔진 폴더 사이 의존\"). 코드는 {engine}`engine/core/core`에 있다."
 
 #, python-brace-format
 msgid "Core is small on purpose. Most of it is header-only, and only `Log.cpp` and `Reflect.cpp` have source files. Functions that need the operating system (the clock, file reading, the debugger) are declared here or in `platform/` and implemented in `platform/win32/` or `platform/posix/` (see {doc}`platform`)."
@@ -34,15 +34,15 @@ msgid "Types"
 msgstr "타입"
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/core/Types.h` gives short names for fixed-size types: `u8` to `u64`, `i8` to `i64`, `f32` and `f64`. Engine and game code use these names, so sizes are the same on every compiler and platform. This matters for anything that is hashed, saved or sent over the network."
-msgstr "{engine}`engine/src/mealkit/core/Types.h`는 크기가 정해진 타입에 짧은 이름을 준다: `u8`~`u64`, `i8`~`i64`, `f32`, `f64`. 엔진과 게임 코드가 이 이름을 쓰므로 크기가 모든 컴파일러와 플랫폼에서 같다. 해시하거나 저장하거나 네트워크로 보내는 값에서 중요하다."
+msgid "{engine}`engine/core/core/include/mealkit/core/Types.h` gives short names for fixed-size types: `u8` to `u64`, `i8` to `i64`, `f32` and `f64`. Engine and game code use these names, so sizes are the same on every compiler and platform. This matters for anything that is hashed, saved or sent over the network."
+msgstr "{engine}`engine/core/core/include/mealkit/core/Types.h`는 크기가 정해진 타입에 짧은 이름을 준다: `u8`~`u64`, `i8`~`i64`, `f32`, `f64`. 엔진과 게임 코드가 이 이름을 쓰므로 크기가 모든 컴파일러와 플랫폼에서 같다. 해시하거나 저장하거나 네트워크로 보내는 값에서 중요하다."
 
 msgid "Log"
 msgstr "로그"
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/core/Log.h` has three levels and four macros: `MEALKIT_INFO`, `MEALKIT_WARN`, `MEALKIT_ERROR` and `MEALKIT_FATAL`. They take a `printf` format."
-msgstr "{engine}`engine/src/mealkit/core/Log.h`에는 수준 세 개와 매크로 네 개가 있다: `MEALKIT_INFO`, `MEALKIT_WARN`, `MEALKIT_ERROR`, `MEALKIT_FATAL`. `printf` 형식을 받는다."
+msgid "{engine}`engine/core/core/include/mealkit/core/Log.h` has three levels and four macros: `MEALKIT_INFO`, `MEALKIT_WARN`, `MEALKIT_ERROR` and `MEALKIT_FATAL`. They take a `printf` format."
+msgstr "{engine}`engine/core/core/include/mealkit/core/Log.h`에는 수준 세 개와 매크로 네 개가 있다: `MEALKIT_INFO`, `MEALKIT_WARN`, `MEALKIT_ERROR`, `MEALKIT_FATAL`. `printf` 형식을 받는다."
 
 msgid "Each line looks like `[  12.345][WARN ] message`: the time since the process started (`nowSeconds()`), the level, and the text. Info lines go to standard output, warnings and errors to standard error, and every line also goes to the debugger output window (`debugOutput`). A mutex keeps lines from different threads whole."
 msgstr "한 줄은 `[  12.345][WARN ] message` 모양이다: 프로세스 시작 이후 시간(`nowSeconds()`), 수준, 글. 정보 줄은 표준 출력, 경고와 오류는 표준 오류로 가고, 모든 줄은 디버거 출력 창(`debugOutput`)에도 간다. 뮤텍스가 여러 스레드의 줄이 섞이지 않게 한다."
@@ -61,8 +61,8 @@ msgid "Clock"
 msgstr "시계"
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/core/Clock.h` declares three things. The implementations are in `platform/win32/Clock.cpp` and `platform/posix/Clock.cpp`."
-msgstr "{engine}`engine/src/mealkit/core/Clock.h`는 세 가지를 선언한다. 구현은 `platform/win32/Clock.cpp`와 `platform/posix/Clock.cpp`에 있다."
+msgid "{engine}`engine/core/core/include/mealkit/core/Clock.h` declares three things. The implementations are in `platform/win32/Clock.cpp` and `platform/posix/Clock.cpp`."
+msgstr "{engine}`engine/core/core/include/mealkit/core/Clock.h`는 세 가지를 선언한다. 구현은 `platform/win32/Clock.cpp`와 `platform/posix/Clock.cpp`에 있다."
 
 msgid "Function"
 msgstr "함수"
@@ -110,8 +110,8 @@ msgid "Math"
 msgstr "수학"
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/core/Math.h` has `Vec2`, `Vec3`, `Quat` and `Mat4` with the usual operations."
-msgstr "{engine}`engine/src/mealkit/core/Math.h`에는 `Vec2`, `Vec3`, `Quat`, `Mat4`와 흔한 연산이 있다."
+msgid "{engine}`engine/core/core/include/mealkit/core/Math.h` has `Vec2`, `Vec3`, `Quat` and `Mat4` with the usual operations."
+msgstr "{engine}`engine/core/core/include/mealkit/core/Math.h`에는 `Vec2`, `Vec3`, `Quat`, `Mat4`와 흔한 연산이 있다."
 
 msgid "Row vectors (`v * M`) and a left-handed system: x right, y up, z forward."
 msgstr "행 벡터(`v * M`)와 왼손 좌표계: x 오른쪽, y 위, z 앞."
@@ -142,8 +142,8 @@ msgid "Lockstep needs every computer to get the same bits from the same simulati
 msgstr "락스텝은 모든 컴퓨터가 같은 시뮬레이션에서 같은 비트를 얻어야 한다({engine}`docs/CODING_MODEL.md`의 \"결정론 규칙\"). IEEE 754 기본 연산(`+ - * /`와 `sqrt`)은 정확히 반올림하도록 정해져 있어서, `/fp:precise`(FMA 축약 없음) 아래에서는 어느 CPU에서나 결과가 같다. `sin`, `cos`, `atan2`, `pow`, `exp` 같은 CRT 함수에는 그런 규칙이 없다: CRT 버전과 CPU에 따라 다른 코드 경로를 타고 마지막 비트가 달라질 수 있다. 그래서 `sim/`에서 금지되고 SimCheck가 알린다."
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/core/DetMath.h` gives replacements built only from the basic operations, integer conversion and `std::sqrt`:"
-msgstr "{engine}`engine/src/mealkit/core/DetMath.h`는 기본 연산, 정수 변환, `std::sqrt`만으로 만든 대체 함수를 준다:"
+msgid "{engine}`engine/core/core/include/mealkit/core/DetMath.h` gives replacements built only from the basic operations, integer conversion and `std::sqrt`:"
+msgstr "{engine}`engine/core/core/include/mealkit/core/DetMath.h`는 기본 연산, 정수 변환, `std::sqrt`만으로 만든 대체 함수를 준다:"
 
 msgid "How it works"
 msgstr "동작"
@@ -177,8 +177,8 @@ msgid "Random"
 msgstr "난수"
 
 #, python-brace-format
-msgid "`Pcg32` in {engine}`engine/src/mealkit/core/Random.h` is the only random number generator allowed in the simulation."
-msgstr "{engine}`engine/src/mealkit/core/Random.h`의 `Pcg32`가 시뮬레이션에서 쓸 수 있는 유일한 난수 생성기다."
+msgid "`Pcg32` in {engine}`engine/core/core/include/mealkit/core/Random.h` is the only random number generator allowed in the simulation."
+msgstr "{engine}`engine/core/core/include/mealkit/core/Random.h`의 `Pcg32`가 시뮬레이션에서 쓸 수 있는 유일한 난수 생성기다."
 
 msgid "PCG32 keeps a 64-bit state and advances it with a linear congruential step (`state = state × 6364136223846793005 + inc`). The output is not the state itself: it shifts and XORs the old state down to 32 bits and then rotates them by an amount taken from the top 5 bits (\"XSH RR\"). It uses only integer operations, so the sequence is the same everywhere."
 msgstr "PCG32는 64비트 상태를 갖고 선형 합동 단계(`state = state × 6364136223846793005 + inc`)로 진행한다. 출력은 상태 자체가 아니다: 이전 상태를 시프트·XOR해 32비트로 줄이고, 위쪽 5비트에서 얻은 양만큼 회전한다(\"XSH RR\"). 정수 연산만 쓰므로 수열이 어디서나 같다."
@@ -199,8 +199,8 @@ msgid "Hash"
 msgstr "해시"
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/core/Hash.h` has the 64-bit FNV-1a hash: for each byte, XOR it into the value and multiply by the FNV prime."
-msgstr "{engine}`engine/src/mealkit/core/Hash.h`에는 64비트 FNV-1a 해시가 있다: 바이트마다 값에 XOR하고 FNV 소수를 곱한다."
+msgid "{engine}`engine/core/core/include/mealkit/core/Hash.h` has the 64-bit FNV-1a hash: for each byte, XOR it into the value and multiply by the FNV prime."
+msgstr "{engine}`engine/core/core/include/mealkit/core/Hash.h`에는 64비트 FNV-1a 해시가 있다: 바이트마다 값에 XOR하고 FNV 소수를 곱한다."
 
 msgid "`fnv1a(text)` is `constexpr` and hashes a string. The engine uses it to make stable ids from type names (commands, loadouts) and, from the compile date and time, the build id that lockstep peers compare when they connect."
 msgstr "`fnv1a(text)`는 `constexpr`이고 문자열을 해시한다. 엔진은 이것으로 타입 이름에서 안정된 id(명령, 로드아웃)를 만들고, 컴파일 날짜와 시각에서 락스텝 피어가 접속할 때 비교하는 빌드 id를 만든다."
@@ -215,8 +215,8 @@ msgid "Reflect"
 msgstr "Reflect"
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/core/Reflect.h` is the field declaration system. A struct declares its fields once, and the editor inspector, text files (`.scene` object fields, `.tuning`, `.table`, `mealkit.project`), the state hash, snapshots and the State panel all use that one declaration (\"Data and settings\" in {engine}`docs/CODING_MODEL.md`)."
-msgstr "{engine}`engine/src/mealkit/core/Reflect.h`는 필드 선언 체계다. 구조체가 필드를 한 번 선언하면 에디터 인스펙터, 텍스트 파일(`.scene` 오브젝트 필드, `.tuning`, `.table`, `mealkit.project`), 상태 해시, 스냅샷, [상태] 패널이 모두 그 선언 하나를 쓴다({engine}`docs/CODING_MODEL.md`의 \"데이터와 설정\")."
+msgid "{engine}`engine/core/core/include/mealkit/core/Reflect.h` is the field declaration system. A struct declares its fields once, and the editor inspector, text files (`.scene` object fields, `.tuning`, `.table`, `mealkit.project`), the state hash, snapshots and the State panel all use that one declaration (\"Data and settings\" in {engine}`docs/CODING_MODEL.md`)."
+msgstr "{engine}`engine/core/core/include/mealkit/core/Reflect.h`는 필드 선언 체계다. 구조체가 필드를 한 번 선언하면 에디터 인스펙터, 텍스트 파일(`.scene` 오브젝트 필드, `.tuning`, `.table`, `mealkit.project`), 상태 해시, 스냅샷, [상태] 패널이 모두 그 선언 하나를 쓴다({engine}`docs/CODING_MODEL.md`의 \"데이터와 설정\")."
 
 msgid "Declaring"
 msgstr "선언"
@@ -326,8 +326,8 @@ msgid "Functions that use the description"
 msgstr "설명을 쓰는 함수"
 
 #, python-brace-format
-msgid "All of these live in {engine}`engine/src/mealkit/core/Reflect.cpp` and walk a `TypeInfo` recursively. They work on any declared type without knowing it as a C++ type, which is how the editor edits game structs."
-msgstr "모두 {engine}`engine/src/mealkit/core/Reflect.cpp`에 있고 `TypeInfo`를 재귀로 돈다. C++ 타입으로 몰라도 선언된 타입이면 무엇이든 다루므로, 에디터가 이것으로 게임 구조체를 편집한다."
+msgid "All of these live in {engine}`engine/core/core/src/mealkit/core/Reflect.cpp` and walk a `TypeInfo` recursively. They work on any declared type without knowing it as a C++ type, which is how the editor edits game structs."
+msgstr "모두 {engine}`engine/core/core/src/mealkit/core/Reflect.cpp`에 있고 `TypeInfo`를 재귀로 돈다. C++ 타입으로 몰라도 선언된 타입이면 무엇이든 다루므로, 에디터가 이것으로 게임 구조체를 편집한다."
 
 msgid "What it does"
 msgstr "하는 일"
@@ -402,15 +402,15 @@ msgid "Version"
 msgstr "버전"
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/core/Version.h` has `kEngineVersion` and `kDocsUrl`. CMake passes the version from the repository's `VERSION` file as `MEALKIT_VERSION`. The editor compares it with `engineVersion` in a project's `mealkit.project` and offers `tools\\upgrade_project.ps1` when they differ. Messages build documentation links from `kDocsUrl`, which points to the documentation of this engine version."
-msgstr "{engine}`engine/src/mealkit/core/Version.h`에는 `kEngineVersion`과 `kDocsUrl`이 있다. CMake가 저장소의 `VERSION` 파일 값을 `MEALKIT_VERSION`으로 넘긴다. 에디터는 이것을 프로젝트 `mealkit.project`의 `engineVersion`과 비교해, 다르면 `tools\\upgrade_project.ps1`을 권한다. 메시지는 `kDocsUrl`로 문서 링크를 만들고, 이 주소는 이 엔진 버전의 문서를 가리킨다."
+msgid "{engine}`engine/core/core/include/mealkit/core/Version.h` has `kEngineVersion` and `kDocsUrl`. CMake passes the version from the repository's `VERSION` file as `MEALKIT_VERSION`. The editor compares it with `engineVersion` in a project's `mealkit.project` and offers `tools\\upgrade_project.ps1` when they differ. Messages build documentation links from `kDocsUrl`, which points to the documentation of this engine version."
+msgstr "{engine}`engine/core/core/include/mealkit/core/Version.h`에는 `kEngineVersion`과 `kDocsUrl`이 있다. CMake가 저장소의 `VERSION` 파일 값을 `MEALKIT_VERSION`으로 넘긴다. 에디터는 이것을 프로젝트 `mealkit.project`의 `engineVersion`과 비교해, 다르면 `tools\\upgrade_project.ps1`을 권한다. 메시지는 `kDocsUrl`로 문서 링크를 만들고, 이 주소는 이 엔진 버전의 문서를 가리킨다."
 
 msgid "Profile"
 msgstr "프로파일"
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/core/Profile.h` has two markers for the Tracy profiler: `MEALKIT_ZONE(\"name\")` times the current scope and `MEALKIT_FRAME_MARK()` marks the end of a frame. Using them is described in {doc}`../../manual/performance`."
-msgstr "{engine}`engine/src/mealkit/core/Profile.h`에는 Tracy 프로파일러용 마커 두 개가 있다: `MEALKIT_ZONE(\"name\")`은 현재 스코프의 시간을 재고, `MEALKIT_FRAME_MARK()`는 프레임의 끝을 표시한다. 쓰는 법은 {doc}`../../manual/performance`에 있다."
+msgid "{engine}`engine/core/core/include/mealkit/core/Profile.h` has two markers for the Tracy profiler: `MEALKIT_ZONE(\"name\")` times the current scope and `MEALKIT_FRAME_MARK()` marks the end of a frame. Using them is described in {doc}`../../manual/performance`."
+msgstr "{engine}`engine/core/core/include/mealkit/core/Profile.h`에는 Tracy 프로파일러용 마커 두 개가 있다: `MEALKIT_ZONE(\"name\")`은 현재 스코프의 시간을 재고, `MEALKIT_FRAME_MARK()`는 프레임의 끝을 표시한다. 쓰는 법은 {doc}`../../manual/performance`에 있다."
 
 msgid "The markers always include the Tracy header, but only `build.bat Profile` (`MEALKIT_PROFILE=ON`) compiles the Tracy client and defines `TRACY_ENABLE`. In every other build the Tracy macros expand to nothing, so the markers cost nothing. The profile build sets `TRACY_ON_DEMAND` (collect only while the profiler is connected) and `TRACY_ONLY_LOCALHOST` (accept connections only from 127.0.0.1, so no firewall prompt appears)."
 msgstr "마커는 항상 Tracy 헤더를 include하지만, `build.bat Profile`(`MEALKIT_PROFILE=ON`)만 Tracy 클라이언트를 컴파일하고 `TRACY_ENABLE`을 정의한다. 다른 빌드에서는 Tracy 매크로가 비어 있어 마커에 비용이 없다. 프로파일 빌드는 `TRACY_ON_DEMAND`(프로파일러가 붙어 있을 때만 수집)와 `TRACY_ONLY_LOCALHOST`(127.0.0.1에서만 접속을 받아 방화벽 창이 뜨지 않음)를 켠다."

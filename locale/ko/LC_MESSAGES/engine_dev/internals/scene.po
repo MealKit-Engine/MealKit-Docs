@@ -24,11 +24,11 @@ msgid ""
 "This page explains how a scene is stored and read: the `.scene` text format,"
 " how parent and child transforms combine, and how the game turns the tree "
 "into a flat list. How to edit scenes is in {doc}`../../manual/scene_editor` "
-"(MkRender). The code is in {engine}`engine/src/mealkit/scene`."
+"(MkRender). The code is in {engine}`modules/scene`."
 msgstr ""
 "이 페이지는 씬을 어떻게 저장하고 읽는지 설명한다: `.scene` 텍스트 형식, 부모와 자식 변환을 합치는 방법, 게임이 트리를 평평한"
 " 목록으로 바꾸는 방법. 씬 편집하는 법은 {doc}`../../manual/scene_editor`(MkRender)에 있다. 코드는 "
-"{engine}`engine/src/mealkit/scene`에 있다."
+"{engine}`modules/scene`에 있다."
 
 #, python-brace-format
 msgid ""
@@ -46,8 +46,8 @@ msgid "What a scene holds"
 msgstr "씬에 들어 있는 것"
 
 #, python-brace-format
-msgid "A `scene::Scene` ({engine}`engine/src/mealkit/scene/Scene.h`) is:"
-msgstr "`scene::Scene`({engine}`engine/src/mealkit/scene/Scene.h`)은 다음과 같다:"
+msgid "A `scene::Scene` ({engine}`modules/scene/include/mealkit/scene/Scene.h`) is:"
+msgstr "`scene::Scene`({engine}`modules/scene/include/mealkit/scene/Scene.h`)은 다음과 같다:"
 
 msgid ""
 "`entities`: a list of `Entity` values. Each has an `id`, a `parent` id (0 = "
@@ -98,10 +98,10 @@ msgstr ".scene 형식"
 
 #, python-brace-format
 msgid ""
-"`scene::save` ({engine}`engine/src/mealkit/scene/Scene.cpp`) writes plain "
+"`scene::save` ({engine}`modules/scene/src/mealkit/scene/Scene.cpp`) writes plain "
 "text, one value per line:"
 msgstr ""
-"`scene::save`({engine}`engine/src/mealkit/scene/Scene.cpp`)는 한 줄에 값 하나씩 평범한 "
+"`scene::save`({engine}`modules/scene/src/mealkit/scene/Scene.cpp`)는 한 줄에 값 하나씩 평범한 "
 "텍스트를 쓴다:"
 
 msgid ""

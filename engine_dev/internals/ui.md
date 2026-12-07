@@ -1,7 +1,7 @@
 # UI
 
 This page explains how game screen UI works inside: how a `.ui` file is read, how the layout is computed, how view models and actions connect it to game code, how text and images are baked, and how a frame of UI is drawn.
-How to write screens is in {doc}`../../manual/ui`. The code is in {engine}`engine/src/mealkit/ui`; the shader is described in {doc}`render`.
+How to write screens is in {doc}`../../manual/ui`. The code is in {engine}`modules/ui`; the shader is described in {doc}`render`.
 
 `ui` comes after `audio` and before `feedback` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders"). It uses `loc` for text, `input` for keyboard and gamepad navigation and `render` for the atlases and the draw call.
 Screens are designed in Penpot and exported to `.ui` by a plugin; until the plugin exists, `.ui` files are written by hand. Why is in {engine}`docs/CODING_MODEL.md` ("How to build game UI").
@@ -10,12 +10,12 @@ Screens are designed in Penpot and exported to `.ui` by a plugin; until the plug
 
 | File | Holds |
 |---|---|
-| {engine}`engine/src/mealkit/ui/Document.h` | The `.ui` file model (`Document`, `Node`) and the theme. |
-| {engine}`engine/src/mealkit/ui/Document.cpp` | The `.ui` and theme parser. |
-| {engine}`engine/src/mealkit/ui/Ui.h` | `ui::System`, the runtime that games use (`ctx.ui`). |
-| {engine}`engine/src/mealkit/ui/Ui.cpp` | Bindings, layout, text shaping, input and drawing. |
-| {engine}`engine/src/mealkit/ui/Atlas.h` | Fonts and images in the two UI atlases. |
-| {engine}`engine/src/mealkit/ui/Atlas.cpp` | Glyph SDF baking, image loading, atlas packing. |
+| {engine}`modules/ui/include/mealkit/ui/Document.h` | The `.ui` file model (`Document`, `Node`) and the theme. |
+| {engine}`third_party/mkui/src/Document.cpp` | The `.ui` and theme parser. |
+| {engine}`modules/ui/include/mealkit/ui/Ui.h` | `ui::System`, the runtime that games use (`ctx.ui`). |
+| {engine}`modules/ui/src/mealkit/ui/Ui.cpp` | Bindings, layout, text shaping, input and drawing. |
+| {engine}`third_party/mkui/include/mkui/Atlas.h` | Fonts and images in the two UI atlases. |
+| {engine}`third_party/mkui/src/Atlas.cpp` | Glyph SDF baking, image loading, atlas packing. |
 
 ## The .ui format
 
@@ -28,7 +28,7 @@ One line is one property, `name value...`. Lines starting with `#` are comments.
 - Colors are `#RRGGBB` or `#RRGGBBAA`, or a theme token `$name` from `assets/ui/theme.ui` (`color <name> #...` and `number <name> <value>` lines). Number tokens are replaced when the file is read; color tokens are looked up when the screen is loaded.
 - `style <name>` ... `end` blocks stand above the board or in `theme.ui`. A node's property lines are collected until its `end`; if one of them is `style`, `expandStyles` builds the final list (styles first, a later layer replacing earlier lines of the same property) before they are applied. The runtime keeps nothing about styles per frame.
 
-`parseDocument` ({engine}`engine/src/mealkit/ui/Document.cpp`) keeps a stack of open nodes. A property line goes to the node on top of the stack through `applyProperty`, the same function that later applies state overrides (`on hover ...`).
+`parseDocument` ({engine}`third_party/mkui/src/Document.cpp`) keeps a stack of open nodes. A property line goes to the node on top of the stack through `applyProperty`, the same function that later applies state overrides (`on hover ...`).
 Errors are collected as `file(line): message` and the parser continues, so a screen with one typo still shows. A missing `end`, a second board or a property outside a node are errors.
 
 Components are read recursively. The nesting stops at depth 8, so two components that use each other cannot loop forever.
@@ -42,7 +42,7 @@ The nodes are stored in one array in depth-first order, `[0]` is the board. Each
 
 ## Screens and view models
 
-`ui::System` ({engine}`engine/src/mealkit/ui/Ui.h`) holds the open screens. `open(path, layer)` loads a file; a higher layer is drawn on top and gets input first.
+`ui::System` ({engine}`modules/ui/include/mealkit/ui/Ui.h`) holds the open screens. `open(path, layer)` loads a file; a higher layer is drawn on top and gets input first.
 
 Game code connects to a screen in one direction only:
 

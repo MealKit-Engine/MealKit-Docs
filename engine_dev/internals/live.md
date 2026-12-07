@@ -1,7 +1,7 @@
 # Live
 
 This page explains the live connection server: how it finds its port, what it writes for tools, how requests and the state stream are handled.
-`live` comes after `data` and before the view side in the layer order: it uses only `core`, `platform` and `net`, and the folders that add services (`game`, `editor`) come later. What tools see is specified in {doc}`../../reference/tool_contract`. The code is in {engine}`engine/src/mealkit/live`.
+`live` comes after `data` and before the view side in the layer order: it uses only `core`, `platform` and `net`, and the folders that add services (`game`, `editor`) come later. What tools see is specified in {doc}`../../reference/tool_contract`. The code is in {engine}`modules/live`.
 
 ## Starting
 

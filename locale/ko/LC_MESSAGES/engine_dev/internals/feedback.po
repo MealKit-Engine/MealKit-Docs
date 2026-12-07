@@ -20,8 +20,8 @@ msgid "Feedback"
 msgstr "연출"
 
 #, python-brace-format
-msgid "This page explains how the feedback file turns simulation events into sound, camera shake, screen flash and hit stop. How to write the file is in {doc}`../../manual/sound` (section \"Feedback\"). The code is in {engine}`engine/src/mealkit/feedback`."
-msgstr "이 페이지는 연출 파일이 시뮬레이션 이벤트를 소리, 카메라 흔들림, 화면 번쩍임, 화면 정지로 바꾸는 방법을 설명한다. 파일 쓰는 법은 {doc}`../../manual/sound`(\"Feedback\" 절)에 있다. 코드는 {engine}`engine/src/mealkit/feedback`에 있다."
+msgid "This page explains how the feedback file turns simulation events into sound, camera shake, screen flash and hit stop. How to write the file is in {doc}`../../manual/sound` (section \"Feedback\"). The code is in {engine}`modules/feedback`."
+msgstr "이 페이지는 연출 파일이 시뮬레이션 이벤트를 소리, 카메라 흔들림, 화면 번쩍임, 화면 정지로 바꾸는 방법을 설명한다. 파일 쓰는 법은 {doc}`../../manual/sound`(\"Feedback\" 절)에 있다. 코드는 {engine}`modules/feedback`에 있다."
 
 #, python-brace-format
 msgid "`feedback` comes after `ui` and before `settings` in the folder order of {engine}`docs/CODING_MODEL.md` (\"Dependencies between engine folders\"). It plays sounds through `audio` and reads event values through reflection (`core`). Everything here is view side. The simulation only pushes tick events; the view calls `ctx.feedback.trigger(event, localPlayer)` for each one, and the file decides what happens. The design is in {engine}`docs/CODING_MODEL.md` (\"Attaching sound, effects, and shake to simulation events\")."
@@ -31,8 +31,8 @@ msgid "The file"
 msgstr "파일"
 
 #, python-brace-format
-msgid "`assets/game.feedback` (`@format feedback 1`) has one block per reaction: `reaction <name>`, then indented lines with the fields of `feedback::Reaction` ({engine}`engine/src/mealkit/feedback/Feedback.h`):"
-msgstr "`assets/game.feedback`(`@format feedback 1`)에는 연출마다 블록이 하나 있다: `reaction <이름>` 다음에 `feedback::Reaction`의 필드를 들여 쓴 줄로 적는다({engine}`engine/src/mealkit/feedback/Feedback.h`):"
+msgid "`assets/game.feedback` (`@format feedback 1`) has one block per reaction: `reaction <name>`, then indented lines with the fields of `feedback::Reaction` ({engine}`modules/feedback/include/mealkit/feedback/Feedback.h`):"
+msgstr "`assets/game.feedback`(`@format feedback 1`)에는 연출마다 블록이 하나 있다: `reaction <이름>` 다음에 `feedback::Reaction`의 필드를 들여 쓴 줄로 적는다({engine}`modules/feedback/include/mealkit/feedback/Feedback.h`):"
 
 msgid ""
 "reaction Push\n"
@@ -98,8 +98,8 @@ msgid "Matching a reaction"
 msgstr "연출 맞추기"
 
 #, python-brace-format
-msgid "An event is any `MEALKIT_STRUCT`. Its **kind** is the value name of its first `MEALKIT_ENUM` field, for example `Hit` or `Fall` (`kindName` in {engine}`engine/src/mealkit/feedback/Feedback.cpp`). A reaction reacts when its name is the kind (`Fall`) or starts with the kind and a dot (`Fall.local`), so one kind can have several reactions, for example one for the local player and one for everyone else."
-msgstr "이벤트는 아무 `MEALKIT_STRUCT`다. 이벤트의 **종류**는 첫 `MEALKIT_ENUM` 필드의 값 이름이다. 예를 들어 `Hit`이나 `Fall`({engine}`engine/src/mealkit/feedback/Feedback.cpp`의 `kindName`). 연출 이름이 종류(`Fall`)이거나 종류와 점으로 시작하면(`Fall.local`) 그 연출이 반응한다. 그래서 한 종류에 여러 연출을 둘 수 있다. 예를 들어 로컬 플레이어용 하나, 나머지 모두용 하나."
+msgid "An event is any `MEALKIT_STRUCT`. Its **kind** is the value name of its first `MEALKIT_ENUM` field, for example `Hit` or `Fall` (`kindName` in {engine}`modules/feedback/src/mealkit/feedback/Feedback.cpp`). A reaction reacts when its name is the kind (`Fall`) or starts with the kind and a dot (`Fall.local`), so one kind can have several reactions, for example one for the local player and one for everyone else."
+msgstr "이벤트는 아무 `MEALKIT_STRUCT`다. 이벤트의 **종류**는 첫 `MEALKIT_ENUM` 필드의 값 이름이다. 예를 들어 `Hit`이나 `Fall`({engine}`modules/feedback/src/mealkit/feedback/Feedback.cpp`의 `kindName`). 연출 이름이 종류(`Fall`)이거나 종류와 점으로 시작하면(`Fall.local`) 그 연출이 반응한다. 그래서 한 종류에 여러 연출을 둘 수 있다. 예를 들어 로컬 플레이어용 하나, 나머지 모두용 하나."
 
 msgid "For each matching reaction, `trigger`:"
 msgstr "맞는 연출마다 `trigger`는:"

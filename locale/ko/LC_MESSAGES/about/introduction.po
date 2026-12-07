@@ -20,8 +20,8 @@ msgid "Introduction"
 msgstr "소개"
 
 #, python-brace-format
-msgid "MealKit is a **3D multiplayer game engine** with a light default that stays fast even on integrated graphics, and heavier features you turn on per project. Today it runs on Windows with DirectX 12. Other platforms are planned for stage 5 of the {engine}`roadmap <docs/ROADMAP.md>`."
-msgstr "MealKit은 기본 설정이 가벼워 내장 그래픽에서도 빠르게 돌고, 무거운 기능은 프로젝트마다 켜서 쓰는 **3D 멀티플레이 게임 엔진**이다. 지금은 Windows + DirectX 12에서 돈다. 다른 플랫폼은 {engine}`로드맵 <docs/ROADMAP.md>` 5단계다."
+msgid "MealKit is a **3D multiplayer game engine** with a light default that stays fast even on integrated graphics, and heavier features you turn on per project. It runs on Windows (DirectX 12 or Vulkan), Linux (Vulkan or WebGPU), Android (Vulkan) and the browser (WebGPU); macOS and consoles are planned for stage 5 of the {engine}`roadmap <docs/ROADMAP.md>`."
+msgstr "MealKit은 기본 설정이 가벼워 내장 그래픽에서도 빠르게 돌고, 무거운 기능은 프로젝트마다 켜서 쓰는 **3D 멀티플레이 게임 엔진**이다. Windows(DirectX 12 또는 Vulkan), Linux(Vulkan 또는 WebGPU), Android(Vulkan), 브라우저(WebGPU)에서 돈다. macOS와 콘솔은 {engine}`로드맵 <docs/ROADMAP.md>` 5단계다."
 
 msgid "Principles"
 msgstr "원칙"

@@ -20,8 +20,8 @@ msgid "UI"
 msgstr "UI"
 
 #, python-brace-format
-msgid "This page explains how game screen UI works inside: how a `.ui` file is read, how the layout is computed, how view models and actions connect it to game code, how text and images are baked, and how a frame of UI is drawn. How to write screens is in {doc}`../../manual/ui`. The code is in {engine}`engine/src/mealkit/ui`; the shader is described in {doc}`render`."
-msgstr "이 페이지는 게임 화면 UI가 안에서 어떻게 돌아가는지 설명한다: `.ui` 파일을 어떻게 읽는지, 배치를 어떻게 계산하는지, 뷰 모델과 액션이 게임 코드와 어떻게 잇는지, 글자와 이미지를 어떻게 굽는지, UI 한 프레임을 어떻게 그리는지. 화면 쓰는 법은 {doc}`../../manual/ui`에 있다. 코드는 {engine}`engine/src/mealkit/ui`에 있고, 셰이더는 {doc}`render`에서 설명한다."
+msgid "This page explains how game screen UI works inside: how a `.ui` file is read, how the layout is computed, how view models and actions connect it to game code, how text and images are baked, and how a frame of UI is drawn. How to write screens is in {doc}`../../manual/ui`. The code is in {engine}`modules/ui`; the shader is described in {doc}`render`."
+msgstr "이 페이지는 게임 화면 UI가 안에서 어떻게 돌아가는지 설명한다: `.ui` 파일을 어떻게 읽는지, 배치를 어떻게 계산하는지, 뷰 모델과 액션이 게임 코드와 어떻게 잇는지, 글자와 이미지를 어떻게 굽는지, UI 한 프레임을 어떻게 그리는지. 화면 쓰는 법은 {doc}`../../manual/ui`에 있다. 코드는 {engine}`modules/ui`에 있고, 셰이더는 {doc}`render`에서 설명한다."
 
 #, python-brace-format
 msgid "`ui` comes after `audio` and before `feedback` in the folder order of {engine}`docs/CODING_MODEL.md` (\"Dependencies between engine folders\"). It uses `loc` for text, `input` for keyboard and gamepad navigation and `render` for the atlases and the draw call. Screens are designed in Penpot and exported to `.ui` by a plugin; until the plugin exists, `.ui` files are written by hand. Why is in {engine}`docs/CODING_MODEL.md` (\"How to build game UI\")."
@@ -37,43 +37,43 @@ msgid "Holds"
 msgstr "내용"
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/ui/Document.h`"
-msgstr "{engine}`engine/src/mealkit/ui/Document.h`"
+msgid "{engine}`modules/ui/include/mealkit/ui/Document.h`"
+msgstr "{engine}`modules/ui/include/mealkit/ui/Document.h`"
 
 msgid "The `.ui` file model (`Document`, `Node`) and the theme."
 msgstr "`.ui` 파일 모델(`Document`, `Node`)과 테마."
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/ui/Document.cpp`"
-msgstr "{engine}`engine/src/mealkit/ui/Document.cpp`"
+msgid "{engine}`third_party/mkui/src/Document.cpp`"
+msgstr "{engine}`third_party/mkui/src/Document.cpp`"
 
 msgid "The `.ui` and theme parser."
 msgstr "`.ui`와 테마 해석기."
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/ui/Ui.h`"
-msgstr "{engine}`engine/src/mealkit/ui/Ui.h`"
+msgid "{engine}`modules/ui/include/mealkit/ui/Ui.h`"
+msgstr "{engine}`modules/ui/include/mealkit/ui/Ui.h`"
 
 msgid "`ui::System`, the runtime that games use (`ctx.ui`)."
 msgstr "게임이 쓰는 런타임 `ui::System`(`ctx.ui`)."
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/ui/Ui.cpp`"
-msgstr "{engine}`engine/src/mealkit/ui/Ui.cpp`"
+msgid "{engine}`modules/ui/src/mealkit/ui/Ui.cpp`"
+msgstr "{engine}`modules/ui/src/mealkit/ui/Ui.cpp`"
 
 msgid "Bindings, layout, text shaping, input and drawing."
 msgstr "바인딩, 배치, 글자 모양 잡기, 입력, 그리기."
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/ui/Atlas.h`"
-msgstr "{engine}`engine/src/mealkit/ui/Atlas.h`"
+msgid "{engine}`third_party/mkui/include/mkui/Atlas.h`"
+msgstr "{engine}`third_party/mkui/include/mkui/Atlas.h`"
 
 msgid "Fonts and images in the two UI atlases."
 msgstr "UI 아틀라스 두 장의 글꼴과 이미지."
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/ui/Atlas.cpp`"
-msgstr "{engine}`engine/src/mealkit/ui/Atlas.cpp`"
+msgid "{engine}`third_party/mkui/src/Atlas.cpp`"
+msgstr "{engine}`third_party/mkui/src/Atlas.cpp`"
 
 msgid "Glyph SDF baking, image loading, atlas packing."
 msgstr "글자 SDF 굽기, 이미지 불러오기, 아틀라스 채우기."
@@ -103,8 +103,8 @@ msgid "`style <name>` ... `end` blocks stand above the board or in `theme.ui`. A
 msgstr "`style <이름>` ... `end` 블록은 보드 위나 `theme.ui`에 둔다. 노드의 속성 줄은 `end`까지 모았다가, 그중에 `style`이 있으면 `expandStyles`가 최종 목록(스타일이 먼저, 뒤 층이 같은 속성의 앞선 줄을 바꾼다)을 만든 다음 적용한다. 런타임은 스타일에 관해 프레임마다 들고 있는 것이 없다."
 
 #, python-brace-format
-msgid "`parseDocument` ({engine}`engine/src/mealkit/ui/Document.cpp`) keeps a stack of open nodes. A property line goes to the node on top of the stack through `applyProperty`, the same function that later applies state overrides (`on hover ...`). Errors are collected as `file(line): message` and the parser continues, so a screen with one typo still shows. A missing `end`, a second board or a property outside a node are errors."
-msgstr "`parseDocument`({engine}`engine/src/mealkit/ui/Document.cpp`)는 열린 노드의 스택을 둔다. 속성 줄은 `applyProperty`로 스택 맨 위 노드에 간다. 나중에 상태 덮어쓰기(`on hover ...`)를 적용하는 것도 같은 함수다. 오류는 `file(line): message`로 모으고 해석을 이어 가므로, 오타 하나가 있는 화면도 보인다. 빠진 `end`, 두 번째 보드, 노드 밖의 속성은 오류다."
+msgid "`parseDocument` ({engine}`third_party/mkui/src/Document.cpp`) keeps a stack of open nodes. A property line goes to the node on top of the stack through `applyProperty`, the same function that later applies state overrides (`on hover ...`). Errors are collected as `file(line): message` and the parser continues, so a screen with one typo still shows. A missing `end`, a second board or a property outside a node are errors."
+msgstr "`parseDocument`({engine}`third_party/mkui/src/Document.cpp`)는 열린 노드의 스택을 둔다. 속성 줄은 `applyProperty`로 스택 맨 위 노드에 간다. 나중에 상태 덮어쓰기(`on hover ...`)를 적용하는 것도 같은 함수다. 오류는 `file(line): message`로 모으고 해석을 이어 가므로, 오타 하나가 있는 화면도 보인다. 빠진 `end`, 두 번째 보드, 노드 밖의 속성은 오류다."
 
 msgid "Components are read recursively. The nesting stops at depth 8, so two components that use each other cannot loop forever."
 msgstr "컴포넌트는 재귀로 읽는다. 중첩은 깊이 8에서 멈추므로, 서로를 쓰는 두 컴포넌트가 끝없이 돌지 않는다."
@@ -122,8 +122,8 @@ msgid "Screens and view models"
 msgstr "화면과 뷰 모델"
 
 #, python-brace-format
-msgid "`ui::System` ({engine}`engine/src/mealkit/ui/Ui.h`) holds the open screens. `open(path, layer)` loads a file; a higher layer is drawn on top and gets input first."
-msgstr "`ui::System`({engine}`engine/src/mealkit/ui/Ui.h`)이 열린 화면을 갖는다. `open(path, layer)`가 파일을 불러온다. 층이 높은 화면이 위에 그려지고 입력을 먼저 받는다."
+msgid "`ui::System` ({engine}`modules/ui/include/mealkit/ui/Ui.h`) holds the open screens. `open(path, layer)` loads a file; a higher layer is drawn on top and gets input first."
+msgstr "`ui::System`({engine}`modules/ui/include/mealkit/ui/Ui.h`)이 열린 화면을 갖는다. `open(path, layer)`가 파일을 불러온다. 층이 높은 화면이 위에 그려지고 입력을 먼저 받는다."
 
 msgid "Game code connects to a screen in one direction only:"
 msgstr "게임 코드는 화면과 한 방향으로만 잇는다:"

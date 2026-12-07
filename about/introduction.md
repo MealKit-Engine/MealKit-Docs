@@ -1,7 +1,7 @@
 # Introduction
 
 MealKit is a **3D multiplayer game engine** with a light default that stays fast even on integrated graphics, and heavier features you turn on per project.
-Today it runs on Windows with DirectX 12. Other platforms are planned for stage 5 of the {engine}`roadmap <docs/ROADMAP.md>`.
+It runs on Windows (DirectX 12 or Vulkan), Linux (Vulkan or WebGPU), Android (Vulkan) and the browser (WebGPU); macOS and consoles are planned for stage 5 of the {engine}`roadmap <docs/ROADMAP.md>`.
 
 ## Principles
 

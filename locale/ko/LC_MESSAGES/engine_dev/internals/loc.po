@@ -20,8 +20,8 @@ msgid "Loc"
 msgstr "로컬라이제이션"
 
 #, python-brace-format
-msgid "This page explains how game text tables work inside: how a string file is read, how a key is looked up, and how the build checks that the fonts can show every character. How to write string tables is in {doc}`../../manual/assets` (section \"Game text and languages\"). The code is in {engine}`engine/src/mealkit/loc`."
-msgstr "이 페이지는 게임 문자열 표가 안에서 어떻게 돌아가는지 설명한다: 문자열 파일을 어떻게 읽는지, 키를 어떻게 찾는지, 글꼴이 모든 글자를 보여 줄 수 있는지 빌드가 어떻게 검사하는지. 문자열 표 쓰는 법은 {doc}`../../manual/assets`(\"게임 글자와 언어\" 절)에 있다. 코드는 {engine}`engine/src/mealkit/loc`에 있다."
+msgid "This page explains how game text tables work inside: how a string file is read, how a key is looked up, and how the build checks that the fonts can show every character. How to write string tables is in {doc}`../../manual/assets` (section \"Game text and languages\"). The code is in {engine}`modules/loc`."
+msgstr "이 페이지는 게임 문자열 표가 안에서 어떻게 돌아가는지 설명한다: 문자열 파일을 어떻게 읽는지, 키를 어떻게 찾는지, 글꼴이 모든 글자를 보여 줄 수 있는지 빌드가 어떻게 검사하는지. 문자열 표 쓰는 법은 {doc}`../../manual/assets`(\"게임 글자와 언어\" 절)에 있다. 코드는 {engine}`modules/loc`에 있다."
 
 #, python-brace-format
 msgid "`loc` is the first folder of the screen side. It comes after `data` and before `scene` in the folder order of {engine}`docs/CODING_MODEL.md` (\"Dependencies between engine folders\"), so it uses only `core` and `platform`. `ui` and `settings` use it later. The simulation never reads text."
@@ -31,8 +31,8 @@ msgid "String files"
 msgstr "문자열 파일"
 
 #, python-brace-format
-msgid "Each language is one file, `assets/strings/<language>.txt`, with one `key = text` line per string ({engine}`engine/src/mealkit/loc/Strings.h`):"
-msgstr "언어마다 파일 하나 `assets/strings/<언어>.txt`이고, 문자열마다 `키 = 글자` 한 줄이다({engine}`engine/src/mealkit/loc/Strings.h`):"
+msgid "Each language is one file, `assets/strings/<language>.txt`, with one `key = text` line per string ({engine}`modules/loc/include/mealkit/loc/Strings.h`):"
+msgstr "언어마다 파일 하나 `assets/strings/<언어>.txt`이고, 문자열마다 `키 = 글자` 한 줄이다({engine}`modules/loc/include/mealkit/loc/Strings.h`):"
 
 #, python-brace-format
 msgid ""
@@ -43,8 +43,8 @@ msgstr ""
 "lobby.waiting = 호스트를 기다리는 중 ({count}명 대기)\n"
 
 #, python-brace-format
-msgid "`readStringsFile` ({engine}`engine/src/mealkit/loc/Strings.cpp`) reads a file line by line:"
-msgstr "`readStringsFile`({engine}`engine/src/mealkit/loc/Strings.cpp`)은 파일을 한 줄씩 읽는다:"
+msgid "`readStringsFile` ({engine}`modules/loc/src/mealkit/loc/Strings.cpp`) reads a file line by line:"
+msgstr "`readStringsFile`({engine}`modules/loc/src/mealkit/loc/Strings.cpp`)은 파일을 한 줄씩 읽는다:"
 
 msgid "A UTF-8 byte order mark at the start is skipped."
 msgstr "맨 앞의 UTF-8 BOM은 건너뛴다."

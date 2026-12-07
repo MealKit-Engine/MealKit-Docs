@@ -2,11 +2,11 @@
 
 This page explains how definition tables are read and written: the `.table` file format, row references, CSV import and export, and the content hash of tables.
 `data` is the last folder on the simulation side of the layer order, after `sim` and before the view side (see "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`). It is below the game boundary (`game`), so the game, the editor, the content hash and the engine's own tables all read tables with the same functions.
-How to make and edit tables is in {doc}`../../manual/assets`. The code is in {engine}`engine/src/mealkit/data`.
+How to make and edit tables is in {doc}`../../manual/assets`. The code is in {engine}`modules/data`.
 
 ## Declaring a table
 
-A table is a list of rows of one type, such as weapons, items or enemy kinds. The row type is a `MEALKIT_STRUCT`, and `MEALKIT_TABLE` registers it with a file path ({engine}`engine/src/mealkit/core/Reflect.h`):
+A table is a list of rows of one type, such as weapons, items or enemy kinds. The row type is a `MEALKIT_STRUCT`, and `MEALKIT_TABLE` registers it with a file path ({engine}`engine/core/core/include/mealkit/core/Reflect.h`):
 
 ```cpp
 MEALKIT_STRUCT(PropKind) { MEALKIT_FIELD(f32, density, 200.0f, "Density"); ... };
@@ -34,7 +34,7 @@ row barrel
 ...
 ```
 
-`readTableText` ({engine}`engine/src/mealkit/data/Tables.cpp`) reads it line by line:
+`readTableText` ({engine}`modules/data/src/mealkit/data/Tables.cpp`) reads it line by line:
 
 - Empty lines and lines starting with `#` are skipped.
 - `@format table 1` is the format line that every MealKit text file has after its comment header ({doc}`../../reference/tool_contract`). A missing line means version 1.
@@ -48,7 +48,7 @@ The text is first read into `TableText`, which knows nothing about the row type:
 
 ## Loading in a game
 
-`data::loadTable(table)` ({engine}`engine/src/mealkit/data/Tables.h`) is the typed entry point for game `app/` code:
+`data::loadTable(table)` ({engine}`modules/data/include/mealkit/data/Tables.h`) is the typed entry point for game `app/` code:
 
 1. It finds the registered path of the row type in the module's table list (or uses the path given).
 2. It finds the file with `findAsset("assets/" + path)`, so the lookup stays inside the project.
@@ -78,7 +78,7 @@ For spreadsheets (Google Sheets, Excel):
 ## Content hash
 
 `data::hashTables` adds every simulation table (not `kTableView`) to the content hash: its path, the row count, and each row's id and values. Fields declared with `MEALKIT_VIEW_FIELD` are left out, so view-only values in a simulation table can differ between peers.
-`game::contentHash` ({engine}`engine/src/mealkit/game/GameData.cpp`) calls it, and `net::LockstepSession` refuses peers whose content hash differs (see {doc}`net`).
+`game::contentHash` ({engine}`modules/game/src/mealkit/game/GameData.cpp`) calls it, and `net::LockstepSession` refuses peers whose content hash differs (see {doc}`net`).
 
 ## Techniques used
 

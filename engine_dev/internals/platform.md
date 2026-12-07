@@ -2,7 +2,7 @@
 
 This page explains how the platform folder works inside: the window and input, files and folders, processes, dynamic libraries, dialogs, images, gamepads and sockets, and how the code for each operating system is kept apart.
 Platform is the engine's only door to the operating system. Together with `core` it is the first group in the folder order, and the two may include each other; every other folder comes after them (see "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`).
-The code is in {engine}`engine/src/mealkit/platform`.
+The code is in {engine}`engine/core/platform`.
 
 ## How win32/ and posix/ split
 
@@ -26,10 +26,10 @@ Code that works on every system with the standard library alone stays outside th
 | Gamepads | `platform/Gamepad.h` | `Gamepad.cpp` | - |
 | Debug UI window side (Dear ImGui) | `platform/ImGuiPlatform.h` | `ImGuiPlatform.cpp` | - |
 
-`posix/` has only what the headless build needs on Linux and macOS: time, files, sockets and logging. CI builds it to compare tick hashes across platforms. The window, input, dialogs, images and DLL loading come with the editor port in stage 5.
+`posix/` has what Linux, macOS and Android share: time, files, sockets, processes, images and DLL loading. The window, gamepads and file dialogs are per OS in `linux/` (X11), `macos/`, `android/`, `web/` and `win32/`.
 
 The first four rows are in `MEALKIT_CORE_SOURCES`, which the headless executable links as `mealkit_core`. The rest are in `MEALKIT_FRONT_SOURCES`, linked only by programs with a screen. `Input.h` and `Gamepad.h` are the exception: their types are read by the input actions in the core, so the headers are in the core list while `Window.cpp` and `Gamepad.cpp` stay on the screen side.
-The `platform/<os>/` files implement headers from several folders (`net/Socket.h` is one), so the folder order check ({engine}`tools/check_layers.ps1`) skips them and the platform check below looks at them instead. The same script also fails when a core file includes an engine header that is not in `MEALKIT_CORE_SOURCES`. The folder order cannot catch this inside one folder, such as a core file in `game/` including `game/Frontend.h`.
+The `platform/<os>/` files implement headers from several folders (`net/Socket.h` is one), so the module check ({engine}`tools/check_modules.ps1`) skips them and the platform check below looks at them instead. The same script also fails when a core file includes an engine header that is not in `MEALKIT_CORE_SOURCES`. The module rules cannot catch this inside one folder, such as a core file in `game/` including `game/Frontend.h`.
 
 ### The check_platform rule
 
@@ -43,7 +43,7 @@ When a port to another system starts, only `platform/<os>/` and the RHI backend 
 
 ## Window and input
 
-`Window` ({engine}`engine/src/mealkit/platform/win32/Window.cpp`) is one Win32 window.
+`Window` ({engine}`engine/core/platform/src/mealkit/platform/win32/Window.cpp`) is one Win32 window.
 
 - **Creating**: the process becomes per-monitor DPI aware (version 2), so sizes are physical pixels and the window follows DPI changes (`WM_DPICHANGED`). The icon is resource 1 of the exe when there is one.
   A caption color in `WindowDesc` turns on the dark title bar and, on Windows 11, paints it with that color through DWM.
@@ -51,7 +51,7 @@ When a port to another system starts, only `platform/<os>/` and the RHI backend 
 - **Messages**: `pumpMessages()` runs once a frame. It starts a new input frame, then handles every waiting message with `PeekMessageW`, so it never blocks. It returns `false` after the window is closed.
 - **Hook**: `setMessageHook` lets another module see each message first. The editor and the debug overlay use it to feed Dear ImGui; a non-zero return means the message is handled.
 
-`Input` ({engine}`engine/src/mealkit/platform/Input.h`) is the raw state of keys and the mouse:
+`Input` ({engine}`engine/core/platform/include/mealkit/platform/Input.h`) is the raw state of keys and the mouse:
 
 - Keys are Win32 virtual key codes. Letter keys use the capital letter (`'W'`), and `key::` has names for the others.
 - `keyPressed` compares this frame with the previous one, which `beginFrame()` copies before new messages arrive.
@@ -65,7 +65,7 @@ Game code does not read `Input` directly. It reads named actions from `input::Ac
 
 ## Gamepads
 
-`Gamepads` ({engine}`engine/src/mealkit/platform/win32/Gamepad.cpp`) reads four XInput slots (Xbox and XInput-compatible pads). The engine updates it once a frame and passes `first()`, the first connected pad, to the input actions.
+`Gamepads` ({engine}`engine/core/platform/src/mealkit/platform/win32/Gamepad.cpp`) reads four XInput slots (Xbox and XInput-compatible pads). The engine updates it once a frame and passes `first()`, the first connected pad, to the input actions.
 
 - Sticks become -1 to 1 (negative values divide by 32768, positive ones by 32767, so both ends reach exactly 1), triggers 0 to 1. The dead zone is applied later by the actions.
 - Asking XInput about an empty slot is slow (about 14 µs per slot), so an unconnected slot is checked only once a second. A connected slot is read every frame.
@@ -75,7 +75,7 @@ XInput was chosen over SDL3 because SDL3's gamepad support alone would take abou
 
 ## Paths
 
-{engine}`engine/src/mealkit/platform/Paths.h` handles files and folders. Every path is UTF-8.
+{engine}`engine/core/platform/include/mealkit/platform/Paths.h` handles files and folders. Every path is UTF-8.
 
 ### Finding assets
 
@@ -107,7 +107,7 @@ If none is known, it returns the executable's folder. A game's user folder is `<
 
 ## System
 
-{engine}`engine/src/mealkit/platform/System.h` has small process-wide functions:
+{engine}`engine/core/platform/include/mealkit/platform/System.h` has small process-wide functions:
 
 | Function | Windows | POSIX |
 |---|---|---|
@@ -122,7 +122,7 @@ The game and the headless executable log `cpuName()` at start, so determinism re
 
 ## Process and ChildProcess
 
-{engine}`engine/src/mealkit/platform/Process.h` starts other programs ({engine}`engine/src/mealkit/platform/win32/Process.cpp`):
+{engine}`engine/core/platform/include/mealkit/platform/Process.h` starts other programs ({engine}`engine/core/platform/src/mealkit/platform/win32/Process.cpp`):
 
 - **`ChildProcess`** runs a command line through `cmd.exe /s /c "..."` with no window, and sends its standard output and error into one pipe. `/s` removes only the outer pair of quotes, so a quoted path with spaces reaches the command unchanged.
   `poll()` never blocks: `PeekNamedPipe` says how many bytes are waiting, and only those are read. Output is split into lines; a line that is not valid UTF-8 is treated as the console code page (CP949 on Korean Windows) and converted. When the process ends, the last partial line is flushed and the exit code is kept.
@@ -133,12 +133,12 @@ The game and the headless executable log `cpuName()` at start, so determinism re
 
 ## DynamicLibrary
 
-{engine}`engine/src/mealkit/platform/DynamicLibrary.h` is three functions: `loadLibrary` (`LoadLibraryW`, with the error code in the message on failure), `findSymbol` (`GetProcAddress`) and `freeLibrary`.
-The editor uses them to load the game DLL and to swap it during hot reload. Only Windows has them for now, because the editor is Windows only.
+{engine}`engine/core/platform/include/mealkit/platform/DynamicLibrary.h` is three functions: `loadLibrary` (`LoadLibraryW`, or `dlopen` on POSIX, with the error in the message on failure), `findSymbol` (`GetProcAddress` / `dlsym`) and `freeLibrary`.
+The editor uses them to load the game library and to swap it during hot reload, on Windows and Linux.
 
 ## FileDialog
 
-{engine}`engine/src/mealkit/platform/FileDialog.h` opens the system dialogs for the editor:
+{engine}`engine/core/platform/include/mealkit/platform/FileDialog.h` opens the system dialogs for the editor:
 
 - `openFileDialog` and `saveFileDialog` use the common dialogs (`GetOpenFileNameW`, `GetSaveFileNameW`). The filters become the `name\0pattern\0...\0\0` string Windows expects. Saving asks before overwriting and adds the default extension when the name has none.
 - `pickFolderDialog` uses the newer `IFileOpenDialog` with `FOS_PICKFOLDERS`, because the common dialogs cannot pick a folder.
@@ -147,7 +147,7 @@ They return a UTF-8 path, or an empty string when cancelled.
 
 ## Image
 
-{engine}`engine/src/mealkit/platform/Image.h` reads and writes pictures for the editor (project icons) with the Windows Imaging Component (WIC), so the engine needs no image library for this.
+{engine}`engine/core/platform/include/mealkit/platform/Image.h` reads and writes pictures for the editor (project icons) with the Windows Imaging Component (WIC), so the engine needs no image library for this.
 
 - `loadImage` decodes PNG, JPEG, BMP, ICO and other formats WIC knows. An ICO file holds several sizes, and the widest frame is used.
 - A picture larger than `maxSize` is scaled down with its aspect ratio kept (high-quality cubic filter).
@@ -158,7 +158,7 @@ The WIC factory is created once, on first use.
 
 ## Socket implementation
 
-The UDP socket is declared in {engine}`engine/src/mealkit/net/Socket.h` and implemented in `platform/win32/Socket.cpp` and `platform/posix/Socket.cpp`. Lockstep and the transport above it are described with the network code.
+The UDP socket is declared in {engine}`engine/core/platform/include/mealkit/platform/Socket.h` and implemented in `platform/win32/Socket.cpp` and `platform/posix/Socket.cpp`. Lockstep and the transport above it are described with the network code.
 
 Both versions behave the same:
 

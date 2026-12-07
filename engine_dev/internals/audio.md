@@ -1,7 +1,7 @@
 # Audio
 
 This page explains how sound works inside: the sound event table, how a play request becomes a voice, how the engine chooses which voices are mixed, and how buses and 3D position work.
-How to write sound events is in {doc}`../../manual/sound`. The code is in {engine}`engine/src/mealkit/audio`.
+How to write sound events is in {doc}`../../manual/sound`. The code is in {engine}`modules/audio`.
 
 `audio` comes after `input` and before `ui` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders"). `feedback` comes after it and plays sounds through it.
 Sound is view side only: the simulation leaves tick events, and the view plays sounds for them. SimCheck blocks `audio/` headers in `sim/`. The design is in {engine}`docs/CODING_MODEL.md` ("How to play sounds").
@@ -11,14 +11,14 @@ Sound is view side only: the simulation leaves tick events, and the view plays s
 Sound has two layers, so the runtime lives in its own repository, shared with the MealKit audio tool ({engine}`docs/DECISIONS.md` 2026-10-26):
 
 - **The runtime** `mkaudio::Mixer` from [MkAudio](https://github.com/MealKit-Engine/MkAudio), vendored at a fixed version in {engine}`third_party/mkaudio`, does the mixing, buses, voices, containers, curves and subtitles described on this page. It is a library outside the engine: it includes no MealKit header and uses only miniaudio, stb_vorbis and the standard library. `tools\check_libs.ps1` fails the check if it uses an engine header or macro. Events come in as plain `mkaudio::EventDef` values through `setEvents`, clips as file paths, and log lines through a callback.
-- **The glue** `audio::Engine` in {engine}`engine/src/mealkit/audio` keeps the game API. It reads `assets/sounds.events` with the runtime's `mkaudio::loadEventFile`, finds clip files with `findAsset`, writes the runtime's log lines to the engine log and adds the profiler zone. `Handle`, `Param` and the panel types are aliases of the runtime's types.
+- **The glue** `audio::Engine` in {engine}`modules/audio` keeps the game API. It reads `assets/sounds.events` with the runtime's `mkaudio::loadEventFile`, finds clip files with `findAsset`, writes the runtime's log lines to the engine log and adds the profiler zone. `Handle`, `Param` and the panel types are aliases of the runtime's types.
 
 ## miniaudio
 
 The runtime is built on miniaudio. {engine}`third_party/mkaudio/src/MiniaudioConfig.h` sets it up, and {engine}`third_party/mkaudio/src/MiniaudioImpl.cpp` is the only file with the implementation:
 
 - Decoders: WAV (sound effects, decoded into memory) and Ogg Vorbis through stb_vorbis (music, streamed from disk). MP3, FLAC, encoding and generators are compiled out.
-- One device backend per platform: WASAPI on Windows. Other platforms will turn on their own backend in stage 5.
+- Device backends per platform: WASAPI on Windows, PulseAudio or ALSA on Linux, AAudio or OpenSL ES on Android, Core Audio on macOS and Web Audio in the browser (it starts after the first click or key press on the page).
 
 Why the engine uses miniaudio instead of SDL is in {engine}`docs/DECISIONS.md` (2026-10-18).
 
@@ -129,7 +129,7 @@ Reverb zones come from the scene's `reverb_zone` objects at match start. Each up
 
 ## 3D sound
 
-Every frame `game::Frontend` passes the camera position and forward direction to `setListener` ({engine}`engine/src/mealkit/game/Frontend.cpp`). Spatial voices get their position each time parameters are applied.
+Every frame `game::Frontend` passes the camera position and forward direction to `setListener` ({engine}`modules/game/src/mealkit/game/Frontend.cpp`). Spatial voices get their position each time parameters are applied.
 MealKit uses a left-handed coordinate system and miniaudio a right-handed one, so z is negated for the listener and every sound position.
 miniaudio then does panning and attenuation (linear model with the event's minimum and maximum distance). The engine computes the same linear attenuation itself for audibility, so the choice of real voices matches what is heard.
 

@@ -20,8 +20,8 @@ msgid "Input"
 msgstr "입력"
 
 #, python-brace-format
-msgid "This page explains how input actions work inside: how the bindings file is read, how keys, mouse and gamepad become action values each frame, and how a player's rebound keys are saved. How to declare actions in a project is in {doc}`../../manual/input`. The code is in {engine}`engine/src/mealkit/input`."
-msgstr "이 페이지는 입력 액션이 안에서 어떻게 돌아가는지 설명한다: 바인딩 파일을 어떻게 읽는지, 키·마우스·게임패드가 매 프레임 어떻게 액션 값이 되는지, 플레이어가 바꾼 키를 어떻게 저장하는지. 프로젝트에 액션을 정하는 법은 {doc}`../../manual/input`에 있다. 코드는 {engine}`engine/src/mealkit/input`에 있다."
+msgid "This page explains how input actions work inside: how the bindings file is read, how keys, mouse and gamepad become action values each frame, and how a player's rebound keys are saved. How to declare actions in a project is in {doc}`../../manual/input`. The code is in {engine}`modules/input`."
+msgstr "이 페이지는 입력 액션이 안에서 어떻게 돌아가는지 설명한다: 바인딩 파일을 어떻게 읽는지, 키·마우스·게임패드가 매 프레임 어떻게 액션 값이 되는지, 플레이어가 바꾼 키를 어떻게 저장하는지. 프로젝트에 액션을 정하는 법은 {doc}`../../manual/input`에 있다. 코드는 {engine}`modules/input`에 있다."
 
 #, python-brace-format
 msgid "`input` comes after `debug` and before `audio` in the folder order of {engine}`docs/CODING_MODEL.md` (\"Dependencies between engine folders\"). It reads raw state from `platform` (`Input` for keyboard and mouse, `Gamepads` for pads) and its file with the core line reader. Game code never reads keys. The view side reads action values, and the game packs them into its 8-byte `GameInput` for the simulation. Why there is one action mapping for everything is in {engine}`docs/CODING_MODEL.md` (\"Input\")."
@@ -31,8 +31,8 @@ msgid "The bindings file"
 msgstr "바인딩 파일"
 
 #, python-brace-format
-msgid "Actions are blocks of `assets/input.bindings` ({engine}`engine/src/mealkit/input/Actions.h`), format `@format bindings 1`. A block starts with `action <name> [kind]`, and the action's fields follow on indented lines. The fields are those of `input::Action`:"
-msgstr "액션은 `assets/input.bindings`의 블록이다({engine}`engine/src/mealkit/input/Actions.h`, 형식 `@format bindings 1`). 블록은 `action <이름> [종류]`로 시작하고, 액션의 필드가 들여 쓴 줄로 이어진다. 필드는 `input::Action`의 것이다:"
+msgid "Actions are blocks of `assets/input.bindings` ({engine}`modules/input/include/mealkit/input/Actions.h`), format `@format bindings 1`. A block starts with `action <name> [kind]`, and the action's fields follow on indented lines. The fields are those of `input::Action`:"
+msgstr "액션은 `assets/input.bindings`의 블록이다({engine}`modules/input/include/mealkit/input/Actions.h`, 형식 `@format bindings 1`). 블록은 `action <이름> [종류]`로 시작하고, 액션의 필드가 들여 쓴 줄로 이어진다. 필드는 `input::Action`의 것이다:"
 
 msgid ""
 "action move Axis2\n"
@@ -97,15 +97,15 @@ msgid "The file is read with the core block reader (`text::readBlocks`), and eac
 msgstr "파일은 core의 블록 읽기(`text::readBlocks`)로 읽고, 블록마다 필드를 이름으로 `input::Action`에 넣는다. 에디터 에셋 창에서 더블클릭하면 [텍스트] 창에서 열리고, 저장할 때 같은 코드로 검사한다(`input::checkBindings`). 콘텐츠 해시 밖이라 플레이어마다 다른 키를 써도 된다."
 
 #, python-brace-format
-msgid "When the file is read, each row is parsed once into a `Bound` entry ({engine}`engine/src/mealkit/input/Actions.cpp`): key names become Win32 virtual key codes (letters and digits are their own codes), mouse and pad names become small enums, and a sign is kept per pad input. Unknown names and key lists of the wrong group size are reported in the log, with the file and line for format problems. After this, the per-frame update never compares strings."
-msgstr "파일을 읽을 때 액션마다 한 번 `Bound` 항목으로 해석한다({engine}`engine/src/mealkit/input/Actions.cpp`): 키 이름은 Win32 가상 키 코드가 되고(영문자와 숫자는 그 문자가 곧 코드), 마우스·패드 이름은 작은 enum이 되고, 패드 입력마다 부호를 남긴다. 모르는 이름과 묶음 크기가 틀린 키 목록은 로그에 알리고, 형식 문제는 파일과 줄도 알린다. 그 뒤로 프레임마다의 갱신은 문자열을 비교하지 않는다."
+msgid "When the file is read, each row is parsed once into a `Bound` entry ({engine}`modules/input/src/mealkit/input/Actions.cpp`): key names become Win32 virtual key codes (letters and digits are their own codes), mouse and pad names become small enums, and a sign is kept per pad input. Unknown names and key lists of the wrong group size are reported in the log, with the file and line for format problems. After this, the per-frame update never compares strings."
+msgstr "파일을 읽을 때 액션마다 한 번 `Bound` 항목으로 해석한다({engine}`modules/input/src/mealkit/input/Actions.cpp`): 키 이름은 Win32 가상 키 코드가 되고(영문자와 숫자는 그 문자가 곧 코드), 마우스·패드 이름은 작은 enum이 되고, 패드 입력마다 부호를 남긴다. 모르는 이름과 묶음 크기가 틀린 키 목록은 로그에 알리고, 형식 문제는 파일과 줄도 알린다. 그 뒤로 프레임마다의 갱신은 문자열을 비교하지 않는다."
 
 msgid "One frame"
 msgstr "한 프레임"
 
 #, python-brace-format
-msgid "The engine calls `Actions::update(input, pad, keyboardAllowed, mouseAllowed, dt)` once per frame before the game's update. In `game::Frontend` ({engine}`engine/src/mealkit/game/Frontend.cpp`) the order is: game UI update, settings screen update, then actions. The UI goes first and may take the mouse or the keyboard, and then the actions see those devices as not pressed."
-msgstr "엔진은 게임 update 전에 프레임마다 한 번 `Actions::update(input, pad, keyboardAllowed, mouseAllowed, dt)`를 부른다. `game::Frontend`({engine}`engine/src/mealkit/game/Frontend.cpp`)의 순서는 게임 UI 갱신, 설정 화면 갱신, 그다음 액션이다. UI가 먼저 마우스나 키보드를 가져갈 수 있고, 그러면 액션은 그 장치를 누르지 않은 것으로 본다."
+msgid "The engine calls `Actions::update(input, pad, keyboardAllowed, mouseAllowed, dt)` once per frame before the game's update. In `game::Frontend` ({engine}`modules/game/src/mealkit/game/Frontend.cpp`) the order is: game UI update, settings screen update, then actions. The UI goes first and may take the mouse or the keyboard, and then the actions see those devices as not pressed."
+msgstr "엔진은 게임 update 전에 프레임마다 한 번 `Actions::update(input, pad, keyboardAllowed, mouseAllowed, dt)`를 부른다. `game::Frontend`({engine}`modules/game/src/mealkit/game/Frontend.cpp`)의 순서는 게임 UI 갱신, 설정 화면 갱신, 그다음 액션이다. UI가 먼저 마우스나 키보드를 가져갈 수 있고, 그러면 액션은 그 장치를 누르지 않은 것으로 본다."
 
 msgid "For every action:"
 msgstr "액션마다:"
@@ -135,8 +135,8 @@ msgid "Gamepads"
 msgstr "게임패드"
 
 #, python-brace-format
-msgid "`Gamepads` ({engine}`engine/src/mealkit/platform/Gamepad.h`) is in the platform layer. On Windows it reads XInput, with 4 slots, and the engine passes the first connected pad to the actions. Reading an empty XInput slot is slow (about 14 µs per slot), so empty slots are checked only once per second. Why the engine uses XInput instead of a library such as SDL is in {engine}`docs/DECISIONS.md` (2026-10-18)."
-msgstr "`Gamepads`({engine}`engine/src/mealkit/platform/Gamepad.h`)는 플랫폼 계층에 있다. Windows에서는 슬롯 4개의 XInput을 읽고, 엔진이 첫 번째 연결된 패드를 액션에 넘긴다. 빈 XInput 슬롯은 읽기가 느려서(슬롯당 약 14 µs) 1초에 한 번만 본다. SDL 같은 라이브러리 대신 XInput을 쓰는 이유는 {engine}`docs/DECISIONS.md`(2026-10-18)에 있다."
+msgid "`Gamepads` ({engine}`engine/core/platform/include/mealkit/platform/Gamepad.h`) is in the platform layer. On Windows it reads XInput, with 4 slots, and the engine passes the first connected pad to the actions. Reading an empty XInput slot is slow (about 14 µs per slot), so empty slots are checked only once per second. Why the engine uses XInput instead of a library such as SDL is in {engine}`docs/DECISIONS.md` (2026-10-18)."
+msgstr "`Gamepads`({engine}`engine/core/platform/include/mealkit/platform/Gamepad.h`)는 플랫폼 계층에 있다. Windows에서는 슬롯 4개의 XInput을 읽고, 엔진이 첫 번째 연결된 패드를 액션에 넘긴다. 빈 XInput 슬롯은 읽기가 느려서(슬롯당 약 14 µs) 1초에 한 번만 본다. SDL 같은 라이브러리 대신 XInput을 쓰는 이유는 {engine}`docs/DECISIONS.md`(2026-10-18)에 있다."
 
 msgid "Reloading"
 msgstr "다시 읽기"

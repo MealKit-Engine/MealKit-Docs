@@ -1,14 +1,14 @@
 # Feedback
 
 This page explains how the feedback file turns simulation events into sound, camera shake, screen flash and hit stop.
-How to write the file is in {doc}`../../manual/sound` (section "Feedback"). The code is in {engine}`engine/src/mealkit/feedback`.
+How to write the file is in {doc}`../../manual/sound` (section "Feedback"). The code is in {engine}`modules/feedback`.
 
 `feedback` comes after `ui` and before `settings` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders"). It plays sounds through `audio` and reads event values through reflection (`core`).
 Everything here is view side. The simulation only pushes tick events; the view calls `ctx.feedback.trigger(event, localPlayer)` for each one, and the file decides what happens. The design is in {engine}`docs/CODING_MODEL.md` ("Attaching sound, effects, and shake to simulation events").
 
 ## The file
 
-`assets/game.feedback` (`@format feedback 1`) has one block per reaction: `reaction <name>`, then indented lines with the fields of `feedback::Reaction` ({engine}`engine/src/mealkit/feedback/Feedback.h`):
+`assets/game.feedback` (`@format feedback 1`) has one block per reaction: `reaction <name>`, then indented lines with the fields of `feedback::Reaction` ({engine}`modules/feedback/include/mealkit/feedback/Feedback.h`):
 
 ```
 reaction Push
@@ -31,7 +31,7 @@ The file is view-only, outside the content hash. `Player::update` checks its wri
 
 ## Matching a reaction
 
-An event is any `MEALKIT_STRUCT`. Its **kind** is the value name of its first `MEALKIT_ENUM` field, for example `Hit` or `Fall` (`kindName` in {engine}`engine/src/mealkit/feedback/Feedback.cpp`).
+An event is any `MEALKIT_STRUCT`. Its **kind** is the value name of its first `MEALKIT_ENUM` field, for example `Hit` or `Fall` (`kindName` in {engine}`modules/feedback/src/mealkit/feedback/Feedback.cpp`).
 A reaction reacts when its name is the kind (`Fall`) or starts with the kind and a dot (`Fall.local`), so one kind can have several reactions, for example one for the local player and one for everyone else.
 
 For each matching reaction, `trigger`:

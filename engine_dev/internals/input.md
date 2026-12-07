@@ -1,14 +1,14 @@
 # Input
 
 This page explains how input actions work inside: how the bindings file is read, how keys, mouse and gamepad become action values each frame, and how a player's rebound keys are saved.
-How to declare actions in a project is in {doc}`../../manual/input`. The code is in {engine}`engine/src/mealkit/input`.
+How to declare actions in a project is in {doc}`../../manual/input`. The code is in {engine}`modules/input`.
 
 `input` comes after `debug` and before `audio` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders"). It reads raw state from `platform` (`Input` for keyboard and mouse, `Gamepads` for pads) and its file with the core line reader.
 Game code never reads keys. The view side reads action values, and the game packs them into its 8-byte `GameInput` for the simulation. Why there is one action mapping for everything is in {engine}`docs/CODING_MODEL.md` ("Input").
 
 ## The bindings file
 
-Actions are blocks of `assets/input.bindings` ({engine}`engine/src/mealkit/input/Actions.h`), format `@format bindings 1`. A block starts with `action <name> [kind]`, and the action's fields follow on indented lines. The fields are those of `input::Action`:
+Actions are blocks of `assets/input.bindings` ({engine}`modules/input/include/mealkit/input/Actions.h`), format `@format bindings 1`. A block starts with `action <name> [kind]`, and the action's fields follow on indented lines. The fields are those of `input::Action`:
 
 ```
 action move Axis2
@@ -30,13 +30,13 @@ action move Axis2
 
 The file is read with the core block reader (`text::readBlocks`), and each block's fields go into an `input::Action` by field name. Double-clicking it in the editor's asset browser opens it in the Text window, which checks it with the same code when saving (`input::checkBindings`). It is outside the content hash: every player may use different keys.
 
-When the file is read, each row is parsed once into a `Bound` entry ({engine}`engine/src/mealkit/input/Actions.cpp`): key names become Win32 virtual key codes (letters and digits are their own codes), mouse and pad names become small enums, and a sign is kept per pad input.
+When the file is read, each row is parsed once into a `Bound` entry ({engine}`modules/input/src/mealkit/input/Actions.cpp`): key names become Win32 virtual key codes (letters and digits are their own codes), mouse and pad names become small enums, and a sign is kept per pad input.
 Unknown names and key lists of the wrong group size are reported in the log, with the file and line for format problems. After this, the per-frame update never compares strings.
 
 ## One frame
 
 The engine calls `Actions::update(input, pad, keyboardAllowed, mouseAllowed, dt)` once per frame before the game's update.
-In `game::Frontend` ({engine}`engine/src/mealkit/game/Frontend.cpp`) the order is: game UI update, settings screen update, then actions. The UI goes first and may take the mouse or the keyboard, and then the actions see those devices as not pressed.
+In `game::Frontend` ({engine}`modules/game/src/mealkit/game/Frontend.cpp`) the order is: game UI update, settings screen update, then actions. The UI goes first and may take the mouse or the keyboard, and then the actions see those devices as not pressed.
 
 For every action:
 
@@ -54,7 +54,7 @@ An unknown action name returns 0 and writes one warning per name.
 
 ## Gamepads
 
-`Gamepads` ({engine}`engine/src/mealkit/platform/Gamepad.h`) is in the platform layer. On Windows it reads XInput, with 4 slots, and the engine passes the first connected pad to the actions.
+`Gamepads` ({engine}`engine/core/platform/include/mealkit/platform/Gamepad.h`) is in the platform layer. On Windows it reads XInput, with 4 slots, and the engine passes the first connected pad to the actions.
 Reading an empty XInput slot is slow (about 14 µs per slot), so empty slots are checked only once per second. Why the engine uses XInput instead of a library such as SDL is in {engine}`docs/DECISIONS.md` (2026-10-18).
 
 ## Reloading

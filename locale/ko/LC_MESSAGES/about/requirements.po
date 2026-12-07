@@ -51,6 +51,6 @@ msgstr "`ClangCL` 비교 빌드: Visual Studio 구성 요소 \"C++ Clang tools f
 msgid "An internet connection for the first build, which downloads the DXC shader compiler (about 32 MB) once."
 msgstr "처음 빌드할 때 인터넷 연결 (DXC 셰이더 컴파일러, 약 32 MB를 한 번 받는다)."
 
-msgid "For the `Vulkan` and `VulkanEditor` builds: a GPU driver with Vulkan 1.3. The Vulkan SDK is only needed for the validation layer (`--debug`)."
-msgstr "`Vulkan`·`VulkanEditor` 빌드: Vulkan 1.3을 지원하는 GPU 드라이버. Vulkan SDK는 검증 레이어(`--debug`)에만 필요하다."
+msgid "For the `Vulkan` and `VulkanEditor` builds: a GPU driver with Vulkan 1.1 and descriptor indexing. The Vulkan SDK is only needed for the validation layer (`--debug`)."
+msgstr "`Vulkan`·`VulkanEditor` 빌드: Vulkan 1.1과 descriptor indexing을 지원하는 GPU 드라이버. Vulkan SDK는 검증 레이어(`--debug`)에만 필요하다."
 

@@ -49,11 +49,11 @@ Rules for readers and writers:
 - A writer always writes the newest version. A format change raises the version, and readers get a migration for older versions.
 - A tool's own formats follow the same rules with their own kind.
 
-The engine's code for this is {engine}`engine/src/mealkit/core/TextFormat.h`.
+The engine's code for this is {engine}`engine/core/core/include/mealkit/core/TextFormat.h`.
 
 ## Live connection
 
-The editor and development game builds run a small HTTP server on `127.0.0.1` ({engine}`engine/src/mealkit/live/Server.h`). Release builds do not.
+The editor and development game builds run a small HTTP server on `127.0.0.1` ({engine}`modules/live/include/mealkit/live/Server.h`). Release builds do not.
 
 ### Finding a running editor or game
 

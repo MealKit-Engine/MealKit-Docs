@@ -29,8 +29,8 @@ msgid "MealKit documentation"
 msgstr "MealKit 문서"
 
 #
-msgid "MealKit is a lightweight **3D multiplayer game engine** with a light default that runs fast even on integrated graphics, and heavier features you turn on per project. Today it targets Windows and DirectX 12. Other platforms come in stage 5 of the roadmap."
-msgstr "MealKit은 기본 설정이 가벼워 내장 그래픽에서도 빠르게 돌고, 무거운 기능은 프로젝트마다 켜서 쓰는 **3D 멀티플레이 게임 엔진**이다. 지금은 Windows와 DirectX 12만 있다. 다른 플랫폼은 로드맵 5단계에서 더한다."
+msgid "MealKit is a lightweight **3D multiplayer game engine** with a light default that runs fast even on integrated graphics, and heavier features you turn on per project. It runs on Windows (DirectX 12 or Vulkan), Linux (Vulkan or WebGPU), Android (Vulkan) and the browser (WebGPU); macOS and consoles come in stage 5 of the roadmap."
+msgstr "MealKit은 기본 설정이 가벼워 내장 그래픽에서도 빠르게 돌고, 무거운 기능은 프로젝트마다 켜서 쓰는 **3D 멀티플레이 게임 엔진**이다. Windows(DirectX 12 또는 Vulkan), Linux(Vulkan 또는 WebGPU), Android(Vulkan), 브라우저(WebGPU)에서 돈다. macOS와 콘솔은 로드맵 5단계다."
 
 msgid "This documentation is written in English and translated into Korean. Rules that change together with engine code (the coding model, the determinism rules, the external library table) live in the engine repository, and these pages link to them."
 msgstr "이 문서는 영어로 쓰고 한국어로 번역한다. 엔진 코드와 함께 바뀌는 약속(코딩 방식, 결정론 규칙, 외부 라이브러리 표)은 엔진 저장소에 있고, 이 문서는 그곳을 가리킨다."

@@ -1,21 +1,21 @@
 # Loc
 
 This page explains how game text tables work inside: how a string file is read, how a key is looked up, and how the build checks that the fonts can show every character.
-How to write string tables is in {doc}`../../manual/assets` (section "Game text and languages"). The code is in {engine}`engine/src/mealkit/loc`.
+How to write string tables is in {doc}`../../manual/assets` (section "Game text and languages"). The code is in {engine}`modules/loc`.
 
 `loc` is the first folder of the screen side. It comes after `data` and before `scene` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders"), so it uses only `core` and `platform`.
 `ui` and `settings` use it later. The simulation never reads text.
 
 ## String files
 
-Each language is one file, `assets/strings/<language>.txt`, with one `key = text` line per string ({engine}`engine/src/mealkit/loc/Strings.h`):
+Each language is one file, `assets/strings/<language>.txt`, with one `key = text` line per string ({engine}`modules/loc/include/mealkit/loc/Strings.h`):
 
 ```text
 # comment
 lobby.waiting = Waiting for the host ({count} waiting)
 ```
 
-`readStringsFile` ({engine}`engine/src/mealkit/loc/Strings.cpp`) reads a file line by line:
+`readStringsFile` ({engine}`modules/loc/src/mealkit/loc/Strings.cpp`) reads a file line by line:
 
 - A UTF-8 byte order mark at the start is skipped.
 - Spaces and tabs around the key and the text are removed. Empty lines and lines starting with `#` are skipped.

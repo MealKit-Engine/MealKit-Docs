@@ -23,15 +23,15 @@ msgid "Physics"
 msgstr "물리"
 
 #, python-brace-format
-msgid "This page explains how the physics layer works inside: a small wrapper around Jolt Physics, and what it does to give the same result on every PC. `physics` comes after `net` in the layer order and includes only `core` (see \"Dependencies between engine folders\" in {engine}`docs/CODING_MODEL.md`). The determinism rules that game code follows are in {doc}`../../manual/multiplayer`. The code is in {engine}`engine/src/mealkit/physics`."
-msgstr "이 페이지는 물리 계층이 안에서 어떻게 돌아가는지 설명한다: Jolt Physics를 감싼 작은 래퍼, 그리고 모든 PC에서 같은 결과를 내려고 하는 일. `physics`는 계층 순서에서 `net` 다음이고 `core`만 include한다({engine}`docs/CODING_MODEL.md`의 \"엔진 폴더 사이 의존\" 참고). 게임 코드가 따르는 결정론 규칙은 {doc}`../../manual/multiplayer`에 있다. 코드는 {engine}`engine/src/mealkit/physics`에 있다."
+msgid "This page explains how the physics layer works inside: a small wrapper around Jolt Physics, and what it does to give the same result on every PC. `physics` comes after `net` in the layer order and includes only `core` (see \"Dependencies between engine folders\" in {engine}`docs/CODING_MODEL.md`). The determinism rules that game code follows are in {doc}`../../manual/multiplayer`. The code is in {engine}`modules/physics`."
+msgstr "이 페이지는 물리 계층이 안에서 어떻게 돌아가는지 설명한다: Jolt Physics를 감싼 작은 래퍼, 그리고 모든 PC에서 같은 결과를 내려고 하는 일. `physics`는 계층 순서에서 `net` 다음이고 `core`만 include한다({engine}`docs/CODING_MODEL.md`의 \"엔진 폴더 사이 의존\" 참고). 게임 코드가 따르는 결정론 규칙은 {doc}`../../manual/multiplayer`에 있다. 코드는 {engine}`modules/physics`에 있다."
 
 msgid "The wrapper"
 msgstr "래퍼"
 
 #, python-brace-format
-msgid "`physics::PhysicsWorld` ({engine}`engine/src/mealkit/physics/PhysicsWorld.h`) is the only physics API that game code sees. Bodies are plain `BodyId` numbers (`u32`), and no Jolt header reaches game code: the engine links Jolt privately. This keeps Jolt types out of the simulation state, so a `BodyId` can be a `MEALKIT_FIELD` that is hashed and saved like any other number."
-msgstr "`physics::PhysicsWorld`({engine}`engine/src/mealkit/physics/PhysicsWorld.h`)는 게임 코드가 보는 유일한 물리 API다. 바디는 그냥 `BodyId` 숫자(`u32`)이고, Jolt 헤더는 게임 코드에 닿지 않는다: 엔진이 Jolt를 PRIVATE으로 링크한다. 그래서 Jolt 타입이 시뮬레이션 상태에 들어가지 않고, `BodyId`는 다른 숫자처럼 해시·저장되는 `MEALKIT_FIELD`가 될 수 있다."
+msgid "`physics::PhysicsWorld` ({engine}`modules/physics/include/mealkit/physics/PhysicsWorld.h`) is the only physics API that game code sees. Bodies are plain `BodyId` numbers (`u32`), and no Jolt header reaches game code: the engine links Jolt privately. This keeps Jolt types out of the simulation state, so a `BodyId` can be a `MEALKIT_FIELD` that is hashed and saved like any other number."
+msgstr "`physics::PhysicsWorld`({engine}`modules/physics/include/mealkit/physics/PhysicsWorld.h`)는 게임 코드가 보는 유일한 물리 API다. 바디는 그냥 `BodyId` 숫자(`u32`)이고, Jolt 헤더는 게임 코드에 닿지 않는다: 엔진이 Jolt를 PRIVATE으로 링크한다. 그래서 Jolt 타입이 시뮬레이션 상태에 들어가지 않고, `BodyId`는 다른 숫자처럼 해시·저장되는 `MEALKIT_FIELD`가 될 수 있다."
 
 msgid "Function"
 msgstr "함수"
@@ -155,8 +155,8 @@ msgid "Convex hulls from original vertices"
 msgstr "원본 정점으로 만드는 볼록 껍질"
 
 #, python-brace-format
-msgid "A solid with a model gets a convex hull shape. Its points come from `asset::Model::hullPoints`, which {engine}`engine/src/mealkit/asset/ModelCache.cpp` takes from the vertices as read from the glTF file, **before** meshoptimizer changes the mesh (at most 1024 points, taking every n-th vertex). The physics shape therefore never depends on the optimizer's output, which could change with a library version. If Jolt cannot build a hull from the points, `createConvexHull` logs a warning and makes a box from their bounds instead."
-msgstr "모델이 있는 충돌 물체는 볼록 껍질 모양을 받는다. 점은 `asset::Model::hullPoints`에서 오고, {engine}`engine/src/mealkit/asset/ModelCache.cpp`가 meshoptimizer가 메시를 바꾸기 **전에** glTF 파일에서 읽은 그대로의 정점에서 뽑는다(최대 1024개, n번째 정점마다 하나). 그래서 물리 모양은 라이브러리 버전에 따라 바뀔 수 있는 최적화 결과에 의존하지 않는다. Jolt가 그 점들로 껍질을 만들지 못하면 `createConvexHull`은 경고를 남기고 점들의 경계로 상자를 대신 만든다."
+msgid "A solid with a model gets a convex hull shape. Its points come from `asset::Model::hullPoints`, which {engine}`modules/asset/src/mealkit/asset/ModelCache.cpp` takes from the vertices as read from the glTF file, **before** meshoptimizer changes the mesh (at most 1024 points, taking every n-th vertex). The physics shape therefore never depends on the optimizer's output, which could change with a library version. If Jolt cannot build a hull from the points, `createConvexHull` logs a warning and makes a box from their bounds instead."
+msgstr "모델이 있는 충돌 물체는 볼록 껍질 모양을 받는다. 점은 `asset::Model::hullPoints`에서 오고, {engine}`modules/asset/src/mealkit/asset/ModelCache.cpp`가 meshoptimizer가 메시를 바꾸기 **전에** glTF 파일에서 읽은 그대로의 정점에서 뽑는다(최대 1024개, n번째 정점마다 하나). 그래서 물리 모양은 라이브러리 버전에 따라 바뀔 수 있는 최적화 결과에 의존하지 않는다. Jolt가 그 점들로 껍질을 만들지 못하면 `createConvexHull`은 경고를 남기고 점들의 경계로 상자를 대신 만든다."
 
 msgid "Snapshots"
 msgstr "스냅샷"

@@ -20,8 +20,8 @@ msgid "Editor"
 msgstr "에디터"
 
 #, python-brace-format
-msgid "This page explains how the editor works inside: which files it loads, how game code is swapped while it runs, and what happens when you press Play. How to use the editor is in {doc}`../../manual/editor`; scenes are edited in MkRender ({doc}`../../manual/scene_editor`). The editor code is in {engine}`engine/src/mealkit/editor`."
-msgstr "이 페이지는 에디터가 안에서 어떻게 돌아가는지 설명한다: 어떤 파일을 불러오는지, 실행 중에 게임 코드를 어떻게 바꿔 끼우는지, 플레이를 누르면 무슨 일이 일어나는지. 에디터 쓰는 법은 {doc}`../../manual/editor`에 있고, 씬은 MkRender에서 편집한다({doc}`../../manual/scene_editor`). 에디터 코드는 {engine}`engine/src/mealkit/editor`에 있다."
+msgid "This page explains how the editor works inside: which files it loads, how game code is swapped while it runs, and what happens when you press Play. How to use the editor is in {doc}`../../manual/editor`; scenes are edited in MkRender ({doc}`../../manual/scene_editor`). The editor code is in {engine}`modules/editor`."
+msgstr "이 페이지는 에디터가 안에서 어떻게 돌아가는지 설명한다: 어떤 파일을 불러오는지, 실행 중에 게임 코드를 어떻게 바꿔 끼우는지, 플레이를 누르면 무슨 일이 일어나는지. 에디터 쓰는 법은 {doc}`../../manual/editor`에 있고, 씬은 MkRender에서 편집한다({doc}`../../manual/scene_editor`). 에디터 코드는 {engine}`modules/editor`에 있다."
 
 msgid "Three files"
 msgstr "파일 세 개"
@@ -64,8 +64,8 @@ msgid "The game module boundary"
 msgstr "게임 모듈 경계"
 
 #, python-brace-format
-msgid "A game DLL exports one function, `mealkitGetGameModule`, written by the macro `MEALKIT_GAME_MODULE(\"Name\", GameSession)`. It returns a `game::GameModule` table ({engine}`engine/src/mealkit/game/GameInstance.h`):"
-msgstr "게임 DLL은 함수 하나 `mealkitGetGameModule`을 내보내고, 매크로 `MEALKIT_GAME_MODULE(\"Name\", GameSession)`이 그것을 쓴다. 이 함수는 `game::GameModule` 표를 돌려준다({engine}`engine/src/mealkit/game/GameInstance.h`):"
+msgid "A game DLL exports one function, `mealkitGetGameModule`, written by the macro `MEALKIT_GAME_MODULE(\"Name\", GameSession)`. It returns a `game::GameModule` table ({engine}`modules/game/include/mealkit/game/GameInstance.h`):"
+msgstr "게임 DLL은 함수 하나 `mealkitGetGameModule`을 내보내고, 매크로 `MEALKIT_GAME_MODULE(\"Name\", GameSession)`이 그것을 쓴다. 이 함수는 `game::GameModule` 표를 돌려준다({engine}`modules/game/include/mealkit/game/GameInstance.h`):"
 
 msgid "Entry"
 msgstr "항목"
@@ -122,8 +122,8 @@ msgid "View model types of the game (`MEALKIT_VIEWMODEL`); the editor itself doe
 msgstr "게임의 뷰모델 타입(`MEALKIT_VIEWMODEL`). 지금은 에디터 자체가 쓰지 않는다."
 
 #, python-brace-format
-msgid "The editor never sees game structs as C++ types. It reads their field declarations (`reflect::TypeInfo`) and draws them with one widget set, `editor::drawFields` ({engine}`engine/src/mealkit/editor/FieldEditor.h`). The inspector, the Tuning panel, the Tables panel and the State panel all use it, so a new `MEALKIT_FIELD` appears in every panel without editor code."
-msgstr "에디터는 게임 구조체를 C++ 타입으로 보지 않는다. 필드 선언(`reflect::TypeInfo`)을 읽어 위젯 한 벌 `editor::drawFields`로 그린다({engine}`engine/src/mealkit/editor/FieldEditor.h`). 인스펙터, [튜닝] 패널, [표] 패널, [상태] 패널이 모두 이것을 쓰므로, 새 `MEALKIT_FIELD`는 에디터 코드 없이 모든 패널에 나온다."
+msgid "The editor never sees game structs as C++ types. It reads their field declarations (`reflect::TypeInfo`) and draws them with one widget set, `editor::drawFields` ({engine}`modules/editor/include/mealkit/editor/FieldEditor.h`). The inspector, the Tuning panel, the Tables panel and the State panel all use it, so a new `MEALKIT_FIELD` appears in every panel without editor code."
+msgstr "에디터는 게임 구조체를 C++ 타입으로 보지 않는다. 필드 선언(`reflect::TypeInfo`)을 읽어 위젯 한 벌 `editor::drawFields`로 그린다({engine}`modules/editor/include/mealkit/editor/FieldEditor.h`). 인스펙터, [튜닝] 패널, [표] 패널, [상태] 패널이 모두 이것을 쓰므로, 새 `MEALKIT_FIELD`는 에디터 코드 없이 모든 패널에 나온다."
 
 msgid "A field label can carry display hints after the name: `\"Push radius|Description|group=Pushing|range=0..30|step=0.1|unit=m|pick=effects:.fx\"`. `group` starts a collapsible section, `range` gives a slider (in a table, a number outside it is framed red and warned about on load, never changed), `unit` follows the number, and `pick` gives a searchable list (`sound` for sound events, or `<folder>:<extension>` for files under `assets`). Labels stay out of the content hash, but editing a label in `sim/` still changes the simulation version, which hashes those source files."
 msgstr "필드 라벨의 이름 뒤에 표시 힌트를 붙일 수 있다: `\"Push radius|Description|group=Pushing|range=0..30|step=0.1|unit=m|pick=effects:.fx\"`. `group`은 접을 수 있는 구역을 시작하고, `range`는 슬라이더를 만들고(표에서는 범위 밖 숫자에 빨간 테두리가 생기고 불러올 때 경고하지만 값은 바꾸지 않는다), `unit`은 숫자 뒤에 표시되고, `pick`은 찾을 수 있는 목록을 만든다(`sound`는 소리 이벤트, `<폴더>:<확장자>`는 `assets` 아래 파일). 라벨은 콘텐츠 해시에 들어가지 않지만, `sim/`의 라벨을 고치면 그 소스 파일을 해시하는 시뮬레이션 버전은 바뀐다."
@@ -136,8 +136,8 @@ msgid "Hot reload"
 msgstr "핫 리로드"
 
 #, python-brace-format
-msgid "`editor::GameModuleHost` ({engine}`engine/src/mealkit/editor/GameModuleHost.cpp`) never loads the built DLL itself. It copies it to `build\\windows\\Editor\\bin\\hot\\<name>.<process id>.<number>.dll` and loads the copy. Windows locks a loaded DLL, so loading the original would stop the linker from writing a new one while the editor is open. The process id is in the name because player windows of multiplayer play are separate processes that load their own copies."
-msgstr "`editor::GameModuleHost`({engine}`engine/src/mealkit/editor/GameModuleHost.cpp`)는 빌드된 DLL을 직접 불러오지 않는다. `build\\windows\\Editor\\bin\\hot\\<이름>.<프로세스 번호>.<번호>.dll`로 복사해서 그 복사본을 불러온다. Windows는 불러온 DLL 파일을 잠그므로, 원본을 불러오면 에디터가 켜져 있는 동안 링커가 새 DLL을 쓸 수 없다. 이름에 프로세스 번호가 들어가는 이유는 여러 명 플레이의 참가 창이 따로 된 프로세스로 각자 복사본을 불러오기 때문이다."
+msgid "`editor::GameModuleHost` ({engine}`modules/editor/src/mealkit/editor/play/GameModuleHost.cpp`) never loads the built DLL itself. It copies it to `build\\windows\\Editor\\bin\\hot\\<name>.<process id>.<number>.dll` and loads the copy. Windows locks a loaded DLL, so loading the original would stop the linker from writing a new one while the editor is open. The process id is in the name because player windows of multiplayer play are separate processes that load their own copies."
+msgstr "`editor::GameModuleHost`({engine}`modules/editor/src/mealkit/editor/play/GameModuleHost.cpp`)는 빌드된 DLL을 직접 불러오지 않는다. `build\\windows\\Editor\\bin\\hot\\<이름>.<프로세스 번호>.<번호>.dll`로 복사해서 그 복사본을 불러온다. Windows는 불러온 DLL 파일을 잠그므로, 원본을 불러오면 에디터가 켜져 있는 동안 링커가 새 DLL을 쓸 수 없다. 이름에 프로세스 번호가 들어가는 이유는 여러 명 플레이의 참가 창이 따로 된 프로세스로 각자 복사본을 불러오기 때문이다."
 
 msgid "A reload starts in two ways:"
 msgstr "다시 불러오기는 두 경우에 시작한다:"
@@ -173,8 +173,8 @@ msgid "One frame"
 msgstr "한 프레임"
 
 #, python-brace-format
-msgid "The editor runs one loop ({engine}`engine/src/mealkit/editor/EditorMain.cpp`). Each frame:"
-msgstr "에디터는 루프 하나로 돈다({engine}`engine/src/mealkit/editor/EditorMain.cpp`). 매 프레임:"
+msgid "The editor runs one loop ({engine}`modules/editor/src/mealkit/editor/app/EditorMain.cpp`). Each frame:"
+msgstr "에디터는 루프 하나로 돈다({engine}`modules/editor/src/mealkit/editor/app/EditorMain.cpp`). 매 프레임:"
 
 msgid "Collect window messages and input."
 msgstr "창 메시지와 입력을 모은다."
@@ -204,8 +204,8 @@ msgid "Scene editing"
 msgstr "씬 편집"
 
 #, python-brace-format
-msgid "A scene is a list of entities. Each entity has a kind name, a parent, a transform, an optional model and the text of its fields ({engine}`engine/src/mealkit/scene/Scene.h`). Because fields are stored as text by name, a scene still opens when the game DLL is missing or its types changed: the inspector shows the fields of an unknown kind as plain text and keeps them as they are."
-msgstr "씬은 엔티티 목록이다. 엔티티마다 종류 이름, 부모, 변환, 선택적인 모델, 필드 텍스트가 있다({engine}`engine/src/mealkit/scene/Scene.h`). 필드를 이름별 텍스트로 저장하므로 게임 DLL이 없거나 타입이 바뀌어도 씬은 열린다: 모르는 종류의 필드는 인스펙터가 그냥 텍스트로 보여 주고 그대로 보관한다."
+msgid "A scene is a list of entities. Each entity has a kind name, a parent, a transform, an optional model and the text of its fields ({engine}`modules/scene/include/mealkit/scene/Scene.h`). Because fields are stored as text by name, a scene still opens when the game DLL is missing or its types changed: the inspector shows the fields of an unknown kind as plain text and keeps them as they are."
+msgstr "씬은 엔티티 목록이다. 엔티티마다 종류 이름, 부모, 변환, 선택적인 모델, 필드 텍스트가 있다({engine}`modules/scene/include/mealkit/scene/Scene.h`). 필드를 이름별 텍스트로 저장하므로 게임 DLL이 없거나 타입이 바뀌어도 씬은 열린다: 모르는 종류의 필드는 인스펙터가 그냥 텍스트로 보여 주고 그대로 보관한다."
 
 #, python-brace-format
 msgid "Editing scenes happens in MkRender ({doc}`../../manual/scene_editor`), which reads and writes the same text. Outside play the editor's viewport is a read-only preview of the open scene (fly camera, bookmarks, view modes, camera and cutscene previews), and a scene file changed on disk is reread at once."
@@ -215,8 +215,8 @@ msgid "Play mode"
 msgstr "플레이 모드"
 
 #, python-brace-format
-msgid "`editor::PlaySession` ({engine}`engine/src/mealkit/editor/PlaySession.cpp`) is one match in the editor. Play mode uses the same `LockstepSession`, `GameInstance` and `game::Frontend` as the shipped exe, so a match in the editor runs the same code as the real game."
-msgstr "`editor::PlaySession`({engine}`engine/src/mealkit/editor/PlaySession.cpp`)은 에디터 안의 매치 하나다. 플레이 모드는 출시 exe와 같은 `LockstepSession`, `GameInstance`, `game::Frontend`를 쓴다. 그래서 에디터의 매치는 실제 게임과 같은 코드로 돈다."
+msgid "`editor::PlaySession` ({engine}`modules/editor/src/mealkit/editor/play/PlaySession.cpp`) is one match in the editor. Play mode uses the same `LockstepSession`, `GameInstance` and `game::Frontend` as the shipped exe, so a match in the editor runs the same code as the real game."
+msgstr "`editor::PlaySession`({engine}`modules/editor/src/mealkit/editor/play/PlaySession.cpp`)은 에디터 안의 매치 하나다. 플레이 모드는 출시 exe와 같은 `LockstepSession`, `GameInstance`, `game::Frontend`를 쓴다. 그래서 에디터의 매치는 실제 게임과 같은 코드로 돈다."
 
 msgid "When you press Play:"
 msgstr "플레이를 누르면:"
@@ -258,8 +258,8 @@ msgid "Simulation debugging"
 msgstr "시뮬레이션 디버깅"
 
 #, python-brace-format
-msgid "During play the editor controls the simulation through `game::SimDebug` ({engine}`engine/src/mealkit/game/SimDebug.h`), implemented by `game::Simulation<World>`."
-msgstr "플레이 중 에디터는 `game::SimDebug`({engine}`engine/src/mealkit/game/SimDebug.h`)로 시뮬레이션을 조작한다. 구현은 `game::Simulation<World>`다."
+msgid "During play the editor controls the simulation through `game::SimDebug` ({engine}`modules/game/include/mealkit/game/SimDebug.h`), implemented by `game::Simulation<World>`."
+msgstr "플레이 중 에디터는 `game::SimDebug`({engine}`modules/game/include/mealkit/game/SimDebug.h`)로 시뮬레이션을 조작한다. 구현은 `game::Simulation<World>`다."
 
 msgid "Shadow simulation"
 msgstr "그림자 시뮬레이션"
@@ -280,8 +280,8 @@ msgid "Builds from the editor"
 msgstr "에디터에서 빌드"
 
 #, python-brace-format
-msgid "The Build menu runs the project's own scripts in the background with `ChildProcess` ({engine}`engine/src/mealkit/platform/Process.h`) and shows their output in the build log:"
-msgstr "[빌드] 메뉴는 프로젝트의 스크립트를 `ChildProcess`({engine}`engine/src/mealkit/platform/Process.h`)로 백그라운드에서 실행하고 출력을 빌드 로그에 보여 준다:"
+msgid "The Build menu runs the project's own scripts in the background with `ChildProcess` ({engine}`engine/core/platform/include/mealkit/platform/Process.h`) and shows their output in the build log:"
+msgstr "[빌드] 메뉴는 프로젝트의 스크립트를 `ChildProcess`({engine}`engine/core/platform/include/mealkit/platform/Process.h`)로 백그라운드에서 실행하고 출력을 빌드 로그에 보여 준다:"
 
 msgid "Menu"
 msgstr "메뉴"
@@ -326,8 +326,8 @@ msgid "Editor UI"
 msgstr "에디터 UI"
 
 #, python-brace-format
-msgid "The editor UI is Dear ImGui with docking, drawn after the 3D scene by the same renderer. ImGui lives in `mealkit.dll`, so the game DLL draws its own debug windows (`GameInstance::debugUi`) into the same frame. UI text is written in English in the code with `tr()`, `trl()` and `trf()`, and translations are in `engine/res/strings/<language>.txt` ({engine}`engine/src/mealkit/editor/Strings.h`). `trl()` keeps the English text as the window ID, so the docking layout stays the same when the language changes."
-msgstr "에디터 UI는 도킹을 쓰는 Dear ImGui이고, 같은 렌더러가 3D 장면 다음에 그린다. ImGui가 `mealkit.dll` 안에 있으므로 게임 DLL도 자기 디버그 창(`GameInstance::debugUi`)을 같은 프레임에 그린다. UI 글자는 코드에 영어로 `tr()`, `trl()`, `trf()`와 함께 쓰고, 번역은 `engine/res/strings/<언어>.txt`에 있다({engine}`engine/src/mealkit/editor/Strings.h`). `trl()`은 영어 원문을 창 ID로 남겨서, 언어를 바꿔도 도킹 배치가 그대로다."
+msgid "The editor UI is Dear ImGui with docking, drawn after the 3D scene by the same renderer. ImGui lives in `mealkit.dll`, so the game DLL draws its own debug windows (`GameInstance::debugUi`) into the same frame. UI text is written in English in the code with `tr()`, `trl()` and `trf()`, and translations are in `engine/res/strings/<language>.txt` ({engine}`modules/editor/include/mealkit/editor/Strings.h`). `trl()` keeps the English text as the window ID, so the docking layout stays the same when the language changes."
+msgstr "에디터 UI는 도킹을 쓰는 Dear ImGui이고, 같은 렌더러가 3D 장면 다음에 그린다. ImGui가 `mealkit.dll` 안에 있으므로 게임 DLL도 자기 디버그 창(`GameInstance::debugUi`)을 같은 프레임에 그린다. UI 글자는 코드에 영어로 `tr()`, `trl()`, `trf()`와 함께 쓰고, 번역은 `engine/res/strings/<언어>.txt`에 있다({engine}`modules/editor/include/mealkit/editor/Strings.h`). `trl()`은 영어 원문을 창 ID로 남겨서, 언어를 바꿔도 도킹 배치가 그대로다."
 
 msgid "Techniques used"
 msgstr "쓰인 기법"
@@ -522,8 +522,8 @@ msgid "State hashing (FNV-1a)"
 msgstr "상태 해시 (FNV-1a)"
 
 #, python-brace-format
-msgid "`Hasher` in {engine}`engine/src/mealkit/core/Hash.h`"
-msgstr "{engine}`engine/src/mealkit/core/Hash.h`의 `Hasher`"
+msgid "`Hasher` in {engine}`engine/core/core/include/mealkit/core/Hash.h`"
+msgstr "{engine}`engine/core/core/include/mealkit/core/Hash.h`의 `Hasher`"
 
 msgid "Hashes the declared state field by field (so struct padding never enters the hash). Equal hashes on the same tick mean equal states."
 msgstr "선언된 상태를 필드 하나씩 해시한다(그래서 구조체 패딩이 해시에 섞이지 않는다). 같은 틱의 해시가 같으면 상태가 같다."
@@ -580,8 +580,8 @@ msgid "Source-string localization"
 msgstr "원문 문자열 기준 지역화"
 
 #, python-brace-format
-msgid "`tr()` in {engine}`engine/src/mealkit/editor/Strings.h`"
-msgstr "{engine}`engine/src/mealkit/editor/Strings.h`의 `tr()`"
+msgid "`tr()` in {engine}`modules/editor/include/mealkit/editor/Strings.h`"
+msgstr "{engine}`modules/editor/include/mealkit/editor/Strings.h`의 `tr()`"
 
 msgid "The English text is the key and a missing translation shows the English text, like gettext. `trl()` adds `###` with the English text so ImGui window IDs do not change with the language."
 msgstr "gettext처럼 영어 원문이 키이고, 번역이 없으면 영어 원문이 보인다. `trl()`은 `###`와 영어 원문을 붙여 언어가 바뀌어도 ImGui 창 ID가 바뀌지 않게 한다."

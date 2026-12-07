@@ -171,15 +171,15 @@ msgid "A tool's own formats follow the same rules with their own kind."
 msgstr "도구 자신의 형식도 자기 종류 이름으로 같은 규칙을 따른다."
 
 #, python-brace-format
-msgid "The engine's code for this is {engine}`engine/src/mealkit/core/TextFormat.h`."
-msgstr "엔진 코드는 {engine}`engine/src/mealkit/core/TextFormat.h`다."
+msgid "The engine's code for this is {engine}`engine/core/core/include/mealkit/core/TextFormat.h`."
+msgstr "엔진 코드는 {engine}`engine/core/core/include/mealkit/core/TextFormat.h`다."
 
 msgid "Live connection"
 msgstr "라이브 연결"
 
 #, python-brace-format
-msgid "The editor and development game builds run a small HTTP server on `127.0.0.1` ({engine}`engine/src/mealkit/live/Server.h`). Release builds do not."
-msgstr "에디터와 게임 개발 빌드는 `127.0.0.1`에 작은 HTTP 서버를 연다({engine}`engine/src/mealkit/live/Server.h`). 출시 빌드는 열지 않는다."
+msgid "The editor and development game builds run a small HTTP server on `127.0.0.1` ({engine}`modules/live/include/mealkit/live/Server.h`). Release builds do not."
+msgstr "에디터와 게임 개발 빌드는 `127.0.0.1`에 작은 HTTP 서버를 연다({engine}`modules/live/include/mealkit/live/Server.h`). 출시 빌드는 열지 않는다."
 
 msgid "Finding a running editor or game"
 msgstr "실행 중인 에디터·게임 찾기"

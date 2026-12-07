@@ -1,14 +1,14 @@
 # Asset
 
 This page explains how 3D models are loaded: reading glTF files, optimizing meshes, making levels of detail, and the data that physics and the content hash take from a model.
-How to add models to a project is in {doc}`../../manual/assets`. The code is in {engine}`engine/src/mealkit/asset`.
+How to add models to a project is in {doc}`../../manual/assets`. The code is in {engine}`modules/asset`.
 
 `asset` comes after `render` and before `online` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders"). It reads scenes (`scene`) and uploads meshes through the renderer (`render`).
 Headless builds (servers, tests) also load models, for collision and hashing, without a renderer.
 
 ## The model cache
 
-`asset::ModelCache` ({engine}`engine/src/mealkit/asset/ModelCache.h`) loads a model the first time its path is asked for and keeps it until the cache is destroyed.
+`asset::ModelCache` ({engine}`modules/asset/include/mealkit/asset/ModelCache.h`) loads a model the first time its path is asked for and keeps it until the cache is destroyed.
 Models are stored by the path written in the scene (relative to `assets/`). A path that failed to load is stored as failed, so it is not tried again every frame.
 
 A loaded `asset::Model` has:
@@ -24,7 +24,7 @@ A loaded `asset::Model` has:
 
 ## Reading glTF
 
-`loadGltf` ({engine}`engine/src/mealkit/asset/ModelCache.cpp`) uses cgltf for `.glb` and `.gltf` files:
+`loadGltf` ({engine}`modules/asset/src/mealkit/asset/ModelCache.cpp`) uses cgltf for `.glb` and `.gltf` files:
 
 1. cgltf parses the file, loads its buffers and validates it. File reading is replaced with the engine's `openFile`, so paths with Korean folder names (UTF-8) work.
 2. The file hash is computed from the binary chunk, every buffer and the JSON text.

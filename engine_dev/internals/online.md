@@ -1,14 +1,14 @@
 # Online
 
 This page explains the online service layer: the one interface the game uses for accounts, lobbies and relayed connections, and how the build chooses the Steam or the "none" backend.
-How to set up Steam for a project is in {doc}`../../manual/multiplayer`. The code is in {engine}`engine/src/mealkit/online`.
+How to set up Steam for a project is in {doc}`../../manual/multiplayer`. The code is in {engine}`modules/online`.
 
 `online` comes after `asset` and before `debug` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders"). It uses `net` for the `Transport` and `Address` types, so a relayed connection plugs into the same lockstep session as a direct UDP one.
 Why there is one layer instead of calling platform SDKs directly is in {engine}`docs/CODING_MODEL.md` ("Online features").
 
 ## The Service interface
 
-`online::Service` ({engine}`engine/src/mealkit/online/Online.h`) is the only way the game and the rest of the engine talk to an online platform:
+`online::Service` ({engine}`modules/online/include/mealkit/online/Online.h`) is the only way the game and the rest of the engine talk to an online platform:
 
 | Group | Functions |
 |---|---|
@@ -30,9 +30,9 @@ There is no backend switch at run time. {engine}`engine/CMakeLists.txt` compiles
 
 | Backend | File | When |
 |---|---|---|
-| Steam | {engine}`engine/src/mealkit/online/OnlineSteam.cpp` | A game build (not the Editor build) where `third_party/steamworks/sdk` has `public/steam/steam_api.h` and `redistributable_bin/win64/steam_api64.lib`. CMake defines `MEALKIT_STEAM=1`, links `steam_api64.lib` and copies `steam_api64.dll` next to the game exe. |
-| EOS | {engine}`engine/src/mealkit/online/OnlineEOS.cpp` | A game build where `third_party/eos/sdk` has `Include/eos_sdk.h` and `Lib/EOSSDK-Win64-Shipping.lib`, and `third_party/eos/credentials.txt` exists. CMake defines `MEALKIT_EOS=1`, writes the portal values into `EosCredentials.h` in the build folder, links the SDK and copies `EOSSDK-Win64-Shipping.dll` next to the game exe. |
-| None | {engine}`engine/src/mealkit/online/OnlineNone.cpp` | Every other build: no SDK, or the Editor build. |
+| Steam | {engine}`modules/online-steam/src/mealkit/online/OnlineSteam.cpp` | A game build (not the Editor build) where `third_party/steamworks/sdk` has `public/steam/steam_api.h` and `redistributable_bin/win64/steam_api64.lib`. CMake defines `MEALKIT_STEAM=1`, links `steam_api64.lib` and copies `steam_api64.dll` next to the game exe. |
+| EOS | {engine}`modules/online-eos/src/mealkit/online/OnlineEOS.cpp` | A game build where `third_party/eos/sdk` has `Include/eos_sdk.h` and `Lib/EOSSDK-Win64-Shipping.lib`, and `third_party/eos/credentials.txt` exists. CMake defines `MEALKIT_EOS=1`, writes the portal values into `EosCredentials.h` in the build folder, links the SDK and copies `EOSSDK-Win64-Shipping.dll` next to the game exe. |
+| None | {engine}`modules/online/src/mealkit/online/OnlineNone.cpp` | Every other build: no SDK, or the Editor build. |
 
 The CMake option `MEALKIT_ONLINE` picks the backend: `Auto` (default) uses Steam when its SDK is there, otherwise EOS, otherwise none. `Steam` and `EOS` force one and stop the configure step when its files are missing. `build.bat EOS` builds into `build\windows\EOS` with `-DMEALKIT_ONLINE=EOS`.
 The SDKs are not in the repository, so a fresh checkout always builds with "none". The Editor build never uses an online backend, because multiplayer play in the editor connects its player windows over local UDP.
@@ -59,7 +59,7 @@ Players then connect by IP address with `net::UdpTransport`, as the command line
 
 `createTransport()` returns a `SteamTransport` built on `ISteamNetworkingMessages`:
 
-- `send` calls `SendMessageToUser` with the flags unreliable, no Nagle delay and restart of broken sessions. Lockstep handles lost packets itself by sending unconfirmed inputs again in every packet ({engine}`engine/src/mealkit/net/Lockstep.h`), so unreliable messages are enough.
+- `send` calls `SendMessageToUser` with the flags unreliable, no Nagle delay and restart of broken sessions. Lockstep handles lost packets itself by sending unconfirmed inputs again in every packet ({engine}`modules/net/include/mealkit/net/Lockstep.h`), so unreliable messages are enough.
 - `receive` takes up to 64 messages from channel 0 at once into a queue and hands them out one by one.
 - Every session request is accepted. The real check happens in the lockstep session, which compares the build and content hashes and refuses a peer that differs.
 
@@ -77,7 +77,7 @@ When `available()` is true the shared part also calls four private hooks, which 
 
 ## How the game uses it
 
-The engine's main loop ({engine}`engine/src/mealkit/game/GameMain.cpp`) with Steam:
+The engine's main loop ({engine}`modules/game/src/mealkit/game/GameMain.cpp`) with Steam:
 
 1. Calls `online.update()` every frame. A failed lobby stops the program with an error.
 2. When the lobby is ready and the network session is still idle, the lobby owner becomes the lockstep host with `session.hostWith(online.createTransport(), ...)` and opens the invite dialog. Everyone else joins with `session.joinWith(online.createTransport(), online.lobbyOwnerAddress())`.

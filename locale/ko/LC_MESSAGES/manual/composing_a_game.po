@@ -1,0 +1,191 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 08:22+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ko\n"
+"Language-Team: ko <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Composing a game from modules"
+msgstr "모듈을 조합해 게임 만들기"
+
+msgid "This page is for designers who make a game without writing C++. A C++ developer builds the game code once (the modules and the rules only your game has), and you put them together with data: which parts each kind of object has, in what order they run, and what happens when one of them reports something."
+msgstr "이 페이지는 C++를 쓰지 않고 게임을 만드는 기획자를 위한 것입니다. C++ 개발자가 게임 코드(모듈과 내 게임에만 있는 규칙)를 한 번 빌드해 두면, 여러분은 데이터로 그것들을 조합합니다: 물체 종류마다 어떤 부품이 있는지, 어떤 순서로 도는지, 부품 하나가 무언가를 알리면 무슨 일이 일어나는지."
+
+msgid "You never touch determinism rules. Everything on this page is data the engine checks and hashes, so every player in a match runs the same thing."
+msgstr "결정론 규칙은 신경 쓰지 않아도 됩니다. 이 페이지의 모든 것은 엔진이 검사하고 해시하는 데이터라서, 매치의 모든 플레이어가 똑같이 돌립니다."
+
+msgid "The parts"
+msgstr "부품"
+
+msgid "A **system** is one part: `health`, `cooldown`, `effects`, `matchflow`. Each one lists:"
+msgstr "**시스템**은 부품 하나입니다: `health`, `cooldown`, `effects`, `matchflow`. 시스템마다 이런 것이 있습니다:"
+
+msgid "**Numbers** you can change (maximum health, how long a cooldown lasts), in the [Tuning] window or on its line in `assets/game.compose`."
+msgstr "바꿀 수 있는 **숫자**(최대 체력, 쿨다운 길이). [튜닝] 창이나 `assets/game.compose`의 그 줄에서 고칩니다."
+
+msgid "**Events** it reports (`health.died`, `cooldown.ready`) and **actions** it can be told to do (`health.damage`, `effects.apply`)."
+msgstr "알리는 **이벤트**(`health.died`, `cooldown.ready`)와 시킬 수 있는 **동작**(`health.damage`, `effects.apply`)."
+
+msgid "What it can **attach to**: most systems attach to any kind of object, a few to certain kinds."
+msgstr "**붙일 수 있는 곳**: 대부분의 시스템은 어떤 물체 종류에도 붙고, 몇몇은 정해진 종류에만 붙습니다."
+
+msgid "There are three sorts of system:"
+msgstr "시스템은 세 가지입니다:"
+
+msgid "Sort"
+msgstr "가지"
+
+msgid "What it is"
+msgstr "무엇인가"
+
+msgid "Written under"
+msgstr "적는 곳"
+
+msgid "Object system"
+msgstr "물체 시스템"
+
+msgid "One part per object (health of each pawn)"
+msgstr "물체마다 부품 하나(각 Pawn의 체력)"
+
+msgid "`kind Pawn`"
+msgstr "`kind Pawn`"
+
+msgid "Match system"
+msgstr "매치 시스템"
+
+msgid "One part for the whole match (`matchflow`: phases, rounds, winners)"
+msgstr "매치 전체에 부품 하나(`matchflow`: 단계, 라운드, 승자)"
+
+msgid "`kind Match`"
+msgstr "`kind Match`"
+
+msgid "View system"
+msgstr "화면 시스템"
+
+msgid "Only settings for the screen and the camera (`screens`, `camrig`), nothing the simulation reads"
+msgstr "화면과 카메라 설정만(`screens`, `camrig`), 시뮬레이션이 읽는 것은 없음"
+
+msgid "`Match` is a kind the engine always has: it is the match itself. Your game's own kinds (`Pawn`, `Crate`) come from the game code."
+msgstr "`Match`는 엔진에 늘 있는 종류로, 매치 자체입니다. 내 게임의 종류(`Pawn`, `Crate`)는 게임 코드에서 옵니다."
+
+msgid "Putting parts on a kind"
+msgstr "종류에 부품 붙이기"
+
+msgid "In MkRender, open the **Composition** window: pick a kind, **add** a system, set its numbers. The file `assets/game.compose` is written at once. Or add a ready-made set with a kit:"
+msgstr "MkRender에서 **조합** 창을 엽니다: 종류를 고르고, 시스템을 **추가**하고, 숫자를 정합니다. `assets/game.compose` 파일이 바로 저장됩니다. 또는 키트로 미리 짜인 묶음을 넣습니다:"
+
+msgid ""
+"pwsh tools/kit.ps1 list\n"
+"pwsh tools/kit.ps1 add combat -Project <folder> -Kind Pawn\n"
+"pwsh tools/kit.ps1 add match -Project <folder> -Kind Match\n"
+msgstr ""
+"pwsh tools/kit.ps1 list\n"
+"pwsh tools/kit.ps1 add combat -Project <folder> -Kind Pawn\n"
+"pwsh tools/kit.ps1 add match -Project <folder> -Kind Match\n"
+
+msgid "**combat** adds status effects and health to a kind; **match** adds the match flow, the screens and the camera controls to `Match`. Running a kit again changes nothing that is already there. The C++ developer has to run the composition for a new kind in the game code once; after that you only edit data."
+msgstr "**combat**은 종류에 상태 효과와 체력을 넣고, **match**는 `Match`에 매치 흐름, 화면, 카메라 조작을 넣습니다. 키트를 다시 실행해도 이미 있는 것은 바뀌지 않습니다. 새 종류의 조합은 C++ 개발자가 게임 코드에서 한 번 돌려 줘야 하고, 그 뒤로는 데이터만 고치면 됩니다."
+
+msgid "The order and the flow table"
+msgstr "순서와 흐름 표"
+
+msgid "The editor's **Data > Composition** page shows the order the systems run in each tick. Drag a system up or down; a system that needs another one first (health after effects) warns you when the order is wrong."
+msgstr "에디터의 **데이터 > 조합** 페이지는 틱마다 시스템이 도는 순서를 보여 줍니다. 시스템을 위아래로 끌어 옮깁니다. 다른 시스템이 먼저 돌아야 하는 시스템(effects 다음의 health)은 순서가 틀리면 알려 줍니다."
+
+msgid "Parts talk to each other through `assets/tables/flow.table`. One row is one event and one action:"
+msgstr "부품끼리는 `assets/tables/flow.table`로 이야기합니다. 행 하나가 이벤트 하나와 동작 하나입니다:"
+
+msgid ""
+"row pawn_death\n"
+"when health.died\n"
+"run health.respawn\n"
+"amount 3\n"
+msgstr ""
+"row pawn_death\n"
+"when health.died\n"
+"run health.respawn\n"
+"amount 3\n"
+
+msgid "Rows have no branches and no loops: if a row is not enough, ask the developer for a new system instead of a longer row."
+msgstr "행에는 분기도 반복도 없습니다. 행 하나로 부족하면 더 긴 행 대신 개발자에게 새 시스템을 부탁하세요."
+
+msgid "When something is wrong"
+msgstr "무언가 틀렸을 때"
+
+msgid "The editor checks the composition when you save and does not start **Play** while it is wrong. The messages are in **Problems**, and each says what to change:"
+msgstr "에디터는 저장할 때 조합을 검사하고, 틀린 동안에는 **재생**을 시작하지 않습니다. 메시지는 **문제**에 나오고, 각각 무엇을 바꿀지 알려 줍니다:"
+
+msgid "Message"
+msgstr "메시지"
+
+msgid "What to do"
+msgstr "할 일"
+
+msgid "`no system 'x' with a component in this build`"
+msgstr "`no system 'x' with a component in this build`"
+
+msgid "The module is not installed, or the game code was not rebuilt after you got it. Add the module in **Window > Modules**, or ask the developer for a new game library."
+msgstr "모듈이 설치되지 않았거나, 모듈을 받은 뒤 게임 코드를 다시 빌드하지 않았습니다. **창 > 모듈**에서 모듈을 추가하거나, 개발자에게 새 게임 라이브러리를 부탁하세요."
+
+msgid "`'x' is a match system: put it under 'kind Match'`"
+msgstr "`'x' is a match system: put it under 'kind Match'`"
+
+msgid "Move the `use` line under `kind Match`."
+msgstr "`use` 줄을 `kind Match` 아래로 옮기세요."
+
+msgid "`'x' is a view system: put it under 'kind Match'`"
+msgstr "`'x' is a view system: put it under 'kind Match'`"
+
+msgid "The same."
+msgstr "위와 같습니다."
+
+msgid "`'a' must be before 'b' in the order`"
+msgstr "`'a' must be before 'b' in the order`"
+
+msgid "Drag `a` above `b` on the Composition page."
+msgstr "조합 페이지에서 `a`를 `b` 위로 끌어 옮기세요."
+
+msgid "`'x' is used but missing from the order`"
+msgstr "`'x' is used but missing from the order`"
+
+msgid "Add it to the order (the Composition page has an **Add to the order** button). View systems are not in the order."
+msgstr "순서에 넣으세요(조합 페이지에 **순서에 넣기** 버튼이 있습니다). 화면 시스템은 순서에 들어가지 않습니다."
+
+msgid "`'x' is in the order but no kind uses it`"
+msgstr "`'x' is in the order but no kind uses it`"
+
+msgid "Press **Remove from the order**, or put the system on a kind."
+msgstr "**순서에서 빼기**를 누르거나, 그 시스템을 어떤 종류에 붙이세요."
+
+msgid "`the game has no object kind 'x'`"
+msgstr "`the game has no object kind 'x'`"
+
+msgid "The kind does not exist in the game code: check the spelling or ask the developer."
+msgstr "게임 코드에 그 종류가 없습니다. 철자를 확인하거나 개발자에게 물어보세요."
+
+msgid "Try it"
+msgstr "해 보기"
+
+msgid "Add the `match` kit to `Match`, then set `rounds 3` and `roundLength` for a round time under `matchflow`."
+msgstr "`Match`에 `match` 키트를 넣고, `matchflow` 아래에 `rounds 3`과 라운드 시간 `roundLength`를 정합니다."
+
+msgid "Press **Play**: the match waits, counts down, plays three rounds and shows the results."
+msgstr "**재생**을 누릅니다: 매치가 기다렸다가 카운트다운하고, 세 라운드를 돌고 결과를 보여 줍니다."
+
+msgid "Change a number, save and press **Play** again. Settings are read when a match starts, so no rebuild is needed."
+msgstr "숫자를 바꾸고 저장한 뒤 다시 **재생**을 누릅니다. 설정은 매치가 시작할 때 읽으므로 다시 빌드할 필요가 없습니다."
+

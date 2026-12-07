@@ -2,18 +2,18 @@
 
 This page explains how the core folder works inside: the basic types, logging, time, math, deterministic math, random numbers, hashing and field declarations.
 Core is the base of the engine. Together with `platform` it is the first group in the folder order, and the two may include each other; every other folder comes after them (see "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`).
-The code is in {engine}`engine/src/mealkit/core`.
+The code is in {engine}`engine/core/core`.
 
 Core is small on purpose. Most of it is header-only, and only `Log.cpp` and `Reflect.cpp` have source files. Functions that need the operating system (the clock, file reading, the debugger) are declared here or in `platform/` and implemented in `platform/win32/` or `platform/posix/` (see {doc}`platform`).
 
 ## Types
 
-{engine}`engine/src/mealkit/core/Types.h` gives short names for fixed-size types: `u8` to `u64`, `i8` to `i64`, `f32` and `f64`.
+{engine}`engine/core/core/include/mealkit/core/Types.h` gives short names for fixed-size types: `u8` to `u64`, `i8` to `i64`, `f32` and `f64`.
 Engine and game code use these names, so sizes are the same on every compiler and platform. This matters for anything that is hashed, saved or sent over the network.
 
 ## Log
 
-{engine}`engine/src/mealkit/core/Log.h` has three levels and four macros: `MEALKIT_INFO`, `MEALKIT_WARN`, `MEALKIT_ERROR` and `MEALKIT_FATAL`. They take a `printf` format.
+{engine}`engine/core/core/include/mealkit/core/Log.h` has three levels and four macros: `MEALKIT_INFO`, `MEALKIT_WARN`, `MEALKIT_ERROR` and `MEALKIT_FATAL`. They take a `printf` format.
 
 Each line looks like `[  12.345][WARN ] message`: the time since the process started (`nowSeconds()`), the level, and the text.
 Info lines go to standard output, warnings and errors to standard error, and every line also goes to the debugger output window (`debugOutput`).
@@ -26,7 +26,7 @@ The engine does not use exceptions. A failing function returns `false` or an emp
 
 ## Clock
 
-{engine}`engine/src/mealkit/core/Clock.h` declares three things. The implementations are in `platform/win32/Clock.cpp` and `platform/posix/Clock.cpp`.
+{engine}`engine/core/core/include/mealkit/core/Clock.h` declares three things. The implementations are in `platform/win32/Clock.cpp` and `platform/posix/Clock.cpp`.
 
 | Function | Windows | Linux and macOS |
 |---|---|---|
@@ -41,7 +41,7 @@ Wall-clock time is never used in the simulation. The simulation counts ticks; on
 
 ## Math
 
-{engine}`engine/src/mealkit/core/Math.h` has `Vec2`, `Vec3`, `Quat` and `Mat4` with the usual operations.
+{engine}`engine/core/core/include/mealkit/core/Math.h` has `Vec2`, `Vec3`, `Quat` and `Mat4` with the usual operations.
 
 - Row vectors (`v * M`) and a left-handed system: x right, y up, z forward.
 - Quaternion products follow Hamilton's rule: `a * b` applies `b` first, then `a`.
@@ -58,7 +58,7 @@ Lockstep needs every computer to get the same bits from the same simulation ("De
 The basic IEEE 754 operations (`+ - * /` and `sqrt`) are required to be correctly rounded, so with `/fp:precise` (no FMA contraction) they give the same result on every CPU.
 CRT functions such as `sin`, `cos`, `atan2`, `pow` and `exp` have no such rule: different CRT versions and CPUs may take different code paths and return different last bits. That is why they are banned in `sim/` and SimCheck reports them.
 
-{engine}`engine/src/mealkit/core/DetMath.h` gives replacements built only from the basic operations, integer conversion and `std::sqrt`:
+{engine}`engine/core/core/include/mealkit/core/DetMath.h` gives replacements built only from the basic operations, integer conversion and `std::sqrt`:
 
 | Function | How it works |
 |---|---|
@@ -73,7 +73,7 @@ The unit test `det_math` in {engine}`engine/tests/Tests.cpp` measures the worst 
 
 ## Random
 
-`Pcg32` in {engine}`engine/src/mealkit/core/Random.h` is the only random number generator allowed in the simulation.
+`Pcg32` in {engine}`engine/core/core/include/mealkit/core/Random.h` is the only random number generator allowed in the simulation.
 
 PCG32 keeps a 64-bit state and advances it with a linear congruential step (`state = state × 6364136223846793005 + inc`). The output is not the state itself: it shifts and XORs the old state down to 32 bits and then rotates them by an amount taken from the top 5 bits ("XSH RR").
 It uses only integer operations, so the sequence is the same everywhere.
@@ -86,7 +86,7 @@ Do not take random numbers for effects from the simulation's generator: drawing 
 
 ## Hash
 
-{engine}`engine/src/mealkit/core/Hash.h` has the 64-bit FNV-1a hash: for each byte, XOR it into the value and multiply by the FNV prime.
+{engine}`engine/core/core/include/mealkit/core/Hash.h` has the 64-bit FNV-1a hash: for each byte, XOR it into the value and multiply by the FNV prime.
 
 - `fnv1a(text)` is `constexpr` and hashes a string. The engine uses it to make stable ids from type names (commands, loadouts) and, from the compile date and time, the build id that lockstep peers compare when they connect.
 - `Hasher` hashes values one at a time. `add(v)` accepts only trivially copyable types.
@@ -95,7 +95,7 @@ The state hash that detects desyncs is built with `Hasher` field by field (`refl
 
 ## Reflect
 
-{engine}`engine/src/mealkit/core/Reflect.h` is the field declaration system. A struct declares its fields once, and the editor inspector, text files (`.scene` object fields, `.tuning`, `.table`, `mealkit.project`), the state hash, snapshots and the State panel all use that one declaration ("Data and settings" in {engine}`docs/CODING_MODEL.md`).
+{engine}`engine/core/core/include/mealkit/core/Reflect.h` is the field declaration system. A struct declares its fields once, and the editor inspector, text files (`.scene` object fields, `.tuning`, `.table`, `mealkit.project`), the state hash, snapshots and the State panel all use that one declaration ("Data and settings" in {engine}`docs/CODING_MODEL.md`).
 
 ### Declaring
 
@@ -138,7 +138,7 @@ The `create` and `destroy` functions are compiled into the module that defines t
 
 ### Functions that use the description
 
-All of these live in {engine}`engine/src/mealkit/core/Reflect.cpp` and walk a `TypeInfo` recursively. They work on any declared type without knowing it as a C++ type, which is how the editor edits game structs.
+All of these live in {engine}`engine/core/core/src/mealkit/core/Reflect.cpp` and walk a `TypeInfo` recursively. They work on any declared type without knowing it as a C++ type, which is how the editor edits game structs.
 
 | Function | What it does |
 |---|---|
@@ -166,12 +166,12 @@ Strings are allowed in settings, tuning and scene fields but not in simulation s
 
 ## Version
 
-{engine}`engine/src/mealkit/core/Version.h` has `kEngineVersion` and `kDocsUrl`. CMake passes the version from the repository's `VERSION` file as `MEALKIT_VERSION`.
+{engine}`engine/core/core/include/mealkit/core/Version.h` has `kEngineVersion` and `kDocsUrl`. CMake passes the version from the repository's `VERSION` file as `MEALKIT_VERSION`.
 The editor compares it with `engineVersion` in a project's `mealkit.project` and offers `tools\upgrade_project.ps1` when they differ. Messages build documentation links from `kDocsUrl`, which points to the documentation of this engine version.
 
 ## Profile
 
-{engine}`engine/src/mealkit/core/Profile.h` has two markers for the Tracy profiler: `MEALKIT_ZONE("name")` times the current scope and `MEALKIT_FRAME_MARK()` marks the end of a frame. Using them is described in {doc}`../../manual/performance`.
+{engine}`engine/core/core/include/mealkit/core/Profile.h` has two markers for the Tracy profiler: `MEALKIT_ZONE("name")` times the current scope and `MEALKIT_FRAME_MARK()` marks the end of a frame. Using them is described in {doc}`../../manual/performance`.
 
 The markers always include the Tracy header, but only `build.bat Profile` (`MEALKIT_PROFILE=ON`) compiles the Tracy client and defines `TRACY_ENABLE`. In every other build the Tracy macros expand to nothing, so the markers cost nothing.
 The profile build sets `TRACY_ON_DEMAND` (collect only while the profiler is connected) and `TRACY_ONLY_LOCALHOST` (accept connections only from 127.0.0.1, so no firewall prompt appears).

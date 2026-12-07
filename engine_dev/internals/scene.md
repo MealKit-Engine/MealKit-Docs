@@ -1,14 +1,14 @@
 # Scene
 
 This page explains how a scene is stored and read: the `.scene` text format, how parent and child transforms combine, and how the game turns the tree into a flat list.
-How to edit scenes is in {doc}`../../manual/scene_editor` (MkRender). The code is in {engine}`engine/src/mealkit/scene`.
+How to edit scenes is in {doc}`../../manual/scene_editor` (MkRender). The code is in {engine}`modules/scene`.
 
 `scene` comes after `loc` and before `render` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders"). It uses only `core` (math, reflection, hashing) and `platform` (files).
 It knows nothing about drawing: an entity's model is only a path, and `asset` loads it later.
 
 ## What a scene holds
 
-A `scene::Scene` ({engine}`engine/src/mealkit/scene/Scene.h`) is:
+A `scene::Scene` ({engine}`modules/scene/include/mealkit/scene/Scene.h`) is:
 
 - `entities`: a list of `Entity` values. Each has an `id`, a `parent` id (0 = top level), a `name`, a kind name (`type`), a position, a rotation (quaternion), a scale, a color, render flags, an optional glTF `model` path and the text of its game fields.
 - `environment`: sun direction and color, sky and ground colors for the ambient light, fog color and fog density. The renderer reads these values (see {doc}`render`).
@@ -22,7 +22,7 @@ The game reads one entity with `scene::readObject<T>(entity)`, which fills a `T`
 
 ## The .scene format
 
-`scene::save` ({engine}`engine/src/mealkit/scene/Scene.cpp`) writes plain text, one value per line:
+`scene::save` ({engine}`modules/scene/src/mealkit/scene/Scene.cpp`) writes plain text, one value per line:
 
 ```text
 # MealKit scene

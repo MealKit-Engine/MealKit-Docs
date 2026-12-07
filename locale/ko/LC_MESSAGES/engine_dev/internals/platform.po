@@ -23,8 +23,8 @@ msgid "Platform"
 msgstr "플랫폼"
 
 #, python-brace-format
-msgid "This page explains how the platform folder works inside: the window and input, files and folders, processes, dynamic libraries, dialogs, images, gamepads and sockets, and how the code for each operating system is kept apart. Platform is the engine's only door to the operating system. Together with `core` it is the first group in the folder order, and the two may include each other; every other folder comes after them (see \"Dependencies between engine folders\" in {engine}`docs/CODING_MODEL.md`). The code is in {engine}`engine/src/mealkit/platform`."
-msgstr "이 페이지는 플랫폼 폴더가 안에서 어떻게 돌아가는지 설명한다: 창과 입력, 파일과 폴더, 프로세스, 동적 라이브러리, 대화상자, 그림, 게임패드, 소켓, 그리고 OS마다 코드를 어떻게 나누는지. 플랫폼은 엔진이 OS로 나가는 유일한 문이다. `core`와 함께 폴더 순서의 첫 묶음이고, 둘은 서로 include할 수 있다. 다른 폴더는 모두 그 뒤에 온다({engine}`docs/CODING_MODEL.md`의 \"엔진 폴더 사이 의존\"). 코드는 {engine}`engine/src/mealkit/platform`에 있다."
+msgid "This page explains how the platform folder works inside: the window and input, files and folders, processes, dynamic libraries, dialogs, images, gamepads and sockets, and how the code for each operating system is kept apart. Platform is the engine's only door to the operating system. Together with `core` it is the first group in the folder order, and the two may include each other; every other folder comes after them (see \"Dependencies between engine folders\" in {engine}`docs/CODING_MODEL.md`). The code is in {engine}`engine/core/platform`."
+msgstr "이 페이지는 플랫폼 폴더가 안에서 어떻게 돌아가는지 설명한다: 창과 입력, 파일과 폴더, 프로세스, 동적 라이브러리, 대화상자, 그림, 게임패드, 소켓, 그리고 OS마다 코드를 어떻게 나누는지. 플랫폼은 엔진이 OS로 나가는 유일한 문이다. `core`와 함께 폴더 순서의 첫 묶음이고, 둘은 서로 include할 수 있다. 다른 폴더는 모두 그 뒤에 온다({engine}`docs/CODING_MODEL.md`의 \"엔진 폴더 사이 의존\"). 코드는 {engine}`engine/core/platform`에 있다."
 
 msgid "How win32/ and posix/ split"
 msgstr "win32/와 posix/로 나누는 방법"
@@ -150,12 +150,12 @@ msgstr "`platform/ImGuiPlatform.h`"
 msgid "`ImGuiPlatform.cpp`"
 msgstr "`ImGuiPlatform.cpp`"
 
-msgid "`posix/` has only what the headless build needs on Linux and macOS: time, files, sockets and logging. CI builds it to compare tick hashes across platforms. The window, input, dialogs, images and DLL loading come with the editor port in stage 5."
-msgstr "`posix/`에는 Linux와 macOS 헤드리스 빌드에 필요한 것만 있다: 시간, 파일, 소켓, 로그. CI가 이것을 빌드해 플랫폼 사이 틱 해시를 비교한다. 창, 입력, 대화상자, 그림, DLL 불러오기는 5단계 에디터 이식 때 생긴다."
+msgid "`posix/` has what Linux, macOS and Android share: time, files, sockets, processes, images and DLL loading. The window, gamepads and file dialogs are per OS in `linux/` (X11), `macos/`, `android/`, `web/` and `win32/`."
+msgstr "`posix/`에는 Linux, macOS, Android가 함께 쓰는 것이 있다: 시간, 파일, 소켓, 프로세스, 그림, DLL 불러오기. 창, 게임패드, 파일 대화상자는 OS마다 `linux/`(X11), `macos/`, `android/`, `web/`, `win32/`에 있다."
 
 #, python-brace-format
-msgid "The first four rows are in `MEALKIT_CORE_SOURCES`, which the headless executable links as `mealkit_core`. The rest are in `MEALKIT_FRONT_SOURCES`, linked only by programs with a screen. `Input.h` and `Gamepad.h` are the exception: their types are read by the input actions in the core, so the headers are in the core list while `Window.cpp` and `Gamepad.cpp` stay on the screen side. The `platform/<os>/` files implement headers from several folders (`net/Socket.h` is one), so the folder order check ({engine}`tools/check_layers.ps1`) skips them and the platform check below looks at them instead. The same script also fails when a core file includes an engine header that is not in `MEALKIT_CORE_SOURCES`. The folder order cannot catch this inside one folder, such as a core file in `game/` including `game/Frontend.h`."
-msgstr "앞의 네 행은 `MEALKIT_CORE_SOURCES`에 있고, 헤드리스 실행 파일이 `mealkit_core`로 링크한다. 나머지는 `MEALKIT_FRONT_SOURCES`에 있고, 화면이 있는 프로그램만 링크한다. `Input.h`와 `Gamepad.h`는 예외다: 코어의 입력 액션이 이 타입을 읽으므로 헤더는 코어 목록에 있고, `Window.cpp`와 `Gamepad.cpp`는 화면 쪽에 남는다. `platform/<os>/` 파일은 여러 폴더의 헤더(`net/Socket.h` 등)를 구현하므로, 폴더 순서 검사({engine}`tools/check_layers.ps1`)는 이 파일을 빼고 아래 플랫폼 검사가 대신 본다. 같은 스크립트는 코어 파일이 `MEALKIT_CORE_SOURCES`에 없는 엔진 헤더를 include해도 실패한다. 폴더 순서로는 한 폴더 안의 이런 include(`game/`의 코어 파일이 `game/Frontend.h`를 include하는 것 등)를 잡을 수 없다."
+msgid "The first four rows are in `MEALKIT_CORE_SOURCES`, which the headless executable links as `mealkit_core`. The rest are in `MEALKIT_FRONT_SOURCES`, linked only by programs with a screen. `Input.h` and `Gamepad.h` are the exception: their types are read by the input actions in the core, so the headers are in the core list while `Window.cpp` and `Gamepad.cpp` stay on the screen side. The `platform/<os>/` files implement headers from several folders (`net/Socket.h` is one), so the module check ({engine}`tools/check_modules.ps1`) skips them and the platform check below looks at them instead. The same script also fails when a core file includes an engine header that is not in `MEALKIT_CORE_SOURCES`. The module rules cannot catch this inside one folder, such as a core file in `game/` including `game/Frontend.h`."
+msgstr "앞의 네 행은 `MEALKIT_CORE_SOURCES`에 있고, 헤드리스 실행 파일이 `mealkit_core`로 링크한다. 나머지는 `MEALKIT_FRONT_SOURCES`에 있고, 화면이 있는 프로그램만 링크한다. `Input.h`와 `Gamepad.h`는 예외다: 코어의 입력 액션이 이 타입을 읽으므로 헤더는 코어 목록에 있고, `Window.cpp`와 `Gamepad.cpp`는 화면 쪽에 남는다. `platform/<os>/` 파일은 여러 폴더의 헤더(`net/Socket.h` 등)를 구현하므로, 모듈 검사({engine}`tools/check_modules.ps1`)는 이 파일을 빼고 아래 플랫폼 검사가 대신 본다. 같은 스크립트는 코어 파일이 `MEALKIT_CORE_SOURCES`에 없는 엔진 헤더를 include해도 실패한다. 모듈 규칙으로는 한 폴더 안의 이런 include(`game/`의 코어 파일이 `game/Frontend.h`를 include하는 것 등)를 잡을 수 없다."
 
 msgid "The check_platform rule"
 msgstr "check_platform 규칙"
@@ -174,8 +174,8 @@ msgid "Graphics API headers (`<d3d12.h>`, `<dxgi*.h>`, `<vulkan/...>` and the li
 msgstr "그래픽 API 헤더(`<d3d12.h>`, `<dxgi*.h>`, `<vulkan/...>` 등)는 RHI 백엔드 폴더 `rhi/<api>/` 안에서만 쓸 수 있다. 백엔드는 창 핸들과 이벤트를 다루므로 운영 체제 헤더도 include할 수 있지만, 위의 시스템 호출은 여전히 플랫폼 계층을 거친다. 다른 시스템으로 옮길 때는 `platform/<os>/`와 RHI 백엔드만 새로 짜면 된다."
 
 #, python-brace-format
-msgid "`Window` ({engine}`engine/src/mealkit/platform/win32/Window.cpp`) is one Win32 window."
-msgstr "`Window`({engine}`engine/src/mealkit/platform/win32/Window.cpp`)는 Win32 창 하나다."
+msgid "`Window` ({engine}`engine/core/platform/src/mealkit/platform/win32/Window.cpp`) is one Win32 window."
+msgstr "`Window`({engine}`engine/core/platform/src/mealkit/platform/win32/Window.cpp`)는 Win32 창 하나다."
 
 msgid "**Creating**: the process becomes per-monitor DPI aware (version 2), so sizes are physical pixels and the window follows DPI changes (`WM_DPICHANGED`). The icon is resource 1 of the exe when there is one. A caption color in `WindowDesc` turns on the dark title bar and, on Windows 11, paints it with that color through DWM."
 msgstr "**만들기**: 프로세스를 모니터별 DPI 인식(버전 2)으로 바꾸므로, 크기는 물리 픽셀이고 창이 DPI 변화(`WM_DPICHANGED`)를 따라간다. 아이콘은 exe에 리소스 1번이 있으면 그것이다. `WindowDesc`에 제목 표시줄 색을 주면 어두운 제목 표시줄을 켜고, Windows 11에서는 DWM으로 그 색을 칠한다."
@@ -190,8 +190,8 @@ msgid "**Hook**: `setMessageHook` lets another module see each message first. Th
 msgstr "**훅**: `setMessageHook`은 다른 모듈이 메시지를 먼저 보게 한다. 에디터와 디버그 오버레이가 이것으로 Dear ImGui에 메시지를 넘긴다. 0이 아닌 값을 돌려주면 그 메시지는 처리된 것이다."
 
 #, python-brace-format
-msgid "`Input` ({engine}`engine/src/mealkit/platform/Input.h`) is the raw state of keys and the mouse:"
-msgstr "`Input`({engine}`engine/src/mealkit/platform/Input.h`)은 키와 마우스의 원시 상태다:"
+msgid "`Input` ({engine}`engine/core/platform/include/mealkit/platform/Input.h`) is the raw state of keys and the mouse:"
+msgstr "`Input`({engine}`engine/core/platform/include/mealkit/platform/Input.h`)은 키와 마우스의 원시 상태다:"
 
 msgid "Keys are Win32 virtual key codes. Letter keys use the capital letter (`'W'`), and `key::` has names for the others."
 msgstr "키는 Win32 가상 키 코드다. 글자 키는 대문자(`'W'`)를 쓰고, 다른 키는 `key::`에 이름이 있다."
@@ -219,8 +219,8 @@ msgid "Game code does not read `Input` directly. It reads named actions from `in
 msgstr "게임 코드는 `Input`을 직접 읽지 않는다. 엔진이 `Input`과 게임패드로 채우는 `input::Actions`에서 이름 있는 액션을 읽는다({doc}`../../manual/input` 참고). `window.input()`은 엔진·디버그 키 전용이다."
 
 #, python-brace-format
-msgid "`Gamepads` ({engine}`engine/src/mealkit/platform/win32/Gamepad.cpp`) reads four XInput slots (Xbox and XInput-compatible pads). The engine updates it once a frame and passes `first()`, the first connected pad, to the input actions."
-msgstr "`Gamepads`({engine}`engine/src/mealkit/platform/win32/Gamepad.cpp`)는 XInput 슬롯 네 개(Xbox와 XInput 호환 패드)를 읽는다. 엔진이 프레임마다 한 번 갱신하고, 첫 번째 연결된 패드 `first()`를 입력 액션에 넘긴다."
+msgid "`Gamepads` ({engine}`engine/core/platform/src/mealkit/platform/win32/Gamepad.cpp`) reads four XInput slots (Xbox and XInput-compatible pads). The engine updates it once a frame and passes `first()`, the first connected pad, to the input actions."
+msgstr "`Gamepads`({engine}`engine/core/platform/src/mealkit/platform/win32/Gamepad.cpp`)는 XInput 슬롯 네 개(Xbox와 XInput 호환 패드)를 읽는다. 엔진이 프레임마다 한 번 갱신하고, 첫 번째 연결된 패드 `first()`를 입력 액션에 넘긴다."
 
 msgid "Sticks become -1 to 1 (negative values divide by 32768, positive ones by 32767, so both ends reach exactly 1), triggers 0 to 1. The dead zone is applied later by the actions."
 msgstr "스틱은 -1~1이 되고(음수는 32768로, 양수는 32767로 나눠 양 끝이 정확히 1에 닿는다), 트리거는 0~1이다. 데드존은 나중에 액션이 적용한다."
@@ -239,8 +239,8 @@ msgid "Paths"
 msgstr "경로"
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/platform/Paths.h` handles files and folders. Every path is UTF-8."
-msgstr "{engine}`engine/src/mealkit/platform/Paths.h`는 파일과 폴더를 다룬다. 경로는 모두 UTF-8이다."
+msgid "{engine}`engine/core/platform/include/mealkit/platform/Paths.h` handles files and folders. Every path is UTF-8."
+msgstr "{engine}`engine/core/platform/include/mealkit/platform/Paths.h`는 파일과 폴더를 다룬다. 경로는 모두 UTF-8이다."
 
 msgid "Finding assets"
 msgstr "에셋 찾기"
@@ -307,8 +307,8 @@ msgid "If none is known, it returns the executable's folder. A game's user folde
 msgstr "어느 것도 모르면 실행 파일 폴더를 돌려준다. 게임의 사용자 폴더는 `<바탕>/<프로젝트 이름>`(`game::userFolder`)이고, 키 바인딩, `settings.ini`, 세이브가 여기에 있다. 에디터는 `<바탕>/MealKit`을 쓴다."
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/platform/System.h` has small process-wide functions:"
-msgstr "{engine}`engine/src/mealkit/platform/System.h`에는 프로세스 전체에 쓰는 작은 함수들이 있다:"
+msgid "{engine}`engine/core/platform/include/mealkit/platform/System.h` has small process-wide functions:"
+msgstr "{engine}`engine/core/platform/include/mealkit/platform/System.h`에는 프로세스 전체에 쓰는 작은 함수들이 있다:"
 
 msgid "Function"
 msgstr "함수"
@@ -377,8 +377,8 @@ msgid "Process and ChildProcess"
 msgstr "Process와 ChildProcess"
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/platform/Process.h` starts other programs ({engine}`engine/src/mealkit/platform/win32/Process.cpp`):"
-msgstr "{engine}`engine/src/mealkit/platform/Process.h`는 다른 프로그램을 띄운다({engine}`engine/src/mealkit/platform/win32/Process.cpp`):"
+msgid "{engine}`engine/core/platform/include/mealkit/platform/Process.h` starts other programs ({engine}`engine/core/platform/src/mealkit/platform/win32/Process.cpp`):"
+msgstr "{engine}`engine/core/platform/include/mealkit/platform/Process.h`는 다른 프로그램을 띄운다({engine}`engine/core/platform/src/mealkit/platform/win32/Process.cpp`):"
 
 msgid "**`ChildProcess`** runs a command line through `cmd.exe /s /c \"...\"` with no window, and sends its standard output and error into one pipe. `/s` removes only the outer pair of quotes, so a quoted path with spaces reaches the command unchanged. `poll()` never blocks: `PeekNamedPipe` says how many bytes are waiting, and only those are read. Output is split into lines; a line that is not valid UTF-8 is treated as the console code page (CP949 on Korean Windows) and converted. When the process ends, the last partial line is flushed and the exit code is kept. The editor runs `build.bat Editor`, `build.bat Export`, the upgrade script and the layout check this way."
 msgstr "**`ChildProcess`**는 명령줄을 창 없이 `cmd.exe /s /c \"...\"`로 실행하고, 표준 출력과 오류를 파이프 하나로 보낸다. `/s`는 바깥 따옴표 한 쌍만 벗기므로, 공백이 있는 따옴표 경로가 그대로 명령에 간다. `poll()`은 멈추지 않는다: `PeekNamedPipe`가 기다리는 바이트 수를 알려 주고, 그만큼만 읽는다. 출력은 줄로 나누고, 올바른 UTF-8이 아닌 줄은 콘솔 코드 페이지(한국어 Windows는 CP949)로 보고 변환한다. 프로세스가 끝나면 마지막 미완성 줄을 내보내고 종료 코드를 남긴다. 에디터는 `build.bat Editor`, `build.bat Export`, 업그레이드 스크립트, 폴더 구조 검사를 이렇게 실행한다."
@@ -393,15 +393,15 @@ msgid "DynamicLibrary"
 msgstr "DynamicLibrary"
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/platform/DynamicLibrary.h` is three functions: `loadLibrary` (`LoadLibraryW`, with the error code in the message on failure), `findSymbol` (`GetProcAddress`) and `freeLibrary`. The editor uses them to load the game DLL and to swap it during hot reload. Only Windows has them for now, because the editor is Windows only."
-msgstr "{engine}`engine/src/mealkit/platform/DynamicLibrary.h`는 함수 세 개다: `loadLibrary`(`LoadLibraryW`, 실패하면 메시지에 오류 코드), `findSymbol`(`GetProcAddress`), `freeLibrary`. 에디터가 이것으로 게임 DLL을 불러오고 핫 리로드 때 바꿔 끼운다. 에디터가 Windows 전용이라 지금은 Windows 구현만 있다."
+msgid "{engine}`engine/core/platform/include/mealkit/platform/DynamicLibrary.h` is three functions: `loadLibrary` (`LoadLibraryW`, or `dlopen` on POSIX, with the error in the message on failure), `findSymbol` (`GetProcAddress` / `dlsym`) and `freeLibrary`. The editor uses them to load the game library and to swap it during hot reload, on Windows and Linux."
+msgstr "{engine}`engine/core/platform/include/mealkit/platform/DynamicLibrary.h`는 함수 세 개다: `loadLibrary`(`LoadLibraryW`, POSIX는 `dlopen`, 실패하면 메시지에 오류), `findSymbol`(`GetProcAddress` / `dlsym`), `freeLibrary`. 에디터가 이것으로 게임 DLL을 불러오고 핫 리로드 때 바꿔 끼운다. Windows와 Linux 에디터 모두 쓴다."
 
 msgid "FileDialog"
 msgstr "FileDialog"
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/platform/FileDialog.h` opens the system dialogs for the editor:"
-msgstr "{engine}`engine/src/mealkit/platform/FileDialog.h`는 에디터용 시스템 대화상자를 연다:"
+msgid "{engine}`engine/core/platform/include/mealkit/platform/FileDialog.h` opens the system dialogs for the editor:"
+msgstr "{engine}`engine/core/platform/include/mealkit/platform/FileDialog.h`는 에디터용 시스템 대화상자를 연다:"
 
 msgid "`openFileDialog` and `saveFileDialog` use the common dialogs (`GetOpenFileNameW`, `GetSaveFileNameW`). The filters become the `name\\0pattern\\0...\\0\\0` string Windows expects. Saving asks before overwriting and adds the default extension when the name has none."
 msgstr "`openFileDialog`와 `saveFileDialog`는 공용 대화상자(`GetOpenFileNameW`, `GetSaveFileNameW`)를 쓴다. 필터는 Windows가 원하는 `name\\0pattern\\0...\\0\\0` 문자열이 된다. 저장은 덮어쓰기 전에 묻고, 이름에 확장자가 없으면 기본 확장자를 붙인다."
@@ -416,8 +416,8 @@ msgid "Image"
 msgstr "Image"
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/platform/Image.h` reads and writes pictures for the editor (project icons) with the Windows Imaging Component (WIC), so the engine needs no image library for this."
-msgstr "{engine}`engine/src/mealkit/platform/Image.h`는 에디터용 그림(프로젝트 아이콘)을 Windows Imaging Component(WIC)로 읽고 쓴다. 그래서 엔진은 이것을 위한 그림 라이브러리가 필요 없다."
+msgid "{engine}`engine/core/platform/include/mealkit/platform/Image.h` reads and writes pictures for the editor (project icons) with the Windows Imaging Component (WIC), so the engine needs no image library for this."
+msgstr "{engine}`engine/core/platform/include/mealkit/platform/Image.h`는 에디터용 그림(프로젝트 아이콘)을 Windows Imaging Component(WIC)로 읽고 쓴다. 그래서 엔진은 이것을 위한 그림 라이브러리가 필요 없다."
 
 msgid "`loadImage` decodes PNG, JPEG, BMP, ICO and other formats WIC knows. An ICO file holds several sizes, and the widest frame is used."
 msgstr "`loadImage`는 PNG, JPEG, BMP, ICO와 WIC가 아는 다른 형식을 디코딩한다. ICO 파일에는 크기가 여러 개 있고, 가장 넓은 프레임을 쓴다."
@@ -438,8 +438,8 @@ msgid "Socket implementation"
 msgstr "소켓 구현"
 
 #, python-brace-format
-msgid "The UDP socket is declared in {engine}`engine/src/mealkit/net/Socket.h` and implemented in `platform/win32/Socket.cpp` and `platform/posix/Socket.cpp`. Lockstep and the transport above it are described with the network code."
-msgstr "UDP 소켓은 {engine}`engine/src/mealkit/net/Socket.h`에 선언하고 `platform/win32/Socket.cpp`와 `platform/posix/Socket.cpp`에서 구현한다. 그 위의 락스텝과 전송은 네트워크 코드와 함께 설명한다."
+msgid "The UDP socket is declared in {engine}`engine/core/platform/include/mealkit/platform/Socket.h` and implemented in `platform/win32/Socket.cpp` and `platform/posix/Socket.cpp`. Lockstep and the transport above it are described with the network code."
+msgstr "UDP 소켓은 {engine}`engine/core/platform/include/mealkit/platform/Socket.h`에 선언하고 `platform/win32/Socket.cpp`와 `platform/posix/Socket.cpp`에서 구현한다. 그 위의 락스텝과 전송은 네트워크 코드와 함께 설명한다."
 
 msgid "Both versions behave the same:"
 msgstr "두 구현은 똑같이 동작한다:"

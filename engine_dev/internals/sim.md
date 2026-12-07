@@ -2,13 +2,13 @@
 
 This page explains the small tools that game simulation code (`sim/`) is built from: the object pool, the tick timer, tick events, confirmed commands and definition tables.
 `sim` comes after `net` and `physics` in the layer order (see "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`). It is header-only, and game `sim/` code uses these tools instead of writing its own (rule 1 of "How it's enforced" in {engine}`docs/CODING_MODEL.md`).
-The code is in {engine}`engine/src/mealkit/sim`.
+The code is in {engine}`modules/sim`.
 
 The engine has no `World` type. Each game declares its own `World` with a `WorldState` of `MEALKIT_FIELD`s and a `step()` that calls its systems in order. The tools on this page are the pieces that go into that state.
 
 ## Pool
 
-`sim::Pool<T>` ({engine}`engine/src/mealkit/sim/Pool.h`) stores every object that appears and disappears during a match. Why all simulation objects come from a pool is in "Creation and destruction" in {engine}`docs/CODING_MODEL.md`.
+`sim::Pool<T>` ({engine}`modules/sim/include/mealkit/sim/Pool.h`) stores every object that appears and disappears during a match. Why all simulation objects come from a pool is in "Creation and destruction" in {engine}`docs/CODING_MODEL.md`.
 
 ### Ids with generations
 
@@ -50,7 +50,7 @@ Everything that decides order is the same on every peer:
 
 ## Tick timer
 
-`sim::TickTimer` ({engine}`engine/src/mealkit/sim/TickTimer.h`) is "ready N ticks from now". It stores one number, `readyTick`:
+`sim::TickTimer` ({engine}`modules/sim/include/mealkit/sim/TickTimer.h`) is "ready N ticks from now". It stores one number, `readyTick`:
 
 - `start(now, ticks)` sets `readyTick = now + ticks`.
 - `ready(now)` is `now >= readyTick`.
@@ -61,7 +61,7 @@ Durations come from data in seconds and are rounded to ticks once when loaded (t
 
 ## Tick events
 
-`sim::TickEvents<T, N>` ({engine}`engine/src/mealkit/sim/TickEvents.h`) is how the simulation tells the view that something happened (a hit, an impact, a sound).
+`sim::TickEvents<T, N>` ({engine}`modules/sim/include/mealkit/sim/TickEvents.h`) is how the simulation tells the view that something happened (a hit, an impact, a sound).
 It is a fixed array of `N` items with a count:
 
 - `sim/` code only writes: `world.events.push(event)`. It never reads the events.
@@ -72,7 +72,7 @@ Events are not part of the state hash, because the simulation never reads them. 
 
 ## Commands
 
-{engine}`engine/src/mealkit/sim/Commands.h` puts types on top of the confirmed command channel of `net::LockstepSession` (see {doc}`net`). Commands are for things that are not player input: cheats, input delay changes, votes.
+{engine}`modules/sim/include/mealkit/sim/Commands.h` puts types on top of the confirmed command channel of `net::LockstepSession` (see {doc}`net`). Commands are for things that are not player input: cheats, input delay changes, votes.
 
 - A command type is a `MEALKIT_STRUCT` that is trivially copyable (no strings, containers or pointers).
 - `sim::sendCommand(session, command)` is called on the view side. It writes a 4-byte type id followed by the struct bytes. The type id is the FNV-1a hash of the type's declared name.
@@ -82,7 +82,7 @@ Commands are copied as bytes, so they mean the same only between the same builds
 
 ## Table
 
-`sim::Table<Row>` ({engine}`engine/src/mealkit/sim/Table.h`) holds a definition table in memory: row names (`ids`) and row values (`rows`), both in file order.
+`sim::Table<Row>` ({engine}`modules/sim/include/mealkit/sim/Table.h`) holds a definition table in memory: row names (`ids`) and row values (`rows`), both in file order.
 `sim/` code reads rows by number (`table[index]`, or `table.get(ref)` for a `RowRef`). `find(name)` searches by name and is meant for loading and the view side, not for code inside a tick.
 
 A table is not part of `WorldState`. The game copies it into its `World` when the match starts, and its contents enter the content hash instead of the state hash. Reading table files is the job of {doc}`data`.

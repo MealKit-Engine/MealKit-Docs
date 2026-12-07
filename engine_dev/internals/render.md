@@ -1,7 +1,7 @@
 # Render
 
 This page explains how the renderer works inside: the thin graphics layer (RHI) under it, how it starts, what one frame does, how instances reach the GPU, how the shaders light the scene, and how the 2D UI pass, screenshots and statistics work.
-The frame budget and the profiler are in {doc}`../../manual/performance`. The code is in {engine}`engine/src/mealkit/render`, {engine}`engine/src/mealkit/rhi` and the shaders in {engine}`engine/shaders`.
+The frame budget and the profiler are in {doc}`../../manual/performance`. The code is in {engine}`modules/render`, {engine}`modules/rhi` and the shaders in {engine}`third_party/mkrender/shaders`.
 
 `rhi` and then `render` come after `scene` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders").
 `asset`, `debug` and `ui` come after them and give the renderer meshes, ImGui draw data and UI rectangles.
@@ -10,27 +10,27 @@ The frame budget and the profiler are in {doc}`../../manual/performance`. The co
 
 | File | Holds |
 |---|---|
-| {engine}`engine/src/mealkit/rhi/Rhi.h` | The RHI: `Device`, `CommandList`, buffer, texture and pipeline handles, GPU information and the debug UI drawing functions. No graphics API type appears in it. |
-| {engine}`engine/src/mealkit/rhi/dx12/Dx12Device.cpp` | The Direct3D 12 backend. Only files in `rhi/<api>/` include graphics API headers. |
-| {engine}`engine/src/mealkit/rhi/dx12/Dx12ImGui.cpp` | Draws Dear ImGui with its stock DX12 backend (debug UI builds only). |
-| {engine}`engine/src/mealkit/rhi/vulkan/VkDevice.cpp` | The Vulkan 1.3 backend (`build.bat Vulkan`, `VulkanEditor`). |
-| {engine}`engine/src/mealkit/rhi/vulkan/VkImGui.cpp` | Draws Dear ImGui with its stock Vulkan backend. |
-| {engine}`engine/src/mealkit/rhi/vulkan/VkLibs.cpp` | The implementations of volk (Vulkan loader) and the Vulkan Memory Allocator. |
-| {engine}`engine/src/mealkit/render/Renderer.h` | `Renderer`, the per-frame values (`FrameParams`), the 48-byte `InstanceData`, the 112-byte `UiQuad` and `RenderStats`. |
-| {engine}`engine/src/mealkit/render/Renderer.cpp` | The forward renderer, written only against the RHI. |
-| {engine}`engine/src/mealkit/render/DrawList.h` | Collects instances per mesh for one frame. |
-| {engine}`engine/src/mealkit/asset/MeshData.h` | The 36-byte `Vertex`, `MeshData` and the unit box. |
-| {engine}`engine/src/mealkit/render/TextureCache.h` | Model textures: decoding, mipmaps, BC7/BC5 compression and the cache files. |
-| {engine}`engine/shaders/Bindless.hlsli` | The binding layout that every shader shares. |
-| {engine}`engine/shaders/Forward.hlsl` | The 3D shader: instance transform, lighting and fog. |
-| {engine}`engine/shaders/Ui.hlsl` | The 2D UI shader: rounded boxes, gradients, shadows, images and SDF text. |
+| {engine}`modules/rhi/include/mealkit/rhi/Rhi.h` | The RHI: `Device`, `CommandList`, buffer, texture and pipeline handles, GPU information and the debug UI drawing functions. No graphics API type appears in it. |
+| {engine}`third_party/mkrender/src/mkrhi/dx12/Dx12Device.cpp` | The Direct3D 12 backend. Only files in `rhi/<api>/` include graphics API headers. |
+| {engine}`third_party/mkrender/src/mkrhi/dx12/Dx12ImGui.cpp` | Draws Dear ImGui with its stock DX12 backend (debug UI builds only). |
+| {engine}`third_party/mkrender/src/mkrhi/vulkan/VkDevice.cpp` | The Vulkan 1.1 backend (`build.bat Vulkan`, `VulkanEditor`). |
+| {engine}`third_party/mkrender/src/mkrhi/vulkan/VkImGui.cpp` | Draws Dear ImGui with its stock Vulkan backend. |
+| {engine}`third_party/mkrender/src/mkrhi/vulkan/VkLibs.cpp` | The implementations of volk (Vulkan loader) and the Vulkan Memory Allocator. |
+| {engine}`modules/render/include/mealkit/render/Renderer.h` | `Renderer`, the per-frame values (`FrameParams`), the 48-byte `InstanceData`, the 112-byte `UiQuad` and `RenderStats`. |
+| {engine}`modules/render/src/mealkit/render/Renderer.cpp` | The forward renderer, written only against the RHI. |
+| {engine}`modules/render/include/mealkit/render/DrawList.h` | Collects instances per mesh for one frame. |
+| {engine}`modules/asset/include/mealkit/asset/MeshData.h` | The 36-byte `Vertex`, `MeshData` and the unit box. |
+| {engine}`modules/render/include/mealkit/render/TextureCache.h` | Model textures: decoding, mipmaps, BC7/BC5 compression and the cache files. |
+| {engine}`third_party/mkrender/shaders/Bindless.hlsli` | The binding layout that every shader shares. |
+| {engine}`third_party/mkrender/shaders/Forward.hlsl` | The 3D shader: instance transform, lighting and fog. |
+| {engine}`third_party/mkrender/shaders/Ui.hlsl` | The 2D UI shader: rounded boxes, gradients, shadows, images and SDF text. |
 
 The shaders are compiled at build time by DXC into header files with byte arrays (`g_ForwardVS.h`, `g_UiPS.h`, ...), see {engine}`engine/CMakeLists.txt`.
-Every build makes both DXIL (Direct3D 12) and SPIR-V (Vulkan 1.3); the header for the build's backend is in `shaders/`, the other one in `shaders/other/` only to check that it compiles. DXC is a pinned release that the build downloads once ({engine}`cmake/Dxc.cmake`).
+Every build makes both DXIL (Direct3D 12) and SPIR-V (Vulkan); the header for the build's backend is in `shaders/`, the other one in `shaders/other/` only to check that it compiles. DXC is a pinned release that the build downloads once ({engine}`cmake/Dxc.cmake`).
 They use shader model 6.6 profiles (`vs_6_6`, `ps_6_6`), the GPU requirement. Debug builds keep debug information (`-Zi -Qembed_debug -Od`), other builds are optimized and stripped (`-O3 -Qstrip_debug -Qstrip_reflect`).
 The game therefore needs no shader compiler at run time and no shader files next to the exe.
 
-In development builds (every build with the debug UI, not `build.bat Export`) the shaders can be edited while the game or the editor runs. `render::ShaderReloader` ({engine}`engine/src/mealkit/render/ShaderReload.h`) checks the files in `engine/shaders` every half second, compiles a changed shader (all of them when `Bindless.hlsli` changes) with the same DXC and options as the build in a background process, and swaps the pipeline with `rhi::Device::recreatePipeline` before the next frame. The log says `Shader reloaded: Forward.hlsl`. A compile error is logged with DXC's output and the old shader stays in use. On a PC without the engine folder or DXC, reloading is off.
+In development builds (every build with the debug UI, not `build.bat Export`) the shaders can be edited while the game or the editor runs. `render::ShaderReloader` ({engine}`modules/render/src/mealkit/render/ShaderReload.h`) checks the files in `engine/shaders` every half second, compiles a changed shader (all of them when `Bindless.hlsli` changes) with the same DXC and options as the build in a background process, and swaps the pipeline with `rhi::Device::recreatePipeline` before the next frame. The log says `Shader reloaded: Forward.hlsl`. A compile error is logged with DXC's output and the old shader stays in use. On a PC without the engine folder or DXC, reloading is off.
 
 ## The RHI layer
 
@@ -38,7 +38,7 @@ The RHI is the engine's own thin layer over the graphics API. It has only what t
 Its shape follows Direct3D 12 (recorded command lists, explicit texture barriers, bindless indices). The backend is chosen at build time; each backend implements the same classes in its own `.cpp` files, with no virtual functions.
 `tools\check_platform.ps1` fails when a graphics API header (`d3d12.h`, `dxgi*.h`, `vulkan/*.h` and so on) is included outside `rhi/<api>/`.
 
-Every pipeline uses the same bindings ({engine}`engine/shaders/Bindless.hlsli`):
+Every pipeline uses the same bindings ({engine}`third_party/mkrender/shaders/Bindless.hlsli`):
 
 | Binding | HLSL | Used for |
 |---|---|---|
@@ -70,9 +70,9 @@ The DX12 shapes map to Vulkan like this:
 | Vsync off | `ALLOW_TEARING` | `IMMEDIATE` present mode, otherwise `MAILBOX` |
 
 Vulkan's clip space has y pointing down. `setViewport` gives the viewport a negative height, so the same shaders and the same clockwise front faces as Direct3D 12 produce the same image.
-A copy or a barrier ends the current dynamic rendering pass (Vulkan does not allow them inside one), which is why the RHI asks callers to bind the target again after copies.
+A copy or a barrier ends the current render pass (Vulkan does not allow them inside one), which is why the RHI asks callers to bind the target again after copies.
 With `--debug`, the Vulkan backend turns on `VK_LAYER_KHRONOS_validation` when the Vulkan SDK is installed and sends its warnings and errors to the engine log as `[Vulkan]` lines.
-The requirement for this backend is Vulkan 1.3 with descriptor indexing, dynamic rendering, synchronization2, demote to helper invocation and a `B10G11R11` format that can be drawn, blended and filtered (the HDR scene target); Intel 11th gen integrated graphics has them.
+The requirement for this backend is Vulkan 1.1 with descriptor indexing and demote to helper invocation (from extensions) and a `B10G11R11` format that can be drawn, blended and filtered (the HDR scene target). Render passes are cached and barriers use the first synchronization API, so phones that stop at Vulkan 1.1 run the same path ({engine}`docs/DECISIONS.md` 2026-12-01).
 Profile builds do not time the GPU with Tracy on Vulkan yet (the engine's own GPU timers, below, work on both backends).
 
 ## Starting up
@@ -103,7 +103,7 @@ When a mesh has at most 65,535 vertices, its indices are stored as 16-bit values
 
 ## One frame
 
-The engine loop ({engine}`engine/src/mealkit/game/GameMain.cpp`, and the editor in the same order) does:
+The engine loop ({engine}`modules/game/src/mealkit/game/GameMain.cpp`, and the editor in the same order) does:
 
 1. `game->buildFrame` fills a `FrameParams` (camera, light, fog) and a `DrawList`.
 2. `Frontend::afterBuildFrame` adds the screen flash from the feedback file and gives the camera to the UI and sound.
@@ -121,7 +121,7 @@ Inside the renderer:
 `render::DrawList` keeps one bucket (a `std::vector<InstanceData>`) per mesh id. `add` appends to a bucket, and `submit` draws every non-empty bucket with one draw call.
 `clear` empties the buckets but keeps their memory, so a steady frame allocates nothing.
 
-`submit` runs after `beginFrame` and leaves out instances outside the view (frustum culling, {engine}`engine/src/mealkit/render/Culling.h`). `createMesh` keeps a bounding sphere per mesh (the center of the vertex box and the farthest vertex). For each instance the sphere is moved, rotated and scaled by the largest scale axis, then tested against the six planes `beginFrame` takes from `viewProj`. Only the visible instances are copied to the upload ring. Culled instances count in `RenderStats::culled`. Grouping instances into chunks to cull many at once is left for scenes with tens of thousands of objects.
+`submit` runs after `beginFrame` and leaves out instances outside the view (frustum culling, {engine}`modules/render/include/mealkit/render/Culling.h`). `createMesh` keeps a bounding sphere per mesh (the center of the vertex box and the farthest vertex). For each instance the sphere is moved, rotated and scaled by the largest scale axis, then tested against the six planes `beginFrame` takes from `viewProj`. Only the visible instances are copied to the upload ring. Culled instances count in `RenderStats::culled`. Grouping instances into chunks to cull many at once is left for scenes with tens of thousands of objects.
 
 An instance is 48 bytes and is copied to the GPU as it is (`static_assert` keeps the C++ size, and the shader reads the fields at these offsets):
 
@@ -196,7 +196,7 @@ The two atlases are 2048 × 2048 textures: `R8_UNORM` for glyph distance fields 
 
 ## Sky HDRI
 
-`render::loadEnvironment` ({engine}`engine/src/mealkit/render/Environment.cpp`) turns an equirectangular `.hdr` into three things, baked on the CPU and cached in `build/cache/environments/<content hash>.mkenv`:
+`render::loadEnvironment` ({engine}`modules/render/src/mealkit/render/Environment.cpp`) turns an equirectangular `.hdr` into three things, baked on the CPU and cached in `build/cache/environments/<content hash>.mkenv`:
 
 - a **sky cube** (face size = image width / 4, at most 512) for the skybox,
 - a **reflection cube**, 128² with 6 mips: mip 0 is the sky itself, mip k is prefiltered for roughness k / 5 with 64 GGX importance samples per texel, each read from a lower mip of the image chosen from the sample's solid angle (filtered importance sampling) to keep noise down,
@@ -234,7 +234,7 @@ The cascades sit side by side in one depth-only target (`rhi::Device::createDept
 
 ## Post processing
 
-The main 3D is drawn into an HDR scene target the size of the window (`Renderer::Impl::mainChain`, made again outside the frame when the window size changes). The first of `drawToTarget`, `beginOverlay`, `drawUi` and `endFrame` resolves it (`resolveScene`, GPU pass `post`): bloom goes down a chain of five half-size `Hdr` targets (`PSBloomDown`: four diagonal taps and the center, the first level keeping only light above the threshold with a soft knee) and back up with additive blending (`PSBloomUp`, eight taps). Then `PSUber` ({engine}`engine/shaders/Post.hlsl`) draws one triangle into the back buffer over the viewportport: FXAA on the HDR values (edges found on Reinhard-compressed luminance, blended compressed so bright points do not smear), chromatic aberration, exposure × the player's brightness, bloom, AgX (Wrensch's polynomial fit), the color LUT, vignette, film grain and a ±0.5/255 dither. Its 96-byte constants are written into the upload ring. With `toneMapping` off (probe baking) or a debug view it only clamps and encodes sRGB.
+The main 3D is drawn into an HDR scene target the size of the window (`Renderer::Impl::mainChain`, made again outside the frame when the window size changes). The first of `drawToTarget`, `beginOverlay`, `drawUi` and `endFrame` resolves it (`resolveScene`, GPU pass `post`): bloom goes down a chain of five half-size `Hdr` targets (`PSBloomDown`: four diagonal taps and the center, the first level keeping only light above the threshold with a soft knee) and back up with additive blending (`PSBloomUp`, eight taps). Then `PSUber` ({engine}`third_party/mkrender/shaders/Post.hlsl`) draws one triangle into the back buffer over the viewportport: FXAA on the HDR values (edges found on Reinhard-compressed luminance, blended compressed so bright points do not smear), chromatic aberration, exposure × the player's brightness, bloom, AgX (Wrensch's polynomial fit), the color LUT, vignette, film grain and a ±0.5/255 dither. Its 96-byte constants are written into the upload ring. With `toneMapping` off (probe baking) or a debug view it only clamps and encodes sRGB.
 
 A LUT is 32³ cells stored as a 1024 × 32 RGBA8 strip (blue slices side by side); the shader blends two slices. `asset::parseCubeLut` resamples any 3D `.cube` to 32 points (trilinear, honoring `DOMAIN_MIN`/`MAX`), `Renderer::createLut` keeps the cells on the CPU, and the color-blind setting (`PostOptions::colorBlind`, Machado 2009 simulation + daltonize) is applied to every cell when the texture is uploaded, so it costs nothing in the shader. LUT 0 is the identity, used when only the color-blind mode is on.
 

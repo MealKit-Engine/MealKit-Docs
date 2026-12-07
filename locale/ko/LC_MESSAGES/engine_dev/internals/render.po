@@ -20,8 +20,8 @@ msgid "Render"
 msgstr "렌더"
 
 #, python-brace-format
-msgid "This page explains how the renderer works inside: the thin graphics layer (RHI) under it, how it starts, what one frame does, how instances reach the GPU, how the shaders light the scene, and how the 2D UI pass, screenshots and statistics work. The frame budget and the profiler are in {doc}`../../manual/performance`. The code is in {engine}`engine/src/mealkit/render`, {engine}`engine/src/mealkit/rhi` and the shaders in {engine}`engine/shaders`."
-msgstr "이 페이지는 렌더러가 안에서 어떻게 돌아가는지 설명한다: 그 아래의 얇은 그래픽 층(RHI), 어떻게 시작하는지, 한 프레임에 무엇을 하는지, 인스턴스가 어떻게 GPU에 가는지, 셰이더가 장면을 어떻게 비추는지, 2D UI 패스·스크린샷·통계가 어떻게 동작하는지. 프레임 예산과 프로파일러는 {doc}`../../manual/performance`에 있다. 코드는 {engine}`engine/src/mealkit/render`와 {engine}`engine/src/mealkit/rhi`, 셰이더는 {engine}`engine/shaders`에 있다."
+msgid "This page explains how the renderer works inside: the thin graphics layer (RHI) under it, how it starts, what one frame does, how instances reach the GPU, how the shaders light the scene, and how the 2D UI pass, screenshots and statistics work. The frame budget and the profiler are in {doc}`../../manual/performance`. The code is in {engine}`modules/render`, {engine}`modules/rhi` and the shaders in {engine}`third_party/mkrender/shaders`."
+msgstr "이 페이지는 렌더러가 안에서 어떻게 돌아가는지 설명한다: 그 아래의 얇은 그래픽 층(RHI), 어떻게 시작하는지, 한 프레임에 무엇을 하는지, 인스턴스가 어떻게 GPU에 가는지, 셰이더가 장면을 어떻게 비추는지, 2D UI 패스·스크린샷·통계가 어떻게 동작하는지. 프레임 예산과 프로파일러는 {doc}`../../manual/performance`에 있다. 코드는 {engine}`modules/render`와 {engine}`modules/rhi`, 셰이더는 {engine}`third_party/mkrender/shaders`에 있다."
 
 #, python-brace-format
 msgid "`rhi` and then `render` come after `scene` in the folder order of {engine}`docs/CODING_MODEL.md` (\"Dependencies between engine folders\"). `asset`, `debug` and `ui` come after them and give the renderer meshes, ImGui draw data and UI rectangles."
@@ -37,110 +37,110 @@ msgid "Holds"
 msgstr "내용"
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/rhi/Rhi.h`"
-msgstr "{engine}`engine/src/mealkit/rhi/Rhi.h`"
+msgid "{engine}`modules/rhi/include/mealkit/rhi/Rhi.h`"
+msgstr "{engine}`modules/rhi/include/mealkit/rhi/Rhi.h`"
 
 msgid "The RHI: `Device`, `CommandList`, buffer, texture and pipeline handles, GPU information and the debug UI drawing functions. No graphics API type appears in it."
 msgstr "RHI: `Device`, `CommandList`, 버퍼·텍스처·파이프라인 핸들, GPU 정보, 디버그 UI 그리기 함수. 그래픽 API 타입은 하나도 나오지 않는다."
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/rhi/dx12/Dx12Device.cpp`"
-msgstr "{engine}`engine/src/mealkit/rhi/dx12/Dx12Device.cpp`"
+msgid "{engine}`third_party/mkrender/src/mkrhi/dx12/Dx12Device.cpp`"
+msgstr "{engine}`third_party/mkrender/src/mkrhi/dx12/Dx12Device.cpp`"
 
 msgid "The Direct3D 12 backend. Only files in `rhi/<api>/` include graphics API headers."
 msgstr "Direct3D 12 백엔드. 그래픽 API 헤더는 `rhi/<api>/` 안의 파일만 include한다."
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/rhi/dx12/Dx12ImGui.cpp`"
-msgstr "{engine}`engine/src/mealkit/rhi/dx12/Dx12ImGui.cpp`"
+msgid "{engine}`third_party/mkrender/src/mkrhi/dx12/Dx12ImGui.cpp`"
+msgstr "{engine}`third_party/mkrender/src/mkrhi/dx12/Dx12ImGui.cpp`"
 
 msgid "Draws Dear ImGui with its stock DX12 backend (debug UI builds only)."
 msgstr "Dear ImGui를 기본 DX12 백엔드로 그린다(디버그 UI 빌드만)."
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/rhi/vulkan/VkDevice.cpp`"
-msgstr "{engine}`engine/src/mealkit/rhi/vulkan/VkDevice.cpp`"
+msgid "{engine}`third_party/mkrender/src/mkrhi/vulkan/VkDevice.cpp`"
+msgstr "{engine}`third_party/mkrender/src/mkrhi/vulkan/VkDevice.cpp`"
 
-msgid "The Vulkan 1.3 backend (`build.bat Vulkan`, `VulkanEditor`)."
-msgstr "Vulkan 1.3 백엔드 (`build.bat Vulkan`, `VulkanEditor`)."
+msgid "The Vulkan 1.1 backend (`build.bat Vulkan`, `VulkanEditor`)."
+msgstr "Vulkan 1.1 백엔드 (`build.bat Vulkan`, `VulkanEditor`)."
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/rhi/vulkan/VkImGui.cpp`"
-msgstr "{engine}`engine/src/mealkit/rhi/vulkan/VkImGui.cpp`"
+msgid "{engine}`third_party/mkrender/src/mkrhi/vulkan/VkImGui.cpp`"
+msgstr "{engine}`third_party/mkrender/src/mkrhi/vulkan/VkImGui.cpp`"
 
 msgid "Draws Dear ImGui with its stock Vulkan backend."
 msgstr "Dear ImGui를 기본 Vulkan 백엔드로 그린다."
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/rhi/vulkan/VkLibs.cpp`"
-msgstr "{engine}`engine/src/mealkit/rhi/vulkan/VkLibs.cpp`"
+msgid "{engine}`third_party/mkrender/src/mkrhi/vulkan/VkLibs.cpp`"
+msgstr "{engine}`third_party/mkrender/src/mkrhi/vulkan/VkLibs.cpp`"
 
 msgid "The implementations of volk (Vulkan loader) and the Vulkan Memory Allocator."
 msgstr "volk(Vulkan 로더)와 Vulkan Memory Allocator의 구현."
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/render/Renderer.h`"
-msgstr "{engine}`engine/src/mealkit/render/Renderer.h`"
+msgid "{engine}`modules/render/include/mealkit/render/Renderer.h`"
+msgstr "{engine}`modules/render/include/mealkit/render/Renderer.h`"
 
 msgid "`Renderer`, the per-frame values (`FrameParams`), the 48-byte `InstanceData`, the 112-byte `UiQuad` and `RenderStats`."
 msgstr "`Renderer`, 프레임마다의 값(`FrameParams`), 48바이트 `InstanceData`, 112바이트 `UiQuad`, `RenderStats`."
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/render/Renderer.cpp`"
-msgstr "{engine}`engine/src/mealkit/render/Renderer.cpp`"
+msgid "{engine}`modules/render/src/mealkit/render/Renderer.cpp`"
+msgstr "{engine}`modules/render/src/mealkit/render/Renderer.cpp`"
 
 msgid "The forward renderer, written only against the RHI."
 msgstr "포워드 렌더러. RHI만 써서 짰다."
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/render/DrawList.h`"
-msgstr "{engine}`engine/src/mealkit/render/DrawList.h`"
+msgid "{engine}`modules/render/include/mealkit/render/DrawList.h`"
+msgstr "{engine}`modules/render/include/mealkit/render/DrawList.h`"
 
 msgid "Collects instances per mesh for one frame."
 msgstr "한 프레임의 인스턴스를 메시별로 모은다."
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/asset/MeshData.h`"
-msgstr "{engine}`engine/src/mealkit/asset/MeshData.h`"
+msgid "{engine}`modules/asset/include/mealkit/asset/MeshData.h`"
+msgstr "{engine}`modules/asset/include/mealkit/asset/MeshData.h`"
 
 msgid "The 36-byte `Vertex`, `MeshData` and the unit box."
 msgstr "36바이트 `Vertex`, `MeshData`, 단위 상자."
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/render/TextureCache.h`"
-msgstr "{engine}`engine/src/mealkit/render/TextureCache.h`"
+msgid "{engine}`modules/render/include/mealkit/render/TextureCache.h`"
+msgstr "{engine}`modules/render/include/mealkit/render/TextureCache.h`"
 
 msgid "Model textures: decoding, mipmaps, BC7/BC5 compression and the cache files."
 msgstr "모델 텍스처: 디코드, 밉맵, BC7/BC5 압축, 캐시 파일."
 
 #, python-brace-format
-msgid "{engine}`engine/shaders/Bindless.hlsli`"
-msgstr "{engine}`engine/shaders/Bindless.hlsli`"
+msgid "{engine}`third_party/mkrender/shaders/Bindless.hlsli`"
+msgstr "{engine}`third_party/mkrender/shaders/Bindless.hlsli`"
 
 msgid "The binding layout that every shader shares."
 msgstr "모든 셰이더가 같이 쓰는 바인딩 모양."
 
 #, python-brace-format
-msgid "{engine}`engine/shaders/Forward.hlsl`"
-msgstr "{engine}`engine/shaders/Forward.hlsl`"
+msgid "{engine}`third_party/mkrender/shaders/Forward.hlsl`"
+msgstr "{engine}`third_party/mkrender/shaders/Forward.hlsl`"
 
 msgid "The 3D shader: instance transform, lighting and fog."
 msgstr "3D 셰이더: 인스턴스 변환, 조명, 안개."
 
 #, python-brace-format
-msgid "{engine}`engine/shaders/Ui.hlsl`"
-msgstr "{engine}`engine/shaders/Ui.hlsl`"
+msgid "{engine}`third_party/mkrender/shaders/Ui.hlsl`"
+msgstr "{engine}`third_party/mkrender/shaders/Ui.hlsl`"
 
 msgid "The 2D UI shader: rounded boxes, gradients, shadows, images and SDF text."
 msgstr "2D UI 셰이더: 둥근 상자, 그라디언트, 그림자, 이미지, SDF 글자."
 
 #, python-brace-format
-msgid "The shaders are compiled at build time by DXC into header files with byte arrays (`g_ForwardVS.h`, `g_UiPS.h`, ...), see {engine}`engine/CMakeLists.txt`. Every build makes both DXIL (Direct3D 12) and SPIR-V (Vulkan 1.3); the header for the build's backend is in `shaders/`, the other one in `shaders/other/` only to check that it compiles. DXC is a pinned release that the build downloads once ({engine}`cmake/Dxc.cmake`). They use shader model 6.6 profiles (`vs_6_6`, `ps_6_6`), the GPU requirement. Debug builds keep debug information (`-Zi -Qembed_debug -Od`), other builds are optimized and stripped (`-O3 -Qstrip_debug -Qstrip_reflect`). The game therefore needs no shader compiler at run time and no shader files next to the exe."
-msgstr "셰이더는 빌드 때 DXC가 바이트 배열을 담은 헤더 파일(`g_ForwardVS.h`, `g_UiPS.h`, ...)로 컴파일한다({engine}`engine/CMakeLists.txt` 참고). 모든 빌드가 DXIL(Direct3D 12)과 SPIR-V(Vulkan 1.3)를 둘 다 만든다. 빌드의 백엔드 것은 `shaders/`에, 다른 쪽은 컴파일되는지 확인하려고만 `shaders/other/`에 둔다. DXC는 빌드가 한 번 받아 두는 고정 버전 릴리스다({engine}`cmake/Dxc.cmake`). GPU 요구 조건인 셰이더 모델 6.6 프로필(`vs_6_6`, `ps_6_6`)을 쓴다. Debug 빌드는 디버그 정보를 남기고(`-Zi -Qembed_debug -Od`), 나머지 빌드는 최적화하고 정보를 뺀다(`-O3 -Qstrip_debug -Qstrip_reflect`). 그래서 게임은 실행 중에 셰이더 컴파일러가 필요 없고, exe 옆에 셰이더 파일도 없다."
+msgid "The shaders are compiled at build time by DXC into header files with byte arrays (`g_ForwardVS.h`, `g_UiPS.h`, ...), see {engine}`engine/CMakeLists.txt`. Every build makes both DXIL (Direct3D 12) and SPIR-V (Vulkan); the header for the build's backend is in `shaders/`, the other one in `shaders/other/` only to check that it compiles. DXC is a pinned release that the build downloads once ({engine}`cmake/Dxc.cmake`). They use shader model 6.6 profiles (`vs_6_6`, `ps_6_6`), the GPU requirement. Debug builds keep debug information (`-Zi -Qembed_debug -Od`), other builds are optimized and stripped (`-O3 -Qstrip_debug -Qstrip_reflect`). The game therefore needs no shader compiler at run time and no shader files next to the exe."
+msgstr "셰이더는 빌드 때 DXC가 바이트 배열을 담은 헤더 파일(`g_ForwardVS.h`, `g_UiPS.h`, ...)로 컴파일한다({engine}`engine/CMakeLists.txt` 참고). 모든 빌드가 DXIL(Direct3D 12)과 SPIR-V(Vulkan)를 둘 다 만든다. 빌드의 백엔드 것은 `shaders/`에, 다른 쪽은 컴파일되는지 확인하려고만 `shaders/other/`에 둔다. DXC는 빌드가 한 번 받아 두는 고정 버전 릴리스다({engine}`cmake/Dxc.cmake`). GPU 요구 조건인 셰이더 모델 6.6 프로필(`vs_6_6`, `ps_6_6`)을 쓴다. Debug 빌드는 디버그 정보를 남기고(`-Zi -Qembed_debug -Od`), 나머지 빌드는 최적화하고 정보를 뺀다(`-O3 -Qstrip_debug -Qstrip_reflect`). 그래서 게임은 실행 중에 셰이더 컴파일러가 필요 없고, exe 옆에 셰이더 파일도 없다."
 
 #, python-brace-format
-msgid "In development builds (every build with the debug UI, not `build.bat Export`) the shaders can be edited while the game or the editor runs. `render::ShaderReloader` ({engine}`engine/src/mealkit/render/ShaderReload.h`) checks the files in `engine/shaders` every half second, compiles a changed shader (all of them when `Bindless.hlsli` changes) with the same DXC and options as the build in a background process, and swaps the pipeline with `rhi::Device::recreatePipeline` before the next frame. The log says `Shader reloaded: Forward.hlsl`. A compile error is logged with DXC's output and the old shader stays in use. On a PC without the engine folder or DXC, reloading is off."
-msgstr "개발 빌드(디버그 UI가 있는 모든 빌드, `build.bat Export`는 아님)에서는 게임이나 에디터가 도는 동안 셰이더를 고칠 수 있다. `render::ShaderReloader`({engine}`engine/src/mealkit/render/ShaderReload.h`)가 `engine/shaders`의 파일을 0.5초마다 보고, 바뀐 셰이더(`Bindless.hlsli`가 바뀌면 모두)를 빌드와 같은 DXC·옵션으로 백그라운드 프로세스에서 컴파일한 뒤, 다음 프레임 전에 `rhi::Device::recreatePipeline`으로 파이프라인을 바꾼다. 로그에 `Shader reloaded: Forward.hlsl`이 나온다. 컴파일 오류는 DXC 출력과 함께 로그에 남고 이전 셰이더를 계속 쓴다. 엔진 폴더나 DXC가 없는 PC에서는 꺼진다."
+msgid "In development builds (every build with the debug UI, not `build.bat Export`) the shaders can be edited while the game or the editor runs. `render::ShaderReloader` ({engine}`modules/render/src/mealkit/render/ShaderReload.h`) checks the files in `engine/shaders` every half second, compiles a changed shader (all of them when `Bindless.hlsli` changes) with the same DXC and options as the build in a background process, and swaps the pipeline with `rhi::Device::recreatePipeline` before the next frame. The log says `Shader reloaded: Forward.hlsl`. A compile error is logged with DXC's output and the old shader stays in use. On a PC without the engine folder or DXC, reloading is off."
+msgstr "개발 빌드(디버그 UI가 있는 모든 빌드, `build.bat Export`는 아님)에서는 게임이나 에디터가 도는 동안 셰이더를 고칠 수 있다. `render::ShaderReloader`({engine}`modules/render/src/mealkit/render/ShaderReload.h`)가 `engine/shaders`의 파일을 0.5초마다 보고, 바뀐 셰이더(`Bindless.hlsli`가 바뀌면 모두)를 빌드와 같은 DXC·옵션으로 백그라운드 프로세스에서 컴파일한 뒤, 다음 프레임 전에 `rhi::Device::recreatePipeline`으로 파이프라인을 바꾼다. 로그에 `Shader reloaded: Forward.hlsl`이 나온다. 컴파일 오류는 DXC 출력과 함께 로그에 남고 이전 셰이더를 계속 쓴다. 엔진 폴더나 DXC가 없는 PC에서는 꺼진다."
 
 msgid "The RHI layer"
 msgstr "RHI 층"
@@ -149,8 +149,8 @@ msgid "The RHI is the engine's own thin layer over the graphics API. It has only
 msgstr "RHI는 그래픽 API 위에 엔진이 직접 만든 얇은 층이다. 렌더러가 쓰는 것만 있다: 스왑 체인을 가진 장치, 프레임마다 명령 리스트 하나, 정적 버퍼, 텍스처, 파이프라인, 프레임 업로드 링, 화면 캡처. 모양은 Direct3D 12를 따른다(명령 리스트 기록, 명시적 텍스처 배리어, bindless 번호). 백엔드는 빌드 때 고른다. 백엔드마다 같은 클래스를 자기 `.cpp` 파일에 구현하고, 가상 함수는 없다. 그래픽 API 헤더(`d3d12.h`, `dxgi*.h`, `vulkan/*.h` 등)를 `rhi/<api>/` 밖에서 include하면 `tools\\check_platform.ps1`이 실패한다."
 
 #, python-brace-format
-msgid "Every pipeline uses the same bindings ({engine}`engine/shaders/Bindless.hlsli`):"
-msgstr "모든 파이프라인이 같은 바인딩을 쓴다({engine}`engine/shaders/Bindless.hlsli`):"
+msgid "Every pipeline uses the same bindings ({engine}`third_party/mkrender/shaders/Bindless.hlsli`):"
+msgstr "모든 파이프라인이 같은 바인딩을 쓴다({engine}`third_party/mkrender/shaders/Bindless.hlsli`):"
 
 msgid "Binding"
 msgstr "바인딩"
@@ -282,8 +282,8 @@ msgstr "`ALLOW_TEARING`"
 msgid "`IMMEDIATE` present mode, otherwise `MAILBOX`"
 msgstr "`IMMEDIATE` 프레젠트 방식, 없으면 `MAILBOX`"
 
-msgid "Vulkan's clip space has y pointing down. `setViewport` gives the viewport a negative height, so the same shaders and the same clockwise front faces as Direct3D 12 produce the same image. A copy or a barrier ends the current dynamic rendering pass (Vulkan does not allow them inside one), which is why the RHI asks callers to bind the target again after copies. With `--debug`, the Vulkan backend turns on `VK_LAYER_KHRONOS_validation` when the Vulkan SDK is installed and sends its warnings and errors to the engine log as `[Vulkan]` lines. The requirement for this backend is Vulkan 1.3 with descriptor indexing, dynamic rendering, synchronization2, demote to helper invocation and a `B10G11R11` format that can be drawn, blended and filtered (the HDR scene target); Intel 11th gen integrated graphics has them. Profile builds do not time the GPU with Tracy on Vulkan yet (the engine's own GPU timers, below, work on both backends)."
-msgstr "Vulkan의 클립 공간은 y가 아래를 향한다. `setViewport`가 뷰포트 높이를 음수로 주므로, Direct3D 12와 같은 셰이더, 같은 시계 방향 앞면으로 같은 그림이 나온다. 복사나 배리어는 지금의 dynamic rendering 패스를 끝낸다(Vulkan은 패스 안에서 허용하지 않는다). 그래서 RHI는 복사 뒤에 부르는 쪽이 대상을 다시 묶게 한다. `--debug`를 주면 Vulkan SDK가 깔려 있을 때 `VK_LAYER_KHRONOS_validation`을 켜고, 경고와 오류를 `[Vulkan]` 줄로 엔진 로그에 보낸다. 이 백엔드의 요구 조건은 descriptor indexing, dynamic rendering, synchronization2, demote to helper invocation, 그리기·섞기·선형 샘플이 되는 `B10G11R11` 형식(HDR 장면 대상)이 있는 Vulkan 1.3이고, Intel 11세대 내장 그래픽에 모두 있다. 프로파일 빌드는 Vulkan에서 아직 Tracy로 GPU 시간을 재지 않는다(아래의 엔진 GPU 타이머는 두 백엔드에서 된다)."
+msgid "Vulkan's clip space has y pointing down. `setViewport` gives the viewport a negative height, so the same shaders and the same clockwise front faces as Direct3D 12 produce the same image. A copy or a barrier ends the current render pass (Vulkan does not allow them inside one), which is why the RHI asks callers to bind the target again after copies. With `--debug`, the Vulkan backend turns on `VK_LAYER_KHRONOS_validation` when the Vulkan SDK is installed and sends its warnings and errors to the engine log as `[Vulkan]` lines. The requirement for this backend is Vulkan 1.1 with descriptor indexing and demote to helper invocation (from extensions) and a `B10G11R11` format that can be drawn, blended and filtered (the HDR scene target). Render passes are cached and barriers use the first synchronization API, so phones that stop at Vulkan 1.1 run the same path ({engine}`docs/DECISIONS.md` 2026-12-01). Profile builds do not time the GPU with Tracy on Vulkan yet (the engine's own GPU timers, below, work on both backends)."
+msgstr "Vulkan의 클립 공간은 y가 아래를 향한다. `setViewport`가 뷰포트 높이를 음수로 주므로, Direct3D 12와 같은 셰이더, 같은 시계 방향 앞면으로 같은 그림이 나온다. 복사나 배리어는 지금의 렌더 패스를 끝낸다(Vulkan은 패스 안에서 허용하지 않는다). 그래서 RHI는 복사 뒤에 부르는 쪽이 대상을 다시 묶게 한다. `--debug`를 주면 Vulkan SDK가 깔려 있을 때 `VK_LAYER_KHRONOS_validation`을 켜고, 경고와 오류를 `[Vulkan]` 줄로 엔진 로그에 보낸다. 이 백엔드의 요구 조건은 (확장으로 받는) descriptor indexing과 demote to helper invocation, 그리기·섞기·선형 샘플이 되는 `B10G11R11` 형식(HDR 장면 대상)이 있는 Vulkan 1.1이다. 렌더 패스는 캐시해 두고 배리어는 첫 동기화 API를 쓰므로, Vulkan 1.1까지만 되는 폰도 같은 경로로 돈다({engine}`docs/DECISIONS.md` 2026-12-01). 프로파일 빌드는 Vulkan에서 아직 Tracy로 GPU 시간을 재지 않는다(아래의 엔진 GPU 타이머는 두 백엔드에서 된다)."
 
 msgid "Starting up"
 msgstr "시작"
@@ -328,8 +328,8 @@ msgid "One frame"
 msgstr "한 프레임"
 
 #, python-brace-format
-msgid "The engine loop ({engine}`engine/src/mealkit/game/GameMain.cpp`, and the editor in the same order) does:"
-msgstr "엔진 루프({engine}`engine/src/mealkit/game/GameMain.cpp`, 에디터도 같은 순서)는 다음을 한다:"
+msgid "The engine loop ({engine}`modules/game/src/mealkit/game/GameMain.cpp`, and the editor in the same order) does:"
+msgstr "엔진 루프({engine}`modules/game/src/mealkit/game/GameMain.cpp`, 에디터도 같은 순서)는 다음을 한다:"
 
 msgid "`game->buildFrame` fills a `FrameParams` (camera, light, fog) and a `DrawList`."
 msgstr "`game->buildFrame`이 `FrameParams`(카메라, 빛, 안개)와 `DrawList`를 채운다."
@@ -362,8 +362,8 @@ msgid "`render::DrawList` keeps one bucket (a `std::vector<InstanceData>`) per m
 msgstr "`render::DrawList` keeps one bucket (a `std::vector<InstanceData>`) per mesh id. `add` appends to a bucket, and `submit` draws every non-empty bucket with one draw call. `clear` empties the buckets but keeps their memory, so a steady frame allocates nothing."
 
 #, python-brace-format
-msgid "`submit` runs after `beginFrame` and leaves out instances outside the view (frustum culling, {engine}`engine/src/mealkit/render/Culling.h`). `createMesh` keeps a bounding sphere per mesh (the center of the vertex box and the farthest vertex). For each instance the sphere is moved, rotated and scaled by the largest scale axis, then tested against the six planes `beginFrame` takes from `viewProj`. Only the visible instances are copied to the upload ring. Culled instances count in `RenderStats::culled`. Grouping instances into chunks to cull many at once is left for scenes with tens of thousands of objects."
-msgstr "`submit`은 `beginFrame` 뒤에 돌고 화면 밖 인스턴스를 뺀다(프러스텀 컬링, {engine}`engine/src/mealkit/render/Culling.h`). `createMesh`가 메시마다 바운딩 구(정점 상자의 가운데와 가장 먼 정점)를 남긴다. 인스턴스마다 이 구를 옮기고 돌리고 가장 큰 배율 축으로 키운 뒤, `beginFrame`이 `viewProj`에서 뽑은 평면 여섯 개와 비교한다. 보이는 인스턴스만 업로드 링에 복사한다. 빠진 인스턴스는 `RenderStats::culled`에 센다. 인스턴스를 묶음으로 나눠 한 번에 거르는 것은 물체가 수만 개인 씬이 생길 때로 남겼다."
+msgid "`submit` runs after `beginFrame` and leaves out instances outside the view (frustum culling, {engine}`modules/render/include/mealkit/render/Culling.h`). `createMesh` keeps a bounding sphere per mesh (the center of the vertex box and the farthest vertex). For each instance the sphere is moved, rotated and scaled by the largest scale axis, then tested against the six planes `beginFrame` takes from `viewProj`. Only the visible instances are copied to the upload ring. Culled instances count in `RenderStats::culled`. Grouping instances into chunks to cull many at once is left for scenes with tens of thousands of objects."
+msgstr "`submit`은 `beginFrame` 뒤에 돌고 화면 밖 인스턴스를 뺀다(프러스텀 컬링, {engine}`modules/render/include/mealkit/render/Culling.h`). `createMesh`가 메시마다 바운딩 구(정점 상자의 가운데와 가장 먼 정점)를 남긴다. 인스턴스마다 이 구를 옮기고 돌리고 가장 큰 배율 축으로 키운 뒤, `beginFrame`이 `viewProj`에서 뽑은 평면 여섯 개와 비교한다. 보이는 인스턴스만 업로드 링에 복사한다. 빠진 인스턴스는 `RenderStats::culled`에 센다. 인스턴스를 묶음으로 나눠 한 번에 거르는 것은 물체가 수만 개인 씬이 생길 때로 남겼다."
 
 msgid "An instance is 48 bytes and is copied to the GPU as it is (`static_assert` keeps the C++ size, and the shader reads the fields at these offsets):"
 msgstr "인스턴스는 48바이트이고 그대로 GPU에 복사된다(`static_assert`가 C++ 크기를 지키고, 셰이더는 아래 위치에서 필드를 읽는다):"
@@ -550,8 +550,8 @@ msgid "Sky HDRI"
 msgstr "하늘 HDRI"
 
 #, python-brace-format
-msgid "`render::loadEnvironment` ({engine}`engine/src/mealkit/render/Environment.cpp`) turns an equirectangular `.hdr` into three things, baked on the CPU and cached in `build/cache/environments/<content hash>.mkenv`:"
-msgstr "`render::loadEnvironment`({engine}`engine/src/mealkit/render/Environment.cpp`)는 정거리원통 `.hdr` 하나를 세 가지로 바꿔 CPU에서 굽고 `build/cache/environments/<내용 해시>.mkenv`에 캐시한다:"
+msgid "`render::loadEnvironment` ({engine}`modules/render/src/mealkit/render/Environment.cpp`) turns an equirectangular `.hdr` into three things, baked on the CPU and cached in `build/cache/environments/<content hash>.mkenv`:"
+msgstr "`render::loadEnvironment`({engine}`modules/render/src/mealkit/render/Environment.cpp`)는 정거리원통 `.hdr` 하나를 세 가지로 바꿔 CPU에서 굽고 `build/cache/environments/<내용 해시>.mkenv`에 캐시한다:"
 
 msgid "a **sky cube** (face size = image width / 4, at most 512) for the skybox,"
 msgstr "스카이박스용 **하늘 큐브** (면 크기 = 그림 가로 / 4, 최대 512),"
@@ -609,8 +609,8 @@ msgid "Post processing"
 msgstr "포스트 프로세싱"
 
 #, python-brace-format
-msgid "The main 3D is drawn into an HDR scene target the size of the window (`Renderer::Impl::mainChain`, made again outside the frame when the window size changes). The first of `drawToTarget`, `beginOverlay`, `drawUi` and `endFrame` resolves it (`resolveScene`, GPU pass `post`): bloom goes down a chain of five half-size `Hdr` targets (`PSBloomDown`: four diagonal taps and the center, the first level keeping only light above the threshold with a soft knee) and back up with additive blending (`PSBloomUp`, eight taps). Then `PSUber` ({engine}`engine/shaders/Post.hlsl`) draws one triangle into the back buffer over the viewportport: FXAA on the HDR values (edges found on Reinhard-compressed luminance, blended compressed so bright points do not smear), chromatic aberration, exposure × the player's brightness, bloom, AgX (Wrensch's polynomial fit), the color LUT, vignette, film grain and a ±0.5/255 dither. Its 96-byte constants are written into the upload ring. With `toneMapping` off (probe baking) or a debug view it only clamps and encodes sRGB."
-msgstr "본 화면 3D는 창 크기의 HDR 장면 대상(`Renderer::Impl::mainChain`, 창 크기가 바뀌면 프레임 밖에서 다시 만든다)에 그린다. `drawToTarget`·`beginOverlay`·`drawUi`·`endFrame` 중 처음 오는 곳이 그것을 낸다(`resolveScene`, GPU 패스 `post`): 블룸은 반씩 줄어드는 `Hdr` 대상 다섯으로 내려가고(`PSBloomDown`: 대각 넷과 가운데, 첫 단계는 부드러운 무릎으로 문턱을 넘는 빛만) 더하기 섞기로 올라온다(`PSBloomUp`, 탭 여덟). 그다음 `PSUber`({engine}`engine/shaders/Post.hlsl`)가 뷰포트포트 위에 삼각형 하나로 백버퍼에 그린다: HDR 값 위의 FXAA(Reinhard로 누른 밝기로 가장자리를 찾고 누른 채 섞어 밝은 점이 번지지 않는다), 색수차, 노출 × 플레이어 밝기, 블룸, AgX(Wrensch 다항식 근사), 색 보정 LUT, 비네트, 필름 그레인, ±0.5/255 디더. 96바이트 상수는 업로드 링에 쓴다. `toneMapping`이 꺼졌거나(프로브 굽기) 보기 모드면 자르고 sRGB로만 바꾼다."
+msgid "The main 3D is drawn into an HDR scene target the size of the window (`Renderer::Impl::mainChain`, made again outside the frame when the window size changes). The first of `drawToTarget`, `beginOverlay`, `drawUi` and `endFrame` resolves it (`resolveScene`, GPU pass `post`): bloom goes down a chain of five half-size `Hdr` targets (`PSBloomDown`: four diagonal taps and the center, the first level keeping only light above the threshold with a soft knee) and back up with additive blending (`PSBloomUp`, eight taps). Then `PSUber` ({engine}`third_party/mkrender/shaders/Post.hlsl`) draws one triangle into the back buffer over the viewportport: FXAA on the HDR values (edges found on Reinhard-compressed luminance, blended compressed so bright points do not smear), chromatic aberration, exposure × the player's brightness, bloom, AgX (Wrensch's polynomial fit), the color LUT, vignette, film grain and a ±0.5/255 dither. Its 96-byte constants are written into the upload ring. With `toneMapping` off (probe baking) or a debug view it only clamps and encodes sRGB."
+msgstr "본 화면 3D는 창 크기의 HDR 장면 대상(`Renderer::Impl::mainChain`, 창 크기가 바뀌면 프레임 밖에서 다시 만든다)에 그린다. `drawToTarget`·`beginOverlay`·`drawUi`·`endFrame` 중 처음 오는 곳이 그것을 낸다(`resolveScene`, GPU 패스 `post`): 블룸은 반씩 줄어드는 `Hdr` 대상 다섯으로 내려가고(`PSBloomDown`: 대각 넷과 가운데, 첫 단계는 부드러운 무릎으로 문턱을 넘는 빛만) 더하기 섞기로 올라온다(`PSBloomUp`, 탭 여덟). 그다음 `PSUber`({engine}`third_party/mkrender/shaders/Post.hlsl`)가 뷰포트포트 위에 삼각형 하나로 백버퍼에 그린다: HDR 값 위의 FXAA(Reinhard로 누른 밝기로 가장자리를 찾고 누른 채 섞어 밝은 점이 번지지 않는다), 색수차, 노출 × 플레이어 밝기, 블룸, AgX(Wrensch 다항식 근사), 색 보정 LUT, 비네트, 필름 그레인, ±0.5/255 디더. 96바이트 상수는 업로드 링에 쓴다. `toneMapping`이 꺼졌거나(프로브 굽기) 보기 모드면 자르고 sRGB로만 바꾼다."
 
 msgid "A LUT is 32³ cells stored as a 1024 × 32 RGBA8 strip (blue slices side by side); the shader blends two slices. `asset::parseCubeLut` resamples any 3D `.cube` to 32 points (trilinear, honoring `DOMAIN_MIN`/`MAX`), `Renderer::createLut` keeps the cells on the CPU, and the color-blind setting (`PostOptions::colorBlind`, Machado 2009 simulation + daltonize) is applied to every cell when the texture is uploaded, so it costs nothing in the shader. LUT 0 is the identity, used when only the color-blind mode is on."
 msgstr "LUT는 32³ 칸을 1024 × 32 RGBA8 띠(파랑 조각을 나란히)로 담고 셰이더가 두 조각을 섞는다. `asset::parseCubeLut`이 아무 크기의 3D `.cube`를 32칸으로 다시 뽑고(세 선형, `DOMAIN_MIN`/`MAX`를 따른다), `Renderer::createLut`은 칸을 CPU에 갖고 있다가 텍스처를 올릴 때 색맹 설정(`PostOptions::colorBlind`, Machado 2009 흉내 + daltonize)을 모든 칸에 적용하므로 셰이더 비용이 없다. LUT 0은 항등이며 색맹 모드만 켰을 때 쓴다."

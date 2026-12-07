@@ -2,17 +2,17 @@
 
 This page explains how the network layer works inside: the packet transport, and the lockstep session that sends only player inputs between peers.
 `net` is the first folder on the simulation side of the layer order. It includes only `core` and `platform` (see "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`).
-How to play together and the determinism rules for game code are in {doc}`../../manual/multiplayer`. The code is in {engine}`engine/src/mealkit/net`.
+How to play together and the determinism rules for game code are in {doc}`../../manual/multiplayer`. The code is in {engine}`modules/net`.
 
 ## Sockets and transports
 
-`net::UdpSocket` ({engine}`engine/src/mealkit/net/Socket.h`) is a non-blocking IPv4 UDP socket. Its implementation is per platform: {engine}`engine/src/mealkit/platform/win32/Socket.cpp` and {engine}`engine/src/mealkit/platform/posix/Socket.cpp`.
+`net::UdpSocket` ({engine}`engine/core/platform/include/mealkit/platform/Socket.h`) is a non-blocking IPv4 UDP socket. Its implementation is per platform: {engine}`engine/core/platform/src/mealkit/platform/win32/Socket.cpp` and {engine}`engine/core/platform/src/mealkit/platform/posix/Socket.cpp`.
 Both set 1 MB send and receive buffers. With `loopbackOnly` the socket binds to `127.0.0.1` only, so a test on one PC does not open the firewall prompt.
 On Windows, a UDP socket normally fails its next receive with `WSAECONNRESET` when the other side's port is closed. The engine turns this off with `SIO_UDP_CONNRESET`.
 
 An `Address` is an IPv4 address and port, or a Steam ID when the Steam transport is used.
 
-The lockstep session never uses a socket directly. It uses `net::Transport` ({engine}`engine/src/mealkit/net/Transport.h`), an interface with two functions, `send` and `receive`:
+The lockstep session never uses a socket directly. It uses `net::Transport` ({engine}`modules/net/include/mealkit/net/Transport.h`), an interface with two functions, `send` and `receive`:
 
 | Transport | Used for |
 |---|---|
@@ -21,11 +21,11 @@ The lockstep session never uses a socket directly. It uses `net::Transport` ({en
 
 ### Simulated network conditions
 
-{engine}`engine/src/mealkit/net/Conditions.h` wraps any transport (UDP or a platform relay) when `setConditions` was given lag, jitter or loss before `host` or `join`. Each packet sent and each packet received is dropped with the loss chance, otherwise kept in a queue until half the lag plus a random part of the jitter has passed; packets can therefore arrive out of order, as on the internet. The session above does not change, so the resend and duplicate paths are tested as they are.
+{engine}`modules/net/include/mealkit/net/Conditions.h` wraps any transport (UDP or a platform relay) when `setConditions` was given lag, jitter or loss before `host` or `join`. Each packet sent and each packet received is dropped with the loss chance, otherwise kept in a queue until half the lag plus a random part of the jitter has passed; packets can therefore arrive out of order, as on the internet. The session above does not change, so the resend and duplicate paths are tested as they are.
 
 ## Lockstep
 
-`net::LockstepSession` ({engine}`engine/src/mealkit/net/Lockstep.cpp`) runs deterministic lockstep. Every peer runs the same simulation, and the network carries only each tick's player inputs.
+`net::LockstepSession` ({engine}`modules/net/src/mealkit/net/Lockstep.cpp`) runs deterministic lockstep. Every peer runs the same simulation, and the network carries only each tick's player inputs.
 Bandwidth therefore does not depend on how many objects the game has. The reasons for this model are in {engine}`docs/DECISIONS.md`.
 
 The host is a player and also the relay. A dedicated server (`hostDedicated`) is the same host that plays nobody (see below):
@@ -58,7 +58,7 @@ When a match starts, the first input-delay ticks are already finalized with empt
 
 ### Order in one tick
 
-`game::Simulation` ({engine}`engine/src/mealkit/game/Simulation.h`) calls the session in this order for every tick:
+`game::Simulation` ({engine}`modules/game/include/mealkit/game/Simulation.h`) calls the session in this order for every tick:
 
 1. `canExecute(tick)`: the tick is finalized and the session is running.
 2. `inputs(tick)`: the finalized `TickInputs` (all players' inputs and the tick's commands).
@@ -124,7 +124,7 @@ Because the host numbers every line, all players see the chat in the same order,
 
 ### LAN rooms
 
-{engine}`engine/src/mealkit/net/Rooms.h` lets players find rooms without typing an address. While a hosted room waits in the lobby, `RoomAnnouncer` sends a small packet every second (game name, host name, build id, content hash, players, maximum, session port) to the broadcast address and to 127.0.0.1 on UDP port 27199. A room hosted on 127.0.0.1 only sends to 127.0.0.1.
+{engine}`modules/net/include/mealkit/net/Rooms.h` lets players find rooms without typing an address. While a hosted room waits in the lobby, `RoomAnnouncer` sends a small packet every second (game name, host name, build id, content hash, players, maximum, session port) to the broadcast address and to 127.0.0.1 on UDP port 27199. A room hosted on 127.0.0.1 only sends to 127.0.0.1.
 `RoomFinder` listens on that port with `openShared`, so several games on one PC can listen at once, keeps rooms of the same game name, merges the two copies of a room on the same PC, and drops a room after 3.5 seconds without an announcement. The game service compares the build id and content hash to gray out rooms it could not join.
 
 ### Desync detection

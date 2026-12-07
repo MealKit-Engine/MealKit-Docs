@@ -20,8 +20,8 @@ msgid "Online"
 msgstr "온라인"
 
 #, python-brace-format
-msgid "This page explains the online service layer: the one interface the game uses for accounts, lobbies and relayed connections, and how the build chooses the Steam or the \"none\" backend. How to set up Steam for a project is in {doc}`../../manual/multiplayer`. The code is in {engine}`engine/src/mealkit/online`."
-msgstr "이 페이지는 온라인 서비스 계층을 설명한다: 게임이 계정, 로비, 릴레이 접속에 쓰는 인터페이스 하나와, 빌드가 Steam 백엔드나 \"없음\" 백엔드를 고르는 방법. 프로젝트에 Steam을 준비하는 법은 {doc}`../../manual/multiplayer`에 있다. 코드는 {engine}`engine/src/mealkit/online`에 있다."
+msgid "This page explains the online service layer: the one interface the game uses for accounts, lobbies and relayed connections, and how the build chooses the Steam or the \"none\" backend. How to set up Steam for a project is in {doc}`../../manual/multiplayer`. The code is in {engine}`modules/online`."
+msgstr "이 페이지는 온라인 서비스 계층을 설명한다: 게임이 계정, 로비, 릴레이 접속에 쓰는 인터페이스 하나와, 빌드가 Steam 백엔드나 \"없음\" 백엔드를 고르는 방법. 프로젝트에 Steam을 준비하는 법은 {doc}`../../manual/multiplayer`에 있다. 코드는 {engine}`modules/online`에 있다."
 
 #, python-brace-format
 msgid "`online` comes after `asset` and before `debug` in the folder order of {engine}`docs/CODING_MODEL.md` (\"Dependencies between engine folders\"). It uses `net` for the `Transport` and `Address` types, so a relayed connection plugs into the same lockstep session as a direct UDP one. Why there is one layer instead of calling platform SDKs directly is in {engine}`docs/CODING_MODEL.md` (\"Online features\")."
@@ -31,8 +31,8 @@ msgid "The Service interface"
 msgstr "Service 인터페이스"
 
 #, python-brace-format
-msgid "`online::Service` ({engine}`engine/src/mealkit/online/Online.h`) is the only way the game and the rest of the engine talk to an online platform:"
-msgstr "`online::Service`({engine}`engine/src/mealkit/online/Online.h`)는 게임과 엔진의 나머지가 온라인 플랫폼과 이야기하는 유일한 길이다:"
+msgid "`online::Service` ({engine}`modules/online/include/mealkit/online/Online.h`) is the only way the game and the rest of the engine talk to an online platform:"
+msgstr "`online::Service`({engine}`modules/online/include/mealkit/online/Online.h`)는 게임과 엔진의 나머지가 온라인 플랫폼과 이야기하는 유일한 길이다:"
 
 msgid "Group"
 msgstr "묶음"
@@ -105,8 +105,8 @@ msgid "Steam"
 msgstr "Steam"
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/online/OnlineSteam.cpp`"
-msgstr "{engine}`engine/src/mealkit/online/OnlineSteam.cpp`"
+msgid "{engine}`modules/online-steam/src/mealkit/online/OnlineSteam.cpp`"
+msgstr "{engine}`modules/online-steam/src/mealkit/online/OnlineSteam.cpp`"
 
 msgid "A game build (not the Editor build) where `third_party/steamworks/sdk` has `public/steam/steam_api.h` and `redistributable_bin/win64/steam_api64.lib`. CMake defines `MEALKIT_STEAM=1`, links `steam_api64.lib` and copies `steam_api64.dll` next to the game exe."
 msgstr "`third_party/steamworks/sdk`에 `public/steam/steam_api.h`와 `redistributable_bin/win64/steam_api64.lib`가 있는 게임 빌드(Editor 빌드 아님). CMake가 `MEALKIT_STEAM=1`을 정의하고, `steam_api64.lib`를 링크하고, `steam_api64.dll`을 게임 exe 옆에 복사한다."
@@ -115,8 +115,8 @@ msgid "EOS"
 msgstr "EOS"
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/online/OnlineEOS.cpp`"
-msgstr "{engine}`engine/src/mealkit/online/OnlineEOS.cpp`"
+msgid "{engine}`modules/online-eos/src/mealkit/online/OnlineEOS.cpp`"
+msgstr "{engine}`modules/online-eos/src/mealkit/online/OnlineEOS.cpp`"
 
 msgid "A game build where `third_party/eos/sdk` has `Include/eos_sdk.h` and `Lib/EOSSDK-Win64-Shipping.lib`, and `third_party/eos/credentials.txt` exists. CMake defines `MEALKIT_EOS=1`, writes the portal values into `EosCredentials.h` in the build folder, links the SDK and copies `EOSSDK-Win64-Shipping.dll` next to the game exe."
 msgstr "`third_party/eos/sdk`에 `Include/eos_sdk.h`와 `Lib/EOSSDK-Win64-Shipping.lib`가 있고 `third_party/eos/credentials.txt`가 있는 게임 빌드. CMake가 `MEALKIT_EOS=1`을 정의하고, 포털 값을 빌드 폴더의 `EosCredentials.h`에 쓰고, SDK를 링크하고, `EOSSDK-Win64-Shipping.dll`을 게임 exe 옆에 복사한다."
@@ -125,8 +125,8 @@ msgid "None"
 msgstr "없음"
 
 #, python-brace-format
-msgid "{engine}`engine/src/mealkit/online/OnlineNone.cpp`"
-msgstr "{engine}`engine/src/mealkit/online/OnlineNone.cpp`"
+msgid "{engine}`modules/online/src/mealkit/online/OnlineNone.cpp`"
+msgstr "{engine}`modules/online/src/mealkit/online/OnlineNone.cpp`"
 
 msgid "Every other build: no SDK, or the Editor build."
 msgstr "나머지 모든 빌드: SDK가 없거나 Editor 빌드."
@@ -174,8 +174,8 @@ msgid "`createTransport()` returns a `SteamTransport` built on `ISteamNetworking
 msgstr "`createTransport()`는 `ISteamNetworkingMessages` 위에 만든 `SteamTransport`를 돌려준다:"
 
 #, python-brace-format
-msgid "`send` calls `SendMessageToUser` with the flags unreliable, no Nagle delay and restart of broken sessions. Lockstep handles lost packets itself by sending unconfirmed inputs again in every packet ({engine}`engine/src/mealkit/net/Lockstep.h`), so unreliable messages are enough."
-msgstr "`send`는 신뢰성 없음, Nagle 지연 없음, 깨진 세션 다시 시작 플래그로 `SendMessageToUser`를 부른다. 락스텝은 확인받지 못한 입력을 패킷마다 다시 실어 잃은 패킷을 스스로 처리하므로({engine}`engine/src/mealkit/net/Lockstep.h`), 신뢰성 없는 메시지로 충분하다."
+msgid "`send` calls `SendMessageToUser` with the flags unreliable, no Nagle delay and restart of broken sessions. Lockstep handles lost packets itself by sending unconfirmed inputs again in every packet ({engine}`modules/net/include/mealkit/net/Lockstep.h`), so unreliable messages are enough."
+msgstr "`send`는 신뢰성 없음, Nagle 지연 없음, 깨진 세션 다시 시작 플래그로 `SendMessageToUser`를 부른다. 락스텝은 확인받지 못한 입력을 패킷마다 다시 실어 잃은 패킷을 스스로 처리하므로({engine}`modules/net/include/mealkit/net/Lockstep.h`), 신뢰성 없는 메시지로 충분하다."
 
 msgid "`receive` takes up to 64 messages from channel 0 at once into a queue and hands them out one by one."
 msgstr "`receive`는 채널 0에서 메시지를 한 번에 최대 64개 받아 큐에 넣고 하나씩 내준다."
@@ -209,8 +209,8 @@ msgid "How the game uses it"
 msgstr "게임이 쓰는 방법"
 
 #, python-brace-format
-msgid "The engine's main loop ({engine}`engine/src/mealkit/game/GameMain.cpp`) with Steam:"
-msgstr "Steam을 쓸 때 엔진의 메인 루프({engine}`engine/src/mealkit/game/GameMain.cpp`)는:"
+msgid "The engine's main loop ({engine}`modules/game/src/mealkit/game/GameMain.cpp`) with Steam:"
+msgstr "Steam을 쓸 때 엔진의 메인 루프({engine}`modules/game/src/mealkit/game/GameMain.cpp`)는:"
 
 msgid "Calls `online.update()` every frame. A failed lobby stops the program with an error."
 msgstr "프레임마다 `online.update()`를 부른다. 로비가 실패하면 오류와 함께 프로그램을 멈춘다."

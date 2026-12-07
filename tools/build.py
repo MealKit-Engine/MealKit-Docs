@@ -4,10 +4,13 @@
 #   python tools/build.py update               updates translation files (.po) after the source changes (new sentences blank, changed sentences fuzzy)
 #   python tools/build.py check [--engine DIR] html + translation checks (0 untranslated/fuzzy/leftover) + engine version comparison
 #                                              + cookbook code compared with the sample files it comes from
+#                                              + every {engine}`path` link names a file or folder that exists in the engine
 #   python tools/build.py linkcheck            external link checks (network)
 
 import argparse
+import glob
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -170,6 +173,31 @@ def check_cookbook(engine_dir):
     return problems
 
 
+# {engine}`path` and {engine}`text <path>` link into the engine repository; a moved file leaves a dead link
+# that Sphinx can't see, so check every path against the engine checkout.
+def check_engine_links(engine_dir):
+    if not engine_dir:
+        print("engine links: no --engine given, not checked")
+        return 0
+    problems = links = 0
+    role = re.compile(r"\{engine\}`([^`]+)`")
+    for path in sorted(glob.glob("**/*.md", recursive=True)):
+        if path.split(os.sep)[0] in ("_build", ".venv", "tools") or os.path.basename(path) in ("CLAUDE.md", "README.md"):
+            continue
+        with open(path, encoding="utf-8") as f:
+            for n, line in enumerate(f, 1):
+                for m in role.finditer(line):
+                    text = m.group(1)
+                    target = re.search(r"<([^>]+)>\s*$", text)
+                    rel = (target.group(1) if target else text).split("#")[0].strip()
+                    links += 1
+                    if not os.path.exists(os.path.join(engine_dir, rel)):
+                        print(f"{path}:{n}: {{engine}} link {rel} does not exist in the engine")
+                        problems += 1
+    print(f"engine links: {links} checked")
+    return problems
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("command", choices=["html", "update", "check", "linkcheck", "gettext"])
@@ -186,7 +214,7 @@ def main():
         sphinx("linkcheck", os.path.join(BUILD, "linkcheck"))
     elif args.command == "check":
         html()
-        problems = check_translations() + check_engine_version(args.engine) + check_cookbook(args.engine)
+        problems = check_translations() + check_engine_version(args.engine) + check_cookbook(args.engine) + check_engine_links(args.engine)
         if problems:
             sys.exit(f"FAIL: {problems} problem(s)")
         print("PASS")

@@ -14,4 +14,4 @@ How fast a game must run is the game developer's choice: the default settings st
 - Python 3, only to regenerate the sample models.
 - For the `ClangCL` comparison build: the Visual Studio component "C++ Clang tools for Windows".
 - An internet connection for the first build, which downloads the DXC shader compiler (about 32 MB) once.
-- For the `Vulkan` and `VulkanEditor` builds: a GPU driver with Vulkan 1.3. The Vulkan SDK is only needed for the validation layer (`--debug`).
+- For the `Vulkan` and `VulkanEditor` builds: a GPU driver with Vulkan 1.1 and descriptor indexing. The Vulkan SDK is only needed for the validation layer (`--debug`).

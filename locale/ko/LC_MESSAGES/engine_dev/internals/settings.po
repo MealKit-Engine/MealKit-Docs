@@ -20,8 +20,8 @@ msgid "Settings"
 msgstr "설정"
 
 #, python-brace-format
-msgid "This page explains how player settings work inside: the `settings.ini` file, how each setting reaches the engine, and how the standard settings screen is built from the setting declarations. How players and games use settings is in {doc}`../../manual/settings`. The code is in {engine}`engine/src/mealkit/settings`."
-msgstr "이 페이지는 플레이어 설정이 안에서 어떻게 돌아가는지 설명한다: `settings.ini` 파일, 설정마다 엔진에 닿는 길, 설정 선언에서 표준 설정 화면을 만드는 방법. 플레이어와 게임이 설정을 쓰는 법은 {doc}`../../manual/settings`에 있다. 코드는 {engine}`engine/src/mealkit/settings`에 있다."
+msgid "This page explains how player settings work inside: the `settings.ini` file, how each setting reaches the engine, and how the standard settings screen is built from the setting declarations. How players and games use settings is in {doc}`../../manual/settings`. The code is in {engine}`modules/settings`."
+msgstr "이 페이지는 플레이어 설정이 안에서 어떻게 돌아가는지 설명한다: `settings.ini` 파일, 설정마다 엔진에 닿는 길, 설정 선언에서 표준 설정 화면을 만드는 방법. 플레이어와 게임이 설정을 쓰는 법은 {doc}`../../manual/settings`에 있다. 코드는 {engine}`modules/settings`에 있다."
 
 #, python-brace-format
 msgid "`settings` is the last folder of the screen side. It comes after `feedback` and before `game` in the folder order of {engine}`docs/CODING_MODEL.md` (\"Dependencies between engine folders\"), because it applies values to almost everything before it: the window, the renderer, sound, text, UI and input. The simulation never reads settings. SimCheck blocks `mealkit/settings/` headers in `sim/`, and settings are not part of the content hash."
@@ -31,8 +31,8 @@ msgid "The declaration is the schema"
 msgstr "선언이 곧 스키마"
 
 #, python-brace-format
-msgid "The settings are one `MEALKIT_STRUCT` with four sections ({engine}`engine/src/mealkit/settings/Settings.h`):"
-msgstr "설정은 네 부분으로 된 `MEALKIT_STRUCT` 하나다({engine}`engine/src/mealkit/settings/Settings.h`):"
+msgid "The settings are one `MEALKIT_STRUCT` with four sections ({engine}`modules/settings/include/mealkit/settings/Settings.h`):"
+msgstr "설정은 네 부분으로 된 `MEALKIT_STRUCT` 하나다({engine}`modules/settings/include/mealkit/settings/Settings.h`):"
 
 msgid "Section"
 msgstr "부분"
@@ -71,8 +71,8 @@ msgid "Applying settings"
 msgstr "설정 적용"
 
 #, python-brace-format
-msgid "`settings::Service` ({engine}`engine/src/mealkit/settings/Settings.cpp`) is created once by the engine (the release exe, editor play, player windows). `init(targets, file)` reads the file and applies everything. `Targets` lists where to apply values; a missing target is skipped. In editor play the window is not given, so a setting never changes the editor's own window."
-msgstr "`settings::Service`({engine}`engine/src/mealkit/settings/Settings.cpp`)는 엔진(출시 exe, 에디터 플레이, 참가 창)이 하나 만든다. `init(targets, file)`이 파일을 읽고 모두 적용한다. `Targets`는 값을 적용할 곳의 목록이고, 없는 곳은 건너뛴다. 에디터 플레이에서는 창을 주지 않으므로 설정이 에디터 자신의 창을 바꾸지 않는다."
+msgid "`settings::Service` ({engine}`modules/settings/src/mealkit/settings/Settings.cpp`) is created once by the engine (the release exe, editor play, player windows). `init(targets, file)` reads the file and applies everything. `Targets` lists where to apply values; a missing target is skipped. In editor play the window is not given, so a setting never changes the editor's own window."
+msgstr "`settings::Service`({engine}`modules/settings/src/mealkit/settings/Settings.cpp`)는 엔진(출시 exe, 에디터 플레이, 참가 창)이 하나 만든다. `init(targets, file)`이 파일을 읽고 모두 적용한다. `Targets`는 값을 적용할 곳의 목록이고, 없는 곳은 건너뛴다. 에디터 플레이에서는 창을 주지 않으므로 설정이 에디터 자신의 창을 바꾸지 않는다."
 
 msgid "Setting"
 msgstr "설정"
@@ -123,8 +123,8 @@ msgid "`input::Actions::setLookSettings`"
 msgstr "`input::Actions::setLookSettings`"
 
 #, python-brace-format
-msgid "Render scale, graphics preset, field of view, brightness, subtitles and the network status are stored and shown on the settings screen, but the engine does not apply them itself; a game reads them with `ctx.settings.values()`. Muting in the background is read by the engine loop every frame ({engine}`engine/src/mealkit/game/GameMain.cpp`)."
-msgstr "렌더 배율, 그래픽 품질, 시야각, 밝기, 자막, 네트워크 상태는 저장되고 설정 화면에 보이지만 엔진이 직접 적용하지 않는다. 게임이 `ctx.settings.values()`로 읽는다. 창이 뒤에 있을 때 음소거는 엔진 루프가 매 프레임 읽는다({engine}`engine/src/mealkit/game/GameMain.cpp`)."
+msgid "Render scale, graphics preset, field of view, brightness, subtitles and the network status are stored and shown on the settings screen, but the engine does not apply them itself; a game reads them with `ctx.settings.values()`. Muting in the background is read by the engine loop every frame ({engine}`modules/game/src/mealkit/game/GameMain.cpp`)."
+msgstr "렌더 배율, 그래픽 품질, 시야각, 밝기, 자막, 네트워크 상태는 저장되고 설정 화면에 보이지만 엔진이 직접 적용하지 않는다. 게임이 `ctx.settings.values()`로 읽는다. 창이 뒤에 있을 때 음소거는 엔진 루프가 매 프레임 읽는다({engine}`modules/game/src/mealkit/game/GameMain.cpp`)."
 
 msgid "Every change goes through `change()`: it applies the new values and saves the file at once."
 msgstr "바꿀 때마다 `change()`를 거친다: 새 값을 적용하고 바로 파일을 저장한다."

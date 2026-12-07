@@ -2,11 +2,11 @@
 
 This page explains how the physics layer works inside: a small wrapper around Jolt Physics, and what it does to give the same result on every PC.
 `physics` comes after `net` in the layer order and includes only `core` (see "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`).
-The determinism rules that game code follows are in {doc}`../../manual/multiplayer`. The code is in {engine}`engine/src/mealkit/physics`.
+The determinism rules that game code follows are in {doc}`../../manual/multiplayer`. The code is in {engine}`modules/physics`.
 
 ## The wrapper
 
-`physics::PhysicsWorld` ({engine}`engine/src/mealkit/physics/PhysicsWorld.h`) is the only physics API that game code sees. Bodies are plain `BodyId` numbers (`u32`), and no Jolt header reaches game code: the engine links Jolt privately.
+`physics::PhysicsWorld` ({engine}`modules/physics/include/mealkit/physics/PhysicsWorld.h`) is the only physics API that game code sees. Bodies are plain `BodyId` numbers (`u32`), and no Jolt header reaches game code: the engine links Jolt privately.
 This keeps Jolt types out of the simulation state, so a `BodyId` can be a `MEALKIT_FIELD` that is hashed and saved like any other number.
 
 | Function | What it does |
@@ -63,7 +63,7 @@ After sorting, the list is the same for any thread count, so a game can turn con
 
 ### Convex hulls from original vertices
 
-A solid with a model gets a convex hull shape. Its points come from `asset::Model::hullPoints`, which {engine}`engine/src/mealkit/asset/ModelCache.cpp` takes from the vertices as read from the glTF file, **before** meshoptimizer changes the mesh (at most 1024 points, taking every n-th vertex).
+A solid with a model gets a convex hull shape. Its points come from `asset::Model::hullPoints`, which {engine}`modules/asset/src/mealkit/asset/ModelCache.cpp` takes from the vertices as read from the glTF file, **before** meshoptimizer changes the mesh (at most 1024 points, taking every n-th vertex).
 The physics shape therefore never depends on the optimizer's output, which could change with a library version.
 If Jolt cannot build a hull from the points, `createConvexHull` logs a warning and makes a box from their bounds instead.
 

@@ -1,14 +1,14 @@
 # Settings
 
 This page explains how player settings work inside: the `settings.ini` file, how each setting reaches the engine, and how the standard settings screen is built from the setting declarations.
-How players and games use settings is in {doc}`../../manual/settings`. The code is in {engine}`engine/src/mealkit/settings`.
+How players and games use settings is in {doc}`../../manual/settings`. The code is in {engine}`modules/settings`.
 
 `settings` is the last folder of the screen side. It comes after `feedback` and before `game` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders"), because it applies values to almost everything before it: the window, the renderer, sound, text, UI and input.
 The simulation never reads settings. SimCheck blocks `mealkit/settings/` headers in `sim/`, and settings are not part of the content hash.
 
 ## The declaration is the schema
 
-The settings are one `MEALKIT_STRUCT` with four sections ({engine}`engine/src/mealkit/settings/Settings.h`):
+The settings are one `MEALKIT_STRUCT` with four sections ({engine}`modules/settings/include/mealkit/settings/Settings.h`):
 
 | Section | Fields |
 |---|---|
@@ -22,7 +22,7 @@ The file is in the user folder (`game::userFolder`), next to the player's key bi
 
 ## Applying settings
 
-`settings::Service` ({engine}`engine/src/mealkit/settings/Settings.cpp`) is created once by the engine (the release exe, editor play, player windows). `init(targets, file)` reads the file and applies everything.
+`settings::Service` ({engine}`modules/settings/src/mealkit/settings/Settings.cpp`) is created once by the engine (the release exe, editor play, player windows). `init(targets, file)` reads the file and applies everything.
 `Targets` lists where to apply values; a missing target is skipped. In editor play the window is not given, so a setting never changes the editor's own window.
 
 | Setting | Applied to |
@@ -36,7 +36,7 @@ The file is in the user folder (`game::userFolder`), next to the player's key bi
 | sensitivity and invert | `input::Actions::setLookSettings` |
 
 Render scale, graphics preset, field of view, brightness, subtitles and the network status are stored and shown on the settings screen, but the engine does not apply them itself; a game reads them with `ctx.settings.values()`.
-Muting in the background is read by the engine loop every frame ({engine}`engine/src/mealkit/game/GameMain.cpp`).
+Muting in the background is read by the engine loop every frame ({engine}`modules/game/src/mealkit/game/GameMain.cpp`).
 
 Every change goes through `change()`: it applies the new values and saves the file at once.
 
