@@ -136,8 +136,8 @@ msgstr "기타"
 msgid "`id <Penpot shape id>` (written by the plugin; the layout check finds nodes by it)"
 msgstr "`id <Penpot 도형 id>`(플러그인이 쓴다. 배치 비교가 이것으로 노드를 찾는다)"
 
-msgid "Colors are `#RRGGBB[AA]` or `$token` from the theme `assets/ui/theme.ui` (`color <name> #...`, `number <name> <value>`, and [styles](#styles)). Text with several styles uses numbered tags from the string table, `<1>...</1>`, styled by `span 1 ...`. Korean text breaks between syllables (`wrap syllable`, the default); `wrap word` breaks only at spaces. Characters missing from one font are taken from another font in `assets/fonts`. Files are reloaded within a quarter second when they change, also during play. Errors are logged as `file(line): ...`."
-msgstr "색은 `#RRGGBB[AA]` 또는 테마 `assets/ui/theme.ui`의 `$토큰`이다(`color <이름> #...`, `number <이름> <값>`, 그리고 [스타일](#styles)). 여러 스타일 글자는 문자열 표의 번호 태그 `<1>...</1>`를 쓰고 `span 1 ...`로 꾸민다. 한글은 음절 사이에서 줄을 바꾸고(`wrap syllable`, 기본), `wrap word`는 공백에서만 바꾼다. 한 글꼴에 없는 글자는 `assets/fonts`의 다른 글꼴에서 가져온다. 파일이 바뀌면 플레이 중에도 0.25초 안에 다시 읽는다. 오류는 `파일(줄): ...`로 로그에 남는다."
+msgid "Colors are `#RRGGBB[AA]` or `$token` from the theme `assets/ui/theme.ui` (`color <name> #...`, `number <name> <value>`, [resources](#resources) and [styles](#styles)). Text with several styles uses numbered tags from the string table, `<1>...</1>`, styled by `span 1 ...`. Korean text breaks between syllables (`wrap syllable`, the default); `wrap word` breaks only at spaces. Characters missing from one font are taken from another font in `assets/fonts`. Files are reloaded within a quarter second when they change, also during play. Errors are logged as `file(line): ...`."
+msgstr "색은 `#RRGGBB[AA]` 또는 테마 `assets/ui/theme.ui`의 `$토큰`이다(`color <이름> #...`, `number <이름> <값>`, [리소스](#resources), 그리고 [스타일](#styles)). 여러 스타일 글자는 문자열 표의 번호 태그 `<1>...</1>`를 쓰고 `span 1 ...`로 꾸민다. 한글은 음절 사이에서 줄을 바꾸고(`wrap syllable`, 기본), `wrap word`는 공백에서만 바꾼다. 한 글꼴에 없는 글자는 `assets/fonts`의 다른 글꼴에서 가져온다. 파일이 바뀌면 플레이 중에도 0.25초 안에 다시 읽는다. 오류는 `파일(줄): ...`로 로그에 남는다."
 
 msgid "A style is a named group of property lines, so a look that repeats is written once. Styles shared by every screen go in `assets/ui/theme.ui`; a style for one screen or component goes in its file, above the `board` line. A node takes styles with `style <name> [name...]`:"
 msgstr "스타일은 이름을 붙인 속성 줄 묶음이라서, 되풀이되는 모양을 한 번만 쓴다. 모든 화면이 함께 쓰는 스타일은 `assets/ui/theme.ui`에 두고, 화면이나 컴포넌트 하나에만 쓰는 스타일은 그 파일의 `board` 줄 위에 둔다. 노드는 `style <이름> [이름...]`으로 스타일을 가져온다:"
@@ -199,6 +199,104 @@ msgstr "화면의 스타일은 그 파일 안에서 같은 이름의 테마 스�
 
 msgid "Styles apply only where they are named. An unknown name, or a style that builds on itself, is reported with the file and line."
 msgstr "스타일은 이름을 쓴 곳에만 적용된다. 모르는 이름이나 자기 자신을 바탕으로 삼는 스타일은 파일과 줄 번호와 함께 알린다."
+
+msgid "Resources"
+msgstr "리소스"
+
+msgid "Besides `color` and `number`, `assets/ui/theme.ui` holds named looks that are too long to repeat in every node: a gradient, a stack of shadows, a font, an image. A node uses one with `$name` in the line that takes it:"
+msgstr "`assets/ui/theme.ui`에는 `color`와 `number` 말고도, 노드마다 되풀이해 쓰기엔 긴 이름 붙은 모양을 둘 수 있다: 그라데이션, 겹친 그림자, 글꼴, 이미지. 노드는 그것을 받는 줄에 `$이름`으로 쓴다:"
+
+msgid ""
+"color accent #FFC83D\n"
+"paint sky linear 0 0 0 1 $accent #000000\n"
+"shadow glow 0 0 8 2 $accent\n"
+"shadow glow 0 4 4 0 #000000\n"
+"font body Pretendard-Medium.ttf\n"
+"image logo ui/logo.png\n"
+msgstr ""
+"color accent #FFC83D\n"
+"paint sky linear 0 0 0 1 $accent #000000\n"
+"shadow glow 0 0 8 2 $accent\n"
+"shadow glow 0 4 4 0 #000000\n"
+"font body Pretendard-Medium.ttf\n"
+"image logo ui/logo.png\n"
+
+msgid ""
+"frame banner\n"
+"  fill $sky\n"
+"  shadow $glow\n"
+"end\n"
+"text title\n"
+"  font $body\n"
+"end\n"
+"image mark\n"
+"  src $logo\n"
+"end\n"
+msgstr ""
+"frame banner\n"
+"  fill $sky\n"
+"  shadow $glow\n"
+"end\n"
+"text title\n"
+"  font $body\n"
+"end\n"
+"image mark\n"
+"  src $logo\n"
+"end\n"
+
+msgid "Theme line"
+msgstr "테마 줄"
+
+msgid "Used as"
+msgstr "쓰는 곳"
+
+msgid "Holds"
+msgstr "담는 것"
+
+msgid "`paint <name> <fill arguments>`"
+msgstr "`paint <이름> <fill 인자>`"
+
+msgid "`fill $name`"
+msgstr "`fill $이름`"
+
+msgid "what `fill` takes: `#color`, `$color` or `linear`/`radial` with numbers and two colors"
+msgstr "`fill`이 받는 것: `#색`, `$색`, 또는 숫자와 두 색을 쓴 `linear`/`radial`"
+
+msgid "`shadow <name> <dx> <dy> <blur> <spread> <color>`"
+msgstr "`shadow <이름> <dx> <dy> <blur> <spread> <색>`"
+
+msgid "`shadow $name`"
+msgstr "`shadow $이름`"
+
+msgid "one shadow; a name written again adds another, and all of them apply"
+msgstr "그림자 하나. 같은 이름을 다시 쓰면 하나가 더해지고, 모두 적용된다"
+
+msgid "`font <name> <file>`"
+msgstr "`font <이름> <파일>`"
+
+msgid "`font $name`"
+msgstr "`font $이름`"
+
+msgid "a file name in `assets/fonts`"
+msgstr "`assets/fonts`의 파일 이름"
+
+msgid "`image <name> <assets path>`"
+msgstr "`image <이름> <assets 경로>`"
+
+msgid "`src $name`"
+msgstr "`src $이름`"
+
+msgid "an image file"
+msgstr "이미지 파일"
+
+msgid "A `$name` that is not a resource of that kind keeps its old meaning, so `fill $accent` is still the color `accent`. A paint cannot share a name with a color; a paint, font or image defined twice is reported with the theme file and line."
+msgstr "그 종류의 리소스가 아닌 `$이름`은 예전 뜻을 그대로 지니므로, `fill $accent`는 여전히 색 `accent`다. 페인트는 색과 이름을 나눠 쓸 수 없고, 페인트·글꼴·이미지를 두 번 정의하면 테마 파일과 줄 번호와 함께 알린다."
+
+msgid "Resources work wherever the line works: in [styles](#styles) and in `on <state>` lines. They are replaced when the file is read, so they cost nothing while playing."
+msgstr "리소스는 그 줄이 쓰이는 곳이면 어디서나 된다: [스타일](#styles)과 `on <상태>` 줄에서도 된다. 파일을 읽을 때 바뀌므로 플레이 중에는 비용이 없다."
+
+msgid "Resources are only in the theme for now, not in a screen file. A different look for the whole game is a different `theme.ui`."
+msgstr "리소스는 아직 테마에만 있고 화면 파일에는 쓸 수 없다. 게임 전체의 모양을 바꾸려면 `theme.ui`를 바꾼다."
 
 msgid "Designing in Penpot"
 msgstr "Penpot에서 디자인하기"

@@ -42,7 +42,7 @@ The scale is `min(width / board width, height / board height) × UI scale`. The 
 | Board lines | `navigation` (keyboard and gamepad focus, for menus), `firstFocus <node>`, `back <action>` |
 | Other | `id <Penpot shape id>` (written by the plugin; the layout check finds nodes by it) |
 
-Colors are `#RRGGBB[AA]` or `$token` from the theme `assets/ui/theme.ui` (`color <name> #...`, `number <name> <value>`, and [styles](#styles)). Text with several styles uses numbered tags from the string table, `<1>...</1>`, styled by `span 1 ...`.
+Colors are `#RRGGBB[AA]` or `$token` from the theme `assets/ui/theme.ui` (`color <name> #...`, `number <name> <value>`, [resources](#resources) and [styles](#styles)). Text with several styles uses numbered tags from the string table, `<1>...</1>`, styled by `span 1 ...`.
 Korean text breaks between syllables (`wrap syllable`, the default); `wrap word` breaks only at spaces. Characters missing from one font are taken from another font in `assets/fonts`.
 Files are reloaded within a quarter second when they change, also during play. Errors are logged as `file(line): ...`.
 
@@ -77,6 +77,43 @@ end
 - `hidden`, `clip`, `absolute`, `underline` and `strike` can be set by a style but not unset.
 - A screen's style hides a theme style of the same name in that file. A theme style builds only on theme styles. A component sees its own styles and the theme's; `set <child> style <name>` uses the styles of the screen that writes it.
 - Styles apply only where they are named. An unknown name, or a style that builds on itself, is reported with the file and line.
+
+## Resources
+
+Besides `color` and `number`, `assets/ui/theme.ui` holds named looks that are too long to repeat in every node: a gradient, a stack of shadows, a font, an image. A node uses one with `$name` in the line that takes it:
+
+```text
+color accent #FFC83D
+paint sky linear 0 0 0 1 $accent #000000
+shadow glow 0 0 8 2 $accent
+shadow glow 0 4 4 0 #000000
+font body Pretendard-Medium.ttf
+image logo ui/logo.png
+```
+
+```text
+frame banner
+  fill $sky
+  shadow $glow
+end
+text title
+  font $body
+end
+image mark
+  src $logo
+end
+```
+
+| Theme line | Used as | Holds |
+|---|---|---|
+| `paint <name> <fill arguments>` | `fill $name` | what `fill` takes: `#color`, `$color` or `linear`/`radial` with numbers and two colors |
+| `shadow <name> <dx> <dy> <blur> <spread> <color>` | `shadow $name` | one shadow; a name written again adds another, and all of them apply |
+| `font <name> <file>` | `font $name` | a file name in `assets/fonts` |
+| `image <name> <assets path>` | `src $name` | an image file |
+
+- A `$name` that is not a resource of that kind keeps its old meaning, so `fill $accent` is still the color `accent`. A paint cannot share a name with a color; a paint, font or image defined twice is reported with the theme file and line.
+- Resources work wherever the line works: in [styles](#styles) and in `on <state>` lines. They are replaced when the file is read, so they cost nothing while playing.
+- Resources are only in the theme for now, not in a screen file. A different look for the whole game is a different `theme.ui`.
 
 ## Designing in Penpot
 
