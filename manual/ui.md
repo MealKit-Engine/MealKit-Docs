@@ -180,6 +180,40 @@ end
 - A node can hold four different conditions. Lines with the same condition share one; when more than one condition holds, the one that appeared later in the node wins for a property both set. A field the view model lacks does not hold, and is reported like other binding errors.
 - The line is any property line a state can hold, but not `on`, `when`, `style` or `id`. In a [style](#styles), `when` lines merge with the node's by condition and property.
 
+### Animations
+
+An animation moves some drawing values between two numbers or colors over time, again and again if it should. It goes in `assets/ui/theme.ui` (for every screen) or above a file's `board`, like a style, and a node starts it with `play`:
+
+```text
+animate pulse
+  opacity 0.6 1
+  fill #C03030 #FF6060
+  duration 0.8
+  easing easeInOut
+  loop pingpong
+end
+
+board hud 1920 1080
+  frame alert
+    play pulse
+    when {paused} play none
+  end
+end
+```
+
+| Line in `animate` | Meaning |
+|---|---|
+| `opacity <from> <to>`, `brightness <from> <to>`, `radius <from> <to>` | a number runs between the two values (`radius` sets all four corners) |
+| `fill <from> <to>`, `color <from> <to>`, `tint <from> <to>` | a color runs between two colors (`fill` makes a solid fill) |
+| `duration <seconds>` | the time from one value to the other (default 1) |
+| `easing linear\|easeIn\|easeOut\|easeInOut` | the curve of each run (default linear) |
+| `loop once\|loop\|pingpong` | stop at the end, start again, or run back and forth (default `loop`) |
+
+- `play <name>` runs while the node is on screen. `play none` stops it. A `play` line also works in an `on <state>` line or a `when` line, so the animation runs only while that state or condition holds; the last one that holds wins over the node's own `play`. When the animation changes, the new one starts from its beginning.
+- An animation sets the values it names over the node's look (after the states have blended), and a field binding such as `colorField` or `opacityField` still comes after it. It does not move or resize the node.
+- A file's own animation hides a theme animation of the same name. A component brings its own animations with it, unless the screen using it defines one with that name. An unknown name plays nothing.
+- A line in the `animate` block that is wrong (a missing value, an unknown line, a duration of 0) and an animation that animates nothing are reported with the file and line.
+
 ## Designing in Penpot
 
 [Penpot](https://penpot.app) is the source of the game's screens: a designer draws them there, and the MealKit plugin turns each screen board into a `.ui` file. The plugin comes with the MkUI Designer (see [Editing screens in MkUI](#editing-screens-in-mkui)), which serves it, so nothing is installed besides Penpot and the Designer.
