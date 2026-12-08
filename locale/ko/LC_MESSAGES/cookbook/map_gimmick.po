@@ -1,0 +1,123 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 08:22+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ko\n"
+"Language-Team: ko <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "A map gimmick with scene objects"
+msgstr "씬 오브젝트로 맵 장치 만들기"
+
+msgid "**Goal**: a thing a level designer places on the map (a jump pad, a trap, a pickup spot) and tunes by its position, size and a few fields, with no code change per map. **From**: the sandbox sample's jump pad (`samples/sandbox`)."
+msgstr "**목표**: 레벨 디자이너가 맵에 놓고 위치, 크기, 몇 개의 필드로 조정하는 장치(점프대, 함정, 아이템 자리). 맵마다 코드를 바꾸지 않는다. **출처**: 샌드박스 샘플의 점프대(`samples/sandbox`)."
+
+msgid "A map gimmick has three parts: an **object kind** the editor can place, a **state struct** that lives in the simulation state, and a **system** that runs every tick. The scene file only holds the placed objects; the simulation turns them into state once when the match starts."
+msgstr "맵 장치는 세 부분이다. 에디터에서 놓을 수 있는 **오브젝트 종류**, 시뮬레이션 상태에 들어가는 **상태 구조체**, 매 틱 도는 **시스템**. 씬 파일에는 놓인 오브젝트만 있고, 시뮬레이션은 경기가 시작될 때 이를 한 번 상태로 바꾼다."
+
+msgid "1. Declare the object kind"
+msgstr "1. 오브젝트 종류를 선언한다"
+
+msgid "`MEALKIT_OBJECT` makes the kind appear in the editor's [Add] menu. Its fields show in the inspector and are saved in the scene file. The object's own position and scale are free fields too, so the pad's area is the placed box, not a number:"
+msgstr "`MEALKIT_OBJECT`로 선언하면 에디터의 [추가] 메뉴에 나타난다. 필드는 인스펙터에 보이고 씬 파일에 저장된다. 오브젝트 자체의 위치와 크기도 그대로 쓰므로, 점프대의 범위는 숫자가 아니라 놓인 상자다:"
+
+#, python-brace-format
+msgid ""
+"MEALKIT_OBJECT(JumpPad) {\n"
+"    static constexpr const char* kObjectLabel = \"점프대\";\n"
+"    MEALKIT_FIELD(mealkit::f32, power, 14.0f, \"점프 힘 (m/s)\");\n"
+"    MEALKIT_FIELD(mealkit::Ticks, cooldown, mealkit::Ticks::seconds(0.6667f), \"재사용 대기 (초)\");\n"
+"};\n"
+msgstr ""
+"MEALKIT_OBJECT(JumpPad) {\n"
+"    static constexpr const char* kObjectLabel = \"점프대\";\n"
+"    MEALKIT_FIELD(mealkit::f32, power, 14.0f, \"점프 힘 (m/s)\");\n"
+"    MEALKIT_FIELD(mealkit::Ticks, cooldown, mealkit::Ticks::seconds(0.6667f), \"재사용 대기 (초)\");\n"
+"};\n"
+
+msgid "`Ticks` is written in seconds in the file and read as ticks in `sim/`, so a designer never sees the tick rate."
+msgstr "`Ticks`는 파일에는 초로 적히고 `sim/`에서는 틱으로 읽히므로, 디자이너는 틱 속도를 볼 일이 없다."
+
+msgid "2. Declare the state"
+msgstr "2. 상태를 선언한다"
+
+msgid "What changes during the match (here, when the pad can be used again) must be a field of the state, so it goes into the hash and snapshots. What never changes (position, power) is stored in the same struct for convenience:"
+msgstr "경기 중에 바뀌는 것(여기서는 점프대를 다시 쓸 수 있는 시점)은 상태의 필드여야 해시와 스냅샷에 들어간다. 바뀌지 않는 것(위치, 힘)은 편의상 같은 구조체에 둔다:"
+
+msgid ""
+"MEALKIT_STRUCT(Pad) {\n"
+"    MEALKIT_FIELD(Vec3, center, {}, \"중심\");\n"
+"    MEALKIT_FIELD(Vec3, halfExtents, {}, \"반 크기\");\n"
+"    MEALKIT_FIELD(f32, power, 0.0f, \"점프 힘\");\n"
+"    MEALKIT_FIELD(u32, cooldownTicks, 0, \"재사용 대기\");\n"
+"    MEALKIT_FIELD(mealkit::sim::TickTimer, ready, {}, \"다음 사용\");\n"
+"};\n"
+msgstr ""
+"MEALKIT_STRUCT(Pad) {\n"
+"    MEALKIT_FIELD(Vec3, center, {}, \"중심\");\n"
+"    MEALKIT_FIELD(Vec3, halfExtents, {}, \"반 크기\");\n"
+"    MEALKIT_FIELD(f32, power, 0.0f, \"점프 힘\");\n"
+"    MEALKIT_FIELD(u32, cooldownTicks, 0, \"재사용 대기\");\n"
+"    MEALKIT_FIELD(mealkit::sim::TickTimer, ready, {}, \"다음 사용\");\n"
+"};\n"
+
+#, python-brace-format
+msgid "The cooldown is a `TickTimer`, never a wall-clock time ({doc}`cooldowns`)."
+msgstr "재사용 대기는 `TickTimer`이며 실제 시계 시간이 아니다({doc}`cooldowns`)."
+
+msgid "3. Create the state from the scene once"
+msgstr "3. 씬에서 상태를 한 번 만든다"
+
+msgid "When the match starts, read each placed object and create its state. Objects are read in scene order, so every peer creates them in the same order:"
+msgstr "경기가 시작될 때 놓인 오브젝트를 하나씩 읽어 상태를 만든다. 오브젝트는 씬 순서대로 읽으므로 모든 피어가 같은 순서로 만든다:"
+
+msgid ""
+"        } else if (e.is<JumpPad>()) {\n"
+"            const JumpPad def = scene::readObject<JumpPad>(e);\n"
+"            Pad pad;\n"
+"            pad.center = e.position;\n"
+"            pad.halfExtents = e.scale * 0.5f;\n"
+"            pad.power = def.power;\n"
+"            pad.cooldownTicks = def.cooldown;\n"
+"            world.state.pads.create(pad);\n"
+msgstr ""
+"        } else if (e.is<JumpPad>()) {\n"
+"            const JumpPad def = scene::readObject<JumpPad>(e);\n"
+"            Pad pad;\n"
+"            pad.center = e.position;\n"
+"            pad.halfExtents = e.scale * 0.5f;\n"
+"            pad.power = def.power;\n"
+"            pad.cooldownTicks = def.cooldown;\n"
+"            world.state.pads.create(pad);\n"
+
+msgid "4. Run it every tick"
+msgstr "4. 매 틱 실행한다"
+
+#, python-brace-format
+msgid "The system walks the pads and the players in slot order, applies the effect and starts the cooldown. It also sends an event, so the sound and the effect come from a feedback row ({doc}`event_feedback`) and the simulation stays free of view code:"
+msgstr "시스템은 점프대와 플레이어를 슬롯 순서로 돌며 효과를 주고 재사용 대기를 시작한다. 이벤트도 보내므로 소리와 이펙트는 피드백 행에서 나오고({doc}`event_feedback`), 시뮬레이션에는 뷰 코드가 없다:"
+
+#, python-brace-format
+msgid ""
+"            pad.ready.start(tick, pad.cooldownTicks);\n"
+"            world.events.push(makeEvent(EventKind::Bounce, pawnPlayer(s, p), {pad.center.x, top, pad.center.z}, 0.0f));\n"
+msgstr ""
+"            pad.ready.start(tick, pad.cooldownTicks);\n"
+"            world.events.push(makeEvent(EventKind::Bounce, pawnPlayer(s, p), {pad.center.x, top, pad.center.z}, 0.0f));\n"
+
+msgid "Call the system from the world's tick, next to the others. Then place the object in MkRender: a second pad is one more box in the scene, with its own `power` and `cooldown`."
+msgstr "이 시스템을 월드의 틱에서 다른 시스템 옆에 호출한다. 그다음 MkRender에서 오브젝트를 놓는다. 점프대를 하나 더 만들려면 씬에 상자를 하나 더 놓고 `power`와 `cooldown`을 따로 정하면 된다."
+

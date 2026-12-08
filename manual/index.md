@@ -18,6 +18,7 @@ settings
 debug_ui
 multiplayer
 modules
+composing_a_game
 building_and_shipping
 performance
 tools

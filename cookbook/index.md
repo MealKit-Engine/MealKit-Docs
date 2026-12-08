@@ -10,6 +10,7 @@ new_input
 rounds
 event_feedback
 new_table_kind
+map_gimmick
 ```
 
 ## Test multiplayer on one PC
