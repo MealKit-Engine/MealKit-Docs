@@ -30,6 +30,27 @@ The panel shows the budget of the model's kind, read from `mealkit.project`. **C
 
 All exported objects become **one model**: the engine merges the meshes and bakes their transforms.
 
+## Exporting a whole scene
+
+**Export Scene** in the same panel writes the open Blender scene to `assets/scenes/<name>.scene`. Name collections and objects by prefix:
+
+| Prefix | Becomes |
+|---|---|
+| `col_*` | Solid boxes from the object bounds. |
+| `obj_*` | Game objects. The kind comes from the custom property `mealkit_kind`, the object name, or `obj_<Kind>`. Other custom properties are the object's fields, typed by `build/editor/kinds.txt`; an unknown property is a warning. Area kinds use the object bounds as their box. |
+| `art_*` | Decoration: the model named by `mealkit_model`, or the instanced collection's `models/<name>.glb`. |
+| `scatter_*` | A mesh whose evaluated vertices are the instances. The float attributes `yaw` and `scale` are read per vertex. |
+| `terrain_*` | A mesh sampled into a heightmap. |
+
+Blender (x, y, z) becomes engine (x, z, y): the same place a model's vertices end up after the glTF export and the importer's z flip (the engine is left-handed).
+
+- **Terrain:** rays are cast down onto the mesh in world space, so a rotated terrain is sampled as seen from above. `mealkit_resolution` sets the samples per side (default 129). The result is the 16-bit PNG `assets/terrain/<scene>_<object>.png`; the box is the mesh bounds, so the height range is the mesh's own. Scatter writes `assets/terrain/<scene>_<object>.scatter`.
+- **Lights and cameras in `obj_*`:** a Blender point light becomes `point_light` (color converted to sRGB, watts divided by **Watts per intensity** in the panel, default 200, gives the intensity; a custom distance is the range). Sun, spot and area lights are skipped with a warning. A camera becomes `virtual_camera` (body Fixed, vertical field of view from the render aspect, rotation rebuilt from the view and up directions because engine cameras look along +Z).
+- **Parents:** a Blender parent that is exported too becomes the entity `parent`, with a transform relative to it. A rotated child under a non-uniformly scaled parent can't be stored: the export warns and drops the shear.
+- **Re-export:** only what the previous Blender export wrote is replaced (name to id in `art/<scene>.export.json`). Environment lines and entities added in the editor stay, and ids are reused so references hold. Unknown kinds or bad field values block the export.
+
+Not checked yet: the engine loading a Blender-written scene (terrain, scatter, parent and camera facing included), and the light watts factor against real scenes.
+
 ## Models from FBX (Mixamo, Cascadeur, 3ds Max)
 
 The engine reads glTF only. Convert an `.fbx` with Blender, without a window:
