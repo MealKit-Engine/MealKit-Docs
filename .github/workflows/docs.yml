@@ -14,16 +14,12 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      # Compared with the engine repo's VERSION; cookbook code is compared with the sample files it comes from
+      # Compared with the engine repo's VERSION; cookbook code is compared with the sample files it comes from, and every
+      # {engine} link must exist there (so the whole tree, not a sparse checkout)
       - uses: actions/checkout@v7
         with:
           repository: MealKit-Engine/MealKit
           path: engine
-          sparse-checkout: |
-            VERSION
-            samples.lock
-            tools/*.ps1
-          sparse-checkout-cone-mode: false
       # The reference samples live in their own repos; samples.lock pins them
       - name: Fetch the locked samples
         shell: pwsh
