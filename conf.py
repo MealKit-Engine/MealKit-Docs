@@ -44,6 +44,11 @@ gettext_additional_targets = []
 html_theme = "sphinx_rtd_theme"
 html_title = f"MealKit {version} documentation"
 html_static_path = ["_static"]
+# Pretendard, the suite's UI font, over the theme's Lato and Roboto Slab
+html_css_files = [
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+    "custom.css",
+]
 html_theme_options = {"navigation_depth": 3}
 
 # The engine repo isn't public yet, so it's excluded from link checks (remove once public)

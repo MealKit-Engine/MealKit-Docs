@@ -1,0 +1,5 @@
+/* Pretendard for body text and headings; code keeps the theme's monospace, icons keep FontAwesome */
+body, h1, h2, h3, h4, h5, h6, legend, input, select, textarea, .rst-content .toctree-wrapper > p.caption,
+.btn, .wy-menu-vertical header, .wy-menu-vertical p.caption, .wy-nav-top a, .wy-side-nav-search > a {
+  font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+}
