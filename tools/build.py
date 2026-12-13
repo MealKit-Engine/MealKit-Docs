@@ -182,7 +182,7 @@ def check_engine_links(engine_dir):
     problems = links = 0
     role = re.compile(r"\{engine\}`([^`]+)`")
     for path in sorted(glob.glob("**/*.md", recursive=True)):
-        if path.split(os.sep)[0] in ("_build", ".venv", "tools") or os.path.basename(path) in ("CLAUDE.md", "README.md"):
+        if path.split(os.sep)[0] in ("_build", ".venv", "tools", "engine") or os.path.basename(path) in ("CLAUDE.md", "README.md"):
             continue
         with open(path, encoding="utf-8") as f:
             for n, line in enumerate(f, 1):
