@@ -55,9 +55,6 @@ msgstr "시뮬레이션에 닿으면 결정론을 검증해야 하고,"
 msgid "have a permissive license (MIT, BSD, zlib, public domain and similar),"
 msgstr "허용 라이선스(MIT, BSD, zlib, 퍼블릭 도메인 등)여야 하고,"
 
-msgid "fit in the 5 MB budget of the shipped executable,"
-msgstr "출시 실행 파일 예산 5 MB 안에 들어가야 하고,"
-
 msgid "be copied into `third_party/` at a fixed version."
 msgstr "버전을 고정해 `third_party/`에 복사해 넣는다."
 

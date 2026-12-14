@@ -19,7 +19,6 @@ The engine builds only deterministic simulation, lockstep networking, the render
 
 - be verified as deterministic if it touches the simulation,
 - have a permissive license (MIT, BSD, zlib, public domain and similar),
-- fit in the 5 MB budget of the shipped executable,
 - be copied into `third_party/` at a fixed version.
 
 How to add one (the files it needs and the generated notices) is in the engine's {engine}`CONTRIBUTING.md`.

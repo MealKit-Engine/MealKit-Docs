@@ -10,7 +10,6 @@ There is no minimum spec. The budget below is what the default settings cost at 
 | Simulation tick (30 Hz) | 4 ms or less per tick |
 | Draw calls | 200 or fewer |
 | Network (4 players, host sending) | 10 KB/s or less |
-| Game executable | 5 MB or less (without assets) |
 
 The current values are in the engine {engine}`roadmap <docs/ROADMAP.md>` ("Performance budget") and in {doc}`../about/introduction`.
 

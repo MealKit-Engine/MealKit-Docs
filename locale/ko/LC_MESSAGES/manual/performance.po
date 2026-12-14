@@ -52,12 +52,6 @@ msgstr "네트워크 (4인, 호스트 송신)"
 msgid "10 KB/s or less"
 msgstr "10 KB/s"
 
-msgid "Game executable"
-msgstr "게임 실행 파일"
-
-msgid "5 MB or less (without assets)"
-msgstr "5 MB 이하 (에셋 제외)"
-
 #, python-brace-format
 msgid "The current values are in the engine {engine}`roadmap <docs/ROADMAP.md>` (\"Performance budget\") and in {doc}`../about/introduction`."
 msgstr "현재 값은 엔진 {engine}`로드맵 <docs/ROADMAP.md>`(\"성능 예산\")과 {doc}`../about/introduction`에 있다."
