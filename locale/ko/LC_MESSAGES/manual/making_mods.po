@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 22:22+0900\n"
+"POT-Creation-Date: 2026-12-16 22:36+0900\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -200,6 +200,12 @@ msgstr "`requires`"
 msgid "The engine version the mod needs, like `0.9`"
 msgstr "모드가 필요로 하는 엔진 버전(예: `0.9`)"
 
+msgid "`needs`"
+msgstr "`needs`"
+
+msgid "Other mods this one is built on, like `base-mod, ui-pack >= 1.2` (an id, optionally `>=` a version). They load first, and this mod is skipped if one is missing, too old, switched off or skipped itself"
+msgstr "이 모드가 기반으로 삼는 다른 모드. 예: `base-mod, ui-pack >= 1.2`(id, 필요하면 `>=` 뒤에 버전). 이 모드들이 먼저 로드되고, 하나라도 없거나 버전이 낮거나 꺼져 있거나 건너뛰어지면 이 모드도 건너뛴다"
+
 msgid "2. Make the pack"
 msgstr "2. 팩 만들기"
 
@@ -254,8 +260,8 @@ msgstr "4. 설치된 모드 확인하기"
 msgid "<game> --list-mods\n"
 msgstr "<game> --list-mods\n"
 
-msgid "lists each pack of the mods folder as `loaded`, `disabled` or `skipped`. A skipped mod shows the reason: a broken `mod.info`, an id that is already in use, or a newer engine requirement. For a loaded mod it shows the order, how many of the game's files it replaces, and whether it is view-only. When two mods replace the same file, the later one wins, and both the list and the log name the file."
-msgstr "mods 폴더의 팩을 `loaded`, `disabled`, `skipped`로 나누어 보여 준다. 건너뛴 모드에는 이유가 붙는다: 잘못된 `mod.info`, 이미 쓰는 id, 더 높은 엔진 버전 요구. 불러온 모드에는 순서, 대체하는 게임 파일 수, 보기 전용 여부가 나온다. 두 모드가 같은 파일을 바꾸면 나중 것이 이기며, 목록과 로그 모두 그 파일을 알려 준다."
+msgid "lists each pack of the mods folder as `loaded`, `disabled` or `skipped`. A skipped mod shows the reason: a broken `mod.info`, an id that is already in use, a newer engine requirement, or a mod it needs that is missing, too old or switched off. For a loaded mod it shows the order, how many of the game's files it replaces, and whether it is view-only. When two mods replace the same file, the later one wins, and both the list and the log name the file."
+msgstr "mods 폴더의 팩을 `loaded`, `disabled`, `skipped`로 나누어 보여 준다. 건너뛴 모드에는 이유가 붙는다: 잘못된 `mod.info`, 이미 쓰는 id, 더 높은 엔진 버전 요구, 필요한 모드가 없거나 버전이 낮거나 꺼져 있음. 불러온 모드에는 순서, 대체하는 게임 파일 수, 보기 전용 여부가 나온다. 두 모드가 같은 파일을 바꾸면 나중 것이 이기며, 목록과 로그 모두 그 파일을 알려 준다."
 
 msgid "Playing with others"
 msgstr "다른 사람과 함께 하기"

@@ -63,6 +63,7 @@ Nothing outside `assets/` is allowed (`mod.info` is the one exception): the proj
 | `title` | A readable name |
 | `order` | An integer, default 0. Mods load from the lowest to the highest, and the later one wins when two replace one file |
 | `requires` | The engine version the mod needs, like `0.9` |
+| `needs` | Other mods this one is built on, like `base-mod, ui-pack >= 1.2` (an id, optionally `>=` a version). They load first, and this mod is skipped if one is missing, too old, switched off or skipped itself |
 
 ## 2. Make the pack
 
@@ -94,7 +95,7 @@ To switch a mod off without deleting it, write its id on a line of `mods/disable
 <game> --list-mods
 ```
 
-lists each pack of the mods folder as `loaded`, `disabled` or `skipped`. A skipped mod shows the reason: a broken `mod.info`, an id that is already in use, or a newer engine requirement. For a loaded mod it shows the order, how many of the game's files it replaces, and whether it is view-only. When two mods replace the same file, the later one wins, and both the list and the log name the file.
+lists each pack of the mods folder as `loaded`, `disabled` or `skipped`. A skipped mod shows the reason: a broken `mod.info`, an id that is already in use, a newer engine requirement, or a mod it needs that is missing, too old or switched off. For a loaded mod it shows the order, how many of the game's files it replaces, and whether it is view-only. When two mods replace the same file, the later one wins, and both the list and the log name the file.
 
 ## Playing with others
 
