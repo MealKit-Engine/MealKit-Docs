@@ -20,7 +20,7 @@ A file in your mod replaces the game's file with the same path, as a whole: a st
 | Images and skins | `.png` | An image editor |
 | Scenes and levels | `assets/**/*.scene` | A text editor, or MkRender |
 
-3D models (`.glb`), camera files and HDR images need one more step, described below. A mod can't run code: rules beyond what tuning and tables allow need scripting, which the engine doesn't have yet.
+3D models (`.glb`), camera files and HDR images need one more step, described below. A mod can carry view scripts (see "Scripts" below), but it can't change the rules of a match: that needs simulation scripting, which the engine doesn't have yet.
 
 ## 1. Start a mod folder
 
@@ -106,6 +106,14 @@ To switch a mod off without deleting it, write its id on a line of `mods/disable
 ```
 
 lists each pack of the mods folder as `loaded`, `disabled` or `skipped`. A skipped mod shows the reason: a broken `mod.info`, an id that is already in use, a newer engine requirement, or a mod it needs that is missing, too old or switched off. For a loaded mod it shows the order, how many of the game's files it replaces, and whether it is view-only. When two mods replace the same file, the later one wins, and both the list and the log name the file.
+
+## Scripts
+
+A mod can carry **view scripts**: WebAssembly files in `assets/scripts/`, run on your own screen only. A script can react to what happens in the game, play one of the game's feedback reactions or effects, show a text the game's screen can use, and write to the log. It can't change the match, so a mod with only scripts is view-only.
+
+Write a script in C, C++, Rust or AssemblyScript, anything that builds to `wasm32`. The engine's `modules/script/sdk/` folder has `mk.h`, which declares what a script can call, and `example.c`, a complete script. Put the built `.wasm` file in the mod folder's `assets/scripts/` and make the pack as usual. `--list-mods` shows a mod's scripts.
+
+A script runs in a sandbox. It can't open files, use the network or read the clock, and a script that asks for anything else doesn't load. Each call may run 200000 instructions and the script may use 1 MB of memory. A script that runs over is stopped for that session, with a line in the log, and the game goes on. Only a game that was built with scripting reads `.wasm` files: others ignore them.
 
 ## Playing with others
 
