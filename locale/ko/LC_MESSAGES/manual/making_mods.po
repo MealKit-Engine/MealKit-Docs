@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 22:36+0900\n"
+"POT-Creation-Date: 2026-12-16 22:41+0900\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -118,8 +118,8 @@ msgstr "`assets/**/*.scene`"
 msgid "A text editor, or MkRender"
 msgstr "텍스트 에디터 또는 MkRender"
 
-msgid "Not possible yet: 3D models (`.glb`), camera files and HDR images, because the game converts those when it is built and a shipped game can't read them as they are. A mod also can't run code: rules beyond what tuning and tables allow need scripting, which the engine doesn't have yet."
-msgstr "아직 안 되는 것: 3D 모델(`.glb`), 카메라 파일, HDR 이미지. 게임이 빌드할 때 이것들을 변환하는데, 배포된 게임은 원본 그대로는 읽지 못하기 때문이다. 모드는 코드도 실행하지 못한다. 튜닝과 테이블로 할 수 있는 범위를 넘는 규칙 변경에는 스크립팅이 필요한데, 엔진에는 아직 없다."
+msgid "3D models (`.glb`), camera files and HDR images need one more step, described below. A mod can't run code: rules beyond what tuning and tables allow need scripting, which the engine doesn't have yet."
+msgstr "3D 모델(`.glb`), 카메라 파일, HDR 이미지는 아래에서 설명하는 단계가 하나 더 필요하다. 모드는 코드를 실행하지 못한다. 튜닝과 테이블로 할 수 있는 범위를 넘는 규칙 변경에는 스크립팅이 필요한데, 엔진에는 아직 없다."
 
 msgid "1. Start a mod folder"
 msgstr "1. 모드 폴더 만들기"
@@ -205,6 +205,18 @@ msgstr "`needs`"
 
 msgid "Other mods this one is built on, like `base-mod, ui-pack >= 1.2` (an id, optionally `>=` a version). They load first, and this mod is skipped if one is missing, too old, switched off or skipped itself"
 msgstr "이 모드가 기반으로 삼는 다른 모드. 예: `base-mod, ui-pack >= 1.2`(id, 필요하면 `>=` 뒤에 버전). 이 모드들이 먼저 로드되고, 하나라도 없거나 버전이 낮거나 꺼져 있거나 건너뛰어지면 이 모드도 건너뛴다"
+
+msgid "3D models, cameras and HDR images"
+msgstr "3D 모델, 카메라, HDR 이미지"
+
+msgid "A shipped game can't read `.glb`, camera files and `.hdr` images as they are, so convert them first with the cook tool `mealkit_modcook`, which comes with the engine's development build:"
+msgstr "배포된 게임은 `.glb`, 카메라 파일, `.hdr` 이미지를 원본 그대로는 읽지 못하므로, 엔진의 개발용 빌드에 들어 있는 쿡 도구 `mealkit_modcook`으로 먼저 변환한다:"
+
+msgid "mealkit_modcook my-mod\n"
+msgstr "mealkit_modcook my-mod\n"
+
+msgid "It writes a converted file next to each source (`tree.glb.mkmodel`, and `.mkcam` or `.mkenv` for camera clips and HDR images) and skips the ones that are up to date. Run it again after you change a source. The next step then packs the converted files and leaves the sources out, and refuses a model that has no converted file or an older one. A model's collision shape is part of what the simulation reads, so a mod with a model is one that everyone in the match needs."
+msgstr "원본마다 옆에 변환된 파일(`tree.glb.mkmodel`, 카메라 클립과 HDR 이미지는 `.mkcam`, `.mkenv`)을 쓰고, 이미 최신인 것은 건너뛴다. 원본을 고친 뒤에는 다시 실행한다. 그다음 단계에서 변환된 파일은 팩에 들어가고 원본은 빠지며, 변환된 파일이 없거나 더 오래된 모델은 거부된다. 모델의 충돌 모양은 시뮬레이션이 읽는 데이터이므로, 모델이 든 모드는 매치의 모두가 필요로 한다."
 
 msgid "2. Make the pack"
 msgstr "2. 팩 만들기"

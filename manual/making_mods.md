@@ -20,7 +20,7 @@ A file in your mod replaces the game's file with the same path, as a whole: a st
 | Images and skins | `.png` | An image editor |
 | Scenes and levels | `assets/**/*.scene` | A text editor, or MkRender |
 
-Not possible yet: 3D models (`.glb`), camera files and HDR images, because the game converts those when it is built and a shipped game can't read them as they are. A mod also can't run code: rules beyond what tuning and tables allow need scripting, which the engine doesn't have yet.
+3D models (`.glb`), camera files and HDR images need one more step, described below. A mod can't run code: rules beyond what tuning and tables allow need scripting, which the engine doesn't have yet.
 
 ## 1. Start a mod folder
 
@@ -64,6 +64,16 @@ Nothing outside `assets/` is allowed (`mod.info` is the one exception): the proj
 | `order` | An integer, default 0. Mods load from the lowest to the highest, and the later one wins when two replace one file |
 | `requires` | The engine version the mod needs, like `0.9` |
 | `needs` | Other mods this one is built on, like `base-mod, ui-pack >= 1.2` (an id, optionally `>=` a version). They load first, and this mod is skipped if one is missing, too old, switched off or skipped itself |
+
+### 3D models, cameras and HDR images
+
+A shipped game can't read `.glb`, camera files and `.hdr` images as they are, so convert them first with the cook tool `mealkit_modcook`, which comes with the engine's development build:
+
+```bash
+mealkit_modcook my-mod
+```
+
+It writes a converted file next to each source (`tree.glb.mkmodel`, and `.mkcam` or `.mkenv` for camera clips and HDR images) and skips the ones that are up to date. Run it again after you change a source. The next step then packs the converted files and leaves the sources out, and refuses a model that has no converted file or an older one. A model's collision shape is part of what the simulation reads, so a mod with a model is one that everyone in the match needs.
 
 ## 2. Make the pack
 
