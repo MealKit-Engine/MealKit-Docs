@@ -24,8 +24,8 @@ msgstr "게임을 만들 때는 **게임 프로젝트 폴더**에서, 엔진을 
 msgid "**Open the editor**: the project's `editor.bat`, or the project manager. The first time takes a few minutes while the engine editor and the game code are built."
 msgstr "**에디터를 연다**: 프로젝트의 `editor.bat`, 또는 프로젝트 관리자. 처음에는 엔진 에디터와 게임 코드를 빌드하느라 몇 분 걸린다."
 
-msgid "**Open the project folder in VS Code** (keep the editor open). When VS Code suggests the recommended extension (C/C++), install it."
-msgstr "**VS Code로 프로젝트 폴더를 연다**(에디터는 켜 둔 채로). 추천 확장(C/C++)을 설치하라는 알림이 뜨면 설치한다."
+msgid "**Open the project folder in VS Code** (keep the editor open). When VS Code suggests the recommended extension (C/C++), install it. The project's `.vscode/` and `.clangd` are written for your OS by the engine's `tools/ide.ps1` when the project is created; run `pwsh -NoProfile -File <engine>/tools/ide.ps1 -Project <folder>` to write them again (a file you edited is kept and the new text goes to `<name>.new`)."
+msgstr "**VS Code로 프로젝트 폴더를 연다**(에디터는 켜 둔 채로). 추천 확장(C/C++)을 설치하라는 알림이 뜨면 설치한다. 프로젝트의 `.vscode/`와 `.clangd`는 프로젝트를 만들 때 엔진의 `tools/ide.ps1`이 사용 중인 OS에 맞게 써 준다. 다시 쓰려면 `pwsh -NoProfile -File <engine>/tools/ide.ps1 -Project <폴더>`를 실행한다(직접 고친 파일은 그대로 두고 새 내용은 `<이름>.new`에 쓴다)."
 
 msgid "Split the work like this:"
 msgstr "역할을 이렇게 나눈다:"
@@ -72,12 +72,14 @@ msgstr "3D 모델 만들기"
 msgid "Blender → export glTF (.glb) into `assets/models/`"
 msgstr "Blender → glTF(.glb)로 `assets/models/`에 내보내기"
 
-msgid "**After changing game code**: VS Code `Ctrl+Shift+B` (build game code) or `Ctrl+R` in the editor. The editor swaps in the new code without closing."
-msgstr "**게임 코드를 고친 뒤**: VS Code `Ctrl+Shift+B`(게임 코드 빌드) 또는 에디터 `Ctrl+R`. 에디터를 닫지 않고 새 코드로 바꿔 끼운다."
+msgid "**After changing game code**: VS Code `Ctrl+Shift+B` (build game code) or `Ctrl+R` in the editor. The editor swaps in the new code without closing. Compiler errors (MSVC, clang-cl, clang, gcc) appear in VS Code's Problems list; in the editor's build log and [Log] window, a `file:line` opens in your code editor."
+msgstr "**게임 코드를 고친 뒤**: VS Code `Ctrl+Shift+B`(게임 코드 빌드) 또는 에디터 `Ctrl+R`. 에디터를 닫지 않고 새 코드로 바꿔 끼운다. 컴파일러 오류(MSVC, clang-cl, clang, gcc)는 VS Code의 문제(Problems) 목록에 나오고, 에디터의 빌드 로그와 [Log] 창에서는 `파일:줄`을 누르면 코드 편집기에서 열린다."
 
-msgid "**Debugging**: VS Code `F5` → `Editor (debug game code)` (game code inside the editor) or `Game (Debug)` (the shipped exe)."
-msgstr "**디버깅**: VS Code `F5` → `Editor (debug game code)`(에디터 안의 게임 코드) 또는 `Game (Debug)`(출시 exe)."
+msgid "**Debugging**: VS Code `F5` → `Editor (debug game code)` (game code inside the editor) or `Game (Debug)` (the shipped exe). To debug an editor that is already open, use `Attach to Editor or Game` and pick `MealKitEditor` (the game code is loaded into it)."
+msgstr "**디버깅**: VS Code `F5` → `Editor (debug game code)`(에디터 안의 게임 코드) 또는 `Game (Debug)`(출시 exe). 이미 열려 있는 에디터를 디버깅하려면 `Attach to Editor or Game`을 고르고 `MealKitEditor`를 선택한다(게임 코드가 그 안에 올라가 있다)."
 
 msgid "**Check multiplayer**: `Tasks: Run Task` → `Multiplayer Determinism Test` (it must print PASS)."
 msgstr "**멀티플레이 확인**: `Tasks: Run Task` → `Multiplayer Determinism Test` (PASS가 나와야 한다)."
 
+msgid "**Other code editors**: in the editor, Preferences → Code editor takes `code`, `devenv` (Visual Studio), `rider`, `clion`, `zed`, `subl`, `kate` or `notepad++` (a name or a full path); files open at the right line. Visual Studio and Rider open the project folder as a CMake project (`CMakePresets.json`; on Linux the `linux-*` presets). Zed, Neovim, Helix and CLion read `.clangd`."
+msgstr "**다른 코드 편집기**: 에디터의 환경설정 → 코드 편집기에 `code`, `devenv`(Visual Studio), `rider`, `clion`, `zed`, `subl`, `kate`, `notepad++` 중 하나(이름 또는 전체 경로)를 적으면 파일이 해당 줄에서 열린다. Visual Studio와 Rider는 프로젝트 폴더를 CMake 프로젝트로 연다(`CMakePresets.json`, Linux는 `linux-*` 프리셋). Zed, Neovim, Helix, CLion은 `.clangd`를 읽는다."

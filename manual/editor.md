@@ -82,8 +82,9 @@ The **View Mode** list on MkRender's viewport toolbar colors the view by what co
 | Shadow Cascades | The sun shadow cascade each pixel reads: cascade 0 green, cascade 1 yellow, gray beyond the shadow distance |
 | Mip Level | The mip level of the base color texture, blue for full size to red for level 5 and smaller (dark gray: no texture) |
 | Texel Density | Base color texels per meter: blue at 16 or fewer, green at 256, red at 4096 or more (dark gray: no texture) |
+| Light Clusters | With Forward+ on: how many point lights the pixel's cluster holds, blue for few to red for many, magenta where a cluster lost lights (raise the lights kept per cluster); gray when Forward+ is off |
 
-The last ten modes (Base Color to Texel Density) show one part of the lighting or one texture property at a time, so a technical artist can check a look. They need the PBR lighting model's terms: with toon or unlit lighting they still show the PBR values.
+The last eleven modes (Base Color to Light Clusters) show one part of the lighting or one texture property at a time, so a technical artist can check a look. They need the PBR lighting model's terms: with toon or unlit lighting they still show the PBR values.
 
 View modes are a look-dev tool: they are in MkRender, not in the editor's viewport, and are left out of shipped builds.
 

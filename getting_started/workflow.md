@@ -3,7 +3,7 @@
 Work in the **game project folder** when making a game, and in the engine folder when changing the engine.
 
 1. **Open the editor**: the project's `editor.bat`, or the project manager. The first time takes a few minutes while the engine editor and the game code are built.
-2. **Open the project folder in VS Code** (keep the editor open). When VS Code suggests the recommended extension (C/C++), install it.
+2. **Open the project folder in VS Code** (keep the editor open). When VS Code suggests the recommended extension (C/C++), install it. The project's `.vscode/` and `.clangd` are written for your OS by the engine's `tools/ide.ps1` when the project is created; run `pwsh -NoProfile -File <engine>/tools/ide.ps1 -Project <folder>` to write them again (a file you edited is kept and the new text goes to `<name>.new`).
 3. Split the work like this:
 
 | What you want to do | Where |
@@ -15,6 +15,7 @@ Work in the **game project folder** when making a game, and in the engine folder
 | Make the game for release | Editor → Build → Release Build (`Ctrl+B`) → `export/<os>/<game>/` |
 | Make 3D models | Blender → export glTF (.glb) into `assets/models/` |
 
-4. **After changing game code**: VS Code `Ctrl+Shift+B` (build game code) or `Ctrl+R` in the editor. The editor swaps in the new code without closing.
-5. **Debugging**: VS Code `F5` → `Editor (debug game code)` (game code inside the editor) or `Game (Debug)` (the shipped exe).
+4. **After changing game code**: VS Code `Ctrl+Shift+B` (build game code) or `Ctrl+R` in the editor. The editor swaps in the new code without closing. Compiler errors (MSVC, clang-cl, clang, gcc) appear in VS Code's Problems list; in the editor's build log and [Log] window, a `file:line` opens in your code editor.
+5. **Debugging**: VS Code `F5` → `Editor (debug game code)` (game code inside the editor) or `Game (Debug)` (the shipped exe). To debug an editor that is already open, use `Attach to Editor or Game` and pick `MealKitEditor` (the game code is loaded into it).
 6. **Check multiplayer**: `Tasks: Run Task` → `Multiplayer Determinism Test` (it must print PASS).
+7. **Other code editors**: in the editor, Preferences → Code editor takes `code`, `devenv` (Visual Studio), `rider`, `clion`, `zed`, `subl`, `kate` or `notepad++` (a name or a full path); files open at the right line. Visual Studio and Rider open the project folder as a CMake project (`CMakePresets.json`; on Linux the `linux-*` presets). Zed, Neovim, Helix and CLion read `.clangd`.
