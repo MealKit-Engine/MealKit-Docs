@@ -51,7 +51,7 @@ Rows have no branches and no loops: if a row is not enough, ask the developer fo
 
 ## When something is wrong
 
-The editor checks the composition when you save and does not start **Play** while it is wrong. The messages are in **Problems**, and each says what to change:
+The editor checks the composition when you save and does not start **Play** while it is wrong. The messages are in the **Console** (**Window > Console**), and each says what to change:
 
 | Message | What to do |
 |---|---|

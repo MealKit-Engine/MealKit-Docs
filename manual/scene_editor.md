@@ -104,7 +104,7 @@ A joint links two solid objects with a physics constraint. It is invisible in th
 ## Hierarchy marks and handles
 
 - **Kind icons**: each row in the hierarchy starts with an icon for its kind (box, model, spawn point, area, light, camera, probe, sprite, other game kinds) drawn in the object's color.
-- **Problems**: a `!` after a name marks something MkRender can see is wrong: a model or image file that doesn't load, a sprite without an image, a kind the project doesn't have, a reflection probe that isn't baked. Red is an error, orange a warning; hover over the row for the reason. Field values (missing rows, required fields) are checked by the MealKit editor's **Debug** list, which knows the game's types.
+- **Problems**: a `!` after a name marks something MkRender can see is wrong: a model or image file that doesn't load, a sprite without an image, a kind the project doesn't have, a reflection probe that isn't baked. Red is an error, orange a warning; hover over the row for the reason. Field values (missing rows, required fields) are checked by the MealKit editor, which knows the game's types, and reported in its **Console**.
 - **Radius handles**: fields the game marks with `gizmo=radius` (for example a point light's **Range**) show as rings around the selected object with a round handle. Drag the handle to change the value (`Ctrl` snaps to the move step).
 
 ## Look Dev
@@ -142,3 +142,7 @@ MkRender finds the project's running MealKit editor and uses its play view: **Ed
 | `--bake-probes`, `--grading-capture` | Bake every probe / save the grading capture once the scene is open |
 | `--editor-play` | Ask the running editor to play the scene once it is found |
 | `--render-golden <shots.txt> <folder>` | Draw the graphics regression views ({doc}`../engine_dev/testing`) |
+| `--view-mode <n>`, `--lighting <pbr\|toon\|unlit>`, `--pixel <x,y>` | Start in a view mode (0 lit to 16 light clusters, the order of the table in {doc}`editor`), with a lighting model, reading one pixel (automated captures) |
+| `--window <name>`, `--window-rect <x,y,w,h>`, `--no-present` | Focus one window by name, window place and size, and running frames without drawing (tests) |
+| `--coedit-host <port>`, `--coedit-lan <port>`, `--coedit-join <host:port>`, `--coedit-token <text>` | Start or join a co-edit session at launch (**File > Host co-edit...** and **Join co-edit...** do the same) |
+| `--script <file>`, `--check-edits`, `--debug-layer`, `--version` | Test script (one line per frame), compare the scene with its recorded edit operations every frame, graphics debug layer, print the version |

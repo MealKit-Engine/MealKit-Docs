@@ -1,19 +1,21 @@
 # UI
 
 This page explains how game screen UI works inside: how a `.ui` file is read, how the layout is computed, how view models and actions connect it to game code, how text and images are baked, and how a frame of UI is drawn.
-How to write screens is in {doc}`../../manual/ui`. The code is in {engine}`modules/ui`; the shader is described in {doc}`render`.
+How to write screens is in {doc}`../../manual/ui`. The code is in {engine}`modules/ui` (the glue to the engine) and the engine-free library {engine}`third_party/mkui` (parser, layout, text, drawing); the shader is described in {doc}`render`.
 
-`ui` comes after `audio` and before `feedback` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders"). It uses `loc` for text, `input` for keyboard and gamepad navigation and `render` for the atlases and the draw call.
+`ui` is a module of kind `view` in the `framework` layer (its `module.txt`). It requires `input`, `live`, `loc`, `render` besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`. It uses `loc` for text, `input` for keyboard and gamepad navigation and `render` for the atlases and the draw call.
 Screens are designed in Penpot and exported to `.ui` by a plugin; until the plugin exists, `.ui` files are written by hand. Why is in {engine}`docs/CODING_MODEL.md` ("How to build game UI").
 
 ## Files
 
 | File | Holds |
 |---|---|
-| {engine}`modules/ui/include/mealkit/ui/Document.h` | The `.ui` file model (`Document`, `Node`) and the theme. |
-| {engine}`third_party/mkui/src/Document.cpp` | The `.ui` and theme parser. |
-| {engine}`modules/ui/include/mealkit/ui/Ui.h` | `ui::System`, the runtime that games use (`ctx.ui`). |
-| {engine}`modules/ui/src/mealkit/ui/Ui.cpp` | Bindings, layout, text shaping, input and drawing. |
+| {engine}`modules/ui/include/mealkit/ui/Document.h` | Names the `.ui` file model of mkui (`Document`, `Node`, the theme) in `mealkit::ui`. |
+| {engine}`third_party/mkui/include/mkui/Document.h`, {engine}`third_party/mkui/src/Document.cpp` | The `.ui` file model and the `.ui` and theme parser. |
+| {engine}`modules/ui/include/mealkit/ui/Ui.h` | `ui::System`, the runtime that games use (`ctx.ui`). It wraps `mkui::System` and connects it to the engine. |
+| {engine}`modules/ui/src/mealkit/ui/Ui.cpp` | The glue: asset paths, strings, input actions, the renderer and the live connection. |
+| {engine}`third_party/mkui/src/Ui.cpp` | `mkui::System`: bindings, layout, input and state blending. |
+| {engine}`third_party/mkui/src/Text.cpp`, {engine}`third_party/mkui/src/Draw.cpp` | Text shaping and quad drawing. |
 | {engine}`third_party/mkui/include/mkui/Atlas.h` | Fonts and images in the two UI atlases. |
 | {engine}`third_party/mkui/src/Atlas.cpp` | Glyph SDF baking, image loading, atlas packing. |
 
@@ -192,7 +194,7 @@ Every 0.25 seconds the system checks the write times of the theme, every open sc
 | Reverse-order hit testing | `hit` | Tests nodes from last drawn to first, so the topmost node gets the click; clipped parents hide their children from the mouse. |
 | Input capture between layers | `update`, `wantsMouse` | The highest screen that uses the mouse or keyboard takes it from screens below and from the game. |
 | Spatial focus navigation | `neighbor` | Picks the nearest widget in a direction by distance with a sideways penalty, unless the file names the next widget. |
-| Precomputed state looks with blending | `loadScreen`, `update`, `lerpVisual` | Builds each state's look once, then blends toward it over the transition time. |
+| Precomputed state looks with blending | `loadScreen`, `update`, `lerpLook` | Builds each state's look once, then blends toward it over the transition time. |
 | World-to-screen projection | `System::render` | Projects a 3D point with the view-projection matrix and divides by w; handles points behind the camera and clamps to edges. |
 | Single batched draw | `System::render` | All screens, world UI and text become one quad array and one draw call. |
 | Per-quad clipping | `emitNode`, `Ui.hlsl` | Each quad carries its clip rectangle, so clipping needs no extra draw calls or scissor changes. |

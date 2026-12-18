@@ -76,9 +76,10 @@ The 8 ms GPU frame is split into budgets per kind of work, so an artist knows ho
 | `post` (post processing) | `gpuBudgetPostMs` | 1 ms |
 | `vfx` (effects, transparency) | `gpuBudgetVfxMs` | 1 ms |
 | `ui` (game UI and debug UI) | `gpuBudgetUiMs` | 0.5 ms |
+| `lightcull` (light culling, counted only with Forward+) | `gpuBudgetLightCullMs` | 0.5 ms |
 | `other` (outside the passes: barriers, uploads) | `gpuBudgetSpareMs` | 1 ms |
 
-Passes the renderer does not have yet (shadows, post processing, effects) read 0 until those features arrive. The budgets do not change the simulation and are not part of the content hash.
+A pass whose feature is off or not measured reads 0. The budgets do not change the simulation and are not part of the content hash.
 
 ## A heavier scene
 

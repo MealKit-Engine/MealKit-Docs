@@ -25,7 +25,7 @@ Values that live across ticks are state, so they are declared with `MEALKIT_FIEL
 ```cpp
 MEALKIT_STRUCT(Pawn) {
     // ...
-    MEALKIT_FIELD(cooldown::Cooldown, push, {}, "Push cooldown");
+    MEALKIT_FIELD(mealkit::sim::Mover, mover, {}, "Movement");
     MEALKIT_FIELD(u32, airJumpsLeft, 0, "Air jumps left");
     MEALKIT_FIELD(bool, jumpHeld, false, "Jump held");
     // ...
@@ -59,9 +59,9 @@ if (p.mover.grounded) {
 ## 4. Build and try it in the editor
 
 1. Press `Ctrl+R` in the editor (or `Ctrl+Shift+B` in VS Code). The game code is rebuilt and swapped in without closing the editor. Before the build, **SimCheck** checks `sim/`; if a rule is broken, the build stops with `error SIMnnn` and the line.
-2. Open the Tuning panel: "Air jumps" is in the Game tab.
+2. Open the Tuning panel: "Air jumps" is on the Game page (open Tuning from **Assets > Data**).
 3. Press `F5` to play and press `Space` twice: the second jump happens in the air.
-4. Open the State panel and look at a pawn: `Air jumps left` counts down in the air and comes back on landing. Pause play mode and step one tick at a time to watch it change.
+4. Open **Window > Simulation State** and look at a pawn: `Air jumps left` counts down in the air and comes back on landing. Pause play mode and step one tick at a time to watch it change.
 5. Change "Air jumps" to 2 in the Tuning panel. During solo play the change applies at once; the panel's Save button writes it to `assets/game.tuning`.
 
 ## 5. Check determinism
@@ -72,7 +72,7 @@ Build the release game (`build.bat` in the project folder) and run the one-proce
 build\windows\Release\bin\<name>.exe --bot --exit-tick 900 --shadow --rewind-test --vsync 0
 ```
 
-It must print `SHADOW ok` and `REWIND ok`. Then run the multiplayer test with several peers from the engine folder (in VS Code: `Tasks: Run Task` → `Multiplayer Determinism Test`):
+It must print `SHADOW ok` and `REWIND ok`. Then run the multiplayer test with several peers from the engine folder:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\mp_test.ps1 -Exe <project>\build\windows\Release\bin\<name>.exe -Clients 3 -Ticks 900

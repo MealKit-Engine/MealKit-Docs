@@ -3,7 +3,7 @@
 This page explains how sound works inside: the sound event table, how a play request becomes a voice, how the engine chooses which voices are mixed, and how buses and 3D position work.
 How to write sound events is in {doc}`../../manual/sound`. The code is in {engine}`modules/audio`.
 
-`audio` comes after `input` and before `ui` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders"). `feedback` comes after it and plays sounds through it.
+`audio` is a module of kind `view` in the `framework` layer (its `module.txt`). It requires `live`, `physics`, `scene` besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`. `feedback` comes after it and plays sounds through it.
 Sound is view side only: the simulation leaves tick events, and the view plays sounds for them. SimCheck blocks `audio/` headers in `sim/`. The design is in {engine}`docs/CODING_MODEL.md` ("How to play sounds").
 
 ## Runtime and glue

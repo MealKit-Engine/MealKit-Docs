@@ -115,6 +115,10 @@ Write a script in C, C++, Rust or AssemblyScript, anything that builds to `wasm3
 
 A script runs in a sandbox. It can't open files, use the network or read the clock, and a script that asks for anything else doesn't load. Each call may run 200000 instructions and the script may use 1 MB of memory. A script that runs over is stopped for that session, with a line in the log, and the game goes on. Only a game that was built with scripting reads `.wasm` files: others ignore them.
 
+## Publishing to the Steam Workshop
+
+A game built with the Steam backend can upload a mod pack made with `--make-mod` to the Steam Workshop: `<game> --publish-mod my-mod.pak` (Steam must be running). It makes a new, private item and prints its id; `--workshop-id <n>` updates an existing item, `--workshop-preview <image>` sets its picture, `--workshop-note <text>` the change note and `--workshop-public` makes it visible to everyone. With the project setting `workshopMods` on (and `modsFolder` on), the game also loads the Workshop mods the player subscribed to.
+
 ## Playing with others
 
 - A **view-only** mod (skins, sounds, screens, text) changes nothing the simulation reads. Players in one match can have different mods, or none.

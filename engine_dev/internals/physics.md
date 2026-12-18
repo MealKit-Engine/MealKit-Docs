@@ -1,7 +1,7 @@
 # Physics
 
 This page explains how the physics layer works inside: a small wrapper around Jolt Physics, and what it does to give the same result on every PC.
-`physics` comes after `net` in the layer order and includes only `core` (see "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`).
+`physics` is a module of kind `sim` in the `core` layer (its `module.txt`). It requires no other module besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`.
 The determinism rules that game code follows are in {doc}`../../manual/multiplayer`. The code is in {engine}`modules/physics`.
 
 ## The wrapper

@@ -1,7 +1,7 @@
 # Platform
 
 This page explains how the platform folder works inside: the window and input, files and folders, processes, dynamic libraries, dialogs, images, gamepads and sockets, and how the code for each operating system is kept apart.
-Platform is the engine's only door to the operating system. Together with `core` it is the first group in the folder order, and the two may include each other; every other folder comes after them (see "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`).
+Platform is the engine's only door to the operating system. It is one of the three kernel modules in `engine/core/` (`core`, `platform`, `jobs`), which require no other module; every engine module may include the kernel (see {engine}`docs/ENGINE_MODULES.md`).
 The code is in {engine}`engine/core/platform`.
 
 ## How win32/ and posix/ split
@@ -33,7 +33,7 @@ The `platform/<os>/` files implement headers from several folders (`net/Socket.h
 
 ### The check_platform rule
 
-{engine}`tools/check_platform.ps1` (run by `check.ps1`) reads every `.cpp` and `.h` in `engine/src/mealkit` outside `platform/win32/` and `platform/posix/`, and every file in `samples/`. It fails when a line (comments removed) has:
+{engine}`tools/check_platform.ps1` (run by `check.ps1`) reads every `.cpp` and `.h` of the engine modules (`engine/core/*` and `modules/*`) outside the per-OS folders of `platform/` (`win32/`, `posix/`, `linux/`, `macos/`, `android/`, `web/`), and every file in `samples/`. It fails when a line (comments removed) has:
 
 - an operating system or graphics header, such as `<windows.h>`, `<winsock2.h>`, `<dwmapi.h>`, `<xinput.h>`, `<d3d12.h>`, `<unistd.h>`, `<dlfcn.h>` or `<sys/...>`;
 - a typical system call, such as `MultiByteToWideChar`, `LoadLibrary`, `CreateProcess`, `QueryPerformanceCounter`, `WSAStartup`, `getenv` or `dlopen`.
@@ -147,7 +147,7 @@ They return a UTF-8 path, or an empty string when cancelled.
 
 ## Image
 
-{engine}`engine/core/platform/include/mealkit/platform/Image.h` reads and writes pictures for the editor (project icons) with the Windows Imaging Component (WIC), so the engine needs no image library for this.
+{engine}`engine/core/platform/include/mealkit/platform/Image.h` reads and writes pictures for the editor (project icons) with the Windows Imaging Component (WIC) on Windows (`win32/Image.cpp`) and with stb_image and stb_image_write (PNG and JPEG only) on Linux and macOS (`posix/Image.cpp`).
 
 - `loadImage` decodes PNG, JPEG, BMP, ICO and other formats WIC knows. An ICO file holds several sizes, and the widest frame is used.
 - A picture larger than `maxSize` is scaled down with its aspect ratio kept (high-quality cubic filter).

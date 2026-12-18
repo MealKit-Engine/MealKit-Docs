@@ -4,15 +4,17 @@ Like Godot, MealKit has **one general-purpose editor** that opens many **game pr
 
 ## Opening the project manager
 
-- Run `editor.bat` in the engine folder (it builds the editor first if needed), or run `build\windows\Editor\bin\MealKitEditor.exe` directly. The project manager opens, similar to Godot's.
-- It offers Create, Import, search and the editor language (Korean/English). Create shows the templates as cards with a picture and, for the example games, their version; the last card, Sample repo, takes the git address or folder of another sample repo (see below). In the list you can star a project (favorites), click the icon, the name (= the exe name, `tools\rename_project.ps1`) or the folder path (moves the folder) to change it, and double-click to open the project.
+The project manager is **MealKit Manager**, a separate program ({doc}`../manual/projects`); the editor has no project list of its own.
+
+- Run `editor.bat` in the engine folder (Linux: `./editor.sh`; it builds the editor first if needed), or run `build\windows\Editor\bin\MealKitEditor.exe` (`build/linux/Editor/bin/MealKitEditor`) directly. Started without `--project`, the editor opens the installed Manager; when it is not installed, the editor says so (and `./editor.sh` offers a simple project list on Linux).
+- The Manager offers New Project, Import, search and the language (Korean/English). New Project shows the templates with a picture and, for the example games, their version, takes the git address or folder of another sample repo (see below) and lists source modules to add. In the list you can star a project (favorites), click the icon, the name (= the exe name, `tools\rename_project.ps1`) or the folder path (moves the folder) to change it, and double-click to open the project.
 - The icon you pick (`icon.png`, project setting `icon`) becomes the game exe icon in release builds. Without one, the MealKit icon is used.
-- A project folder's `editor.bat` runs `MealKitEditor.exe --project <that folder>`. The engine repository's reference sample `samples/sandbox` opens with `editor.bat sample [scene]` (open `samples/coop` the same way with `--project`).
+- A project folder's `editor.bat` runs `MealKitEditor.exe --project <that folder>`. The engine repository's reference sample `samples/sandbox` opens with `editor.bat sample [scene]` (`./editor.sh sample [scene]` on Linux; open `samples/coop` the same way with `--project`).
 
 ## Creating a project from the command line
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools\new_project.ps1 -Name MyGame          # → D:\GameEngine\MealKit\MyGame
+powershell -ExecutionPolicy Bypass -File tools\new_project.ps1 -Name MyGame          # → <workspace>\games\MyGame (the `games` folder beside the engine folder)
 powershell -ExecutionPolicy Bypass -File tools\new_project.ps1 -Name MyGame -Path E:\Games
 powershell -ExecutionPolicy Bypass -File tools\new_project.ps1 -Name MyGame -Template empty
 ```

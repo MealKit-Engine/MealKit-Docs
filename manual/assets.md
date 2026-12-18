@@ -85,22 +85,14 @@ event 2.5 Whoosh
 
 `file` is the glTF file, `clip` the animation name (leave it out for the first), `blendIn` and `blendOut` the blend times from and back to the game camera, `blockInput false` lets players keep moving, and each `event <seconds> <reaction>` plays a feedback reaction. Game view code calls `Brain::playCutscene(cutscenes, "intro")`. In multiplayer, start a shared cutscene from something the simulation decides (a tick event or a match phase), so every player sees it on the same tick; the simulation keeps running and only input is held back. The sandbox plays `intro` during the countdown. Solo staging, like a camera on your own death, can start at once on the view side.
 
-**Previewing in the editor**: select a virtual camera in MkRender and choose **Editor > Look through selected camera** to see the editor's viewport through it (in edit mode there is no Pawn to follow, so a follow camera stands where it is placed). **View > Preview Cutscene** plays a cutscene in the viewport, with its event sounds, and returns to the editor camera at the end. Esc, or looking around with the right mouse button, stops either preview.
+**Previewing in the editor**: select a virtual camera in MkRender and choose **Editor > Look through selected camera** to see the editor's viewport through it (in edit mode there is no Pawn to follow, so a follow camera stands where it is placed). MkRender's **Preview cutscene** button (a cutscene name next to it) plays a cutscene in the editor's viewport, with its event sounds, and returns to the editor camera at the end. Esc, or looking around with the right mouse button, stops either preview.
 
-## Asset budget
+## Model kinds
 
-Each model has a budget so that the default settings stay light (integrated graphics included). The kind of model is the **first folder under `assets/models/`**:
+The kind of a model is the **first folder under `assets/models/`**: `characters/` (a character), `environment/` (a background) or anything else (a prop, for example `props/`). The kind only decides the draw settings. Triangle, texture size, bone and material limits per kind, and the load warnings that went with them, were removed on 2026-12-14: the graphics settings decide the real cost ({doc}`performance`).
 
-| Folder | Kind | Triangles | Texture size | Bones | Materials |
-|---|---|---|---|---|---|
-| `characters/` | Character | 15,000 | 2048 px | 64 | 4 |
-| `environment/` | Background | 20,000 | 2048 px | 0 | 4 |
-| `props/` or anywhere else | Prop | 3,000 | 1024 px | 0 | 2 |
-
-- The limits are project settings (**Project > Settings**, `budgetCharactersTriangles`, `budgetPropsMaterials`, ...). The defaults above are a first guess and will be corrected with benchmarks on the reference PC.
-- A model over its budget still loads. The log says `Model models/ring.glb is over the props budget: 3072 triangles (budget 3000)`, and the **Over Budget** view mode shows it in red. The example ring is a little over on purpose.
-- Triangles are counted on the most detailed LOD and texture size is the longest side of the largest texture. Bones are counted once the engine reads skeletons.
-- The Blender add-on checks the same limits before exporting ({doc}`blender`).
+- The one setting per kind is the small-object distance cull, **Cull below screen size** (`cullCharactersSize`, `cullPropsSize`, `cullEnvironmentSize` in **Project > Settings**): instances smaller on screen than this are not drawn. Characters and environment default to 0 (always drawn), props to 0.004 (about 2.5 pixels of radius at 720p).
+- The Blender add-on's **Check** lists what the engine will not show the way Blender does, and shows the triangle count as information ({doc}`blender`).
 
 ## Changing assets while the editor is open
 

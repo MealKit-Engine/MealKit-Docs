@@ -1,7 +1,7 @@
 # Sim
 
 This page explains the small tools that game simulation code (`sim/`) is built from: the object pool, the tick timer, tick events, confirmed commands and definition tables.
-`sim` comes after `net` and `physics` in the layer order (see "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`). It is header-only, and game `sim/` code uses these tools instead of writing its own (rule 1 of "How it's enforced" in {engine}`docs/CODING_MODEL.md`).
+`sim` is a module of kind `sim` in the `core` layer (its `module.txt`). It requires `physics`, `session` besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`. It is header-only, and game `sim/` code uses these tools instead of writing its own (rule 1 of "How it's enforced" in {engine}`docs/CODING_MODEL.md`).
 The code is in {engine}`modules/sim`.
 
 The engine has no `World` type. Each game declares its own `World` with a `WorldState` of `MEALKIT_FIELD`s and a `step()` that calls its systems in order. The tools on this page are the pieces that go into that state.

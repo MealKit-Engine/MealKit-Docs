@@ -14,6 +14,8 @@ python -m venv .venv
 .venv\Scripts\python tools\build.py check --engine ..\MealKit
 ```
 
+- On Linux the same commands are `python3 -m venv .venv`, `.venv/bin/python tools/build.py html` and `.venv/bin/python tools/build.py check --engine ../../MealKit`.
+- `tools\build.py` also has `gettext` (rebuild the message catalogs).
 - After editing a page: `tools\build.py update`, then translate the new (empty) and changed (fuzzy) messages in the `.po` files.
 - `check` builds both languages with warnings as errors, fails on untranslated, fuzzy or leftover messages,
   and compares `ENGINE_VERSION` with the engine's `VERSION` (MAJOR.MINOR).
@@ -21,8 +23,8 @@ python -m venv .venv
 
 ## Branches
 
-There is only `master`, which describes the current engine (`ENGINE_VERSION` = the engine's current MINOR).
-Older versions are not kept; the 0.4 documentation is the tag `docs-0.4`. MealKit stays a 0.x beta, so no per-version branches are planned. Hosting on Read the Docs starts when the repositories are published.
+There is only `main`, which describes the current engine (`ENGINE_VERSION` = the engine's current MINOR).
+Older versions are not kept; the 0.4 documentation is the tag `docs-0.4`. MealKit stays a 0.x beta, so no per-version branches are planned. A Read the Docs build is configured in `.readthedocs.yaml` (one project for English, one for the Korean translation), and `.github/workflows/docs.yml` runs the checks in CI.
 
 ## License
 

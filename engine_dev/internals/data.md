@@ -1,7 +1,7 @@
 # Data
 
 This page explains how definition tables are read and written: the `.table` file format, row references, CSV import and export, and the content hash of tables.
-`data` is the last folder on the simulation side of the layer order, after `sim` and before the view side (see "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`). It is below the game boundary (`game`), so the game, the editor, the content hash and the engine's own tables all read tables with the same functions.
+`data` is a module of kind `sim` in the `core` layer (its `module.txt`). It requires `sim` besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`. It is below the game boundary (`game`), so the game, the editor, the content hash and the engine's own tables all read tables with the same functions.
 How to make and edit tables is in {doc}`../../manual/assets`. The code is in {engine}`modules/data`.
 
 ## Declaring a table

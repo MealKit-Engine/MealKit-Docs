@@ -3,7 +3,7 @@
 This page explains how Dear ImGui is connected to the engine's window and renderer, and how the F1 overlay of development builds works.
 How to write debug windows for a game is in {doc}`../../manual/debug_ui`. The code is in {engine}`modules/debug`.
 
-`debug` comes after `online` and before `input` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders"). It uses `platform` (the window) and `render` (the device and the command list).
+`debug` is a module of kind `tool` in the `app` layer (its `module.txt`). It requires `render`, `rhi` besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`. It uses `platform` (the window) and `render` (the device and the command list).
 Debug UI is only for development tools; game UI is a different system (see {doc}`ui`). Why the two are separate is in {engine}`docs/CODING_MODEL.md` ("UI written in code").
 
 ## When it is built

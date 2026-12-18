@@ -36,7 +36,13 @@ row hit
 | `anim` | `assets/animation/*.anim` |
 | `cutscene` | `assets/cutscenes/*.cutscene` |
 | `dialogue` | `assets/dialogue/*.dialogue` (read by the `dialogue` source module) |
-| `scene` | `assets/scenes/*.scene` (version 2) |
+| `scene` | `assets/scenes/*.scene` (now version 5; older versions still read) |
+| `prefab` | `assets/prefabs/*.prefab` |
+| `scatter` | `assets/terrain/*.scatter` |
+| `effect` | `assets/effects/*.fx` (edited in MkFx) |
+| `compose` | `assets/game.compose` ({doc}`../manual/composing_a_game`) |
+| `profile` | `profiles/*.profile` (build profiles, {ref}`build-profiles`) |
+| `module` | `modules/<name>/module.txt` ({doc}`../manual/modules`) |
 | `ui` | `assets/ui/*.ui` |
 | `strings` | `assets/strings/<language>.txt` |
 | `tool` | `mealkit-tool.txt` (below) |
@@ -109,7 +115,9 @@ opens .table .wav
 | `exe` | The program, relative to the manifest folder or absolute (required) |
 | `version` | The tool's version, shown in the menu |
 | `protocol` | The live connection version the tool was made for (required) |
-| `opens` | File extensions the tool edits (for "open with" in a later asset browser) |
+| `opens` | File extensions the tool edits (used for "open with" in the editor's asset browser) |
+| `summary` | One line of what the tool does |
+| `icon` | An icon keyword for the tool in the editor and MealKit Manager |
 
 The editor looks in folders given with `--tool-path`, then `%LOCALAPPDATA%\MealKit\tools\`, then `toolPath` lines of its settings file, and starts a tool as `"<exe>" --project "<project folder>"` with the manifest folder as the working folder.
 

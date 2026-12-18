@@ -1,6 +1,6 @@
 # Internals
 
-How each engine folder works inside, one page per folder. The groups follow the folder order: a folder includes only folders in the same group or an earlier one (see "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`).
+How each engine folder works inside, one page per folder. The groups are a reading order only. What a module may include is declared by `requires` in its `module.txt` (see {engine}`docs/ENGINE_MODULES.md` and "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`). `rhi` is described on the `render` page; `camera`, `script`, `session` and `voice` have no page of their own yet.
 
 ## Foundation
 

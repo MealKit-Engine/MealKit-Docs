@@ -3,7 +3,7 @@
 This page explains the online service layer: the one interface the game uses for accounts, lobbies and relayed connections, and how the build chooses the Steam or the "none" backend.
 How to set up Steam for a project is in {doc}`../../manual/multiplayer`. The code is in {engine}`modules/online`.
 
-`online` comes after `asset` and before `debug` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders"). It uses `net` for the `Transport` and `Address` types, so a relayed connection plugs into the same lockstep session as a direct UDP one.
+`online` is a module of kind `view` in the `framework` layer (its `module.txt`). It requires `net` besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`. It uses `net` for the `Transport` and `Address` types, so a relayed connection plugs into the same lockstep session as a direct UDP one.
 Why there is one layer instead of calling platform SDKs directly is in {engine}`docs/CODING_MODEL.md` ("Online features").
 
 ## The Service interface

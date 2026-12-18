@@ -3,7 +3,7 @@
 This page explains how 3D models are loaded: reading glTF files, optimizing meshes, making levels of detail, and the data that physics and the content hash take from a model.
 How to add models to a project is in {doc}`../../manual/assets`. The code is in {engine}`modules/asset`.
 
-`asset` comes after `render` and before `online` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders"). It reads scenes (`scene`) and uploads meshes through the renderer (`render`).
+`asset` is a module of kind `sim` in the `core` layer (its `module.txt`). It requires `data`, `scene`, `sim` besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`. It reads scenes (`scene`). It holds CPU data only: meshes are uploaded through `asset::ModelGpu`, which `render` implements (`render/ModelDraw.h`).
 Headless builds (servers, tests) also load models, for collision and hashing, without a renderer.
 
 ## The model cache

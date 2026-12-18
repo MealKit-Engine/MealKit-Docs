@@ -34,7 +34,7 @@ The repository root is the module folder. When a game adds the module, these are
 @format module 1
 name cooldown
 version 0.1.0
-engine 0.5
+engine 0.9
 title Cooldowns
 summary Tick-based cooldowns for skills and actions, with a fill bar .ui component
 tags gameplay timer ui

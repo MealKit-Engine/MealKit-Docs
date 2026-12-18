@@ -3,7 +3,7 @@
 This page explains how input actions work inside: how the bindings file is read, how keys, mouse and gamepad become action values each frame, and how a player's rebound keys are saved.
 How to declare actions in a project is in {doc}`../../manual/input`. The code is in {engine}`modules/input`.
 
-`input` comes after `debug` and before `audio` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders"). It reads raw state from `platform` (`Input` for keyboard and mouse, `Gamepads` for pads) and its file with the core line reader.
+`input` is a module of kind `view` in the `framework` layer (its `module.txt`). It requires no other module besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`. It reads raw state from `platform` (`Input` for keyboard and mouse, `Gamepads` for pads) and its file with the core line reader.
 Game code never reads keys. The view side reads action values, and the game packs them into its 8-byte `GameInput` for the simulation. Why there is one action mapping for everything is in {engine}`docs/CODING_MODEL.md` ("Input").
 
 ## The bindings file

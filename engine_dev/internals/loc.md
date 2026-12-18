@@ -3,7 +3,7 @@
 This page explains how game text tables work inside: how a string file is read, how a key is looked up, and how the build checks that the fonts can show every character.
 How to write string tables is in {doc}`../../manual/assets` (section "Game text and languages"). The code is in {engine}`modules/loc`.
 
-`loc` is the first folder of the screen side. It comes after `data` and before `scene` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders"), so it uses only `core` and `platform`.
+`loc` is a module of kind `view` in the `framework` layer (its `module.txt`). It requires no other module besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`. It uses only `core` and `platform`.
 `ui` and `settings` use it later. The simulation never reads text.
 
 ## String files

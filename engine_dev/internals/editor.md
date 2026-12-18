@@ -52,7 +52,7 @@ The engine side of the game code boundary (`GameInstance`, `GameContext`) is des
 
 ## Hot reload
 
-`editor::GameModuleHost` ({engine}`modules/editor/src/mealkit/editor/play/GameModuleHost.cpp`) never loads the built DLL itself. It copies it to `build\windows\Editor\bin\hot\<name>.<process id>.<number>.dll` and loads the copy.
+`editor::GameModuleHost` ({engine}`modules/editor/src/mealkit/editor/play/GameModuleHost.cpp`) never loads the built DLL itself. It copies it to `hot/<name>.<process id>.<number>.dll` (`.so` or `.dylib` on Linux and macOS) in a `hot` folder next to the built library (for example `build/windows/Editor/bin/hot/` on Windows) and loads the copy.
 Windows locks a loaded DLL, so loading the original would stop the linker from writing a new one while the editor is open.
 The process id is in the name because player windows of multiplayer play are separate processes that load their own copies.
 
@@ -160,12 +160,10 @@ The algorithms and patterns behind the parts above, with where to find them in t
 
 | Technique | Where | What it does |
 |---|---|---|
-| Ray casting from screen coordinates | `Editor::handlePicking` | Turns the mouse position into normalized device coordinates and builds a ray from the camera's field of view, aspect ratio and axes. |
-| Ray–oriented box test (slab method) | `rayBox` in `Editor.cpp` | Moves the ray into the box's local space with the inverse rotation, then intersects it with the three pairs of parallel planes (slabs). The ray hits when the entry distance is not greater than the exit distance. The nearest hit wins. |
-| Edge-only picking for areas | `areaEdges` | An area box is tested as 12 thin boxes along its edges, so clicks inside it reach the objects within. |
-| Matrix to position, rotation and scale | `decompose` in `Editor.cpp` | Scale is the length of each basis column. The rotation matrix becomes a quaternion with the trace method (Shepperd's method), which picks the largest diagonal term to stay numerically stable. |
-| Gizmo | ImGuizmo `Manipulate` | Draws the move, rotate and scale handles and returns a new matrix, which the editor decomposes back into the entity transform (with optional snapping). |
-| Reparenting in place | `Editor::reparent` | Keeps the world transform and computes the new value relative to the new parent, so the object does not move on screen. Moving an object under its own child is refused (a cycle check on the parent chain). |
+| Ray casting from screen coordinates | `Editor::raycast` | Turns the mouse position into normalized device coordinates and builds a ray from the camera's field of view, aspect ratio and axes. |
+| Ray–oriented box test (slab method) | `rayBox` in `SceneView.cpp` | Moves the ray into the box's local space with the inverse rotation, then intersects it with the three pairs of parallel planes (slabs). The ray hits when the entry distance is not greater than the exit distance. The nearest hit wins. |
+| Edge-only picking for areas | `areaEdges` in `SceneView.cpp` | An area box is tested as 12 thin boxes along its edges, so clicks inside it reach the objects within. |
+| View gizmo | ImGuizmo `ViewManipulate` | Draws the view cube in a corner of the scene view; dragging it turns the preview camera. (The editor does not move or edit entities, so there are no move/rotate/scale handles.) |
 | Level of detail by screen size | `ModelCache::pickLod` | Estimates how much of the screen a model covers (bounding radius divided by distance) and picks one of the LODs made by meshoptimizer. |
 | Instanced drawing | `render::DrawList` | Collects instances per mesh and draws each mesh with one draw call. |
 
@@ -175,8 +173,7 @@ The algorithms and patterns behind the parts above, with where to find them in t
 |---|---|---|
 | Run-time reflection | `reflect::TypeInfo`, `editor::drawFields` | Field declarations (`MEALKIT_FIELD`) describe names, types and offsets, so one generic widget set edits any game struct. |
 | Text serialization by field name | `reflect::toText` / `fromText` | Values are saved as `name = value` text. Names a type no longer declares are reported in the log instead of failing the load, and while a type is unavailable (during hot reload) the values are kept as text. |
-| Snapshot undo (memento) | `Editor::capture` / `restore` | Each undo step is a copy of the whole scene, taken once at the start of an edit. This is simple and always correct for scenes of this size, and the history is capped at 100 steps. |
-| Virtualized lists | `ImGuiListClipper` in `FieldEditor.cpp` | Large pools in the State panel draw only the visible rows. |
+| Virtualized lists | `ImGuiListClipper` in `widgets/FieldEditor.cpp` | Large pools in the State panel draw only the visible rows. |
 | Immediate mode GUI | Dear ImGui | The whole editor UI is rebuilt from the current data every frame, so there is no widget state to keep in sync with the scene. |
 
 ### Game code and processes

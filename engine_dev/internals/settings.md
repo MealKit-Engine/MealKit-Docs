@@ -3,7 +3,7 @@
 This page explains how player settings work inside: the `settings.ini` file, how each setting reaches the engine, and how the standard settings screen is built from the setting declarations.
 How players and games use settings is in {doc}`../../manual/settings`. The code is in {engine}`modules/settings`.
 
-`settings` is the last folder of the screen side. It comes after `feedback` and before `game` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders"), because it applies values to almost everything before it: the window, the renderer, sound, text, UI and input.
+`settings` is a module of kind `view` in the `framework` layer (its `module.txt`). It requires `feedback`, `input`, `loc`, `render`, `ui` and can use `audio` when present besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`. It applies values to almost everything before it: the window, the renderer, sound, text, UI and input.
 The simulation never reads settings. SimCheck blocks `mealkit/settings/` headers in `sim/`, and settings are not part of the content hash.
 
 ## The declaration is the schema

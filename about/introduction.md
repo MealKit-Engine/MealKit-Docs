@@ -7,7 +7,7 @@ It runs on Windows (DirectX 12 or Vulkan), Linux (Vulkan or WebGPU), Android (Vu
 
 - **Must have**: 3D and multiplayer.
 - A light, fast engine comes before any one game. Games built on the engine may change.
-- Many platforms, with DirectX 12 as the reference. OS APIs are called only behind the platform layer (`mealkit/platform/`) and graphics APIs only behind the engine's thin RHI (`mealkit/rhi/`). Features are not lowered to fit another API.
+- Many platforms, with DirectX 12 as the reference. OS APIs are called only behind the platform layer (`mealkit/platform/`) and graphics APIs only behind the thin RHI (`mkrhi` in MkRender, with `modules/rhi` as the engine's glue). Features are not lowered to fit another API.
 - Goals: release on PC, mobile, web and consoles, editors on Windows, macOS and Linux, and crossplay between all platforms (roadmap stage 5). Simulation code has no platform branches. 2D games are not supported.
 - No game is built in the engine repository. Engine features are proven by using them in the reference samples under `samples/`.
 - The engine repository builds only deterministic simulation, lockstep networking, the renderer and the editor, and takes everything else from finished external tools and libraries. Authoring tools (Blender, Penpot, Effekseer, VS Code) are used freely.
@@ -20,15 +20,15 @@ It runs on Windows (DirectX 12 or Vulkan), Linux (Vulkan or WebGPU), Android (Vu
 | Module | Contents |
 |---|---|
 | Core | Logging, high-resolution clock, frame limiter, math (Vec3/Quat/Mat4, reversed-Z), deterministic math (DetMath), PCG32 random numbers, FNV hash, field declarations (`MEALKIT_FIELD`), Tracy markers |
-| Platform | The layer that holds all OS calls (`platform/win32/`, and a minimal `platform/posix/` for headless builds that CI compiles on Linux and macOS): Win32 window, per-monitor DPI, Raw Input, paths and user data folders, child processes, DLLs and file dialogs (editor), images (WIC). `tools\check_platform.ps1` blocks OS calls outside the layer |
-| Online | `online::Service`: accounts, friend lobbies, invites, platform relay transport. One backend per build (Steam: game builds with the SDK present; none: everything else, including the Editor build) |
-| Render | DirectX 12 forward renderer: instancing per mesh (draw calls = number of mesh kinds), upload ring buffer, shaders compiled at build time (DXC), vertex colors, 16/32-bit indices, PNG screenshots, Tracy GPU timing |
+| Platform | The layer that holds all OS calls (`platform/win32/`, `linux/` (X11), `macos/`, `android/`, `web/` and the shared `posix/`): window, DPI, input and gamepads, paths and user data folders, child processes, DLLs and file dialogs (editor), images, sockets and WebSockets. CI also compiles the headless build on Linux and macOS. `tools\check_platform.ps1` blocks OS calls outside the layer |
+| Online | `online::Service`: accounts, friend lobbies, invites, platform relay transport, achievements, stats and leaderboards. One backend per build (Steam or EOS: game builds with the SDK present; none: everything else, including the Editor build) |
+| Render | The renderer of MkRender (separate repository, copied into `third_party/mkrender`; backends Direct3D 12, Vulkan and WebGPU): bindless instanced forward rendering, PBR, toon and unlit lighting, sun shadows, point lights (Forward+), reflection probes and sky HDRI, post processing, skinned models, sprites and particle effects. Shaders are compiled at build time (DXC, to DXIL and SPIR-V). PNG screenshots, Tracy GPU timing |
 | Physics | Jolt Physics wrapper: boxes, spheres, capsules, convex hulls, ray casts, state hash. Deterministic build |
 | Asset | glTF loading (cgltf) + optimization and LOD (meshoptimizer) + model cache |
-| Net | Host–client deterministic input lockstep (the host is a player and the relay, no dedicated server): only 8 bytes of input per player per tick, desync detection by state hash, up to 8 players. Transport: UDP (redundant sends, no TCP) or Steam relay. Peers with a different build, scene, models or tuning are refused |
+| Net | Host–client deterministic input lockstep (the host is a player and the relay; an optional headless dedicated server): only 8 bytes of input per player per tick, desync detection by state hash, up to 8 players, encrypted UDP connections. Transport: UDP (redundant sends, no TCP), the Steam or EOS relay, or a WebSocket relay for the browser. Peers with a different build, scene, models or tuning are refused |
 | Scene | Object kinds and fields declared by the game, parent–child hierarchy, environment. Human-readable `.scene` text |
 | Game / Sim | `GameInstance` and `GameContext` (the boundary to game code), `Simulation<World>` (fixed ticks, interpolation, shadow simulation, recording and rewind), tuning (`.tuning`), project settings, `Pool<T>`, `TickTimer`, `TickEvents` |
-| Editor | The general-purpose editor `MealKitEditor` (Dear ImGui, Korean and English): project manager, game DLL hot reload, docking panels, read-only scene view, tuning, tables, state and project settings panels, play mode (several players, pause, rewind), game code and release builds |
+| Editor | The general-purpose editor `MealKitEditor` (Dear ImGui, Korean and English): game DLL hot reload, docking windows (Assets, Inspector, Modules, Console, Profiler, Simulation State), read-only scene view, tuning, tables, feedback, effects and project settings, play mode (several players, pause, rewind), game code builds and build profiles. Projects are listed and created by MealKit Manager |
 | Scene editor | MkRender (separate program on the engine's renderer): hierarchy, inspector, gizmos, prefabs, terrain and scatter brushes, environment, probe baking; plays through the editor |
 
 Measurements (Intel Core Ultra 5 125U integrated graphics, 1280×720, vsync off, Release, 2,000 boxes + 9 models):
@@ -49,4 +49,4 @@ Voice chat is the opt-in engine module `voice`: a game that does not add it pays
 ## What's next
 
 The plan and its order are in the {engine}`roadmap <docs/ROADMAP.md>` ("Next, in order"), decisions and postponed features in the {engine}`decision log <docs/DECISIONS.md>`, and details of finished items in the {engine}`changelog <docs/CHANGELOG.md>`.
-The engine has finished stage 3 (v0.7, solid multiplayer) and is in stage 4 (gameplay framework and tools).
+Stages 0 to 4 (up to the gameplay framework and tools) are finished; the open work is mostly stage 5 (more platforms) and the proposals listed in the roadmap.

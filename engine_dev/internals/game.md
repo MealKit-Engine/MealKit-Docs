@@ -1,7 +1,7 @@
 # Game
 
 This page explains how the game folder works inside: the boundary between the engine and game code, the main loop of the shipped exe, the simulation runner, headless runs, input recordings and the small data services (tuning, project settings, match start data, saves, performance numbers).
-The code is in {engine}`modules/game`. `game` is the last engine folder before `editor` in the layer order ({engine}`docs/CODING_MODEL.md` "Dependencies between engine folders"), so it may include every other engine folder, and only the editor includes it.
+The code is in {engine}`modules/game`. `game` is a module of kind `view` in the `app` layer (its `module.txt`). It requires `asset`, `data`, `debug`, `feedback`, `input`, `live`, `loc`, `physics`, `render`, `rhi`, `scene`, `session`, `settings`, `ui` and can use `net`, `online`, `audio` when present besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`. Only `editor` requires it.
 
 Part of the folder belongs to the engine core (`mealkit_core`), which runs without a window: `GameInstance.h`, `GameContext.h`, `GameData`, `GameOptions`, `Headless`, `InputRecord`, `ProjectSettings`, `Save`, `Loadout.h`, `WorldSnapshot.h`, `SimDebug.h` and `Simulation.h`.
 The rest needs the screen side and is only in the windowed engine: `Frontend`, `GameMain` and `FrameStats` ({engine}`engine/CMakeLists.txt`).
@@ -179,7 +179,7 @@ The hash check on load makes undeclared state visible at once instead of a silen
 A game writes a class in `app/Headless.cpp` and the line `MEALKIT_HEADLESS_GAME(sandbox::Headless)`. The class gives `World`, `TuningType`, `kTickDt`, `startWorld` and `botInput`, and optionally `ProjectSettingsType`, `botCommands`, `botLoadout` and `defaults`. `GameSession` uses the same `startWorld` and `botInput`, so the headless match is the windowed match without a screen.
 
 The macro defines `mealkitHeadlessMain`, which the shipped exe calls for `--headless`. In the `<game>_headless` target (`MEALKIT_HEADLESS_TARGET`) it also defines `main`.
-That target is built from `sim/` and `Headless.cpp` only and links only `mealkit_core` ({engine}`cmake/MealKit.cmake`). This is why it builds on Linux and macOS with Clang or GCC, and why the layer order matters: the core folders never include the screen side.
+That target is built from `sim/` and `Headless.cpp` only and links only `mealkit_core` ({engine}`cmake/MealKit.cmake`). This is why it builds on Linux and macOS with Clang or GCC, and why the module kinds matter: `sim` modules never include `view` modules.
 
 The headless loop is like `runGame` without drawing:
 

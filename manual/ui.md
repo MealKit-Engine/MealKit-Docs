@@ -315,7 +315,7 @@ The MkUI Designer's Library has a Slider with a thumb and a Scroll area with a b
 
 ### Installing the plugin
 
-1. Open the project in the MkUI Designer and press **Penpot plugin** in its **Files** panel. That copies the plugin address, for example `http://127.0.0.1:27240/<token>/penpot/manifest.json`. The Designer only listens on this computer, and the address stays the same for this project between runs.
+1. Open the project in the MkUI Designer and use the button that copies the Penpot plugin address (tooltip: "Copy the Penpot plugin address") in its **Files** panel. That copies the plugin address, for example `http://127.0.0.1:27240/<token>/penpot/manifest.json`. The Designer only listens on this computer, and the address stays the same for this project between runs.
 2. In a Penpot file press `Ctrl+Alt+P` (plugin manager), paste the address and press **Install**. Open the plugin from the same list after that.
 3. The panel says `MkUI Designer: <project>` when it reaches the Designer. If the Designer is closed, **Export** downloads a zip to unpack in the project folder instead.
 
@@ -422,7 +422,7 @@ Mouse input over a widget or a filled panel does not reach the game. On screens 
 
 ## Editing screens in MkUI
 
-Screens are edited in the **MkUI Designer**, a separate tool from the MkUI repository (like the audio tool). Install it in `%LOCALAPPDATA%\MealKit\tools\ui\` or add its folder in **Settings > Tools**; it then appears in the **Tools** menu. In the editor, double-click a screen in **Assets** (or right-click it > **Open With > MkUI**) to open it, and the **Open MkUI** command opens the tool with the project. Saved screens reload in a running game at once.
+Screens are edited in the **MkUI Designer**, a separate tool from the MkUI repository (like the audio tool). Install it in `%LOCALAPPDATA%\MealKit\tools\ui\` or add its folder with a `toolPath` line ({doc}`tools`); it then appears in the **Tools** menu. In the editor, double-click a screen in **Assets** (or right-click it > **Open With > MkUI**) to open it, and the **Open MkUI** command opens the tool with the project. Saved screens reload in a running game at once.
 
 - **Files, Tree, Source**: pick a screen; the tree and the source text edit the same file, with comments and order kept. **New screen** writes `ui/<name>.ui` with an empty 1920×1080 board.
 - **Preview**: draws the screen as the game does, at a chosen resolution and language. The wheel zooms, the middle button pans, `F` fits. Click a box to select it, drag it to move it, drag its handles to resize it (`Shift` snaps to 10 units). With **Interact** on, buttons, sliders and inputs work and their actions are listed under **Problems**.

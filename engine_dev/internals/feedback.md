@@ -3,7 +3,7 @@
 This page explains how the feedback file turns simulation events into sound, camera shake, screen flash and hit stop.
 How to write the file is in {doc}`../../manual/sound` (section "Feedback"). The code is in {engine}`modules/feedback`.
 
-`feedback` comes after `ui` and before `settings` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders"). It plays sounds through `audio` and reads event values through reflection (`core`).
+`feedback` is a module of kind `view` in the `framework` layer (its `module.txt`). It requires `render` and can use `audio` when present besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`. It plays sounds through `audio` and reads event values through reflection (`core`).
 Everything here is view side. The simulation only pushes tick events; the view calls `ctx.feedback.trigger(event, localPlayer)` for each one, and the file decides what happens. The design is in {engine}`docs/CODING_MODEL.md` ("Attaching sound, effects, and shake to simulation events").
 
 ## The file

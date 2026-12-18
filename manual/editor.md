@@ -12,8 +12,8 @@ The general-purpose editor `MealKitEditor` runs the game in play mode, edits tun
 | `Ctrl+O` | Open a scene to look at and play |
 | `Ctrl+Z` / `Ctrl+Y` | Undo / redo in the data document in front |
 | `F5` | Play / back to editing (`Esc` goes to the game, for its pause menu) |
-| `Ctrl+R` / `Ctrl+B` | Build game code (hot reload) / release build. If the engine changed while the editor is open, the build can't replace the engine the editor is using: the editor offers **Save, Restart and Rebuild**, which closes it, builds the engine in a console window and opens the project again |
-| `Ctrl+T` | Show or hide the Tables panel |
+| `Ctrl+R` / `Ctrl+B` | Build game code (hot reload) / build the active build profile (an export, `Export` when the project has no profiles; `Ctrl+F5` builds and runs it, `Ctrl+Shift+B` opens **Build Profiles...**). If the engine changed while the editor is open, the build can't replace the engine the editor is using: the editor offers **Save, Restart and Rebuild**, which closes it, builds the engine in a console window and opens the project again |
+| `Ctrl+T` | Show or hide the Tables data page |
 
 ## Panels
 
@@ -30,7 +30,7 @@ The general-purpose editor `MealKitEditor` runs the game in play mode, edits tun
 - **Used by / Uses**: the Inspector, for a selected file, lists the text files that name it (and the project settings, if they do) and, for a scene, table or other text file, the assets it names. Click a line to open or select that file.
 - **Saved layouts**: **Window > Layout** saves the current layout under a name. The **Window** menu also turns windows on and off; playing reopens the viewport.
 - **Watch and graphs**: in **Window > Simulation State**, right-click a field and choose **Pin to Watch** to keep it at the top with its value (the list is kept for the next play), or **Watch as Graph**, or type a field path to graph it while playing.
-- **Console**: **Window > Console** shows engine and game log lines. What is wrong right now (missing models, models over budget, missing row references) is written to it once as a warning or an error, and again only if it is fixed and breaks later; there is no separate problem list. The info, warning and error buttons filter the lines, the search box finds a line, and the trash button empties the console. Drag over lines to select them, then press Ctrl+C or right-click > **Copy**.
+- **Console**: **Window > Console** shows engine and game log lines. What is wrong right now (missing models, missing row references) is written to it once as a warning or an error, and again only if it is fixed and breaks later; there is no separate problem list. The info, warning and error buttons filter the lines, the search box finds a line, and the trash button empties the console. Drag over lines to select them, then press Ctrl+C or right-click > **Copy**.
 - **Notices**: messages also appear at the bottom right of the viewport. Failures stay until you close them; click one to open the build output or the console. The bell in the status bar lists the messages that already left the viewport, with the number not yet looked at. While playing, the menu bar turns brown and the viewport gets an orange frame.
 - **Status bar**: shows only what needs a look: running tasks (click for their progress, **Cancel** and **Output**), unsaved work, the play state, the hint for the item under the mouse, the messages bell and the fps.
 - **Command palette**: press Ctrl+P (or **Window > Command Palette**) and type part of a command, scene or tool name, in English or Korean. Use the arrow keys and Enter to run it.
@@ -56,7 +56,7 @@ The general-purpose editor `MealKitEditor` runs the game in play mode, edits tun
 - **Simulation State**: the simulation state declared with `MEALKIT_FIELD` while playing. It sits behind the Inspector and comes to the front when play starts; stopping brings the Inspector back.
 - **Project Settings**: `mealkit.project` (Project > Settings).
 - **Folder layout**: when a project opens, the editor runs the layout check in the background and lists misplaced files (see {doc}`projects`).
-- **Build**: the Build menu runs the project's `build.bat Editor` and `build.bat Export` in the background and shows the log.
+- **Build**: the **Build** menu builds the game code (`build.bat Editor`, hot reload) and the active build profile (`build.bat Export` without profiles; see {ref}`build-profiles`) in the background and shows the log in **Window > Build Output**. **Build Profiles...** edits the profiles, and **Open Release Folder** opens the result.
 - **Tools**: the Tools menu opens the installed MealKit tools (separate programs such as the audio tool) with this project (see {doc}`tools`).
 
 ## View modes
@@ -70,7 +70,6 @@ The **View Mode** list on MkRender's viewport toolbar colors the view by what co
 | Normals | The surface direction as a color |
 | LOD Level | The level of detail drawn: green = full, yellow = level 1, red = level 2 |
 | Overdraw | How many times each pixel is drawn, with no depth test: brighter means more layers |
-| Over Budget | Models over their asset budget in red, everything else gray ({doc}`assets`) |
 | Material Features | The style features of each material: outline red, wind green, rim blue, dissolve yellow (colors add up when a material has several), none gray ({doc}`assets`) |
 | Base Color | The color before lighting: the texture times the material color |
 | Roughness | Roughness as gray: white is rough, black is smooth |
@@ -92,8 +91,8 @@ Pixel Inspector at the bottom of MkRender's **View Mode** list reads single pixe
 
 ## GPU capture
 
-For graphics programmers: start the editor (or a development game exe) with `--gpu-capture` and the engine loads **RenderDoc** (Direct3D 12 and Vulkan) or **PIX** (Direct3D 12) if one is installed. **View > GPU Capture** or `F11` then captures the next frame; with RenderDoc, the RenderDoc window opens with the capture. Captures go to `%LOCALAPPDATA%\MealKit\gpu-captures`.
-Without `--gpu-capture` or without an installed tool, the menu item is hidden. The tool has to be loaded before the graphics device is created, which is why it is a start option.
+For graphics programmers: start the editor (or a development game exe) with `--gpu-capture` and the engine loads **RenderDoc** (Direct3D 12 and Vulkan) or **PIX** (Direct3D 12) if one is installed. The camera button next to **Vertical Sync** in the **Profiler** window, or `F11`, then captures the next frame; with RenderDoc, the RenderDoc window opens with the capture. Captures go to `%LOCALAPPDATA%\MealKit\gpu-captures`.
+Without `--gpu-capture` or without an installed tool, the button is hidden. The tool has to be loaded before the graphics device is created, which is why it is a start option.
 
 ## Play mode
 

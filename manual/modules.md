@@ -62,7 +62,7 @@ if (intent.push && cooldown::tryUse(p.push, world.state.tick, t.pushCooldown.val
 ```
 
 - Module functions take only the module's own state, the tick and their tuning. They do not know your `World`.
-- Because the state is a `MEALKIT_FIELD` of your state, it is in the state hash, snapshots, replays and the editor's **State** panel without extra work.
+- Because the state is a `MEALKIT_FIELD` of your state, it is in the state hash, snapshots, replays and the editor's **Simulation State** window without extra work.
 - A module's tuning is a nested field of your `Tuning`, so its values go in `game.tuning` as `cooldown.<field>`.
 - Module assets use the path `modules/<name>/<kind>/...`, for example `use pushBar modules/cooldown/ui/cooldown_bar.ui` in a `.ui` file. Release builds ship the modules' `assets/` folders.
 

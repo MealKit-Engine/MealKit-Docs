@@ -10,13 +10,15 @@
 | `build.bat Profile` | `build\windows\Profile` | Release with Tracy markers (see {doc}`performance`) |
 | `build.bat Export` | `build\windows\Export` → `export\windows\<game>\` | The release folder, built without the debug UI |
 
+Other configurations of the build script: `ClangCL`, `Vulkan`, `VulkanEditor`, `WebGPU`, `WebGPUEditor`, `EOS`, `VulkanExport`, `WebGPUExport`, `WebExport`, `WindowsExport` (cross-compiled on Linux), `Headless`, `AndroidExport` and `profile:<name>` ({ref}`build-profiles`); `build.ps1` lists them all in its header. On Linux every configuration builds the X11 front end with the Vulkan backend (`Export` writes to `export/linux/<game>/`), and the build folders are `build/<os>/<Config>`.
+
 The Editor and Release builds use different CRTs and library kinds, so they live in separate folders.
 The shipped exe stays a single static file and never links the editor. Dear ImGui is only in development builds and the editor (see {doc}`debug_ui`): the export builds the game again in its own folder with the debug UI turned off, so the first export takes longer.
 
 (export)=
 ## Release build (export)
 
-- In the editor: **Build → Release Build** (`Ctrl+B`). It builds in the background while the editor stays open and shows the log. Unsaved scenes are saved first.
+- In the editor: **Build > Build Active Profile** (`Ctrl+B`) builds the active build profile ({ref}`build-profiles`), or `Export` into `export/<os>/<game>` when the project has no profiles. **Build > Build and Run** (`Ctrl+F5`) also starts the result. It builds in the background while the editor stays open and shows the log (**Window > Build Output**). Unsaved scenes are saved first.
 - From the command line: `build.bat Export` in the project folder.
 - Result: `export\windows\<game>\` (or `export\windows\<game>-<version>\` when `exportVersionFolder` is on in `mealkit.project`) with `<game>.exe`, `<game>.pak`, `build.txt`, `steam_api64.dll` and `THIRD_PARTY_NOTICES.txt` (plus `steam_appid.txt` when the app ID is 480). Distribute the whole folder.
 - `build.txt` records the engine version, the project's git commit (with `+` when files were modified) and the content hash of the pack. `<game>.exe --help` prints it, and bug reports include it.
@@ -42,9 +44,10 @@ config VulkanExport
 output export/windows-vulkan
 ```
 
-- `config` is any configuration of the build script: `Export` (DirectX 12 on Windows), `VulkanExport` (the same with the Vulkan backend; on Linux it is the same as `Export`), `Release`, `Debug`, `Profile`, `Vulkan` and so on.
-- `output` is only for `Export` and `VulkanExport`: a folder relative to the project (or an absolute one). Leave it out to use `export\windows\<game>`. With a project on its own, a profile's `output` replaces the folder that `exportVersionFolder` would pick.
-- In the editor, **Build Log** shows a profile list and **Build Profile**. If the project has no profiles yet, **Add Default Profiles** writes Windows DX12, Windows Vulkan, Linux Vulkan and Debug; edit the files to change them. **Open Release Folder** opens the selected export profile's output.
+- `config` is any configuration of the build script: `Export` (DirectX 12 on Windows), `VulkanExport` (the same with the Vulkan backend; on Linux it is the same as `Export`), `WebGPUExport`, `WebExport` (browser build, made on Linux with Emscripten), `Release`, `Debug`, `Profile`, `Vulkan` and so on.
+- `platform` (optional) is `windows` or `linux`: the profile is built only on that OS.
+- `output` is only for `Export`, `VulkanExport`, `WebGPUExport` and `WebExport`: a folder relative to the project (or an absolute one). Leave it out to use `export\windows\<game>`. With a project on its own, a profile's `output` replaces the folder that `exportVersionFolder` would pick.
+- In the editor, **Build > Build Profiles...** opens the Build Profiles window: the profile list (double-click to make one the active profile), new, duplicate and delete buttons, and the selected profile's name, platform, configuration and output folder. If the project has no profiles yet, **Add Default Profiles** writes Windows DX12, Windows Vulkan, Linux Vulkan, Linux WebGPU, Web and Debug; edit the files to change them. **Open Release Folder** opens the selected export profile's output.
 - From the command line: `build.bat profile:windows-vulkan` (Linux: `pwsh build.ps1 profile:linux-vulkan`).
 
 (pack-files)=
@@ -57,7 +60,7 @@ The release folder has no `assets` folder. The export first builds the developme
 
 **What goes in**: only what the game reaches. The cook starts from the start scene, the scenes listed in **Other scenes to ship** (`scenes` in `mealkit.project`) and the data the engine always reads (tables, tuning, input bindings, sound events, feedback, effects, UI screens, strings, fonts). From there it follows paths: a scene brings in its models, prefabs, terrain and sky, `sounds.events` its clips, a `.ui` screen its images, and so on. Assets nothing references are left out, so unused files in `assets/` don't ship.
 
-An asset that only your code names (for example a default value of a tuning field) can't be followed. List it, or a whole folder, in **Always put in the pack** (`packInclude`) in **File → Project Settings**. The cook warns about string literals in your code that name an asset it didn't pack:
+An asset that only your code names (for example a default value of a tuning field) can't be followed. List it, or a whole folder, in **Always put in the pack** (`packInclude`) in **Project > Settings**. The cook warns about string literals in your code that name an asset it didn't pack:
 
 ```text
 Cook: .../view/ViewTuning.h names assets/models/characters/rig_figure.glb, which nothing else references - not packed (add it to packInclude in Project Settings)

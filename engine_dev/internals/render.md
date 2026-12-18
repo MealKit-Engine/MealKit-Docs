@@ -1,24 +1,24 @@
 # Render
 
 This page explains how the renderer works inside: the thin graphics layer (RHI) under it, how it starts, what one frame does, how instances reach the GPU, how the shaders light the scene, and how the 2D UI pass, screenshots and statistics work.
-The frame budget and the profiler are in {doc}`../../manual/performance`. The code is in {engine}`modules/render`, {engine}`modules/rhi` and the shaders in {engine}`third_party/mkrender/shaders`.
+The frame budget and the profiler are in {doc}`../../manual/performance`. The code is in {engine}`modules/render` and {engine}`modules/rhi` (glue to the engine) over the engine-free MkRender library {engine}`third_party/mkrender` (`mkrhi`, the graphics layer, and `mkrender`, the renderer), and the shaders are in {engine}`third_party/mkrender/shaders`.
 
-`rhi` and then `render` come after `scene` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders").
-`asset`, `debug` and `ui` come after them and give the renderer meshes, ImGui draw data and UI rectangles.
+`render` is a module of kind `view` in the `framework` layer (its `module.txt`). It requires `asset`, `data`, `rhi`, `scene`, `sim` besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`.
+`render` takes its meshes from `asset`; `debug` and `ui` require `render` and give it ImGui draw data and UI rectangles.
 
 ## Files
 
 | File | Holds |
 |---|---|
-| {engine}`modules/rhi/include/mealkit/rhi/Rhi.h` | The RHI: `Device`, `CommandList`, buffer, texture and pipeline handles, GPU information and the debug UI drawing functions. No graphics API type appears in it. |
-| {engine}`third_party/mkrender/src/mkrhi/dx12/Dx12Device.cpp` | The Direct3D 12 backend. Only files in `rhi/<api>/` include graphics API headers. |
+| {engine}`third_party/mkrender/include/mkrhi/Rhi.h` | The RHI (`mealkit::rhi` in {engine}`modules/rhi/include/mealkit/rhi/Rhi.h` names it for engine code and adds the log connection and GPU capture): `Device`, `CommandList`, buffer, texture and pipeline handles, GPU information and the debug UI drawing functions. No graphics API type appears in it. |
+| {engine}`third_party/mkrender/src/mkrhi/dx12/Dx12Device.cpp` | The Direct3D 12 backend. Only files in `mkrhi/<api>/` include graphics API headers. A WebGPU backend (`third_party/mkrender/src/mkrhi/webgpu/`) exists as well. |
 | {engine}`third_party/mkrender/src/mkrhi/dx12/Dx12ImGui.cpp` | Draws Dear ImGui with its stock DX12 backend (debug UI builds only). |
 | {engine}`third_party/mkrender/src/mkrhi/vulkan/VkDevice.cpp` | The Vulkan 1.1 backend (`build.bat Vulkan`, `VulkanEditor`). |
 | {engine}`third_party/mkrender/src/mkrhi/vulkan/VkImGui.cpp` | Draws Dear ImGui with its stock Vulkan backend. |
 | {engine}`third_party/mkrender/src/mkrhi/vulkan/VkLibs.cpp` | The implementations of volk (Vulkan loader) and the Vulkan Memory Allocator. |
-| {engine}`modules/render/include/mealkit/render/Renderer.h` | `Renderer`, the per-frame values (`FrameParams`), the 48-byte `InstanceData`, the 112-byte `UiQuad` and `RenderStats`. |
-| {engine}`modules/render/src/mealkit/render/Renderer.cpp` | The forward renderer, written only against the RHI. |
-| {engine}`modules/render/include/mealkit/render/DrawList.h` | Collects instances per mesh for one frame. |
+| {engine}`third_party/mkrender/include/mkrender/Renderer.h` | `mkrender::Renderer` ({engine}`modules/render/include/mealkit/render/Renderer.h` has `render::Renderer` on top of it), the per-frame values (`FrameParams`), the 48-byte `InstanceData`, the 112-byte `UiQuad` and `RenderStats`. |
+| {engine}`third_party/mkrender/src/mkrender/Renderer.cpp` | The forward renderer, written only against the RHI. |
+| {engine}`third_party/mkrender/include/mkrender/DrawList.h` | Collects instances per mesh for one frame. |
 | {engine}`modules/asset/include/mealkit/asset/MeshData.h` | The 36-byte `Vertex`, `MeshData` and the unit box. |
 | {engine}`modules/render/include/mealkit/render/TextureCache.h` | Model textures: decoding, mipmaps, BC7/BC5 compression and the cache files. |
 | {engine}`third_party/mkrender/shaders/Bindless.hlsli` | The binding layout that every shader shares. |
@@ -30,7 +30,7 @@ Every build makes both DXIL (Direct3D 12) and SPIR-V (Vulkan); the header for th
 They use shader model 6.6 profiles (`vs_6_6`, `ps_6_6`), the GPU requirement. Debug builds keep debug information (`-Zi -Qembed_debug -Od`), other builds are optimized and stripped (`-O3 -Qstrip_debug -Qstrip_reflect`).
 The game therefore needs no shader compiler at run time and no shader files next to the exe.
 
-In development builds (every build with the debug UI, not `build.bat Export`) the shaders can be edited while the game or the editor runs. `render::ShaderReloader` ({engine}`modules/render/src/mealkit/render/ShaderReload.h`) checks the files in `engine/shaders` every half second, compiles a changed shader (all of them when `Bindless.hlsli` changes) with the same DXC and options as the build in a background process, and swaps the pipeline with `rhi::Device::recreatePipeline` before the next frame. The log says `Shader reloaded: Forward.hlsl`. A compile error is logged with DXC's output and the old shader stays in use. On a PC without the engine folder or DXC, reloading is off.
+In development builds (every build with the debug UI, not `build.bat Export`) the shaders can be edited while the game or the editor runs. `render::ShaderReloader` ({engine}`modules/render/src/mealkit/render/ShaderReload.h`) checks the files in `third_party/mkrender/shaders` every half second, compiles a changed shader (all of them when `Bindless.hlsli` changes) with the same DXC and options as the build in a background process, and swaps the pipeline with `rhi::Device::recreatePipeline` before the next frame. The log says `Shader reloaded: Forward.hlsl`. A compile error is logged with DXC's output and the old shader stays in use. On a PC without the engine folder or DXC, reloading is off.
 
 ## The RHI layer
 
@@ -121,7 +121,7 @@ Inside the renderer:
 `render::DrawList` keeps one bucket (a `std::vector<InstanceData>`) per mesh id. `add` appends to a bucket, and `submit` draws every non-empty bucket with one draw call.
 `clear` empties the buckets but keeps their memory, so a steady frame allocates nothing.
 
-`submit` runs after `beginFrame` and leaves out instances outside the view (frustum culling, {engine}`modules/render/include/mealkit/render/Culling.h`). `createMesh` keeps a bounding sphere per mesh (the center of the vertex box and the farthest vertex). For each instance the sphere is moved, rotated and scaled by the largest scale axis, then tested against the six planes `beginFrame` takes from `viewProj`. Only the visible instances are copied to the upload ring. Culled instances count in `RenderStats::culled`. Grouping instances into chunks to cull many at once is left for scenes with tens of thousands of objects.
+`submit` runs after `beginFrame` and leaves out instances outside the view (frustum culling, {engine}`third_party/mkrender/include/mkrender/Culling.h`). `createMesh` keeps a bounding sphere per mesh (the center of the vertex box and the farthest vertex). For each instance the sphere is moved, rotated and scaled by the largest scale axis, then tested against the six planes `beginFrame` takes from `viewProj`. Only the visible instances are copied to the upload ring. Culled instances count in `RenderStats::culled`. Grouping instances into chunks to cull many at once is left for scenes with tens of thousands of objects.
 
 An instance is 48 bytes and is copied to the GPU as it is (`static_assert` keeps the C++ size, and the shader reads the fields at these offsets):
 

@@ -1,7 +1,7 @@
 # Net
 
 This page explains how the network layer works inside: the packet transport, and the lockstep session that sends only player inputs between peers.
-`net` is the first folder on the simulation side of the layer order. It includes only `core` and `platform` (see "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`).
+`net` is a module of kind `sim` in the `core` layer (its `module.txt`). It requires `session` besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`.
 How to play together and the determinism rules for game code are in {doc}`../../manual/multiplayer`. The code is in {engine}`modules/net`.
 
 ## Sockets and transports

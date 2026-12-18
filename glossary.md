@@ -63,7 +63,7 @@ Row reference
 : A field (`RowRef<Row>`) that points at a row of a definition table by its id.
 
 RHI
-: The engine's thin rendering hardware interface (`mealkit/rhi/`). Graphics APIs are called only behind it.
+: The thin rendering hardware interface (`mkrhi` in MkRender, with the engine module `rhi` as glue). Graphics APIs are called only behind it.
 
 Rewind
 : Going back to a recorded snapshot and running the recorded inputs again.
@@ -81,7 +81,7 @@ State hash
 : A hash of the simulation state, compared between peers every tick.
 
 Tick
-: One fixed step of the simulation (30 per second today).
+: One fixed step of the simulation (30 per second by default, 60 with `tickRate` in the project settings).
 
 Tuning
 : Numbers the simulation reads (`assets/game.tuning`), edited in the editor's Tuning panel.

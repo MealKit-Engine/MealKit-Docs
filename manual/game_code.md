@@ -22,9 +22,10 @@ The simulation is one `World` (`sim/World.h`). It holds the data fixed at match 
 MEALKIT_STRUCT(WorldState) {
     MEALKIT_FIELD(u32, tick, 0, "Tick");
     MEALKIT_FIELD(matchflow::MatchFlow, flow, {}, "Match flow"); // matchflow module
-    MEALKIT_ARRAY(PlayerSlot, mealkit::net::kMaxPlayers, slots, "Player slots");
+    MEALKIT_ARRAY(PlayerSlot, mealkit::session::kMaxPlayers, slots, "Player slots");
     MEALKIT_FIELD(mealkit::sim::Pool<Pawn>, pawns, {}, "Pawns");
     MEALKIT_FIELD(mealkit::Pcg32, aiRng, {}, "AI random numbers");
+    MEALKIT_FIELD(mealkit::systems::ComponentStore, parts, {}, "Module components"); // game.compose systems
     // ...
 };
 ```
@@ -33,7 +34,7 @@ Everything that lives from one tick to the next is a `MEALKIT_FIELD` inside `Wor
 
 - **Hash**: `World::hash()` hashes every declared field (`reflect::hashStruct`) plus the physics state. Peers compare it to detect a desync.
 - **Snapshot**: rewind, the shadow simulation and the editor's pause and step copy the declared fields.
-- **State panel**: the editor shows the declared fields, with the label text, while playing.
+- **Simulation State**: the editor shows the declared fields, with the label text, while playing.
 
 A member that is not declared is missing from all three, so a desync caused by it cannot be seen. Values fixed for the whole match (tuning, tables, areas) stay as plain members of `World`.
 State must be plain data: no pointers and no strings. Objects refer to each other with `Id<T>` (see below).
@@ -43,18 +44,22 @@ State must be plain data: no pointers and no strings. Objects refer to each othe
 `World::step(inputs)` calls the system functions **in a fixed order**. There is no per-object `Update`: every system is a free function that takes only `World&` (declared in `sim/Systems.h`), and when one system needs another it calls it directly.
 
 ```cpp
-void World::step(const mealkit::net::TickInputs& tickInputs) {
+void World::step(const mealkit::session::TickInputs& tickInputs) {
     // copy this tick's 8-byte inputs into world.inputs, clear last tick's events
     applyCommands(*this, tickInputs); // commands first
     updateMatch(*this);               // countdown → playing → finished (matchflow module)
     respawnPawns(*this);
+    updateEffects(*this);
     controlPawns(*this);              // inputs and AI → velocity, jump, push
     usePads(*this);
     physics.step(tickDt, 2);
     removeFallenPawns(*this);
+    recoverFallenProps(*this);
     sensePawns(*this);                // physics result → state
-    state.pawns.endTick([this](Pawn& p) { physics.destroy(p.body); });
-    ++state.tick;
+    senseProps(*this);
+    systems.step(state.parts, state.tick); // module systems, in the order of assets/game.compose
+    state.pawns.endTick([this](Pawn& p) { mealkit::sim::destroyMover(physics, p.mover); });
+    // ... the other pools' endTick, then ++state.tick
 }
 ```
 
@@ -72,7 +77,7 @@ Id<Pawn> id = state.pawns.create(pawn);   // usable with get() at once
 if (Pawn* p = state.pawns.get(id)) { ... } // nullptr once destroyed, even if the slot is reused
 state.pawns.destroy(id);                  // only marks it
 for (auto [id, pawn] : state.pawns) { ... } // slot order
-state.pawns.endTick([&](Pawn& p) { physics.destroy(p.body); }); // last thing in step()
+state.pawns.endTick([&](Pawn& p) { mealkit::sim::destroyMover(physics, p.mover); }); // last thing in step()
 ```
 
 - Creating and destroying while iterating is safe: an object created this tick is not iterated until the next tick, and destroyed objects are removed by `endTick()` in slot order.
@@ -116,7 +121,7 @@ A controller without a pawn is waiting to respawn. Read-only helpers for the vie
 
 `world.physics` is a `physics::PhysicsWorld`. Game code never includes Jolt headers.
 
-- Create bodies with `createBox`, `createCapsule` or `createConvexHull` and a `BodyDesc` (motion, mass, friction, locked rotation). Keep the returned `BodyId` in the state and destroy it in the pool's `endTick` callback.
+- Create bodies with `createBox`, `createCapsule` or `createConvexHull` and a `BodyDesc` (motion, mass, friction, locked rotation). Keep the returned `BodyId` in the state and destroy it in the pool's `endTick` callback (a pawn's mover has `destroyMover`).
 - Move bodies by setting velocities (`setLinearVelocity`), not positions, and read the result back after `physics.step()` (`position`, `linearVelocity`, `castRay`). The example copies positions into `WorldState` in `sensePawns`, so the view never reads the physics world.
 - `setContactEvents(minSpeed, maxPerTick)` makes `physics.contacts()` list strong impacts each tick, strongest first and independent of the thread count. The example turns them into `Impact` events for sounds.
 - The result does not depend on the number of physics threads, and `World::hash()` includes the physics state (`physics.hashState`).
@@ -236,7 +241,7 @@ tick 900 pawns[0].position.y > -5
 
 - `seed` is the world seed (default 1). Without `inputs`, the solo bot plays (`Headless::botInput`); with `inputs`, the input recording next to the file is replayed (made with `--record-inputs`, or by the editor).
 - `scene` picks a scene in `assets` (default: the start scene) and `ticks` how long to run (default: up to the last check, or the whole recording).
-- `tick <n> <path> <op> <value>` checks the state after that tick. A tick ending in `s` is in seconds. Paths are `WorldState` fields as the [State] panel shows them: `a.b`, `array[2]`, `pool[slot]`.
+- `tick <n> <path> <op> <value>` checks the state after that tick. A tick ending in `s` is in seconds. Paths are `WorldState` fields as the **Simulation State** window shows them: `a.b`, `array[2]`, `pool[slot]`.
 - `==` and `!=` work on any value, written as in tuning files (enum names, `x y z`); `<`, `<=`, `>`, `>=` need numbers.
 
 Run one with `build\windows\Release\bin\<name>_headless.exe --test tests\push.scenario`. It prints `SCENARIO ok` or a `SCENARIO FAIL` line per failed check, and exits with code 6 on failure.

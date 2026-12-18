@@ -3,7 +3,7 @@
 This page explains how a scene is stored and read: the `.scene` text format, how parent and child transforms combine, and how the game turns the tree into a flat list.
 How to edit scenes is in {doc}`../../manual/scene_editor` (MkRender). The code is in {engine}`modules/scene`.
 
-`scene` comes after `loc` and before `render` in the folder order of {engine}`docs/CODING_MODEL.md` ("Dependencies between engine folders"). It uses only `core` (math, reflection, hashing) and `platform` (files).
+`scene` is a module of kind `sim` in the `core` layer (its `module.txt`). It requires no other module besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`. It uses only `core` (math, reflection, hashing) and `platform` (files).
 It knows nothing about drawing: an entity's model is only a path, and `asset` loads it later.
 
 ## What a scene holds

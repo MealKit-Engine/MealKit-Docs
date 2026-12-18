@@ -1,7 +1,7 @@
 # Core
 
 This page explains how the core folder works inside: the basic types, logging, time, math, deterministic math, random numbers, hashing and field declarations.
-Core is the base of the engine. Together with `platform` it is the first group in the folder order, and the two may include each other; every other folder comes after them (see "Dependencies between engine folders" in {engine}`docs/CODING_MODEL.md`).
+Core is the base of the engine. It is one of the three kernel modules in `engine/core/` (`core`, `platform`, `jobs`), which require no other module; every engine module may include the kernel (see {engine}`docs/ENGINE_MODULES.md`).
 The code is in {engine}`engine/core/core`.
 
 Core is small on purpose. Most of it is header-only, and only `Log.cpp` and `Reflect.cpp` have source files. Functions that need the operating system (the clock, file reading, the debugger) are declared here or in `platform/` and implemented in `platform/win32/` or `platform/posix/` (see {doc}`platform`).
