@@ -114,6 +114,10 @@ Physics impact sounds come from `PhysicsWorld::setContactEvents`; the contacts c
 
 Assets > Data > Sounds, and Window > More Diagnostics > Sound Monitor in the MealKit editor show the output buses with level meters and volume, the playing voices (mixed or virtual, audibility, distance), the most recently culled plays and why (cooldown, voice limit, missing clip ...), and a preview of the selected event. Events are edited in MkAudio.
 
+### Sound size in exported games
+
+When the game is exported, WAV files are packed as Ogg Vorbis to make them smaller. Keep your sources as WAV: paths in the event file don't change. **Shipped sound: Ogg Vorbis quality** in **Project Settings** sets the quality from 1 to 10 (default 5); 0 packs the WAV files unchanged.
+
 ## Feedback file
 
 `assets/game.feedback` maps **tick events** to reactions. Game code passes every tick event to `ctx.feedback.trigger(event, localPlayer)` and does nothing else.
