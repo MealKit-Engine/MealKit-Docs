@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 13:15+0900\n"
+"POT-Creation-Date: 2026-12-21 20:26+0900\n"
 "PO-Revision-Date: 2026-10-19 13:15+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -14,7 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Loc"
 msgstr "로컬라이제이션"
@@ -24,8 +24,8 @@ msgid "This page explains how game text tables work inside: how a string file is
 msgstr "이 페이지는 게임 문자열 표가 안에서 어떻게 돌아가는지 설명한다: 문자열 파일을 어떻게 읽는지, 키를 어떻게 찾는지, 글꼴이 모든 글자를 보여 줄 수 있는지 빌드가 어떻게 검사하는지. 문자열 표 쓰는 법은 {doc}`../../manual/assets`(\"게임 글자와 언어\" 절)에 있다. 코드는 {engine}`modules/loc`에 있다."
 
 #, python-brace-format
-msgid "`loc` is the first folder of the screen side. It comes after `data` and before `scene` in the folder order of {engine}`docs/CODING_MODEL.md` (\"Dependencies between engine folders\"), so it uses only `core` and `platform`. `ui` and `settings` use it later. The simulation never reads text."
-msgstr "`loc`는 화면 쪽의 첫 폴더다. {engine}`docs/CODING_MODEL.md`(\"엔진 폴더 사이 의존\")의 폴더 순서에서 `data` 다음, `scene` 앞이라 `core`와 `platform`만 쓴다. 나중에 `ui`와 `settings`가 이것을 쓴다. 시뮬레이션은 글자를 읽지 않는다."
+msgid "`loc` is a module of kind `view` in the `framework` layer (its `module.txt`). It requires no other module besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and \"Dependencies between engine folders\" in {engine}`docs/CODING_MODEL.md`. It uses only `core` and `platform`. `ui` and `settings` use it later. The simulation never reads text."
+msgstr "`loc`는 `framework` 계층의 `view` 종류 모듈이다(`module.txt`). 커널(`core`, `platform`, `jobs`) 말고는 다른 모듈이 필요 없다. 규칙은 {engine}`docs/ENGINE_MODULES.md`와 {engine}`docs/CODING_MODEL.md`의 \"엔진 폴더 사이 의존\"에 있다. `core`와 `platform`만 쓴다. 나중에 `ui`와 `settings`가 이것을 쓴다. 시뮬레이션은 글자를 읽지 않는다."
 
 msgid "String files"
 msgstr "문자열 파일"

@@ -5,16 +5,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-26 19:22+0900\n"
+"POT-Creation-Date: 2026-12-21 20:26+0900\n"
 "PO-Revision-Date: 2026-10-19 13:15+0900\n"
 "Last-Translator: KingProtea99\n"
-"Language-Team: Korean\n"
 "Language: ko\n"
+"Language-Team: Korean\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Asset"
 msgstr "에셋"
@@ -24,8 +24,8 @@ msgid "This page explains how 3D models are loaded: reading glTF files, optimizi
 msgstr "이 페이지는 3D 모델을 어떻게 불러오는지 설명한다: glTF 파일 읽기, 메시 최적화, LOD 만들기, 그리고 물리와 콘텐츠 해시가 모델에서 가져가는 데이터. 프로젝트에 모델을 넣는 법은 {doc}`../../manual/assets`에 있다. 코드는 {engine}`modules/asset`에 있다."
 
 #, python-brace-format
-msgid "`asset` comes after `render` and before `online` in the folder order of {engine}`docs/CODING_MODEL.md` (\"Dependencies between engine folders\"). It reads scenes (`scene`) and uploads meshes through the renderer (`render`). Headless builds (servers, tests) also load models, for collision and hashing, without a renderer."
-msgstr "`asset`은 {engine}`docs/CODING_MODEL.md`(\"엔진 폴더 사이 의존\")의 폴더 순서에서 `render` 다음, `online` 앞이다. 씬(`scene`)을 읽고 렌더러(`render`)로 메시를 올린다. 헤드리스 빌드(서버, 시험)도 충돌과 해시 때문에 렌더러 없이 모델을 불러온다."
+msgid "`asset` is a module of kind `sim` in the `core` layer (its `module.txt`). It requires `data`, `scene`, `sim` besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and \"Dependencies between engine folders\" in {engine}`docs/CODING_MODEL.md`. It reads scenes (`scene`). It holds CPU data only: meshes are uploaded through `asset::ModelGpu`, which `render` implements (`render/ModelDraw.h`). Headless builds (servers, tests) also load models, for collision and hashing, without a renderer."
+msgstr "`asset`은 `core` 계층의 `sim` 종류 모듈이다(`module.txt`). 커널(`core`, `platform`, `jobs`) 말고 `data`, `scene`, `sim`이 필요하다. 규칙은 {engine}`docs/ENGINE_MODULES.md`와 {engine}`docs/CODING_MODEL.md`의 \"엔진 폴더 사이 의존\"에 있다. 씬(`scene`)을 읽는다. CPU 데이터만 가진다: 메시는 `asset::ModelGpu`를 통해 업로드하며, 이것은 `render`가 구현한다(`render/ModelDraw.h`). 헤드리스 빌드(서버, 시험)도 충돌과 해시 때문에 렌더러 없이 모델을 불러온다."
 
 msgid "The model cache"
 msgstr "모델 캐시"
@@ -302,3 +302,4 @@ msgstr "`loadGltf`, `hashModels`의 `Hasher`"
 
 msgid "Hashes the file bytes so peers can compare models before a match."
 msgstr "파일 바이트를 해시해서 피어가 매치 전에 모델을 비교한다."
+

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 13:31+0900\n"
+"POT-Creation-Date: 2026-12-21 20:26+0900\n"
 "PO-Revision-Date: 2026-10-19 13:15+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -14,7 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Settings"
 msgstr "설정"
@@ -24,8 +24,8 @@ msgid "This page explains how player settings work inside: the `settings.ini` fi
 msgstr "이 페이지는 플레이어 설정이 안에서 어떻게 돌아가는지 설명한다: `settings.ini` 파일, 설정마다 엔진에 닿는 길, 설정 선언에서 표준 설정 화면을 만드는 방법. 플레이어와 게임이 설정을 쓰는 법은 {doc}`../../manual/settings`에 있다. 코드는 {engine}`modules/settings`에 있다."
 
 #, python-brace-format
-msgid "`settings` is the last folder of the screen side. It comes after `feedback` and before `game` in the folder order of {engine}`docs/CODING_MODEL.md` (\"Dependencies between engine folders\"), because it applies values to almost everything before it: the window, the renderer, sound, text, UI and input. The simulation never reads settings. SimCheck blocks `mealkit/settings/` headers in `sim/`, and settings are not part of the content hash."
-msgstr "`settings`는 화면 쪽의 마지막 폴더다. {engine}`docs/CODING_MODEL.md`(\"엔진 폴더 사이 의존\")의 폴더 순서에서 `feedback` 다음, `game` 앞이다. 앞의 거의 모든 것, 즉 창, 렌더러, 소리, 글자, UI, 입력에 값을 적용하기 때문이다. 시뮬레이션은 설정을 읽지 않는다. SimCheck가 `sim/`에서 `mealkit/settings/` 헤더를 막고, 설정은 콘텐츠 해시에 들어가지 않는다."
+msgid "`settings` is a module of kind `view` in the `framework` layer (its `module.txt`). It requires `feedback`, `input`, `loc`, `render`, `ui` and can use `audio` when present besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and \"Dependencies between engine folders\" in {engine}`docs/CODING_MODEL.md`. It applies values to almost everything before it: the window, the renderer, sound, text, UI and input. The simulation never reads settings. SimCheck blocks `mealkit/settings/` headers in `sim/`, and settings are not part of the content hash."
+msgstr "`settings`는 `framework` 계층의 `view` 종류 모듈이다(`module.txt`). 커널(`core`, `platform`, `jobs`) 외에 `feedback`, `input`, `loc`, `render`, `ui`가 필요하고, `audio`가 있으면 쓸 수 있다. 규칙은 {engine}`docs/ENGINE_MODULES.md`와 {engine}`docs/CODING_MODEL.md`의 \"엔진 폴더 사이 의존\"에 있다. 그 앞의 거의 모든 것, 즉 창, 렌더러, 소리, 글자, UI, 입력에 값을 적용한다. 시뮬레이션은 설정을 읽지 않는다. SimCheck가 `sim/`에서 `mealkit/settings/` 헤더를 막고, 설정은 콘텐츠 해시에 들어가지 않는다."
 
 msgid "The declaration is the schema"
 msgstr "선언이 곧 스키마"

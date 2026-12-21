@@ -8,15 +8,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 22:14+0900\n"
+"POT-Creation-Date: 2026-12-21 20:26+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: ko <LL@li.org>\n"
 "Language: ko\n"
+"Language-Team: ko <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Sound and feedback"
@@ -366,5 +366,7 @@ msgstr "에셋 > 데이터 > 연출은 게임의 이벤트 종류와 그 연출�
 msgid "Particle effects"
 msgstr "파티클 효과"
 
-msgid "A particle effect is a burst of glowing or soft particles, one file per effect: `assets/effects/<name>.fx`. Open **Effects** at the bottom of the Feedback panel to choose an effect or make a new one, change its values (count, lifetime, direction and spread, speed, gravity, drag, size and color from start to end, softness, spin, additive) and press **Preview Effect** to play it at the camera focus. The values are saved automatically. Put the effect name in a reaction's `effect` field to play it on that event. View code can also play one directly with `ctx.feedback.playEffect(name, position)`. Particles are view side only and freeze during hit stop."
-msgstr "파티클 효과는 빛나거나 부드러운 입자가 한 번에 터지는 묶음이고, 효과 하나가 파일 하나다: `assets/effects/<이름>.fx`. [연출] 패널 아래 **[효과]**를 열어 효과를 고르거나 새로 만들고, 값(입자 수, 수명, 방향과 퍼짐, 속도, 중력, 공기 저항, 처음부터 끝까지의 크기와 색, 가장자리 흐림, 회전, 더하기)을 고친 뒤 **[효과 미리보기]**를 누르면 카메라 초점에 띄운다. 값은 자동으로 저장된다. 연출의 `effect` 필드에 효과 이름을 넣으면 그 이벤트에 띄운다. 화면 코드에서 바로 띄우려면 `ctx.feedback.playEffect(이름, 위치)`. 파티클은 화면 쪽에만 있고 화면 정지 중에는 멈춘다."
+#, python-brace-format
+msgid "A particle effect is a burst of glowing or soft particles, one file per effect: `assets/effects/<name>.fx`. Open **Assets > Data > Effects** (or the **Effects** command) to choose an effect or make a new one, or edit the `.fx` files in the **MkFx** tool ({doc}`tools`), change its values (count, lifetime, direction and spread, speed, gravity, drag, size and color from start to end, softness, spin, additive) and press **Preview Effect** to play it at the camera focus. The values are saved automatically. Put the effect name in a reaction's `effect` field to play it on that event. View code can also play one directly with `ctx.feedback.playEffect(name, position)`. Particles are view side only and freeze during hit stop."
+msgstr "파티클 효과는 빛나거나 부드러운 입자가 한 번에 터지는 묶음이고, 효과 하나가 파일 하나다: `assets/effects/<name>.fx`. **에셋 > 데이터 > 효과**(또는 **효과** 명령)를 열어 효과를 고르거나 새로 만들고, 또는 **MkFx** 도구({doc}`tools`)에서 `.fx` 파일을 편집해 값(입자 수, 수명, 방향과 퍼짐, 속도, 중력, 공기 저항, 처음부터 끝까지의 크기와 색, 가장자리 흐림, 회전, 더하기)을 고친 뒤 **효과 미리보기**를 누르면 카메라 초점에 띄운다. 값은 자동으로 저장된다. 반응의 `effect` 필드에 효과 이름을 넣으면 그 이벤트에 띄운다. 화면 코드에서 바로 띄우려면 `ctx.feedback.playEffect(name, position)`을 쓴다. 파티클은 화면 쪽에만 있고 히트 스톱 중에는 멈춘다."
+

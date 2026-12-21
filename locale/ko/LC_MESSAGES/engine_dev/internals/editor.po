@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-13 16:46+0900\n"
+"POT-Creation-Date: 2026-12-21 20:26+0900\n"
 "PO-Revision-Date: 2026-10-19 12:45+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -14,7 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Editor"
 msgstr "에디터"
@@ -136,8 +136,8 @@ msgid "Hot reload"
 msgstr "핫 리로드"
 
 #, python-brace-format
-msgid "`editor::GameModuleHost` ({engine}`modules/editor/src/mealkit/editor/play/GameModuleHost.cpp`) never loads the built DLL itself. It copies it to `build\\windows\\Editor\\bin\\hot\\<name>.<process id>.<number>.dll` and loads the copy. Windows locks a loaded DLL, so loading the original would stop the linker from writing a new one while the editor is open. The process id is in the name because player windows of multiplayer play are separate processes that load their own copies."
-msgstr "`editor::GameModuleHost`({engine}`modules/editor/src/mealkit/editor/play/GameModuleHost.cpp`)는 빌드된 DLL을 직접 불러오지 않는다. `build\\windows\\Editor\\bin\\hot\\<이름>.<프로세스 번호>.<번호>.dll`로 복사해서 그 복사본을 불러온다. Windows는 불러온 DLL 파일을 잠그므로, 원본을 불러오면 에디터가 켜져 있는 동안 링커가 새 DLL을 쓸 수 없다. 이름에 프로세스 번호가 들어가는 이유는 여러 명 플레이의 참가 창이 따로 된 프로세스로 각자 복사본을 불러오기 때문이다."
+msgid "`editor::GameModuleHost` ({engine}`modules/editor/src/mealkit/editor/play/GameModuleHost.cpp`) never loads the built DLL itself. It copies it to `hot/<name>.<process id>.<number>.dll` (`.so` or `.dylib` on Linux and macOS) in a `hot` folder next to the built library (for example `build/windows/Editor/bin/hot/` on Windows) and loads the copy. Windows locks a loaded DLL, so loading the original would stop the linker from writing a new one while the editor is open. The process id is in the name because player windows of multiplayer play are separate processes that load their own copies."
+msgstr "`editor::GameModuleHost`({engine}`modules/editor/src/mealkit/editor/play/GameModuleHost.cpp`)는 빌드된 DLL을 직접 불러오지 않는다. 빌드된 라이브러리 옆의 `hot` 폴더(예: Windows에서는 `build/windows/Editor/bin/hot/`)에 `hot/<name>.<process id>.<number>.dll`(Linux와 macOS에서는 `.so` 또는 `.dylib`)로 복사해서 그 복사본을 불러온다. Windows는 불러온 DLL 파일을 잠그므로, 원본을 불러오면 에디터가 켜져 있는 동안 링커가 새 DLL을 쓸 수 없다. 이름에 프로세스 번호가 들어가는 이유는 여러 명 플레이의 참가 창이 따로 된 프로세스로 각자 복사본을 불러오기 때문이다."
 
 msgid "A reload starts in two ways:"
 msgstr "다시 불러오기는 두 경우에 시작한다:"
@@ -350,8 +350,8 @@ msgstr "하는 일"
 msgid "Ray casting from screen coordinates"
 msgstr "화면 좌표에서 광선 쏘기"
 
-msgid "`Editor::handlePicking`"
-msgstr "`Editor::handlePicking`"
+msgid "`Editor::raycast`"
+msgstr "`Editor::raycast`"
 
 msgid "Turns the mouse position into normalized device coordinates and builds a ray from the camera's field of view, aspect ratio and axes."
 msgstr "마우스 위치를 정규화 장치 좌표(NDC)로 바꾸고, 카메라의 시야각·화면 비율·축으로 광선을 만든다."
@@ -359,8 +359,8 @@ msgstr "마우스 위치를 정규화 장치 좌표(NDC)로 바꾸고, 카메라
 msgid "Ray–oriented box test (slab method)"
 msgstr "광선–회전 상자 교차 검사 (slab 방법)"
 
-msgid "`rayBox` in `Editor.cpp`"
-msgstr "`Editor.cpp`의 `rayBox`"
+msgid "`rayBox` in `SceneView.cpp`"
+msgstr "`SceneView.cpp`의 `rayBox`"
 
 msgid "Moves the ray into the box's local space with the inverse rotation, then intersects it with the three pairs of parallel planes (slabs). The ray hits when the entry distance is not greater than the exit distance. The nearest hit wins."
 msgstr "역회전으로 광선을 상자의 로컬 공간으로 옮긴 뒤, 평행한 평면 세 쌍(slab)과 교차시킨다. 들어가는 거리가 나오는 거리보다 크지 않으면 맞은 것이다. 가장 가까이 맞은 것이 골라진다."
@@ -368,38 +368,20 @@ msgstr "역회전으로 광선을 상자의 로컬 공간으로 옮긴 뒤, 평�
 msgid "Edge-only picking for areas"
 msgstr "영역은 모서리로만 고르기"
 
-msgid "`areaEdges`"
-msgstr "`areaEdges`"
+msgid "`areaEdges` in `SceneView.cpp`"
+msgstr "`SceneView.cpp`의 `areaEdges`"
 
 msgid "An area box is tested as 12 thin boxes along its edges, so clicks inside it reach the objects within."
 msgstr "영역 상자는 모서리를 따라 놓인 얇은 상자 12개로 검사한다. 그래서 안쪽을 누르면 그 안의 물체가 골라진다."
 
-msgid "Matrix to position, rotation and scale"
-msgstr "행렬을 위치·회전·크기로 나누기"
+msgid "View gizmo"
+msgstr "보기 기즈모"
 
-msgid "`decompose` in `Editor.cpp`"
-msgstr "`Editor.cpp`의 `decompose`"
+msgid "ImGuizmo `ViewManipulate`"
+msgstr "ImGuizmo `ViewManipulate`"
 
-msgid "Scale is the length of each basis column. The rotation matrix becomes a quaternion with the trace method (Shepperd's method), which picks the largest diagonal term to stay numerically stable."
-msgstr "크기는 기저 열 벡터마다의 길이다. 회전 행렬은 대각합(trace) 방법(Shepperd 방법)으로 쿼터니언이 된다. 수치적으로 안정되도록 가장 큰 대각 원소를 골라 계산한다."
-
-msgid "Gizmo"
-msgstr "기즈모"
-
-msgid "ImGuizmo `Manipulate`"
-msgstr "ImGuizmo `Manipulate`"
-
-msgid "Draws the move, rotate and scale handles and returns a new matrix, which the editor decomposes back into the entity transform (with optional snapping)."
-msgstr "이동·회전·크기 손잡이를 그리고 새 행렬을 돌려준다. 에디터는 그 행렬을 다시 엔티티 변환으로 나눈다(스냅은 선택)."
-
-msgid "Reparenting in place"
-msgstr "제자리에서 부모 바꾸기"
-
-msgid "`Editor::reparent`"
-msgstr "`Editor::reparent`"
-
-msgid "Keeps the world transform and computes the new value relative to the new parent, so the object does not move on screen. Moving an object under its own child is refused (a cycle check on the parent chain)."
-msgstr "월드 변환을 지키고 새 부모 기준 값을 다시 계산하므로 물체가 화면에서 움직이지 않는다. 물체를 자기 자식 아래로 옮기는 것은 거부한다(부모 사슬의 순환 검사)."
+msgid "Draws the view cube in a corner of the scene view; dragging it turns the preview camera. (The editor does not move or edit entities, so there are no move/rotate/scale handles.)"
+msgstr "씬 뷰 구석에 뷰 큐브를 그린다. 이것을 끌면 미리보기 카메라가 돈다. (에디터는 엔티티를 옮기거나 편집하지 않으므로 이동/회전/크기 핸들은 없다.)"
 
 msgid "Level of detail by screen size"
 msgstr "화면 크기로 LOD 고르기"
@@ -440,20 +422,11 @@ msgstr "`reflect::toText` / `fromText`"
 msgid "Values are saved as `name = value` text. Names a type no longer declares are reported in the log instead of failing the load, and while a type is unavailable (during hot reload) the values are kept as text."
 msgstr "값은 `이름 = 값` 텍스트로 저장된다. 타입이 더 이상 선언하지 않는 이름은 읽기를 실패시키지 않고 로그로 알리며, 타입이 없는 동안(핫 리로드 중) 값은 텍스트로 보관된다."
 
-msgid "Snapshot undo (memento)"
-msgstr "스냅샷 되돌리기 (메멘토)"
-
-msgid "`Editor::capture` / `restore`"
-msgstr "`Editor::capture` / `restore`"
-
-msgid "Each undo step is a copy of the whole scene, taken once at the start of an edit. This is simple and always correct for scenes of this size, and the history is capped at 100 steps."
-msgstr "되돌리기 한 단계는 씬 전체의 사본이고, 편집이 시작될 때 한 번 찍는다. 이 정도 크기의 씬에서는 단순하고 항상 맞으며, 기록은 100단계까지다."
-
 msgid "Virtualized lists"
 msgstr "가상화 목록"
 
-msgid "`ImGuiListClipper` in `FieldEditor.cpp`"
-msgstr "`FieldEditor.cpp`의 `ImGuiListClipper`"
+msgid "`ImGuiListClipper` in `widgets/FieldEditor.cpp`"
+msgstr "`widgets/FieldEditor.cpp`의 `ImGuiListClipper`"
 
 msgid "Large pools in the State panel draw only the visible rows."
 msgstr "[상태] 패널의 큰 Pool은 보이는 줄만 그린다."

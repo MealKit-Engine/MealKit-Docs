@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 12:03+0900\n"
+"POT-Creation-Date: 2026-12-21 20:26+0900\n"
 "PO-Revision-Date: 2026-10-19 13:15+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -24,8 +24,8 @@ msgid "This page explains the online service layer: the one interface the game u
 msgstr "이 페이지는 온라인 서비스 계층을 설명한다: 게임이 계정, 로비, 릴레이 접속에 쓰는 인터페이스 하나와, 빌드가 Steam 백엔드나 \"없음\" 백엔드를 고르는 방법. 프로젝트에 Steam을 준비하는 법은 {doc}`../../manual/multiplayer`에 있다. 코드는 {engine}`modules/online`에 있다."
 
 #, python-brace-format
-msgid "`online` comes after `asset` and before `debug` in the folder order of {engine}`docs/CODING_MODEL.md` (\"Dependencies between engine folders\"). It uses `net` for the `Transport` and `Address` types, so a relayed connection plugs into the same lockstep session as a direct UDP one. Why there is one layer instead of calling platform SDKs directly is in {engine}`docs/CODING_MODEL.md` (\"Online features\")."
-msgstr "`online`은 {engine}`docs/CODING_MODEL.md`(\"엔진 폴더 사이 의존\")의 폴더 순서에서 `asset` 다음, `debug` 앞이다. `Transport`와 `Address` 타입 때문에 `net`을 쓰므로, 릴레이 접속도 UDP 직접 접속과 같은 락스텝 세션에 꽂힌다. 플랫폼 SDK를 바로 부르지 않고 계층 하나를 두는 이유는 {engine}`docs/CODING_MODEL.md`(\"온라인 기능\")에 있다."
+msgid "`online` is a module of kind `view` in the `framework` layer (its `module.txt`). It requires `net` besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and \"Dependencies between engine folders\" in {engine}`docs/CODING_MODEL.md`. It uses `net` for the `Transport` and `Address` types, so a relayed connection plugs into the same lockstep session as a direct UDP one. Why there is one layer instead of calling platform SDKs directly is in {engine}`docs/CODING_MODEL.md` (\"Online features\")."
+msgstr "`online`은 `framework` 계층의 `view` 종류 모듈이다(`module.txt`). 커널(`core`, `platform`, `jobs`) 말고 `net`이 필요하다. 규칙은 {engine}`docs/ENGINE_MODULES.md`와 {engine}`docs/CODING_MODEL.md`의 \"엔진 폴더 사이 의존\"에 있다. `Transport`와 `Address` 타입 때문에 `net`을 쓰므로, 릴레이 접속도 UDP 직접 접속과 같은 락스텝 세션에 꽂힌다. 플랫폼 SDK를 바로 부르지 않고 계층 하나를 두는 이유는 {engine}`docs/CODING_MODEL.md`(\"온라인 기능\")에 있다."
 
 msgid "The Service interface"
 msgstr "Service 인터페이스"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-20 00:09+0900\n"
+"POT-Creation-Date: 2026-12-21 20:26+0900\n"
 "PO-Revision-Date: 2026-10-19 13:15+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -14,7 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Debug"
 msgstr "디버그"
@@ -24,8 +24,8 @@ msgid "This page explains how Dear ImGui is connected to the engine's window and
 msgstr "이 페이지는 Dear ImGui를 엔진의 창과 렌더러에 어떻게 잇는지, 개발 빌드의 F1 오버레이가 어떻게 동작하는지 설명한다. 게임의 디버그 창 쓰는 법은 {doc}`../../manual/debug_ui`에 있다. 코드는 {engine}`modules/debug`에 있다."
 
 #, python-brace-format
-msgid "`debug` comes after `online` and before `input` in the folder order of {engine}`docs/CODING_MODEL.md` (\"Dependencies between engine folders\"). It uses `platform` (the window) and `render` (the device and the command list). Debug UI is only for development tools; game UI is a different system (see {doc}`ui`). Why the two are separate is in {engine}`docs/CODING_MODEL.md` (\"UI written in code\")."
-msgstr "`debug`는 {engine}`docs/CODING_MODEL.md`(\"엔진 폴더 사이 의존\")의 폴더 순서에서 `online` 다음, `input` 앞이다. `platform`(창)과 `render`(장치와 명령 리스트)를 쓴다. 디버그 UI는 개발 도구 전용이고, 게임 UI는 다른 시스템이다({doc}`ui` 참고). 둘을 나눈 이유는 {engine}`docs/CODING_MODEL.md`(\"코드로 짜는 UI\")에 있다."
+msgid "`debug` is a module of kind `tool` in the `app` layer (its `module.txt`). It requires `render`, `rhi` besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and \"Dependencies between engine folders\" in {engine}`docs/CODING_MODEL.md`. It uses `platform` (the window) and `render` (the device and the command list). Debug UI is only for development tools; game UI is a different system (see {doc}`ui`). Why the two are separate is in {engine}`docs/CODING_MODEL.md` (\"UI written in code\")."
+msgstr "`debug`는 `app` 계층의 `tool` 종류 모듈이다(`module.txt`). 커널(`core`, `platform`, `jobs`) 말고 `render`, `rhi`가 필요하다. 규칙은 {engine}`docs/ENGINE_MODULES.md`와 {engine}`docs/CODING_MODEL.md`의 \"엔진 폴더 사이 의존\"에 있다. `platform`(창)과 `render`(장치와 명령 리스트)를 쓴다. 디버그 UI는 개발 도구 전용이고, 게임 UI는 다른 시스템이다({doc}`ui` 참고). 둘을 나눈 이유는 {engine}`docs/CODING_MODEL.md`(\"코드로 짜는 UI\")에 있다."
 
 msgid "When it is built"
 msgstr "언제 빌드되나"

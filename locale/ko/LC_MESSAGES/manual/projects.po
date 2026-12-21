@@ -3,17 +3,17 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: MealKit\n"
+"Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 21:08+0900\n"
+"POT-Creation-Date: 2026-12-21 20:26+0900\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
-"Language-Team: Korean\n"
 "Language: ko\n"
+"Language-Team: Korean\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Engine folder and game projects"
@@ -34,8 +34,8 @@ msgstr "여기서 하는 일"
 msgid "The engine folder (the engine repository, for example `D:\\MealKit`)"
 msgstr "엔진 폴더 (엔진 저장소, 예: `D:\\MealKit`)"
 
-msgid "The engine (`engine/`), the general-purpose editor `MealKitEditor.exe`, third-party libraries, shared build settings (`cmake/`), tools, the reference samples `samples/sandbox` and `samples/coop`"
-msgstr "엔진(`engine/`), 범용 에디터 `MealKitEditor.exe`, 서드파티, 빌드 공통 설정(`cmake/`), 도구, 참조 샘플 `samples/sandbox`, `samples/coop`"
+msgid "The engine core (`engine/`) and the engine modules (`modules/`, one folder per module, the editor among them), the general-purpose editor `MealKitEditor.exe`, third-party libraries, shared build settings (`cmake/`), tools, the reference samples `samples/sandbox` and `samples/coop`"
+msgstr "엔진 코어(`engine/`)와 엔진 모듈(`modules/`, 모듈마다 폴더 하나, 에디터도 그중 하나), 범용 에디터 `MealKitEditor.exe`, 서드파티 라이브러리, 빌드 공통 설정(`cmake/`), 도구, 참조 샘플 `samples/sandbox`, `samples/coop`"
 
 msgid "Engine and editor development, determinism tests"
 msgstr "엔진·에디터 개발, 결정론 테스트"
@@ -85,8 +85,8 @@ msgstr "에디터는 게임 DLL의 **복사본**을 불러오므로, 에디터�
 msgid "If the game DLL is missing or older than the engine (compared with the engine import library `mealkit.lib` and the newest engine header), the editor builds the game code first when it opens the project."
 msgstr "게임 DLL이 없거나 엔진보다 오래되었으면(엔진 import lib `mealkit.lib`과 엔진 헤더 중 가장 새것과 비교) 에디터가 프로젝트를 열 때 게임 코드를 먼저 빌드한다."
 
-msgid "The boundary between the engine and game code is `mealkit::game::GameInstance` (`engine/src/mealkit/game/GameInstance.h`). The game implements it (engine services arrive as `GameContext&`) and exports the editor entry point with `MEALKIT_GAME_MODULE(name, class)`. The release exe's `main` belongs to the engine too: `app/main.cpp` is one line, `MEALKIT_GAME_MAIN(GameSession, Headless)`, and the engine handles the command line (`--help`), window, session, screen services and automated test output. When this contract changes, `kApiVersion` goes up and DLLs with another number are not loaded."
-msgstr "엔진과 게임 코드의 경계는 `mealkit::game::GameInstance`(`engine/src/mealkit/game/GameInstance.h`). 게임은 이것을 구현하고(엔진 서비스는 `GameContext&`로 받는다), `MEALKIT_GAME_MODULE(이름, 클래스)`로 에디터용 진입점을 내보낸다. 출시 exe의 `main`도 엔진 것이다: `app/main.cpp`는 `MEALKIT_GAME_MAIN(GameSession, Headless)` 한 줄이고, 명령줄(`--help`)·창·세션·화면 쪽 서비스·자동 시험 출력은 엔진이 한다. 약속이 바뀌면 `kApiVersion`을 올리고, 다른 번호의 DLL은 불러오지 않는다."
+msgid "The boundary between the engine and game code is `mealkit::game::GameInstance` (`modules/game/include/mealkit/game/GameInstance.h` in the engine repository). The game implements it (engine services arrive as `GameContext&`) and exports the editor entry point with `MEALKIT_GAME_MODULE(name, class)`. The release exe's `main` belongs to the engine too: `app/main.cpp` is one line, `MEALKIT_GAME_MAIN(GameSession, Headless)`, and the engine handles the command line (`--help`), window, session, screen services and automated test output. When this contract changes, `kApiVersion` goes up and DLLs with another number are not loaded."
+msgstr "엔진과 게임 코드의 경계는 `mealkit::game::GameInstance`(엔진 저장소의 `modules/game/include/mealkit/game/GameInstance.h`)다. 게임은 이것을 구현하고(엔진 서비스는 `GameContext&`로 받는다), `MEALKIT_GAME_MODULE(name, class)`로 에디터용 진입점을 내보낸다. 출시 exe의 `main`도 엔진 것이다: `app/main.cpp`는 `MEALKIT_GAME_MAIN(GameSession, Headless)` 한 줄이고, 명령줄(`--help`)·창·세션·화면 쪽 서비스·자동 시험 출력은 엔진이 처리한다. 이 약속이 바뀌면 `kApiVersion`을 올리고, 다른 번호의 DLL은 불러오지 않는다."
 
 msgid "The shipped exe uses the game class directly, so there is no DLL boundary cost."
 msgstr "출시 exe는 게임 클래스를 직접 쓰므로 DLL 경계 비용이 없다."
@@ -103,8 +103,8 @@ msgstr "MealKit Manager는 프로젝트, 프로젝트가 쓰는 엔진, 설치�
 msgid "The top bar holds the logo and the name **MealKit Manager** (click it to open the MealKit Engine page on GitHub), the **Projects** and **Tools** tabs, and the settings gear (its tooltip shows the shortcut, `Ctrl+,`)."
 msgstr "위쪽 막대에는 로고와 **MealKit Manager** 이름(누르면 GitHub의 MealKit Engine 페이지가 열린다), **프로젝트**·**도구** 탭, 설정 톱니바퀴(도움말에 단축키 `Ctrl+,`가 나온다)가 있다."
 
-msgid "**Projects**: the recent and favorite list the editor keeps. Click the star to mark a favorite (a filled star). Each row shows when the project was last modified (the full date and time in its tooltip), and the list sorts by recent use, name, modified time or creation time. Double-click a project (or press Enter) to open it in its engine's editor; the Manager then closes, unless a job of its own is still running. On the selected project, click its name to rename it (the exe name changes too), its icon to pick a PNG, or its folder to move it; a project whose folder is gone gets **Find...**. **New Project** runs the chosen engine's `tools\\new_project.ps1` (modules are added later in the editor), **Import...** adds a folder, and a project made with an older engine shows **Upgrade**. The project's **More** menu groups its actions: opening it, its folder on disk, its name and place, its icon, and removing it from the list."
-msgstr "**프로젝트**: 에디터와 같이 쓰는 최근·즐겨찾기 목록이다. 별을 누르면 즐겨찾기가 된다(채워진 별). 줄마다 마지막으로 수정한 때가 나오고(도움말에 날짜와 시각 전체), 목록은 최근 사용, 이름, 수정한 날, 만든 날로 정렬된다. 프로젝트를 더블클릭하거나 Enter를 누르면 그 엔진의 에디터에서 열리고, Manager는 자기 작업이 돌고 있지 않으면 닫힌다. 선택한 프로젝트의 이름을 누르면 이름을 바꾸고(exe 이름도 바뀐다), 아이콘을 누르면 PNG를 고르고, 폴더를 누르면 옮긴다. 폴더가 없어진 프로젝트에는 **찾기...**가 생긴다. **새 프로젝트**는 고른 엔진의 `tools\\new_project.ps1`을 실행하고(모듈은 나중에 에디터에서 추가한다), **가져오기...**는 폴더를 목록에 더하고, 예전 엔진으로 만든 프로젝트에는 **업그레이드**가 보인다. 프로젝트의 **더 보기** 메뉴는 동작을 묶어 보여 준다: 열기, 디스크의 폴더, 이름과 위치, 아이콘, 목록에서 빼기."
+msgid "**Projects**: the recent and favorite list the editor keeps. Click the star to mark a favorite (a filled star). Each row shows when the project was last modified (the full date and time in its tooltip), and the list sorts by recent use, name, modified time or creation time. Double-click a project (or press Enter) to open it in its engine's editor; the Manager then closes, unless a job of its own is still running. On the selected project, click its name to rename it (the exe name changes too), its icon to pick a PNG, or its folder to move it; a project whose folder is gone gets **Find...**. **New Project** runs the chosen engine's `tools\\new_project.ps1` and lists the registry's source modules to add at once (more can be added later in the editor), **Import...** adds a folder, and a project made with an older engine shows **Upgrade**. The project's **More** menu groups its actions: opening it, its folder on disk, its name and place, its icon, and removing it from the list."
+msgstr "**프로젝트**: 에디터가 관리하는 최근·즐겨찾기 목록이다. 별을 누르면 즐겨찾기가 된다(채워진 별). 줄마다 프로젝트를 마지막으로 수정한 때가 나오고(도움말에 날짜와 시각 전체), 목록은 최근 사용, 이름, 수정한 시각, 만든 시각으로 정렬된다. 프로젝트를 더블클릭하면(또는 Enter를 누르면) 그 엔진의 에디터에서 열리고, Manager는 자기 작업이 아직 돌고 있지 않으면 닫힌다. 선택한 프로젝트의 이름을 누르면 이름을 바꾸고(exe 이름도 바뀐다), 아이콘을 누르면 PNG를 고르고, 폴더를 누르면 옮긴다. 폴더가 없어진 프로젝트에는 **찾기...**가 생긴다. **새 프로젝트**는 고른 엔진의 `tools\\new_project.ps1`을 실행하고 한 번에 추가할 레지스트리의 소스 모듈을 나열하며(나중에 에디터에서 더 추가할 수 있다), **가져오기...**는 폴더를 목록에 더하고, 예전 엔진으로 만든 프로젝트에는 **업그레이드**가 보인다. 프로젝트의 **더 보기** 메뉴는 동작을 묶어 보여 준다: 열기, 디스크의 폴더, 이름과 위치, 아이콘, 목록에서 빼기."
 
 msgid "**Tools**: every MealKit tool the Manager can install (MkAudio, MkUI, MkRender, ...) and the installed ones, each with one button: install, update, or open with a project. A project's **More > Open with Tool** opens it in a tool, installing the tool first when needed. The editor's [Tools] menu lists the tools you haven't installed and opens the Manager for them."
 msgstr "**도구**: Manager가 설치할 수 있는 MealKit 도구(MkAudio, MkUI, MkRender 등)와 설치한 도구가 한 목록에 있고, 각각 버튼 하나(설치, 업데이트, 프로젝트로 열기)를 가진다. 프로젝트의 **더 보기 > 도구로 열기**는 그 프로젝트를 도구에서 열고, 필요하면 도구를 먼저 설치한다. 에디터의 [도구] 메뉴는 설치하지 않은 도구를 보여 주고 Manager를 연다."
@@ -112,8 +112,8 @@ msgstr "**도구**: Manager가 설치할 수 있는 MealKit 도구(MkAudio, MkUI
 msgid "**Settings** (the gear): the language (shared with the editor and the tools), the default folder for new projects, the Manager's version and update, and the engines: the ones your projects point to (the `engine` line of `mealkit.project`), folders you add, and engines to install, with the tools for them."
 msgstr "**설정**(톱니바퀴): 언어(에디터·도구와 같이 쓴다), 새 프로젝트 기본 폴더, Manager 버전과 업데이트, 그리고 엔진이 있다. 엔진은 프로젝트가 가리키는 엔진(`mealkit.project`의 `engine` 줄), 직접 더한 폴더, 설치할 수 있는 엔진(그 엔진용 도구와 함께)이다."
 
-msgid "A project's modules are managed in the editor, not in the Manager."
-msgstr "프로젝트의 모듈은 Manager가 아니라 에디터에서 관리한다."
+msgid "After creation, a project's modules are managed in the editor's **Modules** window."
+msgstr "만든 뒤에는 프로젝트의 모듈을 에디터의 **모듈** 창에서 관리한다."
 
 msgid "Install the Manager from its download, or with `build.bat install` in the MealKit-Manager folder (to `%LOCALAPPDATA%\\MealKit\\manager`). Starting the editor without a project (`editor.bat`) opens the Manager; when it isn't installed, the editor says so and you can still open a project with `MealKitEditor --project <folder>`."
 msgstr "내려받은 Manager로 설치하거나, MealKit-Manager 폴더에서 `build.bat install`로 설치한다(`%LOCALAPPDATA%\\MealKit\\manager`). 에디터를 프로젝트 없이 열면(`editor.bat`) Manager가 열린다. 설치되어 있지 않으면 에디터가 그렇게 알려 주고, `MealKitEditor --project <폴더>`로 프로젝트를 바로 열 수 있다."
@@ -225,3 +225,4 @@ msgstr "`GameSession`(`GameInstance` 구현), `main.cpp`(`MEALKIT_GAME_MAIN`), `
 #, python-brace-format
 msgid "The rules for `sim/` are in the engine's {engine}`coding model <docs/CODING_MODEL.md>` (\"Determinism rules\"). See also {doc}`multiplayer`."
 msgstr "`sim/` 규칙은 엔진의 {engine}`코딩 방식 <docs/CODING_MODEL.md>`(\"결정론 규칙\")에 있다. {doc}`multiplayer`도 본다."
+

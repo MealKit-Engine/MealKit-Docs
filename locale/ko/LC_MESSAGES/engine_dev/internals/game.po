@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 23:00+0900\n"
+"POT-Creation-Date: 2026-12-21 20:26+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -23,8 +23,8 @@ msgid "Game"
 msgstr "게임"
 
 #, python-brace-format
-msgid "This page explains how the game folder works inside: the boundary between the engine and game code, the main loop of the shipped exe, the simulation runner, headless runs, input recordings and the small data services (tuning, project settings, match start data, saves, performance numbers). The code is in {engine}`modules/game`. `game` is the last engine folder before `editor` in the layer order ({engine}`docs/CODING_MODEL.md` \"Dependencies between engine folders\"), so it may include every other engine folder, and only the editor includes it."
-msgstr "이 페이지는 game 폴더가 안에서 어떻게 돌아가는지 설명한다: 엔진과 게임 코드 사이의 경계, 출시 exe의 메인 루프, 시뮬레이션 실행기, 헤드리스 실행, 입력 기록, 그리고 작은 데이터 서비스들(튜닝, 프로젝트 설정, 매치 시작 데이터, 세이브, 성능 숫자). 코드는 {engine}`modules/game`에 있다. `game`은 폴더 순서에서 `editor` 바로 앞의 엔진 폴더라({engine}`docs/CODING_MODEL.md` \"엔진 폴더 사이 의존\"), 다른 엔진 폴더를 모두 include할 수 있고 이것을 include하는 것은 에디터뿐이다."
+msgid "This page explains how the game folder works inside: the boundary between the engine and game code, the main loop of the shipped exe, the simulation runner, headless runs, input recordings and the small data services (tuning, project settings, match start data, saves, performance numbers). The code is in {engine}`modules/game`. `game` is a module of kind `view` in the `app` layer (its `module.txt`). It requires `asset`, `data`, `debug`, `feedback`, `input`, `live`, `loc`, `physics`, `render`, `rhi`, `scene`, `session`, `settings`, `ui` and can use `net`, `online`, `audio` when present besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and \"Dependencies between engine folders\" in {engine}`docs/CODING_MODEL.md`. Only `editor` requires it."
+msgstr "이 페이지는 game 폴더가 안에서 어떻게 돌아가는지 설명한다: 엔진과 게임 코드 사이의 경계, 출시 exe의 메인 루프, 시뮬레이션 실행기, 헤드리스 실행, 입력 기록, 그리고 작은 데이터 서비스들(튜닝, 프로젝트 설정, 매치 시작 데이터, 세이브, 성능 숫자). 코드는 {engine}`modules/game`에 있다. `game`은 `app` 계층의 `view` 종류 모듈이다(`module.txt`). 커널(`core`, `platform`, `jobs`) 말고 `asset`, `data`, `debug`, `feedback`, `input`, `live`, `loc`, `physics`, `render`, `rhi`, `scene`, `session`, `settings`, `ui`가 필요하며, `net`, `online`, `audio`가 있으면 사용할 수 있다. 규칙은 {engine}`docs/ENGINE_MODULES.md`와 {engine}`docs/CODING_MODEL.md`의 \"엔진 폴더 사이 의존\"에 있다. 이 모듈을 필요로 하는 것은 `editor`뿐이다."
 
 #, python-brace-format
 msgid "Part of the folder belongs to the engine core (`mealkit_core`), which runs without a window: `GameInstance.h`, `GameContext.h`, `GameData`, `GameOptions`, `Headless`, `InputRecord`, `ProjectSettings`, `Save`, `Loadout.h`, `WorldSnapshot.h`, `SimDebug.h` and `Simulation.h`. The rest needs the screen side and is only in the windowed engine: `Frontend`, `GameMain` and `FrameStats` ({engine}`engine/CMakeLists.txt`)."
@@ -356,8 +356,8 @@ msgid "A game writes a class in `app/Headless.cpp` and the line `MEALKIT_HEADLES
 msgstr "게임은 `app/Headless.cpp`에 클래스 하나와 `MEALKIT_HEADLESS_GAME(sandbox::Headless)` 한 줄을 쓴다. 클래스는 `World`, `TuningType`, `kTickDt`, `startWorld`, `botInput`을 주고, 선택으로 `ProjectSettingsType`, `botCommands`, `botLoadout`, `defaults`를 준다. `GameSession`도 같은 `startWorld`와 `botInput`을 쓰므로, 헤드리스 매치는 화면만 없는 창 있는 매치다."
 
 #, python-brace-format
-msgid "The macro defines `mealkitHeadlessMain`, which the shipped exe calls for `--headless`. In the `<game>_headless` target (`MEALKIT_HEADLESS_TARGET`) it also defines `main`. That target is built from `sim/` and `Headless.cpp` only and links only `mealkit_core` ({engine}`cmake/MealKit.cmake`). This is why it builds on Linux and macOS with Clang or GCC, and why the layer order matters: the core folders never include the screen side."
-msgstr "매크로는 `mealkitHeadlessMain`을 정의하고, 출시 exe가 `--headless`에서 이것을 부른다. `<게임>_headless` 타깃(`MEALKIT_HEADLESS_TARGET`)에서는 `main`도 정의한다. 이 타깃은 `sim/`과 `Headless.cpp`만으로 빌드하고 `mealkit_core`만 링크한다({engine}`cmake/MealKit.cmake`). 그래서 Linux와 macOS에서 Clang이나 GCC로 빌드되고, 그래서 폴더 순서가 중요하다: 코어 폴더는 화면 쪽을 include하지 않는다."
+msgid "The macro defines `mealkitHeadlessMain`, which the shipped exe calls for `--headless`. In the `<game>_headless` target (`MEALKIT_HEADLESS_TARGET`) it also defines `main`. That target is built from `sim/` and `Headless.cpp` only and links only `mealkit_core` ({engine}`cmake/MealKit.cmake`). This is why it builds on Linux and macOS with Clang or GCC, and why the module kinds matter: `sim` modules never include `view` modules."
+msgstr "매크로는 `mealkitHeadlessMain`을 정의하고, 출시 exe가 `--headless`에서 이것을 부른다. `<game>_headless` 타깃(`MEALKIT_HEADLESS_TARGET`)에서는 `main`도 정의한다. 이 타깃은 `sim/`과 `Headless.cpp`만으로 빌드하고 `mealkit_core`만 링크한다({engine}`cmake/MealKit.cmake`). 그래서 Linux와 macOS에서 Clang이나 GCC로 빌드되고, 그래서 모듈 종류가 중요하다: `sim` 모듈은 `view` 모듈을 절대 include하지 않는다."
 
 msgid "The headless loop is like `runGame` without drawing:"
 msgstr "헤드리스 루프는 그리기가 없는 `runGame`과 비슷하다:"

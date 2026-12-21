@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-15 01:24+0900\n"
+"POT-Creation-Date: 2026-12-21 20:26+0900\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -14,7 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Your first project"
 msgstr "첫 프로젝트"
@@ -26,27 +26,31 @@ msgstr "고도처럼 MealKit은 **범용 에디터 하나**가 여러 **게임 �
 msgid "Opening the project manager"
 msgstr "프로젝트 관리자 열기"
 
-msgid "Run `editor.bat` in the engine folder (it builds the editor first if needed), or run `build\\windows\\Editor\\bin\\MealKitEditor.exe` directly. The project manager opens, similar to Godot's."
-msgstr "엔진 폴더의 `editor.bat`(에디터가 없으면 먼저 빌드한다)이나 `build\\windows\\Editor\\bin\\MealKitEditor.exe`를 그냥 실행한다. 고도와 비슷한 프로젝트 관리자가 뜬다."
+#, python-brace-format
+msgid "The project manager is **MealKit Manager**, a separate program ({doc}`../manual/projects`); the editor has no project list of its own."
+msgstr "프로젝트 관리자는 별도 프로그램인 **MealKit Manager**다({doc}`../manual/projects`). 에디터에는 자체 프로젝트 목록이 없다."
 
-msgid "It offers Create, Import, search and the editor language (Korean/English). Create shows the templates as cards with a picture and, for the example games, their version; the last card, Sample repo, takes the git address or folder of another sample repo (see below). In the list you can star a project (favorites), click the icon, the name (= the exe name, `tools\\rename_project.ps1`) or the folder path (moves the folder) to change it, and double-click to open the project."
-msgstr "[만들기]·[가져오기]·검색·에디터 언어(한국어/English)가 있다. [만들기]는 템플릿을 그림이 있는 카드로 보여 주고, 예제 게임에는 버전도 보여 준다. 마지막 카드 [예제 저장소]에는 다른 예제 저장소의 git 주소나 폴더를 적는다(아래 참고). 목록에서 별(즐겨찾기), 아이콘·이름(= exe 이름, `tools\\rename_project.ps1`)·폴더 경로(폴더 옮기기)를 눌러 고치고, 더블클릭으로 연다."
+msgid "Run `editor.bat` in the engine folder (Linux: `./editor.sh`; it builds the editor first if needed), or run `build\\windows\\Editor\\bin\\MealKitEditor.exe` (`build/linux/Editor/bin/MealKitEditor`) directly. Started without `--project`, the editor opens the installed Manager; when it is not installed, the editor says so (and `./editor.sh` offers a simple project list on Linux)."
+msgstr "엔진 폴더의 `editor.bat`(Linux: `./editor.sh`, 필요하면 먼저 에디터를 빌드한다)을 실행하거나 `build\\windows\\Editor\\bin\\MealKitEditor.exe`(`build/linux/Editor/bin/MealKitEditor`)를 직접 실행한다. `--project` 없이 시작하면 에디터는 설치된 Manager를 연다. 설치돼 있지 않으면 에디터가 그렇게 알려 준다(Linux에서는 `./editor.sh`가 간단한 프로젝트 목록을 보여 준다)."
+
+msgid "The Manager offers New Project, Import, search and the language (Korean/English). New Project shows the templates with a picture and, for the example games, their version, takes the git address or folder of another sample repo (see below) and lists source modules to add. In the list you can star a project (favorites), click the icon, the name (= the exe name, `tools\\rename_project.ps1`) or the folder path (moves the folder) to change it, and double-click to open the project."
+msgstr "Manager에는 새 프로젝트, 가져오기, 검색, 언어(한국어/English)가 있다. 새 프로젝트는 템플릿을 그림과 함께 보여 주고 예제 게임에는 버전도 보여 주며, 다른 예제 저장소의 git 주소나 폴더를 받고(아래 참고), 추가할 소스 모듈을 나열한다. 목록에서 프로젝트에 별을 달고(즐겨찾기), 아이콘·이름(= exe 이름, `tools\\rename_project.ps1`)·폴더 경로(폴더를 옮긴다)를 눌러 고치고, 더블클릭으로 프로젝트를 연다."
 
 msgid "The icon you pick (`icon.png`, project setting `icon`) becomes the game exe icon in release builds. Without one, the MealKit icon is used."
 msgstr "고른 아이콘(`icon.png`, 프로젝트 설정 `icon`)은 출시 빌드 때 게임 exe 아이콘이 된다. 없으면 밀키트 아이콘을 쓴다."
 
-msgid "A project folder's `editor.bat` runs `MealKitEditor.exe --project <that folder>`. The engine repository's reference sample `samples/sandbox` opens with `editor.bat sample [scene]` (open `samples/coop` the same way with `--project`)."
-msgstr "프로젝트 폴더의 `editor.bat`은 `MealKitEditor.exe --project <그 폴더>`를 실행한다. 엔진 저장소의 참조 샘플 `samples/sandbox`는 `editor.bat sample [씬]`으로 연다(`samples/coop`도 `--project`로 같은 방식으로 연다)."
+msgid "A project folder's `editor.bat` runs `MealKitEditor.exe --project <that folder>`. The engine repository's reference sample `samples/sandbox` opens with `editor.bat sample [scene]` (`./editor.sh sample [scene]` on Linux; open `samples/coop` the same way with `--project`)."
+msgstr "프로젝트 폴더의 `editor.bat`은 `MealKitEditor.exe --project <that folder>`를 실행한다. 엔진 저장소의 참조 샘플 `samples/sandbox`는 `editor.bat sample [scene]`으로 연다(Linux에서는 `./editor.sh sample [scene]`, `samples/coop`도 `--project`로 같은 방식으로 연다)."
 
 msgid "Creating a project from the command line"
 msgstr "명령줄로 새 프로젝트 만들기"
 
 msgid ""
-"powershell -ExecutionPolicy Bypass -File tools\\new_project.ps1 -Name MyGame          # → D:\\GameEngine\\MealKit\\MyGame\n"
+"powershell -ExecutionPolicy Bypass -File tools\\new_project.ps1 -Name MyGame          # → <workspace>\\games\\MyGame (the `games` folder beside the engine folder)\n"
 "powershell -ExecutionPolicy Bypass -File tools\\new_project.ps1 -Name MyGame -Path E:\\Games\n"
 "powershell -ExecutionPolicy Bypass -File tools\\new_project.ps1 -Name MyGame -Template empty\n"
 msgstr ""
-"powershell -ExecutionPolicy Bypass -File tools\\new_project.ps1 -Name MyGame          # → D:\\GameEngine\\MealKit\\MyGame\n"
+"powershell -ExecutionPolicy Bypass -File tools\\new_project.ps1 -Name MyGame          # → <workspace>\\games\\MyGame (엔진 폴더 옆의 `games` 폴더)\n"
 "powershell -ExecutionPolicy Bypass -File tools\\new_project.ps1 -Name MyGame -Path E:\\Games\n"
 "powershell -ExecutionPolicy Bypass -File tools\\new_project.ps1 -Name MyGame -Template empty\n"
 
@@ -69,8 +73,8 @@ msgstr "`empty`는 바닥 위에 플레이어마다 캐릭터 하나로 시작�
 msgid "`-Modules` adds source modules at once ({doc}`../manual/modules`): `screens` (title, menu, lobby, pause and results screens), `matchflow` (waiting, start countdown, rounds and results) and `camrig` (orbit and zoom, a 2D follow camera), for example `-Modules screens,matchflow`. Each module's `docs/index.md` shows the few lines that connect it to your game. The example game (`arena`) already uses all three."
 msgstr "`-Modules`는 소스 모듈을 바로 넣는다({doc}`../manual/modules`): `screens`(타이틀, 메뉴, 로비, 일시 정지, 결과 화면), `matchflow`(대기, 시작 카운트다운, 라운드, 결과), `camrig`(궤도 회전과 줌, 2D 따라가기 카메라). 예: `-Modules screens,matchflow`. 각 모듈의 `docs/index.md`에 게임에 연결하는 몇 줄이 있다. 예제 게임(`arena`)은 셋 다 이미 쓴다."
 
-msgid "Both fill in the files from `templates/project` (`mealkit.project`, `CMakeLists.txt`, `build.bat`, `build.ps1`, `editor.bat`, `README.md`, `CLAUDE.md`, `AGENTS.md`, `docs/AGENT_NOTES.md`), and `mealkit.project` records the template in `templateName`. `tools/ide.ps1` then writes `.vscode/` and `.clangd` for your OS. `CLAUDE.md` (and `AGENTS.md`, for agents other than Claude Code, which points to it) holds the commands, ten core rules and a "when doing X, read Y" table; the detailed rules are in `docs/AGENT_NOTES.md`. For a project made from an example game, `.mealkit-template` also records which sample, version and commit it came from, and `upgrade_project.ps1 -Source` shows the old and the new version. The example games `arena` and `coop` live in their own repos (`sample-sandbox`, `sample-coop`). If the engine's `samples/` folder does not have them yet, `new_project.ps1` fetches the version the engine pins (`tools\\sample.ps1 sync`). The engine location is the `engine` line in the project's `mealkit.project`, and the engine's `tools\\build.ps1` does the actual build (`build.bat` on Windows, `pwsh build.ps1` on Linux and macOS). The project's `CMakeLists.txt` includes `cmake/MealKit.cmake` and creates the game exe, the game DLL and the release target with a single `mealkit_add_game(...)`."
-msgstr "어느 쪽이든 `templates/project`의 파일(`mealkit.project`, `CMakeLists.txt`, `build.bat`, `build.ps1`, `editor.bat`, `README.md`, `CLAUDE.md`, `AGENTS.md`, `docs/AGENT_NOTES.md`)을 채우고, `mealkit.project`의 `templateName`에 템플릿을 적는다. `tools/ide.ps1`이 이어서 사용 중인 OS용 `.vscode/`와 `.clangd`를 쓴다. `CLAUDE.md`(Claude Code가 아닌 에이전트용 `AGENTS.md`는 이를 가리킨다)에는 명령, 핵심 규칙 10개, "이 일을 할 때는 이것을 읽는다" 표가 있고, 자세한 규칙은 `docs/AGENT_NOTES.md`에 있다. 예제 게임으로 만든 프로젝트는 `.mealkit-template`에 어느 예제의 어느 버전·커밋에서 왔는지도 적고, `upgrade_project.ps1 -Source`는 이전 버전과 새 버전을 보여 준다. 예제 게임 `arena`와 `coop`는 각자 저장소(`sample-sandbox`, `sample-coop`)에 있다. 엔진의 `samples/` 폴더에 아직 없으면 `new_project.ps1`이 엔진이 고정한 버전을 가져온다(`tools\\sample.ps1 sync`). 엔진 위치는 프로젝트 `mealkit.project`의 `engine` 줄에 있고, 실제 빌드는 엔진의 `tools\\build.ps1`이 한다(Windows는 `build.bat`, Linux와 macOS는 `pwsh build.ps1`). 프로젝트 `CMakeLists.txt`는 `cmake/MealKit.cmake`를 include하고 `mealkit_add_game(...)` 한 번으로 게임 exe·게임 DLL·출시 타깃을 만든다."
+msgid "Both fill in the files from `templates/project` (`mealkit.project`, `CMakeLists.txt`, `build.bat`, `build.ps1`, `editor.bat`, `README.md`, `CLAUDE.md`, `AGENTS.md`, `docs/AGENT_NOTES.md`), and `mealkit.project` records the template in `templateName`. `tools/ide.ps1` then writes `.vscode/` and `.clangd` for your OS. `CLAUDE.md` (and `AGENTS.md`, for agents other than Claude Code, which points to it) holds the commands, ten core rules and a \"when doing X, read Y\" table; the detailed rules are in `docs/AGENT_NOTES.md`. For a project made from an example game, `.mealkit-template` also records which sample, version and commit it came from, and `upgrade_project.ps1 -Source` shows the old and the new version. The example games `arena` and `coop` live in their own repos (`sample-sandbox`, `sample-coop`). If the engine's `samples/` folder does not have them yet, `new_project.ps1` fetches the version the engine pins (`tools\\sample.ps1 sync`). The engine location is the `engine` line in the project's `mealkit.project`, and the engine's `tools\\build.ps1` does the actual build (`build.bat` on Windows, `pwsh build.ps1` on Linux and macOS). The project's `CMakeLists.txt` includes `cmake/MealKit.cmake` and creates the game exe, the game DLL and the release target with a single `mealkit_add_game(...)`."
+msgstr "어느 쪽이든 `templates/project`의 파일(`mealkit.project`, `CMakeLists.txt`, `build.bat`, `build.ps1`, `editor.bat`, `README.md`, `CLAUDE.md`, `AGENTS.md`, `docs/AGENT_NOTES.md`)을 채우고, `mealkit.project`의 `templateName`에 템플릿을 적는다. `tools/ide.ps1`이 이어서 사용 중인 OS용 `.vscode/`와 `.clangd`를 쓴다. `CLAUDE.md`(Claude Code가 아닌 에이전트용 `AGENTS.md`는 이를 가리킨다)에는 명령, 핵심 규칙 10개, \"이 일을 할 때는 이것을 읽는다\" 표가 있고, 자세한 규칙은 `docs/AGENT_NOTES.md`에 있다. 예제 게임으로 만든 프로젝트는 `.mealkit-template`에 어느 예제의 어느 버전·커밋에서 왔는지도 적고, `upgrade_project.ps1 -Source`는 이전 버전과 새 버전을 보여 준다. 예제 게임 `arena`와 `coop`는 각자 저장소(`sample-sandbox`, `sample-coop`)에 있다. 엔진의 `samples/` 폴더에 아직 없으면 `new_project.ps1`이 엔진이 고정한 버전을 가져온다(`tools\\sample.ps1 sync`). 엔진 위치는 프로젝트 `mealkit.project`의 `engine` 줄에 있고, 실제 빌드는 엔진의 `tools\\build.ps1`이 한다(Windows는 `build.bat`, Linux와 macOS는 `pwsh build.ps1`). 프로젝트 `CMakeLists.txt`는 `cmake/MealKit.cmake`를 include하고 `mealkit_add_game(...)` 한 번으로 게임 exe·게임 DLL·출시 타깃을 만든다."
 
 msgid "Upgrading a project"
 msgstr "프로젝트 업그레이드"

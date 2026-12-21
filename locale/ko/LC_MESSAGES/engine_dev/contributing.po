@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-03 00:11+0900\n"
+"POT-Creation-Date: 2026-12-21 20:29+0900\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -14,7 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Contributing"
 msgstr "기여하기"
@@ -71,21 +71,22 @@ msgstr "이 문서는 별도 저장소(`MealKit-Docs`)에 있다. 영어가 원�
 msgid "The documentation has two parts. Pages about making a game go in the game developer guide (`getting_started/`, `manual/`, `cookbook/`, `reference/`), pages about working on the engine go in the engine developer guide (`engine_dev/`, `engine_dev/internals/`). Each section has an `index.md` that lists its pages; add a new page there."
 msgstr "문서는 두 부분이다. 게임 만들기 페이지는 게임 개발자 안내(`getting_started/`, `manual/`, `cookbook/`, `reference/`)에, 엔진 작업 페이지는 엔진 개발자 안내(`engine_dev/`, `engine_dev/internals/`)에 둔다. 묶음마다 페이지 목록을 담은 `index.md`가 있으니 새 페이지는 거기에 더한다."
 
-msgid "Module documentation will live in each module's own folder (`modules/<name>/docs/`) in the engine repository and be collected by the documentation build (stage 4 \"source modules\")."
-msgstr "모듈 문서는 엔진 저장소의 모듈 폴더(`modules/<이름>/docs/`)에 두고 문서 빌드가 모은다(4단계 \"소스 모듈\")."
+msgid "Module documentation is planned to live in each module's own folder (`modules/<name>/docs/`) and be collected by the documentation build. That step does not exist yet: `tools/build.py` only builds the pages in this repository."
+msgstr "모듈 문서는 각 모듈의 자기 폴더(`modules/<name>/docs/`)에 두고 문서 빌드가 모으도록 계획되어 있다. 그 단계는 아직 없다: `tools/build.py`는 이 저장소의 페이지만 빌드한다."
 
 msgid "Change English and Korean in the same pull request. After editing a page, run `python tools/build.py update`: new sentences appear empty and changed sentences are marked fuzzy in the `.po` files. Translate them and remove the fuzzy flag."
 msgstr "영어와 한국어를 같은 PR에서 고친다. 페이지를 고친 뒤 `python tools/build.py update`를 돌리면 `.po` 파일에 새 문장은 빈 칸으로, 바뀐 문장은 fuzzy로 나온다. 번역하고 fuzzy 표시를 지운다."
 
-msgid "`python tools/build.py check` builds both languages with warnings as errors and fails on any untranslated, fuzzy or leftover message. CI runs the same check and a link check."
-msgstr "`python tools/build.py check`는 두 언어를 경고 = 오류로 빌드하고, 미번역·fuzzy·남은 문장이 하나라도 있으면 실패한다. CI도 같은 검사와 링크 검사를 돈다."
+#, python-brace-format
+msgid "`python tools/build.py check --engine <engine folder>` builds both languages with warnings as errors, fails on any untranslated, fuzzy or leftover message, compares `ENGINE_VERSION` with the engine's `VERSION`, and checks the cookbook code and every engine link against the engine folder. CI (`.github/workflows/docs.yml`) runs this check with the engine checked out, and then a link check (`python tools/build.py linkcheck`)."
+msgstr "`python tools/build.py check --engine <engine folder>`는 두 언어를 경고를 오류로 처리하며 빌드하고, 번역되지 않았거나 fuzzy이거나 남은 메시지가 있으면 실패하고, `ENGINE_VERSION`을 엔진의 `VERSION`과 비교하고, 쿡북 코드와 모든 엔진 링크를 엔진 폴더에 대조해 검사한다. CI(`.github/workflows/docs.yml`)는 엔진을 체크아웃한 상태에서 이 검사를 돌린 다음 링크 검사(`python tools/build.py linkcheck`)를 한다."
 
 #, python-brace-format
 msgid "Use the terms in the {doc}`../glossary`, which match the editor's Korean strings (`engine/res/strings/ko.txt`)."
 msgstr "용어는 에디터 한국어 문자열(`engine/res/strings/ko.txt`)과 맞춘 {doc}`../glossary`를 따른다."
 
-msgid "There is one documentation branch, `master`, and `ENGINE_VERSION` must match the engine's `VERSION` (MAJOR.MINOR). Engine messages point to the latest documentation. MealKit stays a 0.x beta, so no per-version documentation branches are planned."
-msgstr "문서 브랜치는 `master` 하나이고, `ENGINE_VERSION`이 엔진 `VERSION`(MAJOR.MINOR)과 같아야 한다. 엔진 메시지는 최신 문서를 가리킨다. MealKit은 계속 0.x 베타이므로 버전별 문서 브랜치는 계획하지 않는다."
+msgid "There is one documentation branch, `main`, and `ENGINE_VERSION` must match the engine's `VERSION` (MAJOR.MINOR). Engine messages point to the latest documentation. MealKit stays a 0.x beta, so no per-version documentation branches are planned."
+msgstr "문서 브랜치는 `main` 하나이고, `ENGINE_VERSION`이 엔진 `VERSION`(MAJOR.MINOR)과 같아야 한다. 엔진 메시지는 최신 문서를 가리킨다. MealKit은 계속 0.x 베타이므로 버전별 문서 브랜치는 계획하지 않는다."
 
 msgid "Rules that change in the same commit as engine code stay in the engine repository: the roadmap, the decision log, the changelog, `CONTRIBUTING.md`, the coding model with the determinism rules, and `third_party/VERSIONS.txt`. This documentation links to them instead of copying them."
 msgstr "엔진 코드와 같은 커밋에 바뀌는 약속은 엔진 저장소에 둔다: 로드맵, 결정 기록, 변경 기록, `CONTRIBUTING.md`, 결정론 규칙을 포함한 코딩 방식, `third_party/VERSIONS.txt`. 이 문서는 그것을 복사하지 않고 링크한다."

@@ -3,17 +3,17 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: MealKit\n"
+"Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 22:14+0900\n"
+"POT-Creation-Date: 2026-12-21 20:26+0900\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
-"Language-Team: Korean\n"
 "Language: ko\n"
+"Language-Team: Korean\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Editor"
@@ -71,14 +71,14 @@ msgstr "플레이 / 편집으로 돌아오기 (`Esc`는 게임의 일시 정지 
 msgid "`Ctrl+R` / `Ctrl+B`"
 msgstr "`Ctrl+R` / `Ctrl+B`"
 
-msgid "Build game code (hot reload) / release build. If the engine changed while the editor is open, the build can't replace the engine the editor is using: the editor offers **Save, Restart and Rebuild**, which closes it, builds the engine in a console window and opens the project again"
-msgstr "게임 코드 빌드(핫 리로드) / 릴리스 빌드. 에디터가 열린 동안 엔진이 바뀌면 에디터가 쓰고 있는 엔진을 빌드가 바꿀 수 없다: 에디터가 **저장하고 다시 시작해 빌드**를 권하고, 누르면 에디터를 닫고 콘솔 창에서 엔진을 빌드한 뒤 프로젝트를 다시 연다"
+msgid "Build game code (hot reload) / build the active build profile (an export, `Export` when the project has no profiles; `Ctrl+F5` builds and runs it, `Ctrl+Shift+B` opens **Build Profiles...**). If the engine changed while the editor is open, the build can't replace the engine the editor is using: the editor offers **Save, Restart and Rebuild**, which closes it, builds the engine in a console window and opens the project again"
+msgstr "게임 코드 빌드(핫 리로드) / 활성 빌드 프로필 빌드(익스포트, 프로젝트에 프로필이 없으면 `Export`. `Ctrl+F5`는 빌드하고 실행하며, `Ctrl+Shift+B`는 **빌드 프로필...**을 연다). 에디터가 열린 동안 엔진이 바뀌면 에디터가 쓰고 있는 엔진을 빌드가 바꿀 수 없다: 에디터가 **저장하고 다시 시작해 빌드**를 권하고, 누르면 에디터를 닫고 콘솔 창에서 엔진을 빌드한 뒤 프로젝트를 다시 연다"
 
 msgid "`Ctrl+T`"
 msgstr "`Ctrl+T`"
 
-msgid "Show or hide the Tables panel"
-msgstr "[표] 패널 보이기·숨기기"
+msgid "Show or hide the Tables data page"
+msgstr "표 데이터 페이지 보이기·숨기기"
 
 msgid "Panels"
 msgstr "패널"
@@ -123,8 +123,8 @@ msgstr "**레이아웃 저장**: **창 > 레이아웃**에서 지금 배치를 �
 msgid "**Watch and graphs**: in **Window > Simulation State**, right-click a field and choose **Pin to Watch** to keep it at the top with its value (the list is kept for the next play), or **Watch as Graph**, or type a field path to graph it while playing."
 msgstr "**감시와 그래프**: **창 > 시뮬레이션 상태**에서 필드를 오른쪽 클릭해 **감시 목록에 고정**을 고르면 그 필드가 값과 함께 맨 위에 남는다(목록은 다음 플레이에도 유지된다). **그래프로 보기**를 고르거나 필드 경로를 입력하면 플레이 중 그래프로 볼 수 있다."
 
-msgid "**Console**: **Window > Console** shows engine and game log lines. What is wrong right now (missing models, models over budget, missing row references) is written to it once as a warning or an error, and again only if it is fixed and breaks later; there is no separate problem list. The info, warning and error buttons filter the lines, the search box finds a line, and the trash button empties the console. Drag over lines to select them, then press Ctrl+C or right-click > **Copy**."
-msgstr "**콘솔**: **창 > 콘솔**에 엔진과 게임의 로그 줄이 나온다. 지금 잘못된 것(없는 모델, 예산을 넘은 모델, 없는 행 참조)은 경고나 오류로 한 번 적히고, 고쳐졌다가 다시 깨질 때만 또 적힌다. 따로 된 문제 목록은 없다. 정보·경고·오류 버튼으로 줄을 거르고, 찾기 칸으로 줄을 찾고, 휴지통 버튼으로 콘솔을 비운다. 줄 위를 끌어 고른 뒤 Ctrl+C를 누르거나 오른쪽 클릭 > **복사**를 누른다."
+msgid "**Console**: **Window > Console** shows engine and game log lines. What is wrong right now (missing models, missing row references) is written to it once as a warning or an error, and again only if it is fixed and breaks later; there is no separate problem list. The info, warning and error buttons filter the lines, the search box finds a line, and the trash button empties the console. Drag over lines to select them, then press Ctrl+C or right-click > **Copy**."
+msgstr "**콘솔**: **창 > 콘솔**에 엔진과 게임의 로그 줄이 나온다. 지금 잘못된 것(없는 모델, 없는 행 참조)은 경고나 오류로 한 번 적히고, 고쳐졌다가 나중에 다시 깨질 때만 또 적힌다. 따로 된 문제 목록은 없다. 정보·경고·오류 버튼으로 줄을 거르고, 찾기 칸으로 줄을 찾고, 휴지통 버튼으로 콘솔을 비운다. 줄 위를 끌어 고른 뒤 Ctrl+C를 누르거나 오른쪽 클릭 > **복사**를 누른다."
 
 msgid "**Notices**: messages also appear at the bottom right of the viewport. Failures stay until you close them; click one to open the build output or the console. The bell in the status bar lists the messages that already left the viewport, with the number not yet looked at. While playing, the menu bar turns brown and the viewport gets an orange frame."
 msgstr "**알림**: 메시지가 뷰포트 오른쪽 아래에도 뜬다. 실패는 닫을 때까지 남고, 누르면 빌드 출력이나 콘솔이 열린다. 상태 표시줄의 종은 뷰포트에서 사라진 메시지를 보여 주고, 아직 안 본 개수를 표시한다. 플레이 중에는 메뉴 막대가 갈색, 뷰포트 테두리가 주황색이 된다."
@@ -208,8 +208,9 @@ msgstr "**프로젝트 설정**: `mealkit.project` ([파일] > [프로젝트 설
 msgid "**Folder layout**: when a project opens, the editor runs the layout check in the background and lists misplaced files (see {doc}`projects`)."
 msgstr "**폴더 구조**: 프로젝트를 열면 에디터가 폴더 구조 검사를 백그라운드로 돌려 잘못 놓인 파일을 알려 준다({doc}`projects` 참고)."
 
-msgid "**Build**: the Build menu runs the project's `build.bat Editor` and `build.bat Export` in the background and shows the log."
-msgstr "**빌드**: [빌드] 메뉴가 프로젝트의 `build.bat Editor`·`build.bat Export`를 백그라운드에서 실행하고 로그를 보여 준다."
+#, python-brace-format
+msgid "**Build**: the **Build** menu builds the game code (`build.bat Editor`, hot reload) and the active build profile (`build.bat Export` without profiles; see {ref}`build-profiles`) in the background and shows the log in **Window > Build Output**. **Build Profiles...** edits the profiles, and **Open Release Folder** opens the result."
+msgstr "**빌드**: **빌드** 메뉴는 게임 코드(`build.bat Editor`, 핫 리로드)와 활성 빌드 프로필(프로필이 없으면 `build.bat Export`, {ref}`build-profiles` 참고)을 백그라운드에서 빌드하고 **창 > 빌드 출력**에 로그를 보여 준다. **빌드 프로필...**은 프로필을 편집하고, **출시 폴더 열기**는 결과를 연다."
 
 #, python-brace-format
 msgid "**Tools**: the Tools menu opens the installed MealKit tools (separate programs such as the audio tool) with this project (see {doc}`tools`)."
@@ -256,13 +257,6 @@ msgstr "오버드로"
 
 msgid "How many times each pixel is drawn, with no depth test: brighter means more layers"
 msgstr "깊이 시험 없이 픽셀마다 그린 횟수: 밝을수록 많이 겹친다"
-
-msgid "Over Budget"
-msgstr "예산 초과"
-
-#, python-brace-format
-msgid "Models over their asset budget in red, everything else gray ({doc}`assets`)"
-msgstr "에셋 예산을 넘은 모델은 빨강, 나머지는 회색({doc}`assets`)"
 
 msgid "Material Features"
 msgstr "머티리얼 기능"
@@ -349,8 +343,8 @@ msgstr "MkRender **보기 모드** 목록 맨 아래의 Pixel Inspector(픽셀 �
 msgid "GPU capture"
 msgstr "GPU 캡처"
 
-msgid "For graphics programmers: start the editor (or a development game exe) with `--gpu-capture` and the engine loads **RenderDoc** (Direct3D 12 and Vulkan) or **PIX** (Direct3D 12) if one is installed. **View > GPU Capture** or `F11` then captures the next frame; with RenderDoc, the RenderDoc window opens with the capture. Captures go to `%LOCALAPPDATA%\\MealKit\\gpu-captures`. Without `--gpu-capture` or without an installed tool, the menu item is hidden. The tool has to be loaded before the graphics device is created, which is why it is a start option."
-msgstr "그래픽 프로그래머용: 에디터(또는 개발용 게임 exe)를 `--gpu-capture`로 시작하면 설치된 **RenderDoc**(Direct3D 12와 Vulkan)이나 **PIX**(Direct3D 12)를 불러온다. 그러면 **창 > GPU 캡처**나 `F11`이 다음 프레임을 캡처하고, RenderDoc이면 캡처를 연 RenderDoc 창이 뜬다. 캡처는 `%LOCALAPPDATA%\\MealKit\\gpu-captures`에 간다. `--gpu-capture`가 없거나 도구가 설치돼 있지 않으면 메뉴 항목이 숨겨진다. 도구는 그래픽 장치를 만들기 전에 불러와야 해서 시작 옵션이다."
+msgid "For graphics programmers: start the editor (or a development game exe) with `--gpu-capture` and the engine loads **RenderDoc** (Direct3D 12 and Vulkan) or **PIX** (Direct3D 12) if one is installed. The camera button next to **Vertical Sync** in the **Profiler** window, or `F11`, then captures the next frame; with RenderDoc, the RenderDoc window opens with the capture. Captures go to `%LOCALAPPDATA%\\MealKit\\gpu-captures`. Without `--gpu-capture` or without an installed tool, the button is hidden. The tool has to be loaded before the graphics device is created, which is why it is a start option."
+msgstr "그래픽 프로그래머용: 에디터(또는 개발용 게임 exe)를 `--gpu-capture`로 시작하면 설치된 **RenderDoc**(Direct3D 12와 Vulkan)이나 **PIX**(Direct3D 12)를 불러온다. 그러면 **프로파일러** 창의 **수직 동기** 옆 카메라 버튼이나 `F11`이 다음 프레임을 캡처하고, RenderDoc이면 캡처를 연 RenderDoc 창이 뜬다. 캡처는 `%LOCALAPPDATA%\\MealKit\\gpu-captures`에 간다. `--gpu-capture`가 없거나 도구가 설치돼 있지 않으면 버튼이 숨겨진다. 도구는 그래픽 장치를 만들기 전에 불러와야 해서 시작 옵션이다."
 
 msgid "Play mode"
 msgstr "플레이 모드"
@@ -371,3 +365,4 @@ msgstr "플레이 옵션의 플레이어 수는 프로젝트에 `net` 엔진 모
 #, python-brace-format
 msgid "How the editor works inside (game DLL loading, hot reload, play mode, rewind) is in {doc}`../engine_dev/internals/editor`."
 msgstr "에디터가 안에서 어떻게 돌아가는지(게임 DLL 불러오기, 핫 리로드, 플레이 모드, 되감기)는 {doc}`../engine_dev/internals/editor`에 있다."
+

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 19:42+0900\n"
+"POT-Creation-Date: 2026-12-21 20:26+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -17,14 +17,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Net"
 msgstr "네트워크"
 
 #, python-brace-format
-msgid "This page explains how the network layer works inside: the packet transport, and the lockstep session that sends only player inputs between peers. `net` is the first folder on the simulation side of the layer order. It includes only `core` and `platform` (see \"Dependencies between engine folders\" in {engine}`docs/CODING_MODEL.md`). How to play together and the determinism rules for game code are in {doc}`../../manual/multiplayer`. The code is in {engine}`modules/net`."
-msgstr "이 페이지는 네트워크 계층이 안에서 어떻게 돌아가는지 설명한다: 패킷 전송 계층, 그리고 피어 사이에 플레이어 입력만 주고받는 락스텝 세션. `net`은 계층 순서에서 시뮬레이션 쪽 첫 폴더다. `core`와 `platform`만 include한다({engine}`docs/CODING_MODEL.md`의 \"엔진 폴더 사이 의존\" 참고). 같이 플레이하는 법과 게임 코드의 결정론 규칙은 {doc}`../../manual/multiplayer`에 있다. 코드는 {engine}`modules/net`에 있다."
+msgid "This page explains how the network layer works inside: the packet transport, and the lockstep session that sends only player inputs between peers. `net` is a module of kind `sim` in the `core` layer (its `module.txt`). It requires `session` besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and \"Dependencies between engine folders\" in {engine}`docs/CODING_MODEL.md`. How to play together and the determinism rules for game code are in {doc}`../../manual/multiplayer`. The code is in {engine}`modules/net`."
+msgstr "이 페이지는 네트워크 계층이 안에서 어떻게 돌아가는지 설명한다: 패킷 전송 계층, 그리고 피어 사이에 플레이어 입력만 주고받는 락스텝 세션. `net`은 `core` 계층의 `sim` 종류 모듈이다(`module.txt`). 커널(`core`, `platform`, `jobs`) 말고 `session`이 필요하다. 규칙은 {engine}`docs/ENGINE_MODULES.md`와 {engine}`docs/CODING_MODEL.md`의 \"엔진 폴더 사이 의존\"에 있다. 같이 플레이하는 법과 게임 코드의 결정론 규칙은 {doc}`../../manual/multiplayer`에 있다. 코드는 {engine}`modules/net`에 있다."
 
 msgid "Sockets and transports"
 msgstr "소켓과 전송 계층"
@@ -86,6 +86,12 @@ msgstr "피어는 확정된 틱만 실행할 수 있다. 입력이 늦으면 시
 
 msgid "A player input is 8 bytes (`kInputBytes`). What the bytes mean is up to the game. A session has at most 8 players (`kMaxPlayers`)."
 msgstr "플레이어 입력은 8바이트다(`kInputBytes`). 바이트의 뜻은 게임이 정한다. 세션 하나에 플레이어는 최대 8명이다(`kMaxPlayers`)."
+
+msgid "Dedicated server"
+msgstr "전용 서버"
+
+msgid "`LockstepSession::hostDedicated` is the same host with one change: it keeps slot 0 without playing. The protocol is untouched, so determinism, replays, late join and desync dumps work as before. Slot 0 is never waited for (`requiredFrom[0]` is `kNoTick`), a disconnect presence for slot 0 is queued at the start so every simulation sees it as not connected, the lobby and `startMatch` number clients from 1, and `maxPlayers` is at most `kMaxPlayers - 1`. Its succession list holds only itself and it never sends `Handoff`, so clients find no successor and end the match when it goes away. The server's simulation submits empty input every tick, which is how its slots are claimed so ticks confirm even when every client has left. The headless runner (`--dedicated`) starts at `--auto-start` clients and exits when the last one leaves."
+msgstr "`LockstepSession::hostDedicated`는 한 가지만 다른 같은 호스트다: 플레이하지 않고 슬롯 0만 차지한다. 프로토콜은 그대로라서 결정론, 리플레이, 중도 참가, 디싱크 덤프가 전과 같이 동작한다. 슬롯 0의 입력은 기다리지 않고(`requiredFrom[0]`이 `kNoTick`), 시작할 때 슬롯 0의 접속 종료 presence를 큐에 넣어 모든 시뮬레이션이 접속하지 않은 것으로 보게 하며, 로비와 `startMatch`는 클라이언트를 1부터 매기고, `maxPlayers`는 최대 `kMaxPlayers - 1`이다. 승계 목록에는 자신만 들어 있고 `Handoff`를 보내지 않으므로, 서버가 사라지면 클라이언트는 이어받을 사람을 찾지 못하고 매치를 끝낸다. 서버의 시뮬레이션은 매 틱 빈 입력을 제출하며, 이것이 슬롯을 점유해 클라이언트가 모두 나가도 틱이 확정되게 한다. 헤드리스 실행기(`--dedicated`)는 `--auto-start`명이 모이면 시작하고 마지막 클라이언트가 나가면 끝난다"
 
 msgid "Input delay"
 msgstr "입력 지연"
@@ -363,8 +369,3 @@ msgstr "`Reader`, `Writer`"
 msgid "Reads past the end set a failure flag and return zeros, so a short or broken packet is dropped instead of reading memory it does not own."
 msgstr "끝을 넘어 읽으면 실패 표시를 하고 0을 돌려준다. 그래서 짧거나 깨진 패킷은 자기 것이 아닌 메모리를 읽지 않고 버려진다."
 
-msgid "Dedicated server"
-msgstr "전용 서버"
-
-msgid "`LockstepSession::hostDedicated` is the same host with one change: it keeps slot 0 without playing. The protocol is untouched, so determinism, replays, late join and desync dumps work as before. Slot 0 is never waited for (`requiredFrom[0]` is `kNoTick`), a disconnect presence for slot 0 is queued at the start so every simulation sees it as not connected, the lobby and `startMatch` number clients from 1, and `maxPlayers` is at most `kMaxPlayers - 1`. Its succession list holds only itself and it never sends `Handoff`, so clients find no successor and end the match when it goes away. The server's simulation submits empty input every tick, which is how its slots are claimed so ticks confirm even when every client has left. The headless runner (`--dedicated`) starts at `--auto-start` clients and exits when the last one leaves."
-msgstr "`LockstepSession::hostDedicated`는 한 가지만 다른 같은 호스트다: 플레이하지 않고 슬롯 0만 차지한다. 프로토콜은 그대로라서 결정론, 리플레이, 중도 참가, 디싱크 덤프가 전과 같이 동작한다. 슬롯 0의 입력은 기다리지 않고(`requiredFrom[0]`이 `kNoTick`), 시작할 때 슬롯 0의 접속 종료 presence를 큐에 넣어 모든 시뮬레이션이 접속하지 않은 것으로 보게 하며, 로비와 `startMatch`는 클라이언트를 1부터 매기고, `maxPlayers`는 최대 `kMaxPlayers - 1`이다. 승계 목록에는 자신만 들어 있고 `Handoff`를 보내지 않으므로, 서버가 사라지면 클라이언트는 이어받을 사람을 찾지 못하고 매치를 끝낸다. 서버의 시뮬레이션은 매 틱 빈 입력을 제출하며, 이것이 슬롯을 점유해 클라이언트가 모두 나가도 틱이 확정되게 한다. 헤드리스 실행기(`--dedicated`)는 `--auto-start`명이 모이면 시작하고 마지막 클라이언트가 나가면 끝난다.

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-25 15:48+0900\n"
+"POT-Creation-Date: 2026-12-21 20:26+0900\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -32,8 +32,8 @@ msgstr "**반드시 지킬 것**: 3D, 멀티플레이."
 msgid "A light, fast engine comes before any one game. Games built on the engine may change."
 msgstr "게임보다 엔진이 가볍고 빠른 것이 우선. 엔진 위의 게임은 바뀔 수 있다."
 
-msgid "Many platforms, with DirectX 12 as the reference. OS APIs are called only behind the platform layer (`mealkit/platform/`) and graphics APIs only behind the engine's thin RHI (`mealkit/rhi/`). Features are not lowered to fit another API."
-msgstr "여러 플랫폼을 지원하되 DirectX 12가 기준이다. OS API는 플랫폼 계층(`mealkit/platform/`), 그래픽 API는 엔진이 만드는 얇은 RHI(`mealkit/rhi/`) 뒤에서만 쓴다. 다른 API에 맞추려고 기능을 낮추지 않는다."
+msgid "Many platforms, with DirectX 12 as the reference. OS APIs are called only behind the platform layer (`mealkit/platform/`) and graphics APIs only behind the thin RHI (`mkrhi` in MkRender, with `modules/rhi` as the engine's glue). Features are not lowered to fit another API."
+msgstr "플랫폼은 여럿이며 DirectX 12가 기준이다. OS API는 플랫폼 계층(`mealkit/platform/`) 뒤에서만, 그래픽 API는 얇은 RHI(MkRender의 `mkrhi`, 엔진의 연결 코드는 `modules/rhi`) 뒤에서만 부른다. 다른 API에 맞추려고 기능을 낮추지 않는다."
 
 msgid "Goals: release on PC, mobile, web and consoles, editors on Windows, macOS and Linux, and crossplay between all platforms (roadmap stage 5). Simulation code has no platform branches. 2D games are not supported."
 msgstr "목표: PC·모바일·웹·콘솔 출시, Windows·macOS·Linux 에디터, 모든 플랫폼 사이 크로스플레이(로드맵 5단계). 시뮬레이션 코드에는 플랫폼 분기를 두지 않는다. 2D 게임은 지원하지 않는다."
@@ -66,20 +66,20 @@ msgstr "로그, 고해상도 시계, 프레임 제한기, 수학(Vec3/Quat/Mat4,
 msgid "Platform"
 msgstr "Platform"
 
-msgid "The layer that holds all OS calls (`platform/win32/`, and a minimal `platform/posix/` for headless builds that CI compiles on Linux and macOS): Win32 window, per-monitor DPI, Raw Input, paths and user data folders, child processes, DLLs and file dialogs (editor), images (WIC). `tools\\check_platform.ps1` blocks OS calls outside the layer"
-msgstr "OS 호출을 모은 층(`platform/win32/`, 헤드리스용 `platform/posix/` 최소 구현, CI의 Linux·macOS 헤드리스 빌드가 컴파일한다): Win32 창, Per-Monitor DPI, Raw Input, 경로·사용자 데이터 폴더, 자식 프로세스·DLL·파일 대화상자(에디터), 그림(WIC). `tools\\check_platform.ps1`이 층 밖의 OS 호출을 막는다"
+msgid "The layer that holds all OS calls (`platform/win32/`, `linux/` (X11), `macos/`, `android/`, `web/` and the shared `posix/`): window, DPI, input and gamepads, paths and user data folders, child processes, DLLs and file dialogs (editor), images, sockets and WebSockets. CI also compiles the headless build on Linux and macOS. `tools\\check_platform.ps1` blocks OS calls outside the layer"
+msgstr "모든 OS 호출을 모은 계층(`platform/win32/`, `linux/` (X11), `macos/`, `android/`, `web/`와 공용 `posix/`): 창, DPI, 입력과 게임패드, 경로와 사용자 데이터 폴더, 자식 프로세스, DLL과 파일 대화상자(에디터), 그림, 소켓과 WebSocket. CI는 Linux와 macOS에서 헤드리스 빌드도 컴파일한다. `tools\\check_platform.ps1`이 계층 밖의 OS 호출을 막는다"
 
 msgid "Online"
 msgstr "Online"
 
-msgid "`online::Service`: accounts, friend lobbies, invites, platform relay transport. One backend per build (Steam: game builds with the SDK present; none: everything else, including the Editor build)"
-msgstr "`online::Service`: 계정, 친구 로비, 초대, 플랫폼 릴레이 전송. 백엔드는 빌드 때 하나(Steam: SDK가 있는 게임 빌드, 없음: 그 밖과 Editor 빌드)"
+msgid "`online::Service`: accounts, friend lobbies, invites, platform relay transport, achievements, stats and leaderboards. One backend per build (Steam or EOS: game builds with the SDK present; none: everything else, including the Editor build)"
+msgstr "`online::Service`: 계정, 친구 로비, 초대, 플랫폼 릴레이 전송, 업적, 통계, 리더보드. 백엔드는 빌드마다 하나다(Steam 또는 EOS: SDK가 있는 게임 빌드, 없음: Editor 빌드를 포함한 그 밖의 모든 빌드)"
 
 msgid "Render"
 msgstr "Render"
 
-msgid "DirectX 12 forward renderer: instancing per mesh (draw calls = number of mesh kinds), upload ring buffer, shaders compiled at build time (DXC), vertex colors, 16/32-bit indices, PNG screenshots, Tracy GPU timing"
-msgstr "DirectX 12 포워드 렌더러: 메시별 인스턴싱(드로우 콜 = 메시 종류 수), 업로드 링 버퍼, 빌드 시점 셰이더 컴파일(DXC), 정점 색, 16/32비트 인덱스, PNG 스크린샷, Tracy GPU 시간"
+msgid "The renderer of MkRender (separate repository, copied into `third_party/mkrender`; backends Direct3D 12, Vulkan and WebGPU): bindless instanced forward rendering, PBR, toon and unlit lighting, sun shadows, point lights (Forward+), reflection probes and sky HDRI, post processing, skinned models, sprites and particle effects. Shaders are compiled at build time (DXC, to DXIL and SPIR-V). PNG screenshots, Tracy GPU timing"
+msgstr "MkRender의 렌더러(별도 저장소이며 `third_party/mkrender`에 복사해 넣는다. 백엔드는 Direct3D 12, Vulkan, WebGPU): bindless 인스턴스 포워드 렌더링, PBR·툰·언릿 라이팅, 태양 그림자, 점 광원(Forward+), 반사 프로브와 하늘 HDRI, 후처리, 스킨 모델, 스프라이트와 파티클 효과. 셰이더는 빌드할 때 컴파일한다(DXC로 DXIL과 SPIR-V). PNG 스크린샷, Tracy GPU 시간 측정"
 
 msgid "Physics"
 msgstr "Physics"
@@ -96,8 +96,8 @@ msgstr "glTF 불러오기(cgltf) + 최적화·LOD(meshoptimizer) + 모델 캐시
 msgid "Net"
 msgstr "Net"
 
-msgid "Host–client deterministic input lockstep (the host is a player and the relay, no dedicated server): only 8 bytes of input per player per tick, desync detection by state hash, up to 8 players. Transport: UDP (redundant sends, no TCP) or Steam relay. Peers with a different build, scene, models or tuning are refused"
-msgstr "호스트-클라이언트(방장이 플레이어이자 중계자, 전용 서버 없음) 결정론 입력 락스텝: 틱당 플레이어별 입력 8바이트만 전송, 상태 해시로 디싱크 감지, 최대 8명. 전송: UDP(중복 전송, TCP 안 씀) 또는 Steam 릴레이. 빌드·씬·모델·튜닝이 다른 피어는 접속 거부"
+msgid "Host–client deterministic input lockstep (the host is a player and the relay; an optional headless dedicated server): only 8 bytes of input per player per tick, desync detection by state hash, up to 8 players, encrypted UDP connections. Transport: UDP (redundant sends, no TCP), the Steam or EOS relay, or a WebSocket relay for the browser. Peers with a different build, scene, models or tuning are refused"
+msgstr "호스트-클라이언트 결정론 입력 락스텝(방장이 플레이어이자 중계자이며, 선택적으로 헤드리스 전용 서버를 쓴다): 틱당 플레이어별 입력 8바이트만 전송, 상태 해시로 디싱크 감지, 최대 8명, 암호화한 UDP 접속. 전송: UDP(중복 전송, TCP 안 씀), Steam 또는 EOS 릴레이, 브라우저용 WebSocket 릴레이. 빌드·씬·모델·튜닝이 다른 피어는 접속 거부"
 
 msgid "Scene"
 msgstr "Scene"
@@ -114,8 +114,8 @@ msgstr "`GameInstance`·`GameContext`(게임 코드 경계), `Simulation<World>`
 msgid "Editor"
 msgstr "Editor"
 
-msgid "The general-purpose editor `MealKitEditor` (Dear ImGui, Korean and English): project manager, game DLL hot reload, docking panels, read-only scene view, tuning, tables, state and project settings panels, play mode (several players, pause, rewind), game code and release builds"
-msgstr "범용 에디터 `MealKitEditor` (Dear ImGui, 한국어/영어): 프로젝트 관리자, 게임 DLL 핫 리로드, 도킹 패널, 읽기 전용 씬 보기, 튜닝·표·상태·프로젝트 설정 패널, 플레이 모드(여러 명, 일시정지·되감기), 게임 코드·출시 빌드"
+msgid "The general-purpose editor `MealKitEditor` (Dear ImGui, Korean and English): game DLL hot reload, docking windows (Assets, Inspector, Modules, Console, Profiler, Simulation State), read-only scene view, tuning, tables, feedback, effects and project settings, play mode (several players, pause, rewind), game code builds and build profiles. Projects are listed and created by MealKit Manager"
+msgstr "범용 에디터 `MealKitEditor` (Dear ImGui, 한국어와 영어): 게임 DLL 핫 리로드, 도킹 창(에셋, 인스펙터, 모듈, 콘솔, 프로파일러, 시뮬레이션 상태), 읽기 전용 씬 보기, 튜닝·표·연출·효과·프로젝트 설정, 플레이 모드(여러 명, 일시정지, 되감기), 게임 코드 빌드와 빌드 프로필. 프로젝트 목록 보기와 만들기는 MealKit Manager가 한다"
 
 msgid "Scene editor"
 msgstr "씬 편집기"
@@ -171,6 +171,6 @@ msgid "What's next"
 msgstr "다음 단계"
 
 #, python-brace-format
-msgid "The plan and its order are in the {engine}`roadmap <docs/ROADMAP.md>` (\"Next, in order\"), decisions and postponed features in the {engine}`decision log <docs/DECISIONS.md>`, and details of finished items in the {engine}`changelog <docs/CHANGELOG.md>`. The engine has finished stage 3 (v0.7, solid multiplayer) and is in stage 4 (gameplay framework and tools)."
-msgstr "계획과 순서는 {engine}`로드맵 <docs/ROADMAP.md>`(\"Next, in order\"), 정한 것과 미룬 것은 {engine}`결정 기록 <docs/DECISIONS.md>`, 끝낸 것의 상세는 {engine}`변경 기록 <docs/CHANGELOG.md>`에 있다. 엔진은 3단계(v0.7, 탄탄한 멀티플레이)를 끝내고 4단계(게임플레이 프레임워크와 도구) 중이다."
+msgid "The plan and its order are in the {engine}`roadmap <docs/ROADMAP.md>` (\"Next, in order\"), decisions and postponed features in the {engine}`decision log <docs/DECISIONS.md>`, and details of finished items in the {engine}`changelog <docs/CHANGELOG.md>`. Stages 0 to 4 (up to the gameplay framework and tools) are finished; the open work is mostly stage 5 (more platforms) and the proposals listed in the roadmap."
+msgstr "계획과 순서는 {engine}`로드맵 <docs/ROADMAP.md>`(\"Next, in order\"), 정한 것과 미룬 기능은 {engine}`결정 기록 <docs/DECISIONS.md>`, 끝낸 항목의 상세는 {engine}`변경 기록 <docs/CHANGELOG.md>`에 있다. 0단계부터 4단계까지(게임플레이 프레임워크와 도구까지)는 끝났고, 남은 작업은 주로 5단계(더 많은 플랫폼)와 로드맵에 적힌 제안들이다."
 

@@ -3,17 +3,17 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: MealKit\n"
+"Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 21:08+0900\n"
+"POT-Creation-Date: 2026-12-21 20:26+0900\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
-"Language-Team: Korean\n"
 "Language: ko\n"
+"Language-Team: Korean\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Command line"
@@ -54,6 +54,12 @@ msgstr "`--steam-join <lobby>`"
 
 msgid "Join a Steam lobby by id (invites from Steam join automatically)"
 msgstr "id로 Steam 로비 참가 (Steam 초대는 자동으로 들어온다)"
+
+msgid "`--relay <ws://...>`"
+msgstr "`--relay <ws://...>`"
+
+msgid "Host and join rooms on a relay server (`tools\\relay.py`; default: `game.relayNativeUrl`). With a relay, `--join` takes a six-digit room code"
+msgstr "릴레이 서버(`tools\\relay.py`; 기본: `game.relayNativeUrl`)에서 방을 만들고 참가한다. 릴레이를 쓰면 `--join`은 여섯 자리 방 코드를 받는다"
 
 msgid "`--scene <file>`"
 msgstr "`--scene <file>`"
@@ -108,6 +114,12 @@ msgstr "`--size <w> <h>`"
 
 msgid "Window size"
 msgstr "창 크기"
+
+msgid "`--render-scale <s>`"
+msgstr "`--render-scale <s>`"
+
+msgid "Fixed 3D resolution scale 0.25 to 1 (dynamic resolution off)"
+msgstr "고정 3D 해상도 배율 0.25~1 (동적 해상도 끔)"
 
 msgid "`--debug`"
 msgstr "`--debug`"
@@ -207,6 +219,18 @@ msgstr "`--gpu-capture-at <프레임>`"
 msgid "Capture that frame without opening RenderDoc (tests)"
 msgstr "그 프레임을 RenderDoc 창 없이 캡처 (시험)"
 
+msgid "`--perf-title`"
+msgstr "`--perf-title`"
+
+msgid "Show performance numbers in the window title (development builds always do)"
+msgstr "창 제목에 성능 수치 표시 (개발 빌드는 항상 표시)"
+
+msgid "`--no-focus`, `--hidden`"
+msgstr "`--no-focus`, `--hidden`"
+
+msgid "Show the window without taking focus, or never show it while it still renders (captures, benchmarks)"
+msgstr "포커스를 가져오지 않고 창을 띄우거나, 렌더링은 계속하면서 창을 아예 띄우지 않는다 (캡처, 벤치마크)"
+
 msgid "`--system-info`"
 msgstr "`--system-info`"
 
@@ -219,6 +243,12 @@ msgstr "`--benchmark [seconds]`"
 #, python-brace-format
 msgid "Benchmark mode: offline, fixed seed, bot input, vsync and sound off; measure for 30 seconds (or the given number) after a 3 second warm-up, write `benchmark.txt` and exit ({doc}`../manual/performance`)"
 msgstr "벤치마크 모드: 혼자, 고정 시드, 봇 입력, 수직동기·소리 끔. 3초 데우기 뒤 30초(또는 준 숫자) 동안 재고 `benchmark.txt`를 쓰고 끝 ({doc}`../manual/performance`)"
+
+msgid "`--benchmark-warmup <s>`"
+msgstr "`--benchmark-warmup <s>`"
+
+msgid "With `--benchmark`: seconds after match start left out of the measurement (default 3; 0 shows load hitches)"
+msgstr "`--benchmark`와 함께: 매치 시작 후 측정에서 제외할 시간(초) (기본 3; 0이면 로딩 끊김이 보인다)"
 
 msgid "`--benchmark-out <file>`"
 msgstr "`--benchmark-out <file>`"
@@ -275,11 +305,72 @@ msgstr "`--debug-ui`"
 msgid "Start with the debug UI shown (development builds, `F1` toggles it)"
 msgstr "디버그 UI를 켠 채로 시작(개발 빌드, `F1`로 켜고 끈다)"
 
+msgid "`--console-run <line>`"
+msgstr "`--console-run <line>`"
+
+msgid "Open the dev console (`F2`, development builds) with this command already run"
+msgstr "이 명령을 이미 실행한 채로 개발 콘솔(`F2`, 개발 빌드) 열기"
+
 msgid "`--settings`"
 msgstr "`--settings`"
 
 msgid "Start with the settings screen open"
 msgstr "설정 화면을 연 채로 시작"
+
+msgid "`--project-set <key> <value>`"
+msgstr "`--project-set <key> <value>`"
+
+msgid "Use this value for a `mealkit.project` key in this run only (repeatable; game items as `game.<key>`)"
+msgstr "이번 실행에서만 `mealkit.project` 키에 이 값을 쓴다 (반복 가능; 게임 항목은 `game.<key>`)"
+
+msgid "`--no-mods`"
+msgstr "`--no-mods`"
+
+msgid "Do not load the packs in the user's mods folder"
+msgstr "사용자의 모드 폴더에 있는 팩을 불러오지 않는다"
+
+msgid "`--list-mods`, `--list-moddable`"
+msgstr "`--list-mods`, `--list-moddable`"
+
+#, python-brace-format
+msgid "List the mod packs and what became of each, or the game files a mod can replace, and exit ({doc}`../manual/making_mods`)"
+msgstr "모드 팩과 각 팩의 처리 결과, 또는 모드가 바꿀 수 있는 게임 파일을 나열하고 종료 ({doc}`../manual/making_mods`)"
+
+msgid "`--new-mod <name>`, `--make-mod <folder> [--mod-out <file.pak>]`"
+msgstr "`--new-mod <name>`, `--make-mod <folder> [--mod-out <file.pak>]`"
+
+msgid "Write a mod skeleton, or pack a mod folder into a `.pak`, and exit"
+msgstr "모드 뼈대를 쓰거나 모드 폴더를 `.pak`으로 묶고 종료"
+
+msgid "`--publish-mod <pack>`"
+msgstr "`--publish-mod <pack>`"
+
+msgid "Upload a mod pack to the Steam Workshop and exit (with `--workshop-id`, `--workshop-preview`, `--workshop-note`, `--workshop-public`)"
+msgstr "모드 팩을 Steam 창작마당에 올리고 종료 (`--workshop-id`, `--workshop-preview`, `--workshop-note`, `--workshop-public`와 함께)"
+
+msgid "`--extract-asset <path> [--extract-to <folder>]`"
+msgstr "`--extract-asset <path> [--extract-to <folder>]`"
+
+msgid "Write the game's own file, a folder of them or `all` out of its pack, and exit"
+msgstr "게임 자체의 파일 하나, 파일 폴더 또는 `all`을 팩에서 꺼내 쓰고 종료"
+
+msgid "`--cook <out.pak> [--cook-web]`"
+msgstr "`--cook <out.pak> [--cook-web]`"
+
+msgid "Cook the assets the game reaches into a pack and exit (development builds; the Export build runs it)"
+msgstr "게임이 참조하는 에셋을 팩으로 쿠킹하고 종료 (개발 빌드; 출시 빌드가 실행한다)"
+
+msgid "`--pack <file.pak>`"
+msgstr "`--pack <file.pak>`"
+
+msgid "Play from this pack instead of the assets folder (default: the `.pak` next to the exe)"
+msgstr "assets 폴더 대신 이 팩에서 플레이 (기본: exe 옆의 `.pak`)"
+
+msgid "`--modules`"
+msgstr "`--modules`"
+
+msgid "List the engine modules built into the executable, in dependency order, and exit"
+msgstr "실행 파일에 빌드된 엔진 모듈을 의존 순서대로 나열하고 종료"
 
 msgid "`--lang <code>`"
 msgstr "`--lang <code>`"
@@ -341,6 +432,24 @@ msgstr "`--replay-inputs <file>`"
 msgid "Replay a recorded match and compare every tick hash (no network)"
 msgstr "기록한 매치를 다시 돌려 틱마다 해시 비교 (네트워크 없음)"
 
+msgid "`--verify-job <file>` [`--verify-max-ticks <n>`]"
+msgstr "`--verify-job <file>` [`--verify-max-ticks <n>`]"
+
+msgid "Verify one uploaded recording from its inputs alone; prints one `VERIFY` line (exit 0 ok, 2 recorded hashes differ, 3 rejected, 1 error)"
+msgstr "업로드된 녹화 하나를 입력만으로 검증한다. `VERIFY` 줄 하나를 출력한다 (종료 코드 0 정상, 2 기록된 해시가 다름, 3 거부, 1 오류)"
+
+msgid "`--test <file>` [`--update-expected`]"
+msgstr "`--test <file>` [`--update-expected`]"
+
+msgid "Run a scenario test (`tests/*.scenario`) and check state values"
+msgstr "시나리오 테스트(`tests/*.scenario`)를 실행하고 상태 값 검사"
+
+msgid "`--write-kinds`, `--final-state`, `--query` [`--query-path <path>`], `--gym`"
+msgstr "`--write-kinds`, `--final-state`, `--query` [`--query-path <path>`], `--gym`"
+
+msgid "Write `kinds.txt`/`systems.txt` for MkRender; print the final state numbers; print one JSON `QUERY` line (needs `--exit-tick`); learning-agent environment over stdin/stdout"
+msgstr "MkRender용 `kinds.txt`/`systems.txt` 쓰기; 최종 상태 수치 출력; JSON `QUERY` 줄 하나 출력 (`--exit-tick` 필요); stdin/stdout으로 통신하는 학습 에이전트 환경"
+
 msgid "Window options (`--bot`, `--vsync`, `--fps`, `--size`, `--debug`, `--mute`, `--debug-ui`, `--settings`, `--lang`) are accepted and ignored."
 msgstr "창 옵션(`--bot`, `--vsync`, `--fps`, `--size`, `--debug`, `--mute`, `--debug-ui`, `--settings`, `--lang`)은 받기만 하고 무시한다."
 
@@ -350,8 +459,8 @@ msgstr "에디터 (`MealKitEditor.exe`)"
 msgid "(none)"
 msgstr "(없음)"
 
-msgid "Open the project manager"
-msgstr "프로젝트 관리자 열기"
+msgid "Start MealKit Manager (it lists, creates and opens projects)"
+msgstr "MealKit Manager 시작 (프로젝트를 나열하고, 만들고, 연다)"
 
 msgid "`--project <folder>`"
 msgstr "`--project <folder>`"
@@ -384,17 +493,17 @@ msgid "`--view-mode <n>`"
 msgstr "`--view-mode <n>`"
 
 #, python-brace-format
-msgid "Start in a view mode: 1 wireframe, 2 normals, 3 LOD level, 4 overdraw, 5 over budget ({doc}`../manual/editor`)"
-msgstr "보기 모드로 시작: 1 와이어프레임, 2 법선, 3 LOD 단계, 4 오버드로, 5 예산 초과 ({doc}`../manual/editor`)"
+msgid "Start in a view mode: 1 wireframe, 2 normals, 3 LOD level, 4 overdraw, 5 material features, and more numbers for the lighting debug views of MkRender ({doc}`../manual/editor`)"
+msgstr "보기 모드로 시작: 1 와이어프레임, 2 법선, 3 LOD 단계, 4 오버드로, 5 머티리얼 기능, 그 밖의 번호는 MkRender의 조명 디버그 보기 ({doc}`../manual/editor`)"
 
-msgid "Load RenderDoc or PIX if installed: View > GPU Capture and `F11` capture the next frame"
-msgstr "설치돼 있으면 RenderDoc·PIX를 불러온다: 창 > GPU 캡처와 `F11`이 다음 프레임을 캡처"
+msgid "Load RenderDoc or PIX if installed: the Profiler window's camera button and `F11` capture the next frame"
+msgstr "설치돼 있으면 RenderDoc·PIX를 불러온다: 프로파일러 창의 카메라 버튼과 `F11`이 다음 프레임을 캡처"
 
-msgid "`--play`, `--players <n>`, `--bot`"
-msgstr "`--play`, `--players <n>`, `--bot`"
+msgid "`--play`, `--play-menus`, `--players <n>`, `--bot`"
+msgstr "`--play`, `--play-menus`, `--players <n>`, `--bot`"
 
-msgid "Start play mode, with several players and bot input"
-msgstr "플레이 모드 시작, 여러 명과 봇 입력"
+msgid "Start play mode (`--play-menus` goes through the game's menus), with several players and bot input"
+msgstr "플레이 모드 시작(`--play-menus`는 게임의 메뉴를 거친다), 여러 명과 봇 입력"
 
 msgid "Start by playing a saved replay or bug report zip (Scene > Open Replay...)"
 msgstr "저장된 리플레이나 버그 리포트 zip을 재생하며 시작 (씬 > 리플레이 열기...)"
@@ -476,6 +585,42 @@ msgstr "[도구] 메뉴가 찾는 도구를 출력하고 끝낸다(창 없음)"
 msgid "`--bodies <n>`, `--debug`"
 msgstr "`--bodies <n>`, `--debug`"
 
+msgid "`--scene <file>`, `--window <W>x<H>`"
+msgstr "`--scene <file>`, `--window <W>x<H>`"
+
+msgid "Open this scene; window size (default 1600x900)"
+msgstr "이 씬 열기; 창 크기 (기본 1600x900)"
+
+msgid "`--tuning`, `--composition`"
+msgstr "`--tuning`, `--composition`"
+
+msgid "Start with the Tuning or Composition page open"
+msgstr "튜닝 또는 조합 페이지를 연 채로 시작"
+
+msgid "`--asset-grid`, `--asset-select <path>`, `--open-asset <path>`, `--compact`, `--layout <n>`"
+msgstr "`--asset-grid`, `--asset-select <path>`, `--open-asset <path>`, `--compact`, `--layout <n>`"
+
+msgid "Asset browser and layout options for automated captures"
+msgstr "자동 캡처용 에셋 브라우저와 레이아웃 옵션"
+
+msgid "`--cutscene <name>`, `--palette <text>`, `--command <name>`, `--input <name>`, `--pixel <x,y>`, `--lookdev-material <n>`, `--lookdev-pixel <x,y>`"
+msgstr "`--cutscene <name>`, `--palette <text>`, `--command <name>`, `--input <name>`, `--pixel <x,y>`, `--lookdev-material <n>`, `--lookdev-pixel <x,y>`"
+
+msgid "Further options for automated captures and tests"
+msgstr "자동 캡처와 테스트를 위한 그 밖의 옵션"
+
+msgid "`--coedit-host <port>`, `--coedit-join <addr:port>`"
+msgstr "`--coedit-host <port>`, `--coedit-join <addr:port>`"
+
+msgid "Start a table co-edit session at launch (automated runs)"
+msgstr "실행하면서 테이블 공동 편집 세션 시작 (자동화 실행용)"
+
+msgid "`--player-window --project <folder> [--player-index <n>] [--view-tuning <file>]`"
+msgstr "`--player-window --project <folder> [--player-index <n>] [--view-tuning <file>]`"
+
+msgid "The extra player window of multiplayer play (started by the editor itself; takes the game's options such as `--join`)"
+msgstr "멀티플레이의 추가 플레이어 창 (에디터가 직접 시작한다; `--join` 같은 게임 옵션을 받는다)"
+
 #, python-brace-format
 msgid "For example: `MealKitEditor.exe --project . --frames 60 --capture out.png`. The scene editor's options are in {doc}`../manual/scene_editor`."
 msgstr "예: `MealKitEditor.exe --project . --frames 60 --capture out.png`. 씬 편집기의 옵션은 {doc}`../manual/scene_editor`에 있다."
@@ -507,17 +652,43 @@ msgstr "`rename_project.ps1 -Project <folder> -Name <name>`"
 msgid "Rename a project (and its exe)"
 msgstr "프로젝트(와 exe) 이름 바꾸기"
 
-msgid "`upgrade_project.ps1 -Project <folder> [-Source]`"
-msgstr "`upgrade_project.ps1 -Project <folder> [-Source]`"
+msgid "`upgrade_project.ps1 -Project <folder> [-DryRun] [-Force] [-Source]`"
+msgstr "`upgrade_project.ps1 -Project <folder> [-DryRun] [-Force] [-Source]`"
 
-msgid "Upgrade a project to the current engine template (`-Source` replaces the game code with the example code, with a backup)"
-msgstr "프로젝트를 지금 엔진 템플릿으로 올리기 (`-Source`는 게임 코드를 예제 코드로 바꾼다, 백업함)"
+msgid "Upgrade a project to the current engine template (`-DryRun` only shows what would change, `-Force` also replaces files you edited, `-Source` replaces the game code with the example code, with a backup)"
+msgstr "프로젝트를 지금 엔진 템플릿으로 올리기 (`-DryRun`은 무엇이 바뀔지 보여 주기만 하고, `-Force`는 직접 고친 파일도 바꾸고, `-Source`는 게임 코드를 예제 코드로 바꾼다, 백업함)"
 
-msgid "`check.ps1 [-Quick]`"
-msgstr "`check.ps1 [-Quick]`"
+msgid "`move_project.ps1 -Project <folder> -To <new folder>`"
+msgstr "`move_project.ps1 -Project <folder> -To <new folder>`"
 
-msgid "Full check: builds, unit tests, determinism tests, captures"
-msgstr "전체 검증: 빌드, 단위 테스트, 결정론 테스트, 캡처"
+msgid "Move a project folder (deletes its `build\\` first; the project manager calls it)"
+msgstr "프로젝트 폴더 옮기기 (먼저 그 `build\\`를 지운다; 프로젝트 관리자가 호출한다)"
+
+msgid "`module.ps1 search|list|add|update|remove|resolve|versions ...`"
+msgstr "`module.ps1 search|list|add|update|remove|resolve|versions ...`"
+
+#, python-brace-format
+msgid "Add, update and remove the modules of a project ({doc}`../manual/modules`); `module.ps1 engine ...` handles the engine's own modules"
+msgstr "프로젝트의 모듈 추가·업데이트·제거 ({doc}`../manual/modules`); `module.ps1 engine ...`은 엔진 자체의 모듈을 다룬다"
+
+msgid "`kit.ps1 list`, `kit.ps1 add <kit> -Project <folder> -Kind <object kind>`"
+msgstr "`kit.ps1 list`, `kit.ps1 add <kit> -Project <folder> -Kind <object kind>`"
+
+msgid "Add a module kit (modules, systems and settings on one object kind) to a project"
+msgstr "모듈 키트(한 오브젝트 종류에 대한 모듈, 시스템, 설정)를 프로젝트에 추가"
+
+msgid "`ide.ps1 [-Project <folder>] [-Ide vscode|clangd|all] [-Os <os>] [-Force] [-DryRun]`"
+msgstr "`ide.ps1 [-Project <folder>] [-Ide vscode|clangd|all] [-Os <os>] [-Force] [-DryRun]`"
+
+#, python-brace-format
+msgid "Write `.vscode/` and `.clangd` for a project ({doc}`../getting_started/workflow`)"
+msgstr "프로젝트의 `.vscode/`와 `.clangd` 쓰기 ({doc}`../getting_started/workflow`)"
+
+msgid "`check.ps1 [-Changed] [-Quick] [-Only <groups>] [-DryRun]`"
+msgstr "`check.ps1 [-Changed] [-Quick] [-Only <groups>] [-DryRun]`"
+
+msgid "The checks by group: builds, unit tests, determinism tests, captures (`-Changed` runs only the groups matching modified files, `-Quick` only build, unit and determinism tests, `-DryRun` with `-Changed` lists the groups)"
+msgstr "그룹별 검사: 빌드, 단위 테스트, 결정론 테스트, 캡처 (`-Changed`는 수정한 파일에 해당하는 그룹만 실행, `-Quick`은 빌드·단위·결정론 테스트만, `-Changed`와 함께 쓴 `-DryRun`은 그룹을 나열)"
 
 msgid "`mp_test.ps1 -Clients <n> -Ticks <t> [-Headless] [-Exe <path>] [-ClientExe <path>] [-Lag <ms>] [-Jitter <ms>] [-Loss <%>]`"
 msgstr "`mp_test.ps1 -Clients <n> -Ticks <t> [-Headless] [-Exe <path>] [-ClientExe <path>] [-Lag <ms>] [-Jitter <ms>] [-Loss <%>]`"
@@ -556,12 +727,12 @@ msgstr "`check_libs.ps1 [-Path <folder>]`"
 msgid "Runtime parts of MealKit tools in `third_party/` (the audio runtime), and a local checkout given with `-Path`, use no engine headers or macros"
 msgstr "`third_party/`의 MealKit 도구 런타임 조각(오디오 런타임)과 `-Path`로 준 로컬 체크아웃이 엔진 헤더·매크로를 쓰지 않는지"
 
-msgid "`update_mkaudio.ps1 -From <checkout> [-Ref <tag>]`"
-msgstr "`update_mkaudio.ps1 -From <checkout> [-Ref <tag>]`"
+msgid "`update_tool.ps1 <mkaudio|mkcontract|mkkit|mkrender|mkui> [-From <checkout>] [-Ref <tag>]`"
+msgstr "`update_tool.ps1 <mkaudio|mkcontract|mkkit|mkrender|mkui> [-From <checkout>] [-Ref <tag>]`"
 
 #, python-brace-format
-msgid "Copy a MkAudio tag into `third_party/mkaudio` and rebuild the notices ({doc}`../engine_dev/internals/audio`)"
-msgstr "MkAudio 태그를 `third_party/mkaudio`에 복사하고 고지문을 다시 만든다({doc}`../engine_dev/internals/audio`)"
+msgid "Copy a MealKit tool library tag into `third_party/<lib>` and rebuild the notices. `update_mkaudio.ps1` and the other `update_<name>.ps1` forward to it ({doc}`../engine_dev/internals/audio`)"
+msgstr "MealKit 도구 라이브러리 태그를 `third_party/<lib>`에 복사하고 고지문을 다시 만든다. `update_mkaudio.ps1`과 다른 `update_<name>.ps1`은 이 스크립트로 넘긴다 ({doc}`../engine_dev/internals/audio`)"
 
 msgid "`check_layout.ps1 [-Project <folder>]`"
 msgstr "`check_layout.ps1 [-Project <폴더>]`"
@@ -575,14 +746,12 @@ msgstr "`gen_notices.ps1 [-Check]`"
 msgid "Build `third_party/VERSIONS.txt` and `THIRD_PARTY_NOTICES.txt` from `third_party/<lib>/mealkit.txt` (`-Check` only compares)"
 msgstr "`third_party/<lib>/mealkit.txt`에서 `third_party/VERSIONS.txt`와 `THIRD_PARTY_NOTICES.txt`를 만든다 (`-Check`는 비교만)"
 
-msgid "`make_sample_models.py`"
-msgstr "`make_sample_models.py`"
+msgid "`make_sample_models.py`, `make_sample_sounds.py`, `make_sample_terrain.py`"
+msgstr "`make_sample_models.py`, `make_sample_sounds.py`, `make_sample_terrain.py`"
 
-msgid "Regenerate the sample models"
-msgstr "샘플 모델 다시 만들기"
+msgid "Regenerate the sample models, sounds and terrain"
+msgstr "샘플 모델, 소리, 지형 다시 만들기"
 
-msgid "`make_sample_sounds.py`"
-msgstr "`make_sample_sounds.py`"
+msgid "The full index of `tools\\` is `tools/README.md` in the engine repository."
+msgstr "`tools\\`의 전체 색인은 엔진 저장소의 `tools/README.md`다."
 
-msgid "Regenerate the sample sounds"
-msgstr "샘플 소리 다시 만들기"

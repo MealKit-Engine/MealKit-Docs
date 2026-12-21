@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 14:32+0900\n"
+"POT-Creation-Date: 2026-12-21 20:26+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -700,8 +700,8 @@ msgstr "[Penpot](https://penpot.app)이 게임 화면의 원본이다. 디자이
 msgid "Installing the plugin"
 msgstr "플러그인 설치"
 
-msgid "Open the project in the MkUI Designer and press **Penpot plugin** in its **Files** panel. That copies the plugin address, for example `http://127.0.0.1:27240/<token>/penpot/manifest.json`. The Designer only listens on this computer, and the address stays the same for this project between runs."
-msgstr "MkUI Designer에서 프로젝트를 열고 **Files** 패널의 **Penpot plugin**을 누른다. 플러그인 주소가 복사된다(예: `http://127.0.0.1:27240/<토큰>/penpot/manifest.json`). Designer는 이 컴퓨터에서 오는 연결만 받고, 주소는 이 프로젝트에서 실행마다 같다."
+msgid "Open the project in the MkUI Designer and use the button that copies the Penpot plugin address (tooltip: \"Copy the Penpot plugin address\") in its **Files** panel. That copies the plugin address, for example `http://127.0.0.1:27240/<token>/penpot/manifest.json`. The Designer only listens on this computer, and the address stays the same for this project between runs."
+msgstr "MkUI Designer에서 프로젝트를 열고 **파일** 패널에서 Penpot 플러그인 주소를 복사하는 버튼(툴팁: \"Penpot 플러그인 주소 복사\")을 누른다. 플러그인 주소가 복사된다(예: `http://127.0.0.1:27240/<token>/penpot/manifest.json`). Designer는 이 컴퓨터에서 오는 연결만 받고, 주소는 이 프로젝트에서 실행마다 같다."
 
 msgid "In a Penpot file press `Ctrl+Alt+P` (plugin manager), paste the address and press **Install**. Open the plugin from the same list after that."
 msgstr "Penpot 파일에서 `Ctrl+Alt+P`(플러그인 관리자)를 누르고 주소를 붙여 넣은 뒤 **설치**를 누른다. 그다음부터는 같은 목록에서 플러그인을 연다."
@@ -1030,8 +1030,9 @@ msgstr "**월드 위 UI**: `ctx.ui.openWorld(\"ui/nametag.ui\")`로 연 화면�
 msgid "Editing screens in MkUI"
 msgstr "MkUI에서 화면 편집하기"
 
-msgid "Screens are edited in the **MkUI Designer**, a separate tool from the MkUI repository (like the audio tool). Install it in `%LOCALAPPDATA%\\MealKit\\tools\\ui\\` or add its folder in **Settings > Tools**; it then appears in the **Tools** menu. In the editor, double-click a screen in **Assets** (or right-click it > **Open With > MkUI**) to open it, and the **Open MkUI** command opens the tool with the project. Saved screens reload in a running game at once."
-msgstr "화면은 MkUI 저장소의 별도 도구인 **MkUI Designer**에서 편집한다(오디오 도구와 같다). `%LOCALAPPDATA%\\MealKit\\tools\\ui\\`에 설치하거나 **설정 > 도구**에서 폴더를 추가하면 **도구** 메뉴에 나온다. 에디터에서는 **에셋**의 화면을 더블클릭하면(또는 오른쪽 클릭 > **연결 프로그램 > MkUI**) 열리고, **MkUI 열기** 명령은 프로젝트를 연 채로 MkUI를 띄운다. 저장한 화면은 실행 중인 게임에 바로 다시 읽힌다."
+#, python-brace-format
+msgid "Screens are edited in the **MkUI Designer**, a separate tool from the MkUI repository (like the audio tool). Install it in `%LOCALAPPDATA%\\MealKit\\tools\\ui\\` or add its folder with a `toolPath` line ({doc}`tools`); it then appears in the **Tools** menu. In the editor, double-click a screen in **Assets** (or right-click it > **Open With > MkUI**) to open it, and the **Open MkUI** command opens the tool with the project. Saved screens reload in a running game at once."
+msgstr "화면은 MkUI 저장소의 별도 도구인 **MkUI Designer**에서 편집한다(오디오 도구와 같다). `%LOCALAPPDATA%\\MealKit\\tools\\ui\\`에 설치하거나 `toolPath` 줄로 그 폴더를 추가하면({doc}`tools`) **도구** 메뉴에 나온다. 에디터에서는 **에셋**의 화면을 더블클릭하면(또는 오른쪽 클릭 > **연결 프로그램 > MkUI**) 열리고, **MkUI 열기** 명령은 프로젝트를 연 채로 도구를 띄운다. 저장한 화면은 실행 중인 게임에 바로 다시 읽힌다."
 
 msgid "**Files, Tree, Source**: pick a screen; the tree and the source text edit the same file, with comments and order kept. **New screen** writes `ui/<name>.ui` with an empty 1920×1080 board."
 msgstr "**Files, Tree, Source**: 화면을 고른다. 트리와 소스 텍스트는 같은 파일을 고치며 주석과 순서가 유지된다. **New screen**은 빈 1920×1080 보드로 `ui/<name>.ui`를 만든다."

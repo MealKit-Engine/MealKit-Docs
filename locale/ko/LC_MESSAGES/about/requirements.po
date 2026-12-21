@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-25 15:48+0900\n"
+"POT-Creation-Date: 2026-12-21 20:26+0900\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -22,15 +22,14 @@ msgstr "요구사항"
 msgid "Running"
 msgstr "실행"
 
-msgid "Windows 10 1803 or later."
-msgstr "Windows 10 1803 이상."
+msgid "Windows 10 1803 or later, or Linux (X11 and Vulkan; the editor and game both run there), Android (Vulkan, arm64) or a WebGPU browser for web builds."
+msgstr "Windows 10 1803 이상, 또는 Linux(X11과 Vulkan. 에디터와 게임 모두 여기서 돈다), Android(Vulkan, arm64), 웹 빌드라면 WebGPU 브라우저."
 
-#
-msgid "**A GPU with Direct3D 12 Shader Model 6.6 and resource binding tier 3** (Intel 11th generation (Xe) integrated graphics and newer have it). This is what the renderer's bindless design needs, not a performance target: there is no minimum spec beyond it. The game checks this at startup and, if the GPU falls short, exits with the reason and the driver version. Bindless resources (Shader Model 6.6) are used from the texture work onward."
-msgstr "**Direct3D 12 Shader Model 6.6 + 리소스 바인딩 티어 3을 지원하는 GPU**(Intel 11세대(Xe) 내장 그래픽 이상에 있다). 렌더러의 bindless 구조에 필요한 조건이지 성능 목표가 아니며, 이것 말고 최소 사양은 없다. 게임이 시작할 때 검사하고, 모자라면 드라이버 버전과 함께 이유를 알려 주고 끝낸다. 텍스처 작업부터 Shader Model 6.6 bindless를 쓴다."
+msgid "**A GPU with Direct3D 12 Shader Model 6.6 and resource binding tier 3** (or, on the Vulkan backend, Vulkan 1.1 with descriptor indexing) (Intel 11th generation (Xe) integrated graphics and newer have it). This is what the renderer's bindless design needs, not a performance target: there is no minimum spec beyond it. The game checks this at startup and, if the GPU falls short, exits with the reason and the driver version. Bindless resources (Shader Model 6.6) are used from the texture work onward."
+msgstr "**Direct3D 12 Shader Model 6.6과 리소스 바인딩 티어 3을 지원하는 GPU**(Vulkan 백엔드에서는 descriptor indexing이 있는 Vulkan 1.1)(Intel 11세대(Xe) 내장 그래픽 이상에 있다). 렌더러의 bindless 구조에 필요한 조건이지 성능 목표가 아니며, 이것 말고 최소 사양은 없다. 게임이 시작할 때 검사하고, GPU가 모자라면 이유와 드라이버 버전을 알려 주고 끝낸다. Bindless 리소스(Shader Model 6.6)는 텍스처 작업부터 쓴다."
 
-msgid "A CPU with SSE4.2."
-msgstr "SSE4.2를 지원하는 CPU."
+msgid "On x64, a CPU with SSE4.2."
+msgstr "x64에서는 SSE4.2를 지원하는 CPU."
 
 #, python-brace-format
 msgid "How fast a game must run is the game developer's choice: the default settings stay light, and heavier features are turned on per project (reasons in the {engine}`decision log <docs/DECISIONS.md>`, 2026-11-25). `sandbox.exe --system-info` prints the CPU and GPU features and exits with code 2 when the GPU or CPU lacks a requirement above."
@@ -51,6 +50,10 @@ msgstr "`ClangCL` 비교 빌드: Visual Studio 구성 요소 \"C++ Clang tools f
 msgid "An internet connection for the first build, which downloads the DXC shader compiler (about 32 MB) once."
 msgstr "처음 빌드할 때 인터넷 연결 (DXC 셰이더 컴파일러, 약 32 MB를 한 번 받는다)."
 
-msgid "For the `Vulkan` and `VulkanEditor` builds: a GPU driver with Vulkan 1.1 and descriptor indexing. The Vulkan SDK is only needed for the validation layer (`--debug`)."
-msgstr "`Vulkan`·`VulkanEditor` 빌드: Vulkan 1.1과 descriptor indexing을 지원하는 GPU 드라이버. Vulkan SDK는 검증 레이어(`--debug`)에만 필요하다."
+#, python-brace-format
+msgid "On Linux: a C++20 clang, CMake 3.25 or later, Ninja and PowerShell 7 (`pwsh`), because the build script `tools/build.ps1` runs there too (`pwsh -NoProfile -File build.ps1 Editor`). Android export needs the NDK, and the browser export needs Emscripten, both on Linux ({doc}`../manual/building_and_shipping`)."
+msgstr "Linux에서는: C++20 clang, CMake 3.25 이상, Ninja, PowerShell 7(`pwsh`). 빌드 스크립트 `tools/build.ps1`이 Linux에서도 돌기 때문이다(`pwsh -NoProfile -File build.ps1 Editor`). Android 내보내기에는 NDK, 브라우저 내보내기에는 Emscripten이 필요하며, 둘 다 Linux에서 한다({doc}`../manual/building_and_shipping`)."
+
+msgid "For the `Vulkan` and `VulkanEditor` builds (and every Linux build): a GPU driver with Vulkan 1.1 and descriptor indexing. The Vulkan SDK is only needed for the validation layer (`--debug`)."
+msgstr "`Vulkan`·`VulkanEditor` 빌드(와 모든 Linux 빌드): Vulkan 1.1과 descriptor indexing을 지원하는 GPU 드라이버. Vulkan SDK는 검증 레이어(`--debug`)에만 필요하다."
 

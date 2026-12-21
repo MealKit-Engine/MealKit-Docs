@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 16:22+0900\n"
+"POT-Creation-Date: 2026-12-21 20:26+0900\n"
 "PO-Revision-Date: 2026-10-19 13:15+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -14,18 +14,18 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "UI"
 msgstr "UI"
 
 #, python-brace-format
-msgid "This page explains how game screen UI works inside: how a `.ui` file is read, how the layout is computed, how view models and actions connect it to game code, how text and images are baked, and how a frame of UI is drawn. How to write screens is in {doc}`../../manual/ui`. The code is in {engine}`modules/ui`; the shader is described in {doc}`render`."
-msgstr "이 페이지는 게임 화면 UI가 안에서 어떻게 돌아가는지 설명한다: `.ui` 파일을 어떻게 읽는지, 배치를 어떻게 계산하는지, 뷰 모델과 액션이 게임 코드와 어떻게 잇는지, 글자와 이미지를 어떻게 굽는지, UI 한 프레임을 어떻게 그리는지. 화면 쓰는 법은 {doc}`../../manual/ui`에 있다. 코드는 {engine}`modules/ui`에 있고, 셰이더는 {doc}`render`에서 설명한다."
+msgid "This page explains how game screen UI works inside: how a `.ui` file is read, how the layout is computed, how view models and actions connect it to game code, how text and images are baked, and how a frame of UI is drawn. How to write screens is in {doc}`../../manual/ui`. The code is in {engine}`modules/ui` (the glue to the engine) and the engine-free library {engine}`third_party/mkui` (parser, layout, text, drawing); the shader is described in {doc}`render`."
+msgstr "이 페이지는 게임 화면 UI가 안에서 어떻게 돌아가는지 설명한다: `.ui` 파일을 어떻게 읽는지, 배치를 어떻게 계산하는지, 뷰 모델과 액션이 게임 코드와 어떻게 잇는지, 글자와 이미지를 어떻게 굽는지, UI 한 프레임을 어떻게 그리는지. 화면 쓰는 법은 {doc}`../../manual/ui`에 있다. 코드는 {engine}`modules/ui`(엔진과 잇는 연결 코드)와 엔진에 의존하지 않는 라이브러리 {engine}`third_party/mkui`(파서, 배치, 글자, 그리기)에 있고, 셰이더는 {doc}`render`에서 설명한다."
 
 #, python-brace-format
-msgid "`ui` comes after `audio` and before `feedback` in the folder order of {engine}`docs/CODING_MODEL.md` (\"Dependencies between engine folders\"). It uses `loc` for text, `input` for keyboard and gamepad navigation and `render` for the atlases and the draw call. Screens are designed in Penpot and exported to `.ui` by a plugin; until the plugin exists, `.ui` files are written by hand. Why is in {engine}`docs/CODING_MODEL.md` (\"How to build game UI\")."
-msgstr "`ui`는 {engine}`docs/CODING_MODEL.md`(\"엔진 폴더 사이 의존\")의 폴더 순서에서 `audio` 다음, `feedback` 앞이다. 글자에 `loc`, 키보드·게임패드 탐색에 `input`, 아틀라스와 드로우 콜에 `render`를 쓴다. 화면은 Penpot에서 디자인하고 플러그인이 `.ui`로 내보낸다. 플러그인이 생기기 전까지 `.ui` 파일은 손으로 쓴다. 이유는 {engine}`docs/CODING_MODEL.md`(\"게임 UI를 만드는 방법\")에 있다."
+msgid "`ui` is a module of kind `view` in the `framework` layer (its `module.txt`). It requires `input`, `live`, `loc`, `render` besides the kernel (`core`, `platform`, `jobs`). The rules are in {engine}`docs/ENGINE_MODULES.md` and \"Dependencies between engine folders\" in {engine}`docs/CODING_MODEL.md`. It uses `loc` for text, `input` for keyboard and gamepad navigation and `render` for the atlases and the draw call. Screens are designed in Penpot and exported to `.ui` by a plugin; until the plugin exists, `.ui` files are written by hand. Why is in {engine}`docs/CODING_MODEL.md` (\"How to build game UI\")."
+msgstr "`ui`는 `framework` 계층의 `view` 종류 모듈이다(`module.txt`). 커널(`core`, `platform`, `jobs`) 외에 `input`, `live`, `loc`, `render`가 필요하다. 규칙은 {engine}`docs/ENGINE_MODULES.md`와 {engine}`docs/CODING_MODEL.md`의 \"엔진 폴더 사이 의존\"에 있다. 글자에 `loc`, 키보드·게임패드 탐색에 `input`, 아틀라스와 드로우 콜에 `render`를 쓴다. 화면은 Penpot에서 디자인하고 플러그인이 `.ui`로 내보낸다. 플러그인이 생기기 전까지 `.ui` 파일은 손으로 쓴다. 이유는 {engine}`docs/CODING_MODEL.md`(\"게임 UI를 만드는 방법\")에 있다."
 
 msgid "Files"
 msgstr "파일"
@@ -40,29 +40,43 @@ msgstr "내용"
 msgid "{engine}`modules/ui/include/mealkit/ui/Document.h`"
 msgstr "{engine}`modules/ui/include/mealkit/ui/Document.h`"
 
-msgid "The `.ui` file model (`Document`, `Node`) and the theme."
-msgstr "`.ui` 파일 모델(`Document`, `Node`)과 테마."
+msgid "Names the `.ui` file model of mkui (`Document`, `Node`, the theme) in `mealkit::ui`."
+msgstr "mkui의 `.ui` 파일 모델(`Document`, `Node`, 테마)을 `mealkit::ui`에 이름 붙인다."
 
 #, python-brace-format
-msgid "{engine}`third_party/mkui/src/Document.cpp`"
-msgstr "{engine}`third_party/mkui/src/Document.cpp`"
+msgid "{engine}`third_party/mkui/include/mkui/Document.h`, {engine}`third_party/mkui/src/Document.cpp`"
+msgstr "{engine}`third_party/mkui/include/mkui/Document.h`, {engine}`third_party/mkui/src/Document.cpp`"
 
-msgid "The `.ui` and theme parser."
-msgstr "`.ui`와 테마 해석기."
+msgid "The `.ui` file model and the `.ui` and theme parser."
+msgstr "`.ui` 파일 모델과 `.ui`·테마 파서."
 
 #, python-brace-format
 msgid "{engine}`modules/ui/include/mealkit/ui/Ui.h`"
 msgstr "{engine}`modules/ui/include/mealkit/ui/Ui.h`"
 
-msgid "`ui::System`, the runtime that games use (`ctx.ui`)."
-msgstr "게임이 쓰는 런타임 `ui::System`(`ctx.ui`)."
+msgid "`ui::System`, the runtime that games use (`ctx.ui`). It wraps `mkui::System` and connects it to the engine."
+msgstr "게임이 쓰는 런타임 `ui::System`(`ctx.ui`). `mkui::System`을 감싸 엔진에 연결한다."
 
 #, python-brace-format
 msgid "{engine}`modules/ui/src/mealkit/ui/Ui.cpp`"
 msgstr "{engine}`modules/ui/src/mealkit/ui/Ui.cpp`"
 
-msgid "Bindings, layout, text shaping, input and drawing."
-msgstr "바인딩, 배치, 글자 모양 잡기, 입력, 그리기."
+msgid "The glue: asset paths, strings, input actions, the renderer and the live connection."
+msgstr "연결 코드: 에셋 경로, 문자열, 입력 액션, 렌더러, 라이브 연결."
+
+#, python-brace-format
+msgid "{engine}`third_party/mkui/src/Ui.cpp`"
+msgstr "{engine}`third_party/mkui/src/Ui.cpp`"
+
+msgid "`mkui::System`: bindings, layout, input and state blending."
+msgstr "`mkui::System`: 바인딩, 배치, 입력, 상태 섞기."
+
+#, python-brace-format
+msgid "{engine}`third_party/mkui/src/Text.cpp`, {engine}`third_party/mkui/src/Draw.cpp`"
+msgstr "{engine}`third_party/mkui/src/Text.cpp`, {engine}`third_party/mkui/src/Draw.cpp`"
+
+msgid "Text shaping and quad drawing."
+msgstr "글자 모양 잡기와 사각형 그리기."
 
 #, python-brace-format
 msgid "{engine}`third_party/mkui/include/mkui/Atlas.h`"
@@ -542,8 +556,8 @@ msgstr "파일이 다음 위젯 이름을 정하지 않았으면, 옆으로 벗�
 msgid "Precomputed state looks with blending"
 msgstr "미리 만든 상태 모습과 섞기"
 
-msgid "`loadScreen`, `update`, `lerpVisual`"
-msgstr "`loadScreen`, `update`, `lerpVisual`"
+msgid "`loadScreen`, `update`, `lerpLook`"
+msgstr "`loadScreen`, `update`, `lerpLook`"
 
 msgid "Builds each state's look once, then blends toward it over the transition time."
 msgstr "상태마다의 모습을 한 번 만들고, 전환 시간 동안 그쪽으로 섞는다."
