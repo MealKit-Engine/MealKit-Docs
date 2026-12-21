@@ -85,4 +85,6 @@ The list comes from the engine itself: the add-on's `schema.json` is checked aga
 | Rim light | strength (default 0.5), and a color | The edges facing away from the camera get brighter. |
 | Dissolve | edge width (default 0.05), and a glow color | The object disappears in a noisy pattern as the game raises its dissolve value; the edge glows. Without the game setting the value, nothing happens. |
 
+**Surface shader.** A project can draw a material with its own pixel shader, `assets/shaders/<name>.surface.hlsl`. **Add Surface shader** lists the files in the project and saves the choice as `mealkit_surface`. The file has one function, `Surface surf(SurfaceInput input)`: `input.base` is what the material gives without a shader, and lighting, shadows and fog stay the engine's. Saved changes are reloaded in a running editor or development build, and Export compiles the shaders into the game (not in web builds).
+
 The color of a feature appears after its main value is added. Colors are linear; values above 1 make the glow brighter. The engine warns when it finds a `mealkit_` property it does not know.
