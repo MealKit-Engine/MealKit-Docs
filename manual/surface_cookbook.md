@@ -75,6 +75,14 @@ Surface surf(SurfaceInput input)
 
 Two layers of noise drift in different directions, and the thin band where their sum crosses the middle glows. `crust` is a texture parameter for the rock between the cracks.
 
+## Material graph
+
+You can also build a surface shader from nodes. In MkRender, choose **View > Material Graph**, type a name and press **New**.
+
+Right-click the canvas to add a node, drag from a pin to another to connect them, and press Delete to remove what is selected. Connect only the outputs you want to change: the rest keep what the material gives.
+
+**Save** writes `assets/shaders/<name>.matgraph` and, from it, `<name>.surface.hlsl`. Put that name on a material as you would any surface shader. A running MealKit editor reloads it, shows its errors and counts its cost. Edit the graph, not the generated file. A surface shader you wrote by hand is never overwritten.
+
 ## VS Code
 
 Install the extension **Shader validator** (`antaalt.shader-validator`) and open the project folder in VS Code, not a single file. When the project has surface shaders, the MealKit editor writes:

@@ -98,3 +98,15 @@ msgstr "`build/editor/surface_preamble.hlsl`: 엔진이 표면 셰이더 앞에 
 
 msgid "Both hold paths on your PC, and git ignores them. A settings file you already had is left alone: delete it to let the editor write one. Open the MealKit editor again after adding a parameter. The preamble has the parameters of every shader together, so VS Code does not report a parameter that only another shader declares; the MealKit editor does."
 msgstr "둘 다 이 PC의 경로가 들어 있고 git에서 제외됩니다. 원래 있던 설정 파일은 건드리지 않으니, 에디터가 새로 쓰게 하려면 지우세요. 매개변수를 추가한 뒤에는 MealKit 에디터를 다시 여세요. 프리앰블에는 모든 셰이더의 매개변수가 함께 들어 있어서, 다른 셰이더에만 선언된 매개변수를 써도 VS Code는 알리지 않고 MealKit 에디터가 알립니다."
+
+msgid "Material graph"
+msgstr "머티리얼 그래프"
+
+msgid "You can also build a surface shader from nodes. In MkRender, choose **View > Material Graph**, type a name and press **New**."
+msgstr "노드로도 표면 셰이더를 만들 수 있습니다. MkRender에서 **보기 > 머티리얼 그래프**를 고르고, 이름을 적은 뒤 **새로 만들기**를 누릅니다."
+
+msgid "Right-click the canvas to add a node, drag from a pin to another to connect them, and press Delete to remove what is selected. Connect only the outputs you want to change: the rest keep what the material gives."
+msgstr "캔버스를 오른쪽 클릭해 노드를 추가하고, 핀에서 핀으로 끌어 연결하며, Delete로 선택한 것을 지웁니다. 바꾸고 싶은 출력만 연결하면 나머지는 머티리얼 값을 그대로 씁니다."
+
+msgid "**Save** writes `assets/shaders/<name>.matgraph` and, from it, `<name>.surface.hlsl`. Put that name on a material as you would any surface shader. A running MealKit editor reloads it, shows its errors and counts its cost. Edit the graph, not the generated file. A surface shader you wrote by hand is never overwritten."
+msgstr "**저장**하면 `assets/shaders/<name>.matgraph`와 거기서 만든 `<name>.surface.hlsl`이 써집니다. 그 이름을 다른 표면 셰이더처럼 머티리얼에 붙입니다. 실행 중인 MealKit 에디터가 다시 읽고 오류를 보여 주며 비용을 셉니다. 생성된 파일이 아니라 그래프를 고치세요. 직접 작성한 표면 셰이더는 덮어쓰지 않습니다."
