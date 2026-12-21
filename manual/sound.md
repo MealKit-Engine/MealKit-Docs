@@ -53,7 +53,7 @@ Projects made with engine 0.5.1 or older have `assets/sounds.table` instead; the
 MkAudio is a separate program for sound designers ([MkAudio](https://github.com/MealKit-Engine/MkAudio), free, MIT). Open it from the editor's **Tools** menu once it is installed ({doc}`tools`), or start it with `MkAudio --project <project folder>`.
 
 - **Events**: the list of events, with add, duplicate and delete. Events with a missing clip are red. Double-click an event to play it.
-- **Event**: every setting of the selected event. Clips are picked from the `.wav` and `.ogg` files under `assets/`. The volume, pitch and low-pass curves are drawn over the parameter range; drag their end points. The 3D section draws the distance fade.
+- **Event**: every setting of the selected event. Clips are picked from the `.wav` and `.ogg` files under `assets/`. Each clip shows its waveform and length; click it to hear that file alone. The volume, pitch and low-pass curves are drawn over the parameter range; drag their end points. The 3D section draws the distance fade.
 - **Buses**: the buses with their parent, mix volume and a level meter. The effects button of a bus turns on reverb and sets ducking.
 - **Music**: the music tracks with their stems, tempo, transition and stem parameter. **Play** starts the track (switching on its transition point when another plays), the bar and beat are shown, a slider moves the stem parameter, and the stinger buttons play the selected event on the next beat or bar.
 - **Mix**: snapshots, each with a **preview** box that turns it on in the preview, and reverb sliders to hear buses with reverb.
@@ -157,6 +157,6 @@ Assets > Data > Feedback lists the game's event kinds and their reactions. Edits
 ### Particle effects
 
 A particle effect is a burst of glowing or soft particles, one file per effect: `assets/effects/<name>.fx`.
-Open **Assets > Data > Effects** (or the **Effects** command) to choose an effect or make a new one, or edit the `.fx` files in the **MkFx** tool ({doc}`tools`), change its values (count, lifetime, direction and spread, speed, gravity, drag, size and color from start to end, softness, spin, additive) and press **Preview Effect** to play it at the camera focus.
+Open **Assets > Data > Effects** (or the **Effects** command) to choose an effect or make a new one, or edit the `.fx` files in the **MkFx** tool ({doc}`tools`), change its values (count, lifetime, direction and spread, speed, gravity, drag, size and color from start to end, softness, spin, additive) and press **Preview Effect** to play it at the camera focus. Size and color can also go through points in between (`sizeKeys` and `colorKeys`): MkFx draws them as a curve and a ramp, and starts a new effect from a preset such as sparks, smoke or an explosion.
 The values are saved automatically. Put the effect name in a reaction's `effect` field to play it on that event. View code can also play one directly with `ctx.feedback.playEffect(name, position)`.
 Particles are view side only and freeze during hit stop.
