@@ -85,6 +85,8 @@ The window shows the graph on a sphere or a plane while you edit, lit as a plain
 
 Each node also shows what it puts out: numbers in grey, two numbers as red and green. Fold a preview away with the arrow above it.
 
+For what the nodes cannot express, add **Custom HLSL** (under Math). Click the node and write its code beside the canvas: `a` to `d` are its inputs and `input` is the surface input. Write one expression, or a body that ends in `return`.
+
 **Save** writes `assets/shaders/<name>.matgraph` and, from it, `<name>.surface.hlsl`. Put that name on a material as you would any surface shader. A running MealKit editor reloads it, shows its errors and counts its cost. Edit the graph, not the generated file. A surface shader you wrote by hand is never overwritten.
 
 ## VS Code
