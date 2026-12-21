@@ -114,6 +114,9 @@ msgstr "창은 편집하는 동안 그래프를 구나 평면에 보여 줍니�
 msgid "Each node also shows what it puts out: numbers in grey, two numbers as red and green. Fold a preview away with the arrow above it."
 msgstr "노드마다 출력 값도 보여 줍니다. 숫자 하나는 회색, 둘은 빨강과 초록입니다. 위의 화살표로 미리보기를 접습니다."
 
+msgid "Below the preview the window counts what the graph adds to the plain material, against the project's surface shader budgets, and each node shows the figure for itself and everything feeding it. The total is a net change: a graph that replaces the material's color also drops the work of reading it, so one node can show more than the total."
+msgstr "미리보기 아래에는 그래프가 기본 재질에 더하는 비용이 프로젝트의 표면 셰이더 예산과 함께 나옵니다. 각 노드에는 그 노드와 여기로 들어오는 노드들의 비용이 표시됩니다. 합계는 순 증감입니다. 재질 색을 바꾸는 그래프는 원래 색을 읽던 작업이 빠지므로, 노드 하나의 값이 합계보다 클 수 있습니다."
+
 msgid "For bumps, add **Normal map** (under Value): give it a name and a normal map under `assets/`, and connect it to `normal`. **strength** makes the bumps stronger or weaker. The maps follow the glTF convention, the same as model textures."
 msgstr "울퉁불퉁한 표면은 **Normal map** 노드(Value 아래)를 씁니다. 이름과 `assets/` 안의 노멀 맵을 정하고 `normal` 에 연결하세요. **strength** 로 세기를 조절합니다. 맵은 모델 텍스처와 같은 glTF 규약을 따릅니다."
 

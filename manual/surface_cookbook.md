@@ -85,6 +85,8 @@ The window shows the graph on a sphere or a plane while you edit, lit as a plain
 
 Each node also shows what it puts out: numbers in grey, two numbers as red and green. Fold a preview away with the arrow above it.
 
+Below the preview the window counts what the graph adds to the plain material, against the project's surface shader budgets, and each node shows the figure for itself and everything feeding it. The total is a net change: a graph that replaces the material's color also drops the work of reading it, so one node can show more than the total.
+
 For bumps, add **Normal map** (under Value): give it a name and a normal map under `assets/`, and connect it to `normal`. **strength** makes the bumps stronger or weaker. The maps follow the glTF convention, the same as model textures.
 
 For what the nodes cannot express, add **Custom HLSL** (under Math). Click the node and write its code beside the canvas: `a` to `d` are its inputs and `input` is the surface input. Write one expression, or a body that ends in `return`.
