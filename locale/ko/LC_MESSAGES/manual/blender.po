@@ -256,3 +256,6 @@ msgstr "기능의 색은 큰 값을 더한 뒤에 보인다. 색은 선형이고
 
 msgid "**Surface shader parameters.** A line such as `//@param float glow 5 range(0, 20)` or `//@param color tint 1 0.5 0` in the shader file declares a value that `surf()` reads as `input.params.glow`. The panel shows a field per parameter. In the editor, [Look Dev] > [Materials] has sliders to try values out; they are not saved, so press [Copy values] there and [Paste values from Look Dev] in Blender to keep them."
 msgstr "**표면 셰이더 매개변수.** 셰이더 파일의 `//@param float glow 5 range(0, 20)`이나 `//@param color tint 1 0.5 0` 같은 줄은 `surf()`가 `input.params.glow`로 읽는 값을 선언합니다. 패널에는 매개변수마다 입력란이 나옵니다. 에디터의 [룩데브] > [머티리얼]에는 값을 시험해 보는 슬라이더가 있습니다. 저장되지 않으므로, 남기려면 그곳에서 [값 복사]를 누르고 Blender에서 [Paste values from Look Dev]를 누르세요."
+
+msgid "A shader that does not compile shows a notice in the editor and an entry in the problems list at the top of the [Console] window; click it to open the line in your code editor. The material keeps the last version that compiled."
+msgstr "컴파일되지 않는 셰이더는 에디터에 알림이 뜨고 [콘솔] 창 위쪽의 문제 목록에 나옵니다. 누르면 코드 에디터에서 해당 줄이 열립니다. 머티리얼은 마지막으로 컴파일된 버전을 그대로 씁니다."

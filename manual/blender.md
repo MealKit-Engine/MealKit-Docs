@@ -89,4 +89,6 @@ The list comes from the engine itself: the add-on's `schema.json` is checked aga
 
 **Surface shader parameters.** A line such as `//@param float glow 5 range(0, 20)` or `//@param color tint 1 0.5 0` in the shader file declares a value that `surf()` reads as `input.params.glow`. The panel shows a field per parameter. In the editor, [Look Dev] > [Materials] has sliders to try values out; they are not saved, so press [Copy values] there and [Paste values from Look Dev] in Blender to keep them.
 
+A shader that does not compile shows a notice in the editor and an entry in the problems list at the top of the [Console] window; click it to open the line in your code editor. The material keeps the last version that compiled.
+
 The color of a feature appears after its main value is added. Colors are linear; values above 1 make the glow brighter. The engine warns when it finds a `mealkit_` property it does not know.
