@@ -117,5 +117,8 @@ msgstr "노드마다 출력 값도 보여 줍니다. 숫자 하나는 회색, �
 msgid "For what the nodes cannot express, add **Custom HLSL** (under Math). Click the node and write its code beside the canvas: `a` to `d` are its inputs and `input` is the surface input. Write one expression, or a body that ends in `return`."
 msgstr "노드로 표현하기 어려운 것은 **커스텀 HLSL** 노드(수학 아래)를 씁니다. 노드를 클릭하고 캔버스 옆에서 코드를 씁니다. `a`~`d`는 입력이고 `input`은 표면 입력입니다. 식 하나를 쓰거나 `return`으로 끝나는 본문을 씁니다."
 
+msgid "The same list has the surface shaders you wrote by hand. Choose one to see its code beside the preview; edit the file in a code editor, and the preview follows each save."
+msgstr "같은 목록에 직접 작성한 표면 셰이더도 있습니다. 고르면 코드와 미리보기가 나란히 보입니다. 파일은 코드 편집기에서 고치고, 저장할 때마다 미리보기가 따라옵니다."
+
 msgid "**Save** writes `assets/shaders/<name>.matgraph` and, from it, `<name>.surface.hlsl`. Put that name on a material as you would any surface shader. A running MealKit editor reloads it, shows its errors and counts its cost. Edit the graph, not the generated file. A surface shader you wrote by hand is never overwritten."
 msgstr "**저장**하면 `assets/shaders/<name>.matgraph`와 거기서 만든 `<name>.surface.hlsl`이 써집니다. 그 이름을 다른 표면 셰이더처럼 머티리얼에 붙입니다. 실행 중인 MealKit 에디터가 다시 읽고 오류를 보여 주며 비용을 셉니다. 생성된 파일이 아니라 그래프를 고치세요. 직접 작성한 표면 셰이더는 덮어쓰지 않습니다."
