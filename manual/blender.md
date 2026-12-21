@@ -87,4 +87,6 @@ The list comes from the engine itself: the add-on's `schema.json` is checked aga
 
 **Surface shader.** A project can draw a material with its own pixel shader, `assets/shaders/<name>.surface.hlsl`. **Add Surface shader** lists the files in the project and saves the choice as `mealkit_surface`. The file has one function, `Surface surf(SurfaceInput input)`: `input.base` is what the material gives without a shader, and lighting, shadows and fog stay the engine's. Saved changes are reloaded in a running editor or development build, and Export compiles the shaders into the game (not in web builds).
 
+**Surface shader parameters.** A line such as `//@param float glow 5 range(0, 20)` or `//@param color tint 1 0.5 0` in the shader file declares a value that `surf()` reads as `input.params.glow`. The panel shows a field per parameter. In the editor, [Look Dev] > [Materials] has sliders to try values out; they are not saved, so press [Copy values] there and [Paste values from Look Dev] in Blender to keep them.
+
 The color of a feature appears after its main value is added. Colors are linear; values above 1 make the glow brighter. The engine warns when it finds a `mealkit_` property it does not know.
