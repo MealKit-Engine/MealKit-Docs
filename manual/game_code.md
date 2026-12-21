@@ -152,6 +152,8 @@ Pawns don't move their physics bodies themselves: each one has a `mealkit::sim::
 - For characters, pass `waterDepth(waters, feet)` to `move()`. Wading slows every movement mode; only `Kinematic` characters swim, on the surface, and can jump out from it. There is no diving.
 - To tune it, add a `SwimTuning` field to your tuning and pass it to `move()`.
 
+What you see and hear is view code. Fill `FrameParams::ripples` with the points where something recently touched a surface (at most 32, each with its age and strength), and the water draws rings there. The example's `view/Water.cpp` does this, plays the `Splash` row of the {doc}`feedback file <sound>` when a character or box falls in, and turns on water fog while the camera is below a surface (colors and strength in `view.tuning`, `water`).
+
 The example's `assets/scenes/water.scene` is a pool with floating boxes.
 
 ## From the simulation to the screen: tick events

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 21:07+0900\n"
+"POT-Creation-Date: 2026-12-21 21:58+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -383,6 +383,10 @@ msgstr "캐릭터는 `waterDepth(waters, 발 위치)`를 `move()`에 넘긴다. 
 
 msgid "To tune it, add a `SwimTuning` field to your tuning and pass it to `move()`."
 msgstr "값을 조절하려면 튜닝에 `SwimTuning` 필드를 추가해 `move()`에 넘긴다."
+
+#, python-brace-format
+msgid "What you see and hear is view code. Fill `FrameParams::ripples` with the points where something recently touched a surface (at most 32, each with its age and strength), and the water draws rings there. The example's `view/Water.cpp` does this, plays the `Splash` row of the {doc}`feedback file <sound>` when a character or box falls in, and turns on water fog while the camera is below a surface (colors and strength in `view.tuning`, `water`)."
+msgstr "보이고 들리는 것은 view 코드의 몫이다. 최근에 무언가가 수면에 닿은 지점들(최대 32개, 각각 지난 시간과 세기)을 `FrameParams::ripples`에 넣으면 물이 그 자리에 고리를 그린다. 예제의 `view/Water.cpp`가 이 일을 하고, 캐릭터나 상자가 물에 빠지면 {doc}`피드백 파일 <sound>`의 `Splash` 행을 재생하며, 카메라가 수면 아래에 있는 동안 물속 안개를 켠다(색과 세기는 `view.tuning`의 `water`)."
 
 msgid "The example's `assets/scenes/water.scene` is a pool with floating boxes."
 msgstr "예제의 `assets/scenes/water.scene`은 상자가 떠 있는 수영장이다."
