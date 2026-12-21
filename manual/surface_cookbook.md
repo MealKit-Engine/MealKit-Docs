@@ -81,6 +81,8 @@ You can also build a surface shader from nodes. In MkRender, choose **View > Mat
 
 Right-click the canvas to add a node, drag from a pin to another to connect them, and press Delete to remove what is selected. Connect only the outputs you want to change: the rest keep what the material gives.
 
+The window shows the graph on a sphere or a plane while you edit, lit as a plain white material, with each parameter at its default. It needs no running editor. If the code does not compile, the last picture stays and the error is shown under it.
+
 **Save** writes `assets/shaders/<name>.matgraph` and, from it, `<name>.surface.hlsl`. Put that name on a material as you would any surface shader. A running MealKit editor reloads it, shows its errors and counts its cost. Edit the graph, not the generated file. A surface shader you wrote by hand is never overwritten.
 
 ## VS Code

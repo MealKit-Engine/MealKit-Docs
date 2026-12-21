@@ -108,5 +108,8 @@ msgstr "노드로도 표면 셰이더를 만들 수 있습니다. MkRender에서
 msgid "Right-click the canvas to add a node, drag from a pin to another to connect them, and press Delete to remove what is selected. Connect only the outputs you want to change: the rest keep what the material gives."
 msgstr "캔버스를 오른쪽 클릭해 노드를 추가하고, 핀에서 핀으로 끌어 연결하며, Delete로 선택한 것을 지웁니다. 바꾸고 싶은 출력만 연결하면 나머지는 머티리얼 값을 그대로 씁니다."
 
+msgid "The window shows the graph on a sphere or a plane while you edit, lit as a plain white material, with each parameter at its default. It needs no running editor. If the code does not compile, the last picture stays and the error is shown under it."
+msgstr "창은 편집하는 동안 그래프를 구나 평면에 보여 줍니다. 흰 기본 머티리얼로 비추고 매개변수는 기본값을 씁니다. 실행 중인 에디터가 없어도 됩니다. 코드가 컴파일되지 않으면 마지막 그림이 남고 그 아래에 오류가 표시됩니다."
+
 msgid "**Save** writes `assets/shaders/<name>.matgraph` and, from it, `<name>.surface.hlsl`. Put that name on a material as you would any surface shader. A running MealKit editor reloads it, shows its errors and counts its cost. Edit the graph, not the generated file. A surface shader you wrote by hand is never overwritten."
 msgstr "**저장**하면 `assets/shaders/<name>.matgraph`와 거기서 만든 `<name>.surface.hlsl`이 써집니다. 그 이름을 다른 표면 셰이더처럼 머티리얼에 붙입니다. 실행 중인 MealKit 에디터가 다시 읽고 오류를 보여 주며 비용을 셉니다. 생성된 파일이 아니라 그래프를 고치세요. 직접 작성한 표면 셰이더는 덮어쓰지 않습니다."
