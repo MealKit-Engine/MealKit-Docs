@@ -75,6 +75,26 @@ Surface surf(SurfaceInput input)
 
 Two layers of noise drift in different directions, and the thin band where their sum crosses the middle glows. `crust` is a texture parameter for the rock between the cracks.
 
+## Moving vertices
+
+A surface shader can also move the vertices of the mesh, for swells, flags or anything that breathes. Add a `//@vertex` line with the farthest a vertex moves, in meters, and write `surfOffset`, which returns the movement in world space:
+
+```hlsl
+//@vertex 0.2
+
+float3 surfOffset(VertexInput input)
+{
+    float a = dot(input.worldPos.xz, float2(1.7, 0.9)) + input.time * 1.6;
+    return float3(0.0, 0.1 * sin(a), 0.0);
+}
+```
+
+`VertexInput` has `worldPos`, `objectPos`, `normal`, `uv`, `color`, `time` and `params`. Shadows, outlines, reflections and motion blur follow the moved shape.
+
+- A longer movement than `//@vertex` says is cut to that length: the engine keeps the object on screen by it.
+- Only vertices move. A box with eight corners cannot wave: the mesh needs enough vertices.
+- Lighting uses the mesh's normal. Set `s.normal` in `surf()` when the new shape should catch the light.
+
 ## Material graph
 
 You can also build a surface shader from nodes. In MkRender, choose **View > Material Graph**, type a name and press **New**.
@@ -92,6 +112,8 @@ For bumps, add **Normal map** (under Value): give it a name and a normal map und
 For what the nodes cannot express, add **Custom HLSL** (under Math). Click the node and write its code beside the canvas: `a` to `d` are its inputs and `input` is the surface input. Write one expression, or a body that ends in `return`.
 
 The same list has the surface shaders you wrote by hand. Choose one to see its code beside the preview; edit the file in a code editor, and the preview follows each save.
+
+To move vertices from the graph, connect three numbers to `offset` on the Surface node and set **max m** beside it. View direction, Material, Fresnel and the textures cannot feed it, as they are only known per pixel. **World normal** gives the direction to push outward.
 
 **Save** writes `assets/shaders/<name>.matgraph` and, from it, `<name>.surface.hlsl`. Put that name on a material as you would any surface shader. A running MealKit editor reloads it, shows its errors and counts its cost. Edit the graph, not the generated file. A surface shader you wrote by hand is never overwritten.
 
