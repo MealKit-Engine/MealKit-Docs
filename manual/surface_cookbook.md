@@ -94,6 +94,7 @@ float3 surfOffset(VertexInput input)
 - A longer movement than `//@vertex` says is cut to that length: the engine keeps the object on screen by it.
 - Only vertices move. A box with eight corners cannot wave: the mesh needs enough vertices.
 - Lighting uses the mesh's normal. Set `s.normal` in `surf()` when the new shape should catch the light.
+- It is only drawing. Collision and the simulation see the mesh where it was.
 
 ## Material graph
 

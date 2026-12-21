@@ -152,3 +152,6 @@ msgstr "그리기에만 적용됩니다. 충돌과 시뮬레이션은 원래 위
 
 msgid "To move vertices from the graph, connect three numbers to `offset` on the Surface node and set **max m** beside it. View direction, Material, Fresnel and the textures cannot feed it, as they are only known per pixel. **World normal** gives the direction to push outward."
 msgstr "그래프에서 정점을 움직이려면 Surface 노드의 `offset`에 숫자 세 개를 연결하고 옆의 **최대 m**을 설정합니다. 시선 방향, 머티리얼, 프레넬, 텍스처는 픽셀마다만 알 수 있어 연결할 수 없습니다. 바깥으로 밀어내는 방향은 **월드 노멀**이 줍니다."
+
+msgid "//@vertex 0.2\n\nfloat3 surfOffset(VertexInput input)\n{\n    float a = dot(input.worldPos.xz, float2(1.7, 0.9)) + input.time * 1.6;\n    return float3(0.0, 0.1 * sin(a), 0.0);\n}"
+msgstr "//@vertex 0.2\n\nfloat3 surfOffset(VertexInput input)\n{\n    float a = dot(input.worldPos.xz, float2(1.7, 0.9)) + input.time * 1.6;\n    return float3(0.0, 0.1 * sin(a), 0.0);\n}"
