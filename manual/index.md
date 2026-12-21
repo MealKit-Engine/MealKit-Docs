@@ -11,6 +11,7 @@ editor
 scene_editor
 assets
 blender
+surface_cookbook
 sound
 input
 ui

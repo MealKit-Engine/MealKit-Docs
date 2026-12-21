@@ -1,0 +1,100 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit 0.5\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 12:54+0900\n"
+"PO-Revision-Date: 2026-10-21 18:00+0900\n"
+"Last-Translator: KingProtea99\n"
+"Language-Team: ko <LL@li.org>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Surface shader cookbook"
+msgstr "표면 셰이더 쿡북"
+
+msgid "Two complete surface shaders from the sandbox sample, the shared helpers, and the VS Code setup. {doc}`blender` covers putting a shader on a material and declaring its parameters."
+msgstr "sandbox 샘플의 완성된 표면 셰이더 두 개, 공용 도우미 함수, VS Code 설정을 다룹니다. 머티리얼에 셰이더를 붙이고 매개변수를 선언하는 방법은 {doc}`blender`에 있습니다."
+
+msgid "Helpers"
+msgstr "도우미 함수"
+
+msgid "Add `#include \"SurfaceLib.hlsli\"` to a shader that wants them."
+msgstr "필요한 셰이더에 `#include \"SurfaceLib.hlsli\"`를 넣습니다."
+
+msgid "Function"
+msgstr "함수"
+
+msgid "Gives"
+msgstr "결과"
+
+msgid "`mkNoise(p)`, `mkFbm(p, octaves)`"
+msgstr "`mkNoise(p)`, `mkFbm(p, octaves)`"
+
+msgid "Smooth noise, and several layers of it (0 to 1)"
+msgstr "부드러운 노이즈와 그것을 여러 겹 쌓은 값(0~1)"
+
+msgid "`mkVoronoi(p)`"
+msgstr "`mkVoronoi(p)`"
+
+msgid "Cells: distance to the nearest point, and that cell's random value"
+msgstr "셀: 가장 가까운 점까지의 거리와 그 셀의 난수 값"
+
+msgid "`mkHash(p)`, `mkHash2(p)`"
+msgstr "`mkHash(p)`, `mkHash2(p)`"
+
+msgid "One or two fixed random values per point"
+msgstr "점마다 고정된 난수 한 개 또는 두 개"
+
+msgid "`mkPanUv`, `mkRotateUv`, `mkPolarUv`"
+msgstr "`mkPanUv`, `mkRotateUv`, `mkPolarUv`"
+
+msgid "Scrolled, rotated and polar coordinates"
+msgstr "흐르는 좌표, 회전 좌표, 극좌표"
+
+msgid "`mkLuminance`, `mkSaturation`, `mkHueShift`, `mkRemap`"
+msgstr "`mkLuminance`, `mkSaturation`, `mkHueShift`, `mkRemap`"
+
+msgid "Color and range adjustments"
+msgstr "색과 범위 조정"
+
+msgid "`mkFresnel(normal, viewDir, power)`"
+msgstr "`mkFresnel(normal, viewDir, power)`"
+
+msgid "0 facing the camera, 1 at grazing angles"
+msgstr "카메라를 정면으로 보면 0, 비스듬할수록 1"
+
+msgid "Water"
+msgstr "물"
+
+msgid "The ripples only tilt the normal; lighting and sky reflection do the rest."
+msgstr "물결은 노멀만 기울이고, 나머지는 조명과 하늘 반사가 만듭니다."
+
+msgid "Lava"
+msgstr "용암"
+
+msgid "Two layers of noise drift in different directions, and the thin band where their sum crosses the middle glows. `crust` is a texture parameter for the rock between the cracks."
+msgstr "두 겹의 노이즈가 서로 다른 방향으로 흐르고, 합이 중간값을 지나는 좁은 띠가 빛납니다. `crust`는 갈라진 틈 사이 암석에 쓰는 텍스처 매개변수입니다."
+
+msgid "VS Code"
+msgstr "VS Code"
+
+msgid "Install the extension **Shader validator** (`antaalt.shader-validator`) and open the project folder in VS Code, not a single file. When the project has surface shaders, the MealKit editor writes:"
+msgstr "확장 **Shader validator**(`antaalt.shader-validator`)를 설치하고, VS Code에서 파일 하나가 아니라 프로젝트 폴더를 엽니다. 프로젝트에 표면 셰이더가 있으면 MealKit 에디터가 다음을 만듭니다."
+
+msgid "`.vscode/settings.json`: where the engine's shader includes are, and the preamble below."
+msgstr "`.vscode/settings.json`: 엔진 셰이더 include 위치와 아래 프리앰블 경로."
+
+msgid "`build/editor/surface_preamble.hlsl`: what the engine puts before a surface shader, so `Surface`, `SurfaceInput` and your parameters are known."
+msgstr "`build/editor/surface_preamble.hlsl`: 엔진이 표면 셰이더 앞에 붙이는 내용이라, `Surface`, `SurfaceInput`, 직접 선언한 매개변수를 인식합니다."
+
+msgid "Both hold paths on your PC, and git ignores them. A settings file you already had is left alone: delete it to let the editor write one. Open the MealKit editor again after adding a parameter. The preamble has the parameters of every shader together, so VS Code does not report a parameter that only another shader declares; the MealKit editor does."
+msgstr "둘 다 이 PC의 경로가 들어 있고 git에서 제외됩니다. 원래 있던 설정 파일은 건드리지 않으니, 에디터가 새로 쓰게 하려면 지우세요. 매개변수를 추가한 뒤에는 MealKit 에디터를 다시 여세요. 프리앰블에는 모든 셰이더의 매개변수가 함께 들어 있어서, 다른 셰이더에만 선언된 매개변수를 써도 VS Code는 알리지 않고 MealKit 에디터가 알립니다."

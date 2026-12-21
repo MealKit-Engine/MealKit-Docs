@@ -265,3 +265,6 @@ msgstr "[비용] 창에는 모든 표면 셰이더가 추가 명령 수, 텍스�
 
 msgid "A surface shader can also take textures: `//@param texture foam textures/foam.png` for a color picture, `data` for masks and noise, `normal` for normal maps. The path is under `assets` and is the default; the file button in the Blender panel picks another one for a material. Read it with `sampleParam(input.params.foam, uv)`, or `sampleNormal` for a normal map. A texture that is not set reads as white, or as a flat normal."
 msgstr "표면 셰이더는 텍스처도 받을 수 있습니다. 색 그림은 `//@param texture foam textures/foam.png`, 마스크와 노이즈는 `data`, 노멀 맵은 `normal`로 선언합니다. 경로는 `assets` 기준이며 기본값이고, Blender 패널의 파일 버튼으로 머티리얼마다 다른 파일을 고를 수 있습니다. `sampleParam(input.params.foam, uv)`로 읽고, 노멀 맵은 `sampleNormal`을 씁니다. 지정하지 않은 텍스처는 흰색 또는 평평한 노멀로 읽힙니다."
+
+msgid "The {doc}`surface_cookbook` has two complete shaders, the shared helper functions and the VS Code setup."
+msgstr "{doc}`surface_cookbook`에 완성된 셰이더 두 개, 공용 도우미 함수, VS Code 설정이 있습니다."

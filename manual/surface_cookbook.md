@@ -1,0 +1,85 @@
+# Surface shader cookbook
+
+Two complete surface shaders from the sandbox sample, the shared helpers, and the VS Code setup. {doc}`blender` covers putting a shader on a material and declaring its parameters.
+
+## Helpers
+
+Add `#include "SurfaceLib.hlsli"` to a shader that wants them.
+
+| Function | Gives |
+| --- | --- |
+| `mkNoise(p)`, `mkFbm(p, octaves)` | Smooth noise, and several layers of it (0 to 1) |
+| `mkVoronoi(p)` | Cells: distance to the nearest point, and that cell's random value |
+| `mkHash(p)`, `mkHash2(p)` | One or two fixed random values per point |
+| `mkPanUv`, `mkRotateUv`, `mkPolarUv` | Scrolled, rotated and polar coordinates |
+| `mkLuminance`, `mkSaturation`, `mkHueShift`, `mkRemap` | Color and range adjustments |
+| `mkFresnel(normal, viewDir, power)` | 0 facing the camera, 1 at grazing angles |
+
+## Water
+
+```hlsl
+// Water: three sine ripples tilt the normal, and the color lightens toward grazing angles
+#include "SurfaceLib.hlsli"
+
+//@param color crestColor 0.55 0.75 0.8
+//@param float speed 1 range(0, 4)
+
+Surface surf(SurfaceInput input)
+{
+    Surface s = input.base;
+    float2 p = input.worldPos.xz;
+    float time = input.time * input.params.speed;
+    p += 0.7 * sin(p.yx * 0.9 + time * 0.35) + 0.35 * sin(p.yx * 2.3 - time * 0.5); // bend the waves off their lattice
+    float a = dot(p, float2(1.7, 0.9)) + time * 1.6;
+    float b = dot(p, float2(-1.1, 2.3)) + time * 2.1;
+    float2 slope = float2(1.7, 0.9) * cos(a) * 0.05 + float2(-1.1, 2.3) * cos(b) * 0.035;
+    float c = dot(p, float2(3.1, -1.3)) + 2.0 * sin(a * 0.37) + time * 2.7; // bent, so the pattern doesn't repeat as a grid
+    slope += float2(3.1, -1.3) * cos(c) * 0.018;
+    s.normal = normalize(float3(-slope.x, 1.0, -slope.y));
+    float grazing = mkFresnel(s.normal, input.viewDir, 3.0);
+    // Crests where both ripples line up read as lighter water
+    float crest = smoothstep(1.2, 2.6, sin(a) + sin(b) + sin(c));
+    s.albedo = lerp(lerp(input.base.albedo, float3(0.25, 0.5, 0.6), grazing), input.params.crestColor, crest * 0.25);
+    s.roughness = 0.12;
+    return s;
+}
+```
+
+The ripples only tilt the normal; lighting and sky reflection do the rest.
+
+## Lava
+
+```hlsl
+// Lava: drifting value noise splits a dark crust from glowing cracks
+#include "SurfaceLib.hlsli"
+
+//@param color glowColor 1 0.26 0.016
+//@param float glow 5 range(0, 20)
+//@param float speed 1 range(0, 4)
+//@param data crust textures/lava_crust.png
+
+Surface surf(SurfaceInput input)
+{
+    Surface s = input.base;
+    float2 p = input.worldPos.xz * 0.9;
+    float time = input.time * input.params.speed;
+    float n = mkNoise(mkPanUv(p, float2(0.12, 0.07), time)) * 0.65 + mkNoise(p * 2.7 - time * 0.2) * 0.35;
+    float crack = 1.0 - smoothstep(0.02, 0.16, abs(n - 0.5));
+    float3 rock = input.base.albedo * (0.4 + 1.6 * sampleParam(input.params.crust, input.worldPos.xz * 0.25).r);
+    s.albedo = lerp(rock, float3(0.6, 0.12, 0.01), crack);
+    s.emissive = input.params.glowColor * input.params.glow * crack * (0.85 + 0.15 * sin(time * 2.0 + n * 12.0));
+    s.roughness = lerp(0.9, 0.5, crack);
+    return s;
+}
+```
+
+Two layers of noise drift in different directions, and the thin band where their sum crosses the middle glows. `crust` is a texture parameter for the rock between the cracks.
+
+## VS Code
+
+Install the extension **Shader validator** (`antaalt.shader-validator`) and open the project folder in VS Code, not a single file. When the project has surface shaders, the MealKit editor writes:
+
+- `.vscode/settings.json`: where the engine's shader includes are, and the preamble below.
+- `build/editor/surface_preamble.hlsl`: what the engine puts before a surface shader, so `Surface`, `SurfaceInput` and your parameters are known.
+
+Both hold paths on your PC, and git ignores them. A settings file you already had is left alone: delete it to let the editor write one. Open the MealKit editor again after adding a parameter. The preamble has the parameters of every shader together, so VS Code does not report a parameter that only another shader declares; the MealKit editor does.
