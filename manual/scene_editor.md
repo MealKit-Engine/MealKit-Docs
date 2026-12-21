@@ -35,6 +35,7 @@ The object kinds come from the game (`MEALKIT_OBJECT` declarations) and appear i
 - **Decoration (no collision)**: only visible.
 - **Spawn point**: where players start. Not visible in the game.
 - **Match area** and **Box spawn area**: invisible area boxes. Their edges are drawn in the viewport.
+- **Water volume**: a box whose top face is the water surface. **Buoyancy** above 1 floats bodies, below 1 sinks them; the two drag values slow them. It has no look of its own: put a decoration with a water material over it for the surface. Rotation is ignored. See {doc}`game_code`.
 
 Objects can carry a **model** (glTF): drag one from **Assets** into the viewport, or set the **Model** field. See {doc}`assets`. A skinned model plays the clip chosen in the inspector's **Clip** box (the object's `anim` field) in a loop; **View > Play animations** stops them.
 

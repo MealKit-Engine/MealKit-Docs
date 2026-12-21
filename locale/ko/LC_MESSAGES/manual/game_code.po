@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 20:26+0900\n"
+"POT-Creation-Date: 2026-12-21 21:07+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -365,6 +365,27 @@ msgstr "매 틱 `controlPawns`가 입력이나 AI를 `MoveIntent`(방향, 점프
 
 msgid "All modes are hashed, snapshotted and sent to late joiners, so switching modes needs no multiplayer work."
 msgstr "모든 방식이 해시, 스냅샷, 늦은 참가자에게 보내는 데이터에 들어가므로 방식을 바꿔도 멀티플레이 작업은 필요 없다."
+
+msgid "Water"
+msgstr "물"
+
+msgid "`water` objects in the scene are boxes with a flat surface on top (`mealkit/sim/Water.h`). The visible waves don't move the surface in the simulation."
+msgstr "씬의 `water` 물체는 윗면이 평평한 수면인 상자다(`mealkit/sim/Water.h`). 화면의 파도는 시뮬레이션의 수면을 움직이지 않는다."
+
+msgid "Read them once when a match starts: `readWaterVolumes(scene)`. They come from the scene, so they aren't state."
+msgstr "매치 시작 때 `readWaterVolumes(scene)`로 한 번 읽는다. 씬에서 오므로 상태가 아니다."
+
+msgid "Before `physics.step()`, call `applyWater(physics, waters, body, dt)` for each dynamic body, always in the same order (pool slot order). `liftScale` makes one kind float higher or sink."
+msgstr "`physics.step()` 전에 동적 바디마다 `applyWater(physics, waters, body, dt)`를 항상 같은 순서(풀 슬롯 순서)로 부른다. `liftScale`로 특정 종류를 더 높이 띄우거나 가라앉힌다."
+
+msgid "For characters, pass `waterDepth(waters, feet)` to `move()`. Wading slows every movement mode; only `Kinematic` characters swim, on the surface, and can jump out from it. There is no diving."
+msgstr "캐릭터는 `waterDepth(waters, 발 위치)`를 `move()`에 넘긴다. 얕은 물에서는 모든 이동 방식이 느려진다. 수영은 `Kinematic` 캐릭터만 하며, 수면에서 헤엄치고 거기서 점프해 나올 수 있다. 잠수는 없다."
+
+msgid "To tune it, add a `SwimTuning` field to your tuning and pass it to `move()`."
+msgstr "값을 조절하려면 튜닝에 `SwimTuning` 필드를 추가해 `move()`에 넘긴다."
+
+msgid "The example's `assets/scenes/water.scene` is a pool with floating boxes."
+msgstr "예제의 `assets/scenes/water.scene`은 상자가 떠 있는 수영장이다."
 
 msgid "From the simulation to the screen: tick events"
 msgstr "시뮬레이션에서 화면으로: 틱 이벤트"

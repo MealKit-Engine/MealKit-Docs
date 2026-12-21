@@ -143,6 +143,17 @@ Pawns don't move their physics bodies themselves: each one has a `mealkit::sim::
 - Each tick, `controlPawns` turns input or AI into a `MoveIntent` (direction and jump) and calls `move()`; after the physics step `sensePawns` calls `senseMover()` to read position, velocity and `mover.grounded`. Use `moverVelocity`/`setMoverVelocity` to launch a pawn (jump pads) in any mode.
 - All modes are hashed, snapshotted and sent to late joiners, so switching modes needs no multiplayer work.
 
+## Water
+
+`water` objects in the scene are boxes with a flat surface on top (`mealkit/sim/Water.h`). The visible waves don't move the surface in the simulation.
+
+- Read them once when a match starts: `readWaterVolumes(scene)`. They come from the scene, so they aren't state.
+- Before `physics.step()`, call `applyWater(physics, waters, body, dt)` for each dynamic body, always in the same order (pool slot order). `liftScale` makes one kind float higher or sink.
+- For characters, pass `waterDepth(waters, feet)` to `move()`. Wading slows every movement mode; only `Kinematic` characters swim, on the surface, and can jump out from it. There is no diving.
+- To tune it, add a `SwimTuning` field to your tuning and pass it to `move()`.
+
+The example's `assets/scenes/water.scene` is a pool with floating boxes.
+
 ## From the simulation to the screen: tick events
 
 The simulation tells the view what happened (a jump, a fall, a hit) through `world.events`, a `sim::TickEvents<GameEvent, N>`:
