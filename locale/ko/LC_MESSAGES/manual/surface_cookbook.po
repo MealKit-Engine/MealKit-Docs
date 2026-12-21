@@ -114,6 +114,9 @@ msgstr "창은 편집하는 동안 그래프를 구나 평면에 보여 줍니�
 msgid "Each node also shows what it puts out: numbers in grey, two numbers as red and green. Fold a preview away with the arrow above it."
 msgstr "노드마다 출력 값도 보여 줍니다. 숫자 하나는 회색, 둘은 빨강과 초록입니다. 위의 화살표로 미리보기를 접습니다."
 
+msgid "For bumps, add **Normal map** (under Value): give it a name and a normal map under `assets/`, and connect it to `normal`. **strength** makes the bumps stronger or weaker. The maps follow the glTF convention, the same as model textures."
+msgstr "울퉁불퉁한 표면은 **Normal map** 노드(Value 아래)를 씁니다. 이름과 `assets/` 안의 노멀 맵을 정하고 `normal` 에 연결하세요. **strength** 로 세기를 조절합니다. 맵은 모델 텍스처와 같은 glTF 규약을 따릅니다."
+
 msgid "For what the nodes cannot express, add **Custom HLSL** (under Math). Click the node and write its code beside the canvas: `a` to `d` are its inputs and `input` is the surface input. Write one expression, or a body that ends in `return`."
 msgstr "노드로 표현하기 어려운 것은 **커스텀 HLSL** 노드(수학 아래)를 씁니다. 노드를 클릭하고 캔버스 옆에서 코드를 씁니다. `a`~`d`는 입력이고 `input`은 표면 입력입니다. 식 하나를 쓰거나 `return`으로 끝나는 본문을 씁니다."
 
