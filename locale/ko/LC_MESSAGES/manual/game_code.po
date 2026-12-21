@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 21:58+0900\n"
+"POT-Creation-Date: 2026-12-21 22:19+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -381,6 +381,9 @@ msgstr "`physics.step()` 전에 동적 바디마다 `applyWater(physics, waters,
 msgid "For characters, pass `waterDepth(waters, feet)` to `move()`. Wading slows every movement mode; only `Kinematic` characters swim, on the surface, and can jump out from it. There is no diving."
 msgstr "캐릭터는 `waterDepth(waters, 발 위치)`를 `move()`에 넘긴다. 얕은 물에서는 모든 이동 방식이 느려진다. 수영은 `Kinematic` 캐릭터만 하며, 수면에서 헤엄치고 거기서 점프해 나올 수 있다. 잠수는 없다."
 
+msgid "A box's `flow` is its current. `applyWater` drags bodies with it; pass `waterFlow(waters, feet)` to `move()` (after the `SwimTuning` argument) so characters drift too."
+msgstr "상자의 `flow`는 물살이다. `applyWater`는 물살 쪽으로 바디를 끌고, 캐릭터도 떠내려가게 하려면 `waterFlow(waters, feet)`를 `move()`에 넘긴다(`SwimTuning` 인자 뒤)."
+
 msgid "To tune it, add a `SwimTuning` field to your tuning and pass it to `move()`."
 msgstr "값을 조절하려면 튜닝에 `SwimTuning` 필드를 추가해 `move()`에 넘긴다."
 
@@ -388,8 +391,11 @@ msgstr "값을 조절하려면 튜닝에 `SwimTuning` 필드를 추가해 `move(
 msgid "What you see and hear is view code. Fill `FrameParams::ripples` with the points where something recently touched a surface (at most 32, each with its age and strength), and the water draws rings there. The example's `view/Water.cpp` does this, plays the `Splash` row of the {doc}`feedback file <sound>` when a character or box falls in, and turns on water fog while the camera is below a surface (colors and strength in `view.tuning`, `water`)."
 msgstr "보이고 들리는 것은 view 코드의 몫이다. 최근에 무언가가 수면에 닿은 지점들(최대 32개, 각각 지난 시간과 세기)을 `FrameParams::ripples`에 넣으면 물이 그 자리에 고리를 그린다. 예제의 `view/Water.cpp`가 이 일을 하고, 캐릭터나 상자가 물에 빠지면 {doc}`피드백 파일 <sound>`의 `Splash` 행을 재생하며, 카메라가 수면 아래에 있는 동안 물속 안개를 켠다(색과 세기는 `view.tuning`의 `water`)."
 
-msgid "The example's `assets/scenes/water.scene` is a pool with floating boxes."
-msgstr "예제의 `assets/scenes/water.scene`은 상자가 떠 있는 수영장이다."
+msgid "The rest of the look is opt-in. `FrameParams::waterAreas` (each volume's box, flow, caustics and wet band) makes the surface travel with the current, puts moving light on what is under it and makes a band at the waterline look wet. `FrameParams::planarReflection` with `reflectionHeight` draws the scene a second time, mirrored, so the surface at that height reflects it; this costs one more scene pass and only runs at quality High. For sound, the example switches the `underwater` snapshot and loops an ambience while the camera is under (`sounds.events`)."
+msgstr "나머지 모습은 켜야 나온다. `FrameParams::waterAreas`(영역마다 상자, 물살, 빛 무늬, 젖은 띠)를 넣으면 수면이 물살을 따라 흐르고, 물속 표면에 일렁이는 빛이 비치며, 수면 가장자리 띠가 젖어 보인다. `FrameParams::planarReflection`과 `reflectionHeight`는 장면을 거울처럼 한 번 더 그려 그 높이의 수면에 비춘다. 장면 패스가 하나 더 들며 그래픽 품질 높음에서만 동작한다. 소리는 예제가 카메라가 물속에 있는 동안 `underwater` 스냅샷을 켜고 배경음을 반복한다(`sounds.events`)."
+
+msgid "The example's `assets/scenes/water.scene` is a pool with floating boxes, and `current.scene` the same pool with a circling current."
+msgstr "예제의 `assets/scenes/water.scene`은 상자가 떠 있는 수영장이고, `current.scene`은 같은 수영장에 빙 도는 물살이 있다."
 
 msgid "From the simulation to the screen: tick events"
 msgstr "시뮬레이션에서 화면으로: 틱 이벤트"

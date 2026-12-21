@@ -150,11 +150,14 @@ Pawns don't move their physics bodies themselves: each one has a `mealkit::sim::
 - Read them once when a match starts: `readWaterVolumes(scene)`. They come from the scene, so they aren't state.
 - Before `physics.step()`, call `applyWater(physics, waters, body, dt)` for each dynamic body, always in the same order (pool slot order). `liftScale` makes one kind float higher or sink.
 - For characters, pass `waterDepth(waters, feet)` to `move()`. Wading slows every movement mode; only `Kinematic` characters swim, on the surface, and can jump out from it. There is no diving.
+- A box's `flow` is its current. `applyWater` drags bodies with it; pass `waterFlow(waters, feet)` to `move()` (after the `SwimTuning` argument) so characters drift too.
 - To tune it, add a `SwimTuning` field to your tuning and pass it to `move()`.
 
 What you see and hear is view code. Fill `FrameParams::ripples` with the points where something recently touched a surface (at most 32, each with its age and strength), and the water draws rings there. The example's `view/Water.cpp` does this, plays the `Splash` row of the {doc}`feedback file <sound>` when a character or box falls in, and turns on water fog while the camera is below a surface (colors and strength in `view.tuning`, `water`).
 
-The example's `assets/scenes/water.scene` is a pool with floating boxes.
+The rest of the look is opt-in. `FrameParams::waterAreas` (each volume's box, flow, caustics and wet band) makes the surface travel with the current, puts moving light on what is under it and makes a band at the waterline look wet. `FrameParams::planarReflection` with `reflectionHeight` draws the scene a second time, mirrored, so the surface at that height reflects it; this costs one more scene pass and only runs at quality High. For sound, the example switches the `underwater` snapshot and loops an ambience while the camera is under (`sounds.events`).
+
+The example's `assets/scenes/water.scene` is a pool with floating boxes, and `current.scene` the same pool with a circling current.
 
 ## From the simulation to the screen: tick events
 

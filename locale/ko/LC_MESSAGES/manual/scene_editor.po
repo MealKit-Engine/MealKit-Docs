@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 21:07+0900\n"
+"POT-Creation-Date: 2026-12-21 22:19+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -151,8 +151,8 @@ msgid "**Match area** and **Box spawn area**: invisible area boxes. Their edges 
 msgstr "**경기 영역**과 **상자 생성 영역**: 보이지 않는 영역 상자. 뷰포트에 모서리가 그려진다."
 
 #, python-brace-format
-msgid "**Water volume**: a box whose top face is the water surface. **Buoyancy** above 1 floats bodies, below 1 sinks them; the two drag values slow them. It has no look of its own: put a decoration with a water material over it for the surface. Rotation is ignored. See {doc}`game_code`."
-msgstr "**물 영역**: 윗면이 수면인 상자. **부력**이 1보다 크면 바디가 뜨고 1보다 작으면 가라앉으며, 두 저항 값은 움직임을 늦춘다. 자체 모습은 없으므로 수면은 물 머티리얼을 쓴 장식을 위에 얹는다. 회전은 무시한다. {doc}`game_code` 참고."
+msgid "**Water volume**: a box whose top face is the water surface. **Buoyancy** above 1 floats bodies, below 1 sinks them; the two drag values slow them. **Flow** is a current: the water's velocity along x and z, which carries bodies and swimmers. It has no look of its own: put a decoration with a water material over it for the surface. Rotation is ignored. See {doc}`game_code`."
+msgstr "**물 영역**: 윗면이 수면인 상자. **부력**이 1보다 크면 바디가 뜨고 1보다 작으면 가라앉으며, 두 저항 값은 움직임을 늦춘다. **Flow**는 물살(x, z 방향의 물 속도)이며 바디와 헤엄치는 캐릭터를 떠내려 보낸다. 자체 모습은 없으므로 수면은 물 머티리얼을 쓴 장식을 위에 얹는다. 회전은 무시한다. {doc}`game_code` 참고."
 
 #, python-brace-format
 msgid "Objects can carry a **model** (glTF): drag one from **Assets** into the viewport, or set the **Model** field. See {doc}`assets`. A skinned model plays the clip chosen in the inspector's **Clip** box (the object's `anim` field) in a loop; **View > Play animations** stops them."
