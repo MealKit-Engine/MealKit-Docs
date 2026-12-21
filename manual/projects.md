@@ -35,6 +35,8 @@ After creation, a project's modules are managed in the editor's **Modules** wind
 
 Install the Manager from its download, or with `build.bat install` in the MealKit-Manager folder (to `%LOCALAPPDATA%\MealKit\manager`). Starting the editor without a project (`editor.bat`) opens the Manager; when it isn't installed, the editor says so and you can still open a project with `MealKitEditor --project <folder>`.
 
+**Switching projects.** In MkAudio, MkUI, MkRender, MkFx and MkQA, a window without a project starts on your recent projects and **Open folder...**. With a project open, its name at the right end of the menu bar is a menu: it switches to another recent project, opens a folder, and **Open in** opens this project in the editor or another tool. Unsaved work is asked about first. The editor has the same menu (also Project > Open Another Project...), but it opens the other project in a new window, with the editor of that project's own engine.
+
 ## Project settings
 
 `mealkit.project` holds the project settings: `name`, `engine`, `engineVersion`, `scene`, `tickRate`, the input delay range, the art style (`lightingModel`, `toonRamp`, {doc}`assets`), and game entries (`game.*`). Edit them in the editor under Project > Settings.
