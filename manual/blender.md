@@ -91,6 +91,8 @@ The list comes from the engine itself: the add-on's `schema.json` is checked aga
 
 A shader that does not compile shows a notice in the editor and an entry in the problems list at the top of the [Console] window; click it to open the line in your code editor. The material keeps the last version that compiled.
 
+A surface shader can also take textures: `//@param texture foam textures/foam.png` for a color picture, `data` for masks and noise, `normal` for normal maps. The path is under `assets` and is the default; the file button in the Blender panel picks another one for a material. Read it with `sampleParam(input.params.foam, uv)`, or `sampleNormal` for a normal map. A texture that is not set reads as white, or as a flat normal.
+
 The [Cost] page lists every surface shader with the instructions and texture samples it adds, its pipeline count and the models using it. Above 300 instructions or 4 samples the editor and the Blender panel warn; `surfaceInstructionBudget` and `surfaceSampleBudget` in `mealkit.project` change the limits (0 turns one off). The numbers are the net change from the plain material and are an estimate.
 
 The color of a feature appears after its main value is added. Colors are linear; values above 1 make the glow brighter. The engine warns when it finds a `mealkit_` property it does not know.
