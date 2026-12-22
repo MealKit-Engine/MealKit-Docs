@@ -31,10 +31,11 @@ The scale is `min(width / board width, height / board height) × UI scale`. The 
 
 | Group | Properties |
 |---|---|
-| Position and size | `pos x y`, `size <w> <h>` (a number, `hug` to fit the content, `fill` to take the free space), `min`, `max`, `margin`, `absolute`, `constraints left\|right\|leftright\|center\|scale top\|bottom\|topbottom\|center\|scale`, `rotation`, `opacity`, `hidden`, `clip` |
+| Position and size | `pos x y`, `size <w> <h>` (a number, `hug` to fit the content, `fill` to take the free space), `min`, `max`, `margin`, `absolute`, `constraints left\|right\|leftright\|center\|scale top\|bottom\|topbottom\|center\|scale`, `rotation`, `opacity`, `hidden`, `clip [round]`, `safeArea`, `bleed`, `at <shape> <property line>` (see [Screen shapes and safe areas](#screen-shapes-and-safe-areas)) |
 | Flex layout | `layout row\|column [reverse] [wrap]`, `gap`, `padding`, `justify start\|center\|end\|space-between\|space-around\|space-evenly`, `align`, `alignContent`, `alignSelf` |
 | Grid layout | `layout grid [row\|column]` (the order that fills free cells), `columns` and `rows` with tracks `200` (fixed), `1fr` (a share of the free space), `auto` (fits the content) and `25%` (of the inner size), `gap <row> <column>`, `padding`, `justify` (columns, also `stretch`: auto tracks take the free space), `alignContent` (rows), `justifyItems`, `align`; on a child `cell <row> <column> [<row span> <column span>]` (from 1), `justifySelf`, `alignSelf` |
 | Look | `fill <color>` or `fill linear\|radial x0 y0 x1 y1 <color> <color>`, `stroke <width> <color>`, `radius` (one value or one per corner), `shadow <dx> <dy> <blur> <spread> <color>` (several allowed) |
+| Rings and masks | `sweep`, `sweepField`, `sweepFrom`, `mask` (see [Rings and masks](#rings-and-masks)) |
 | Images | `src ui/icon.png`, `slice <left> <top> <right> <bottom>` (9-slice), `tint <color>` |
 | Text | `key <strings key>` or `content <text>`, `font`, `fontSize`, `color`, `letterSpacing`, `lineHeight`, `textAlign`, `verticalAlign`, `underline`, `strike`, `transform`, `wrap word\|syllable\|none`, `overflow ellipsis`, `maxLines`, `squeeze` (a line wider than the box is squeezed sideways to fit), `outline <width> [color]` (an outline outside the glyphs; without a color the text's own, which makes it bolder), `skew <degrees>` (slanted like italics, -60 to 60, positive leans the tops right; for fonts without an italic face), `span <tag> <property> <value> ...` |
 | States | `on hover\|pressed\|focus\|disabled\|checked <property line>`, `transition ...` (see [State transitions](#state-transitions)) |
@@ -212,9 +213,28 @@ end
 | `loop once\|loop\|pingpong` | stop at the end, start again, or run back and forth (default `loop`) |
 
 - `play <name>` runs while the node is on screen. `play none` stops it. A `play` line also works in an `on <state>` line or a `when` line, so the animation runs only while that state or condition holds; the last one that holds wins over the node's own `play`. When the animation changes, the new one starts from its beginning.
-- An animation sets the values it names over the node's look (after the states have blended), and a field binding such as `colorField` or `opacityField` still comes after it. It does not move or resize the node.
+- An animation sets the values it names over the node's look (after the states have blended), and a field binding such as `colorField` or `opacityField` still comes after it. It changes only the drawing: layout and where a click lands stay as they are.
 - A file's own animation hides a theme animation of the same name. A component brings its own animations with it, unless the screen using it defines one with that name. An unknown name plays nothing.
 - A line in the `animate` block that is wrong (a missing value, an unknown line, a duration of 0) and an animation that animates nothing are reported with the file and line.
+
+An animation with more than two values uses keys, `key <seconds> <property> <value> [easing]`:
+
+```text
+animate pop
+  loop once
+  key 0 scale 0.6
+  key 0.25 scale 1.15 easeOut
+  key 0.4 scale 1 easeInOut
+  key 0 opacity 0
+  key 0.2 opacity 1
+end
+```
+
+- A property has either keys or a from and to line. The easing is how the value gets to that key from the one before, and the value stays at the last key.
+- Besides the properties above, `x`, `y` (moves the node, in logical units), `scale` (about its center), `rotation` (degrees) and `sweep` can be animated, with keys or with a from and to line. `x`, `y` and `scale` take the children along; `rotation` turns only the node's own shape or picture.
+- A node with `play pop` and `loop once` plays it each time it appears. With `on hide play <name>` it stays until that animation has ended.
+
+The **Timeline** in the MkUI Designer edits the keys with the mouse.
 
 ## Components with parameters, slots and parts
 
@@ -308,6 +328,73 @@ end
 - Thumbs are only drawn: a click on the slider track still sets the value, and the scroll area scrolls with the wheel, touch and gamepad. Dragging the bar's thumb is not supported yet.
 
 The MkUI Designer's Library has a Slider with a thumb and a Scroll area with a bar.
+
+## Prompts, screen shapes and dragging
+
+These need an engine with MkUI 0.27 or newer.
+
+### Key and button prompts
+
+`<action:name>` in a text shows the key or gamepad button the player has bound to that action of `assets/input.bindings`, for the device used last: `content Press <action:jump> to jump`. It works in the string table too and follows changed bindings at once.
+
+It is drawn as a small keycap. A `prompt` line in `theme.ui` replaces it with a picture or another text: `prompt pad.A ui/prompts/a.png`, `prompt key.Escape Esc`. Inputs are named `key.E`, `mouse.Left` and `pad.A`. An action without a binding shows `-`.
+
+### Screen shapes and safe areas
+
+| Line | Meaning |
+|---|---|
+| `safeArea` | The children stay out of what a notch, system bars or the edge of a TV cover. The node itself still fills the screen, so a background on it has no gap. Also works on the board |
+| `bleed` | On a child of a `safeArea` node: goes to the edges all the same |
+| `at portrait <property line>` | The line applies only on a screen of that shape: `portrait`, `landscape`, `ultrawide` (from 2.3 to 1) or a comparison such as `at aspect < 1.5 ...` (width divided by height) |
+
+`at portrait layout column` stacks a row on a phone held upright, and `at portrait size 1080 1920` on the board changes the reference size. The game tells the engine what is covered, in pixels, with `ctx.ui.setSafeArea(top, right, bottom, left)`, and `ctx.ui.setSafeMargin(0.05f)` keeps 5% free on every side for a TV. The engine does not read the notch from the device yet.
+
+### Rings and masks
+
+| Line | Meaning |
+|---|---|
+| `sweep <0 to 1>` | Draws only that share of the node's shape or picture around its center: a cooldown, a round progress bar. The children stay whole |
+| `sweepField <field> [range <min> <max>]` | Takes the share from a number field |
+| `sweepFrom <degrees> [back]` | Where it starts, clockwise from the top; `back` runs counterclockwise |
+| `clip round` | Cuts the children to the node's rounded corners: round portraits |
+| `mask <picture>` | Shows the node and its children only where the picture is opaque |
+
+### Long lists
+
+`virtual` on a `list` inside a `scroll` area makes only the rows in view, so a list of a thousand rows costs as much as one of twenty. All rows need the same fixed size in the scroll direction. Focus, clicks and `listIndex` work as in any list.
+
+### Tooltips
+
+```text
+frame sword
+  tooltip tip item.sword.help
+end
+frame tip
+  size hug hug
+  padding 10 16
+  fill #101114F2
+  text tipText
+    content {tooltip}
+  end
+end
+```
+
+`tooltip <frame> [strings key or text]` shows that frame beside the node after the pointer or the focus has rested on it for 0.4 seconds. `{tooltip}` in the frame is the text; other fields are looked up in the row of the node it belongs to. One frame can serve every node of the screen.
+
+### Drag and drop
+
+```text
+frame slot
+  drag item hasItem
+  drop item inventory.move
+  on dragged opacity 0.3
+  on drop stroke 4 $accent
+end
+```
+
+- `drag <group> [field]` lets the player carry the node, while the field is true. `drop <group> <action>` takes nodes of that group and sends the action. `on dragged` is the look of the place it came from, `on drop` that of the place it would go to.
+- The game moves the item itself: in the action, `dragNode` and `dragIndex` say what was dropped, `node` and `listIndex` where.
+- With the mouse, press and drag. On a touch screen inside a scroll area, hold for a moment first. With a gamepad, `ui.confirm` picks up and puts down and `ui.back` cancels; if the node is a button too, add an action `ui.pick` to `assets/input.bindings` to pick it up.
 
 ## Designing in Penpot
 
@@ -425,12 +512,35 @@ Mouse input over a widget or a filled panel does not reach the game. On screens 
 Screens are edited in the **MkUI Designer**, a separate tool from the MkUI repository (like the audio tool). Install it in `%LOCALAPPDATA%\MealKit\tools\ui\` or add its folder with a `toolPath` line ({doc}`tools`); it then appears in the **Tools** menu. In the editor, double-click a screen in **Assets** (or right-click it > **Open With > MkUI**) to open it, and the **Open MkUI** command opens the tool with the project. Saved screens reload in a running game at once.
 
 - **Files, Tree, Source**: pick a screen; the tree and the source text edit the same file, with comments and order kept. **New screen** writes `ui/<name>.ui` with an empty 1920×1080 board.
-- **Preview**: draws the screen as the game does, at a chosen resolution and language. The wheel zooms, the middle button pans, `F` fits. Click a box to select it, drag it to move it, drag its handles to resize it (`Shift` snaps to 10 units). With **Interact** on, buttons, sliders and inputs work and their actions are listed under **Problems**; the arrow keys, Enter and Esc or a gamepad move the focus. The row above the picture shows the selected button, toggle, slider or input in its Hover, Pressed, Focus, Disabled or On state.
-- **Properties**: **Styles** picks the node's styles, and the rows show the value the node ends up with; editing a row writes the node's own line (style blocks are edited in **Source**, theme styles in a text editor). There are rows for position, width and height (Fixed, Fit content or Fill), the anchor (the edge or center a node outside a layout keeps its distance to, with stretch and scale), how a frame places its children (free, row, column or grid, with wrap, justify, align, gap and padding), fill and text color, corner radius, opacity, text content, size, font and alignment, the image file, and **Behaviour** (button, toggle, slider, list, scroll area or text input, with its action and field). Below them every line of the node as text.
-- **Library**: Panel, Text, Image, Button, Toggle, Slider, Progress bar, Text input, List, Scroll area and the project's components. Click one to add it to the selection, or drag it onto the preview. **Make component** moves a selected frame to `ui/components/<name>.ui` and leaves a `use` in its place.
+- **Preview**: draws the screen as the game does, at a chosen resolution and language. The wheel zooms, the middle button pans, `F` fits. Click a box to select it, drag it to move it, drag its handles to resize it. Guides snap it to the edges, centers and gaps of its neighbors and to its parent (`Ctrl` skips them, `Shift` snaps to 10 units instead). `Shift` or `Ctrl` + click, or a rectangle dragged from an empty place, selects several nodes to move together. With **Interact** on, buttons, sliders and inputs work and their actions are listed under **Problems**; the arrow keys, Enter and Esc or a gamepad move the focus. The row above the picture shows the selected button, toggle, slider or input in its Hover, Pressed, Focus, Disabled or On state.
+- **Properties**: **Styles** picks the node's styles, and the rows show the value the node ends up with; editing a row writes the node's own line (a screen's own style blocks are edited in **Source**, theme styles in **Theme**). With several nodes selected a new value goes to all of them, and the buttons at the top align them or make their gaps equal. There are rows for position, width and height (Fixed, Fit content or Fill), the anchor (the edge or center a node outside a layout keeps its distance to, with stretch and scale), how a frame places its children (free, row, column or grid, with wrap, justify, align, gap and padding), fill and text color, corner radius, opacity, text content, size, font and alignment, the image file, and **Behaviour** (button, toggle, slider, list, scroll area or text input, with its action and field). Below them every line of the node as text.
+- **Timeline** (beside **Problems**): the animations of the screen, with a row for each property. Drag a key to move it, double-click a row to add one, press `Delete` to remove it; its time, value and easing are in the row above. Drag the time line to see that moment on the selected node, or press play. Rename an animation in **Source**.
+- **Screen shapes**: the resolution list has an ultrawide screen and phones with a notch; **View > Show covered edges** tints what they cover. Moving or resizing a node changes the `at` line that is active on the chosen screen. **View > Gamepad prompts** shows `<action:name>` as on a gamepad.
+- **Library**: Panel, Text, Image, Button, Toggle, Slider, Progress bar, Text input, List, Scroll area, Cooldown ring, Round picture, Item slots, Tooltip, Key prompt and the project's components. Click one to add it to the selection, or drag it onto the preview. **Make component** moves a selected frame to `ui/components/<name>.ui` and leaves a `use` in its place.
+- **Edit menu**: cut, copy, paste and duplicate (`Ctrl+X`, `C`, `V`, `D`) work in the tree and the preview, also from one screen to another; **Wrap in frame** (`Ctrl+G`) puts the selection in a new frame. Drag nodes in the tree to change their order or parent.
+- **Theme**: the colors, numbers, shadows, styles, gradients, fonts and pictures of `ui/theme.ui`; the screen follows while you change them. The number at the end of a row shows how often it is used. Click it to see and open those places, to rename the entry in the theme and every screen, or to remove one nothing uses. `Ctrl+S` saves the screen and the theme.
 - **Values**: fake view model values so lists and bound texts show (`art/ui/samples/<screen>.values`, not shipped). Pictures without a value show a placeholder box. A **value set** keeps the screen in one situation, such as a HUD during a chase: **+** saves the values on screen under a name (`<screen>.<set>.values`), and the list above the preview switches between them. **Everything on** shows every part of the screen at once. **From a running game** lists the games and editors playing this project; **Take values** copies the view model that game has bound to the screen, and **Follow** keeps doing it while the game runs.
 
 **View > Show gamepad focus** draws an arrow from each widget to the one every direction leads to. Widgets a gamepad can't get to or can't leave are red and listed under **Problems**; lead to them with `focusUp`, `focusDown`, `focusLeft` and `focusRight` lines. `MkUI.exe --focus-check --project <folder>` checks every screen without a window and fails when it finds one.
+
+`MkUI.exe --theme-check --project <folder>` lists theme entries nothing uses and fails when a screen uses a name the theme doesn't have.
+
+### Checking how a screen looks
+
+The **Checks** tab beside **Preview** shows the open screen in every resolution, language and value set at once. It marks texts that are cut or run over the edge of the screen, and at 1920 x 1080 texts that are small (under 18 pixels) or have too little contrast (WCAG AA: 4.5, or 3 from 24 pixels). Contrast is measured on the drawn screen; where the game shows through behind a text, the list gives the range it depends on instead of a problem. A panel or an outline makes such a text readable on any picture. Click a picture to see that view in **Preview**, or a problem to select its node. Right-click a problem and pick **Allow this** when it is meant to be like that. The limits are behind the button above the pictures; `art/ui/checks.txt` keeps them and what is allowed.
+
+**Changed pictures** compares the screen with its approved pictures (`art/ui/approved`, committed with the project, not shipped). **Compare** shows the approved picture, the screen now and the difference, and **Approve** accepts the screen as it is now. Each value set should have one picture in the game's language at 1920 x 1080; right-click another view to approve it too.
+
+The same checks run without a window, for example in CI, and fail when they find something:
+
+```
+MkUI.exe --layout-check --text-check --image-check --project <folder>
+MkUI.exe --image-check --approve --project <folder>
+```
+
+The second line approves every screen as it looks now. Changed pictures and their differences go to `build/ui-check`; a view without an approved picture is only listed.
+
+### Opening a screen from the command line
 
 `MkUI.exe --project <folder> --file ui/menu.ui` opens a screen directly.
 
