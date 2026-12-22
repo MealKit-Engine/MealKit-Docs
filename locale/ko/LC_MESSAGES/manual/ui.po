@@ -876,8 +876,8 @@ msgstr "[Penpot](https://penpot.app)이 게임 화면의 원본이다. 디자이
 msgid "Installing the plugin"
 msgstr "플러그인 설치"
 
-msgid "Open the project in the MkUI Designer and use the button that copies the Penpot plugin address (tooltip: \"Copy the Penpot plugin address\") in its **Files** panel. That copies the plugin address, for example `http://127.0.0.1:27240/<token>/penpot/manifest.json`. The Designer only listens on this computer, and the address stays the same for this project between runs."
-msgstr "MkUI Designer에서 프로젝트를 열고 **파일** 패널에서 Penpot 플러그인 주소를 복사하는 버튼(툴팁: \"Penpot 플러그인 주소 복사\")을 누른다. 플러그인 주소가 복사된다(예: `http://127.0.0.1:27240/<token>/penpot/manifest.json`). Designer는 이 컴퓨터에서 오는 연결만 받고, 주소는 이 프로젝트에서 실행마다 같다."
+msgid "Open the project in the MkUI Designer and choose **File > Copy the Penpot plugin address**. That copies the plugin address, for example `http://127.0.0.1:27240/<token>/penpot/manifest.json`. The Designer only listens on this computer, and the address stays the same for this project between runs."
+msgstr "MkUI Designer에서 프로젝트를 열고 **파일 > Penpot 플러그인 주소 복사**를 고른다. 플러그인 주소가 복사된다(예: `http://127.0.0.1:27240/<token>/penpot/manifest.json`). Designer는 이 컴퓨터에서 오는 연결만 받고, 주소는 이 프로젝트에서 실행마다 같다."
 
 msgid "In a Penpot file press `Ctrl+Alt+P` (plugin manager), paste the address and press **Install**. Open the plugin from the same list after that."
 msgstr "Penpot 파일에서 `Ctrl+Alt+P`(플러그인 관리자)를 누르고 주소를 붙여 넣은 뒤 **설치**를 누른다. 그다음부터는 같은 목록에서 플러그인을 연다."

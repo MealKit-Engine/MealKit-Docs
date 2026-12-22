@@ -402,7 +402,7 @@ end
 
 ### Installing the plugin
 
-1. Open the project in the MkUI Designer and use the button that copies the Penpot plugin address (tooltip: "Copy the Penpot plugin address") in its **Files** panel. That copies the plugin address, for example `http://127.0.0.1:27240/<token>/penpot/manifest.json`. The Designer only listens on this computer, and the address stays the same for this project between runs.
+1. Open the project in the MkUI Designer and choose **File > Copy the Penpot plugin address**. That copies the plugin address, for example `http://127.0.0.1:27240/<token>/penpot/manifest.json`. The Designer only listens on this computer, and the address stays the same for this project between runs.
 2. In a Penpot file press `Ctrl+Alt+P` (plugin manager), paste the address and press **Install**. Open the plugin from the same list after that.
 3. The panel says `MkUI Designer: <project>` when it reaches the Designer. If the Designer is closed, **Export** downloads a zip to unpack in the project folder instead.
 
