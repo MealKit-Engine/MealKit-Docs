@@ -110,5 +110,5 @@ For the rest it hashes the id, parent, kind, transform, model path and field tex
 | Inverse transform | `setWorldTransform` | Uses the conjugate quaternion as the inverse rotation and a guarded division for scale. |
 | Bounded parent walks | `worldTransform`, `isDescendant`, `load` | Every walk up the chain stops after as many steps as there are entities, so a cycle cannot hang. |
 | Flattening the hierarchy | `flattened` | The game gets a flat array in world space at match start, so the simulation never resolves parents. |
-| Content hashing (FNV-1a) | `Scene::contentHash` with `Hasher` | Hashes only data that affects the match, so changing a color or a decoration does not block peers. |
+| Content hashing | `Scene::contentHash` with `Hasher` | Hashes only data that affects the match, so changing a color or a decoration does not block peers. |
 | Constant rotations | `makeDefault` | Quaternions are literal values, so no trigonometry result can differ between machines. |

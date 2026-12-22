@@ -190,7 +190,7 @@ The algorithms and patterns behind the parts above, with where to find them in t
 | Technique | Where | What it does |
 |---|---|---|
 | Deterministic lockstep | `net::LockstepSession` | Peers exchange only inputs and run the same simulation. Editor play uses an input delay of 3 ticks. |
-| State hashing (FNV-1a) | `Hasher` in {engine}`engine/core/core/include/mealkit/core/Hash.h` | Hashes the declared state field by field (so struct padding never enters the hash). Equal hashes on the same tick mean equal states. |
+| State hashing | `Hasher` in {engine}`engine/core/core/include/mealkit/core/Hash.h` | Hashes the declared state field by field (so struct padding never enters the hash). Equal hashes on the same tick mean equal states. |
 | Content hash | `game::contentHash` | Hashes the scene's collision data, models, tuning, project settings and tables, so peers with different data are refused before a match. |
 | Dual execution (shadow simulation) | `game::Simulation` | Runs a second copy of the world with the same inputs and compares hashes every tick to catch nondeterminism inside one process. |
 | Structural diff | `reflect::diffStruct` | Walks two values of the same declared type and lists the fields that differ, shown when the shadow simulation diverges. |

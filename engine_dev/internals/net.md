@@ -152,7 +152,7 @@ Only the host compares hashes, and only the latest hash goes into each packet, s
 | Cumulative acknowledgement | `inputNext`, `bundleNext`, `commandNext` | Each side confirms "everything before N", which is one number per stream. |
 | Bit mask of arrived inputs | `Slot::mask` | One bit per player. A tick is complete when the mask equals all players. |
 | Ring buffer of ticks | `slots[tick % kTickWindow]` | Fixed memory for 256 ticks. Each slot stores its tick number, so an old slot is never taken for a new tick. |
-| Build and content fingerprints | `buildId`, `setContentHash` | FNV-1a hashes refuse peers with a different executable or different game data before a match. |
+| Build and content fingerprints | `buildId`, `setContentHash` | Hashes refuse peers with a different executable or different game data before a match. |
 | State hash comparison | `tickExecuted`, `flagDesync` | The host compares its own state hash of a tick with the hash a client reports for the same tick. |
 | Round trip time with smoothing | `Packet::Bundle` handling | The host echoes the client's send time. The client keeps an exponential moving average (90% old, 10% new sample). |
 | Bounds-checked packet reading | `Reader`, `Writer` | Reads past the end set a failure flag and return zeros, so a short or broken packet is dropped instead of reading memory it does not own. |

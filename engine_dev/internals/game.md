@@ -316,7 +316,7 @@ The algorithms and patterns behind the parts above, with where to find them in t
 | Portable binary format | `InputRecordWriter`, `put` / `get` | Writes every number byte by byte in little endian, so a file is identical on every CPU and compiler. |
 | Versioned format with old readers | `loadInputRecording` | Reads versions 1 to 3, and stops at the first incomplete tick, so a cut-off file is still usable. |
 | Golden-file comparison | `tools/ci_test.ps1`, `tools/ci_compare.ps1` | Every build replays the same recording and writes a hash log; the logs must match the reference build. |
-| Content hash | `contentHash` | One FNV-1a hash over scene, models, tuning, project settings and tables, compared before peers join. |
+| Content hash | `contentHash` | One hash over scene, models, tuning, project settings and tables, compared before peers join. |
 | Polling file watch | `LiveTuning::poll` | Checks the file time at most 4 times a second and reloads into a fresh value. |
 | Lossless round trip of unknown data | `loadProjectFile` / `saveProjectFile` | Keeps `game.*` lines, unknown keys and the header comment as text and writes them back unchanged. |
 | Type-tagged binary blob | `setLoadout` / `readLoadout` | The first 4 bytes are a hash of the type name, so a value of another type is refused. |

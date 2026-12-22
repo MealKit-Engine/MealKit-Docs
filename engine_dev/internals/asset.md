@@ -89,4 +89,4 @@ The game adds it to the scene's content hash (see {doc}`scene`), so a peer whose
 | Vertex fetch optimization | `meshopt_optimizeVertexFetch` | Orders vertices by first use for sequential memory reads. |
 | Mesh simplification by edge collapse | `meshopt_simplify` in `makeLod` | Builds lower levels of detail under an error limit, and keeps a level only when it saves at least 20 %. |
 | Screen-size LOD selection | `ModelCache::pickLod` | Bounding radius over distance approximates the share of the screen a model covers. |
-| Content hashing (FNV-1a) | `Hasher` in `loadGltf`, `hashModels` | Hashes the file bytes so peers can compare models before a match. |
+| Content hashing | `Hasher` in `loadGltf`, `hashModels` | Hashes the file bytes so peers can compare models before a match. |

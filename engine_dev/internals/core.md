@@ -86,10 +86,10 @@ Do not take random numbers for effects from the simulation's generator: drawing 
 
 ## Hash
 
-{engine}`engine/core/core/include/mealkit/core/Hash.h` has the 64-bit FNV-1a hash: for each byte, XOR it into the value and multiply by the FNV prime.
+{engine}`engine/core/core/include/mealkit/core/Hash.h` has two 64-bit hashes: FNV-1a for names and a faster one for data.
 
 - `fnv1a(text)` is `constexpr` and hashes a string. The engine uses it to make stable ids from type names (commands, loadouts) and, from the compile date and time, the build id that lockstep peers compare when they connect.
-- `Hasher` hashes values one at a time. `add(v)` accepts only trivially copyable types.
+- `Hasher` hashes values one at a time, eight bytes per step, because it runs over the whole state every tick. `add(v)` accepts only trivially copyable types.
 
 The state hash that detects desyncs is built with `Hasher` field by field (`reflect::hashStruct`), never over a whole struct. Padding bytes between fields can hold any value, so hashing a struct's raw memory could give different hashes for equal states.
 
@@ -197,7 +197,8 @@ The algorithms and patterns behind the parts above, with where to find them in t
 
 | Technique | Where | What it does |
 |---|---|---|
-| FNV-1a | `fnv1a`, `Hasher` | XOR each byte into the hash, then multiply by the FNV prime. Simple and fast enough to hash the whole state every tick. |
+| FNV-1a | `fnv1a` | XOR each byte into the hash, then multiply by the FNV prime. Works at compile time, for ids made from names. |
+| Word-at-a-time hash | `Hasher` | XOR eight bytes into the hash, multiply by an odd constant, then XOR the high half into the low half. Every step is reversible, so a single changed word always changes the hash. |
 | Field-by-field hashing | `reflect::hashStruct` | Hashes declared fields one at a time so struct padding never enters the hash. |
 | Compile-time field list with `__COUNTER__` | `MEALKIT_FIELD`, `forEachField` | Each field gets a numbered static function; a recursive template visits the numbers in order until one is missing. |
 | Run-time type description | `TypeInfo`, `ValueInfo`, `typeOf<T>()` | Built once per type from the compile-time list, with offsets measured on a default instance. Generic code then works through offsets and `Kind`. |

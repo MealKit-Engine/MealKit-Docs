@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 20:26+0900\n"
+"POT-Creation-Date: 2026-12-23 03:11+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -199,14 +199,14 @@ msgid "Hash"
 msgstr "해시"
 
 #, python-brace-format
-msgid "{engine}`engine/core/core/include/mealkit/core/Hash.h` has the 64-bit FNV-1a hash: for each byte, XOR it into the value and multiply by the FNV prime."
-msgstr "{engine}`engine/core/core/include/mealkit/core/Hash.h`에는 64비트 FNV-1a 해시가 있다: 바이트마다 값에 XOR하고 FNV 소수를 곱한다."
+msgid "{engine}`engine/core/core/include/mealkit/core/Hash.h` has two 64-bit hashes: FNV-1a for names and a faster one for data."
+msgstr "{engine}`engine/core/core/include/mealkit/core/Hash.h`에는 64비트 해시가 두 가지 있다: 이름에 쓰는 FNV-1a와 데이터에 쓰는 더 빠른 해시."
 
 msgid "`fnv1a(text)` is `constexpr` and hashes a string. The engine uses it to make stable ids from type names (commands, loadouts) and, from the compile date and time, the build id that lockstep peers compare when they connect."
 msgstr "`fnv1a(text)`는 `constexpr`이고 문자열을 해시한다. 엔진은 이것으로 타입 이름에서 안정된 id(명령, 로드아웃)를 만들고, 컴파일 날짜와 시각에서 락스텝 피어가 접속할 때 비교하는 빌드 id를 만든다."
 
-msgid "`Hasher` hashes values one at a time. `add(v)` accepts only trivially copyable types."
-msgstr "`Hasher`는 값을 하나씩 해시한다. `add(v)`는 trivially copyable 타입만 받는다."
+msgid "`Hasher` hashes values one at a time, eight bytes per step, because it runs over the whole state every tick. `add(v)` accepts only trivially copyable types."
+msgstr "`Hasher`는 값을 하나씩, 한 단계에 8바이트씩 해시한다. 매 틱 상태 전체를 해시하기 때문이다. `add(v)`는 trivially copyable 타입만 받는다."
 
 msgid "The state hash that detects desyncs is built with `Hasher` field by field (`reflect::hashStruct`), never over a whole struct. Padding bytes between fields can hold any value, so hashing a struct's raw memory could give different hashes for equal states."
 msgstr "디싱크를 찾는 상태 해시는 `Hasher`로 필드를 하나씩 넣어 만들고(`reflect::hashStruct`), 구조체 전체를 한 번에 넣지 않는다. 필드 사이의 패딩 바이트에는 아무 값이나 있을 수 있어서, 구조체 메모리를 그대로 해시하면 같은 상태에서 다른 해시가 나올 수 있다."
@@ -508,11 +508,20 @@ msgstr "해시와 데이터"
 msgid "FNV-1a"
 msgstr "FNV-1a"
 
-msgid "`fnv1a`, `Hasher`"
-msgstr "`fnv1a`, `Hasher`"
+msgid "`fnv1a`"
+msgstr "`fnv1a`"
 
-msgid "XOR each byte into the hash, then multiply by the FNV prime. Simple and fast enough to hash the whole state every tick."
-msgstr "바이트마다 해시에 XOR하고 FNV 소수를 곱한다. 단순하고, 매 틱 상태 전체를 해시할 만큼 빠르다."
+msgid "XOR each byte into the hash, then multiply by the FNV prime. Works at compile time, for ids made from names."
+msgstr "바이트마다 해시에 XOR하고 FNV 소수를 곱한다. 컴파일 시간에도 계산되며, 이름으로 id를 만들 때 쓴다."
+
+msgid "Word-at-a-time hash"
+msgstr "워드 단위 해시"
+
+msgid "`Hasher`"
+msgstr "`Hasher`"
+
+msgid "XOR eight bytes into the hash, multiply by an odd constant, then XOR the high half into the low half. Every step is reversible, so a single changed word always changes the hash."
+msgstr "8바이트를 해시에 XOR하고 홀수 상수를 곱한 뒤, 위쪽 절반을 아래쪽 절반에 XOR한다. 모든 단계를 되돌릴 수 있으므로 워드 하나만 바뀌어도 해시가 반드시 바뀐다."
 
 msgid "Field-by-field hashing"
 msgstr "필드 단위 해시"
