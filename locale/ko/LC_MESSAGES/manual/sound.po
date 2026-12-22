@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 20:26+0900\n"
+"POT-Creation-Date: 2026-12-22 14:01+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -162,6 +162,9 @@ msgstr "**Music**: 음악 트랙과 그 스템, 템포, 전환, 스템 파라미
 msgid "**Mix**: snapshots, each with a **preview** box that turns it on in the preview, and reverb sliders to hear buses with reverb."
 msgstr "**Mix**: 스냅샷. 각각 미리 듣기에서 켜는 **preview** 상자가 있고, 잔향이 켜진 버스를 들어 보는 잔향 슬라이더가 있다."
 
+msgid "**Loudness**: how loud the preview is to the ear (LUFS) and its highest peak. **Measure loudness** lists every event and track, so one that is much louder than the rest is easy to find."
+msgstr "**Loudness**: 미리보기가 귀에 얼마나 크게 들리는지(LUFS)와 가장 높은 피크. **Measure loudness**는 모든 이벤트와 음악 트랙을 표로 보여 주므로, 나머지보다 훨씬 큰 소리를 쉽게 찾는다."
+
 msgid "**Preview**: plays the selected event through the same runtime the game uses, with sliders for the parameter, the distance and the occlusion."
 msgstr "**Preview**: 게임과 같은 런타임으로 고른 이벤트를 재생하고, 파라미터·거리·가림 슬라이더가 있다."
 
@@ -173,6 +176,9 @@ msgstr "Ctrl+S로 `assets/sounds.events`를 저장하면 실행 중인 게임·�
 
 msgid "To notice when a sound changes by accident, run the golden render tests: `MkAudio --golden --project <project folder>` plays every event alone without a sound device and compares how loud it is over time with `tests/audio/<event>.golden`. The first run writes the files; commit them. Later runs print `GOLDEN ok` or `GOLDEN FAIL <event>` with the time and level that differ (within 1.5 dB counts as the same). After an intended change, `--update` rewrites the files."
 msgstr "소리가 실수로 바뀐 것을 알아채려면 골든 렌더 테스트를 실행하세요. `MkAudio --golden --project <project folder>`는 사운드 장치 없이 이벤트를 하나씩 재생하고, 시간에 따른 크기를 `tests/audio/<event>.golden`과 비교합니다. 처음 실행하면 파일을 쓰니 커밋하세요. 이후 실행은 `GOLDEN ok`, 또는 달라진 시간과 레벨을 담은 `GOLDEN FAIL <event>`를 출력합니다(1.5 dB 안이면 같다고 봅니다). 일부러 바꿨다면 `--update`로 파일을 다시 씁니다."
+
+msgid "`MkAudio --loudness --project <project folder>` prints how loud every event and track is; with `--max-peak -1` it fails when one peaks above -1 dB."
+msgstr "`MkAudio --loudness --project <project folder>`는 모든 이벤트와 트랙이 얼마나 큰지 출력한다. `--max-peak -1`을 붙이면 피크가 -1 dB를 넘는 소리가 있을 때 실패한다."
 
 msgid "Music"
 msgstr "음악"
@@ -367,6 +373,6 @@ msgid "Particle effects"
 msgstr "파티클 효과"
 
 #, python-brace-format
-msgid "A particle effect is a burst of glowing or soft particles, one file per effect: `assets/effects/<name>.fx`. Open **Assets > Data > Effects** (or the **Effects** command) to choose an effect or make a new one, or edit the `.fx` files in the **MkFx** tool ({doc}`tools`), change its values (count, lifetime, direction and spread, speed, gravity, drag, size and color from start to end, softness, spin, additive) and press **Preview Effect** to play it at the camera focus. Size and color can also go through points in between (`sizeKeys` and `colorKeys`): MkFx draws them as a curve and a ramp, and starts a new effect from a preset such as sparks, smoke or an explosion. The values are saved automatically. Put the effect name in a reaction's `effect` field to play it on that event. View code can also play one directly with `ctx.feedback.playEffect(name, position)`. Particles are view side only and freeze during hit stop."
-msgstr "파티클 효과는 빛나거나 부드러운 입자가 한 번에 터지는 묶음이고, 효과 하나가 파일 하나다: `assets/effects/<name>.fx`. **에셋 > 데이터 > 효과**(또는 **효과** 명령)를 열어 효과를 고르거나 새로 만들고, 또는 **MkFx** 도구({doc}`tools`)에서 `.fx` 파일을 편집해 값(입자 수, 수명, 방향과 퍼짐, 속도, 중력, 공기 저항, 처음부터 끝까지의 크기와 색, 가장자리 흐림, 회전, 더하기)을 고친 뒤 **효과 미리보기**를 누르면 카메라 초점에 띄운다. 크기와 색은 중간 점을 거칠 수도 있다(`sizeKeys`, `colorKeys`). MkFx는 이 점들을 곡선과 색 띠로 보여 주고, 새 효과를 불꽃, 연기, 폭발 같은 프리셋에서 시작한다. 값은 자동으로 저장된다. 반응의 `effect` 필드에 효과 이름을 넣으면 그 이벤트에 띄운다. 화면 코드에서 바로 띄우려면 `ctx.feedback.playEffect(name, position)`을 쓴다. 파티클은 화면 쪽에만 있고 히트 스톱 중에는 멈춘다."
+msgid "A particle effect is a burst of glowing or soft particles, one file per effect: `assets/effects/<name>.fx`. Open **Assets > Data > Effects** (or the **Effects** command) to choose an effect or make a new one, or edit the `.fx` files in the **MkFx** tool ({doc}`tools`), change its values (count, lifetime, direction and spread, speed, gravity, drag, size and color from start to end, softness, spin, additive) and press **Preview Effect** to play it at the camera focus. Size and color can also go through points in between (`sizeKeys` and `colorKeys`): MkFx draws them as a curve and a ramp, and starts a new effect from a preset such as sparks, smoke or an explosion. Its status bar shows how much one burst draws: above 2 screens, use fewer or smaller particles. The values are saved automatically. Put the effect name in a reaction's `effect` field to play it on that event. View code can also play one directly with `ctx.feedback.playEffect(name, position)`. Particles are view side only and freeze during hit stop."
+msgstr "파티클 효과는 빛나거나 부드러운 입자가 한 번에 터지는 묶음이고, 효과 하나가 파일 하나다: `assets/effects/<name>.fx`. **에셋 > 데이터 > 효과**(또는 **효과** 명령)를 열어 효과를 고르거나 새로 만들고, 또는 **MkFx** 도구({doc}`tools`)에서 `.fx` 파일을 편집해 값(입자 수, 수명, 방향과 퍼짐, 속도, 중력, 공기 저항, 처음부터 끝까지의 크기와 색, 가장자리 흐림, 회전, 더하기)을 고친 뒤 **효과 미리보기**를 누르면 카메라 초점에 띄운다. 크기와 색은 중간 점을 거칠 수도 있다(`sizeKeys`, `colorKeys`). MkFx는 이 점들을 곡선과 색 띠로 보여 주고, 새 효과를 불꽃, 연기, 폭발 같은 프리셋에서 시작한다. 상태 표시줄에는 한 번 터질 때 그리는 양이 나온다. 화면 2장을 넘으면 파티클을 줄이거나 작게 한다. 값은 자동으로 저장된다. 반응의 `effect` 필드에 효과 이름을 넣으면 그 이벤트에 띄운다. 화면 코드에서 바로 띄우려면 `ctx.feedback.playEffect(name, position)`을 쓴다. 파티클은 화면 쪽에만 있고 히트 스톱 중에는 멈춘다."
 

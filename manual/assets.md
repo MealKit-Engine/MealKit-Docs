@@ -12,7 +12,7 @@
 
 ## Art style: lighting model and material features
 
-The look of a game is chosen, not programmed: games do not write shaders. There are three parts.
+The look of a game is mostly chosen, not programmed, and a game needs no shaders of its own. A project can add surface shaders, written by hand or built from a material graph ({doc}`surface_cookbook`). The built-in choices have three parts.
 
 **Lighting model** (Project > Settings, `lightingModel`) sets the shading of the whole game:
 

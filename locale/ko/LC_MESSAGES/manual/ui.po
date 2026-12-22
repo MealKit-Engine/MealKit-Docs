@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 20:26+0900\n"
+"POT-Creation-Date: 2026-12-22 14:38+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -1037,8 +1037,8 @@ msgstr "화면은 MkUI 저장소의 별도 도구인 **MkUI Designer**에서 편
 msgid "**Files, Tree, Source**: pick a screen; the tree and the source text edit the same file, with comments and order kept. **New screen** writes `ui/<name>.ui` with an empty 1920×1080 board."
 msgstr "**Files, Tree, Source**: 화면을 고른다. 트리와 소스 텍스트는 같은 파일을 고치며 주석과 순서가 유지된다. **New screen**은 빈 1920×1080 보드로 `ui/<name>.ui`를 만든다."
 
-msgid "**Preview**: draws the screen as the game does, at a chosen resolution and language. The wheel zooms, the middle button pans, `F` fits. Click a box to select it, drag it to move it, drag its handles to resize it (`Shift` snaps to 10 units). With **Interact** on, buttons, sliders and inputs work and their actions are listed under **Problems**. The row above the picture shows the selected button, toggle, slider or input in its Hover, Pressed, Focus, Disabled or On state."
-msgstr "**Preview**: 고른 해상도와 언어로 게임과 똑같이 화면을 그린다. 휠은 확대, 가운데 버튼은 이동, `F`는 맞춤이다. 상자를 클릭하면 선택, 끌면 이동, 핸들을 끌면 크기 변경이다(`Shift`는 10 단위로 맞춘다). **Interact**를 켜면 버튼, 슬라이더, 입력이 동작하고 보낸 액션이 **Problems**에 나온다. 그림 위 줄에서 고른 버튼, 토글, 슬라이더, 입력을 마우스 올림, 눌림, 포커스, 비활성, 켜짐 상태로 볼 수 있다."
+msgid "**Preview**: draws the screen as the game does, at a chosen resolution and language. The wheel zooms, the middle button pans, `F` fits. Click a box to select it, drag it to move it, drag its handles to resize it (`Shift` snaps to 10 units). With **Interact** on, buttons, sliders and inputs work and their actions are listed under **Problems**; the arrow keys, Enter and Esc or a gamepad move the focus. The row above the picture shows the selected button, toggle, slider or input in its Hover, Pressed, Focus, Disabled or On state."
+msgstr "**Preview**: 고른 해상도와 언어로 게임과 똑같이 화면을 그린다. 휠은 확대, 가운데 버튼은 이동, `F`는 맞춤이다. 상자를 클릭하면 선택, 끌면 이동, 핸들을 끌면 크기 변경이다(`Shift`는 10 단위로 맞춘다). **Interact**를 켜면 버튼, 슬라이더, 입력이 동작하고 보낸 액션이 **Problems**에 나온다. 방향키, Enter, Esc나 게임패드로 포커스도 옮긴다. 그림 위 줄에서 고른 버튼, 토글, 슬라이더, 입력을 마우스 올림, 눌림, 포커스, 비활성, 켜짐 상태로 볼 수 있다."
 
 msgid "**Properties**: **Styles** picks the node's styles, and the rows show the value the node ends up with; editing a row writes the node's own line (style blocks are edited in **Source**, theme styles in a text editor). There are rows for position, width and height (Fixed, Fit content or Fill), the anchor (the edge or center a node outside a layout keeps its distance to, with stretch and scale), how a frame places its children (free, row, column or grid, with wrap, justify, align, gap and padding), fill and text color, corner radius, opacity, text content, size, font and alignment, the image file, and **Behaviour** (button, toggle, slider, list, scroll area or text input, with its action and field). Below them every line of the node as text."
 msgstr "**Properties**: **Styles**에서 노드의 스타일을 고른다. 각 줄은 노드에 결국 적용되는 값을 보여 주고, 고치면 노드 자신의 줄이 쓰인다(스타일 블록은 **Source**에서, 테마 스타일은 텍스트 편집기에서 고친다). 위치, 너비와 높이(Fixed, Fit content, Fill), 앵커(레이아웃 밖 노드가 거리를 유지할 가장자리나 가운데, 늘림과 스케일 포함), 프레임이 자식을 놓는 방식(자유, row, column, grid와 wrap, justify, align, gap, padding), 채우기와 글자색, 모서리 둥글기, 불투명도, 텍스트 내용·크기·폰트·정렬, 이미지 파일, **Behaviour**(버튼, 토글, 슬라이더, 리스트, 스크롤 영역, 텍스트 입력과 그 액션·필드) 줄이 있다. 그 아래에 노드의 모든 줄이 텍스트로 나온다."
@@ -1046,8 +1046,11 @@ msgstr "**Properties**: **Styles**에서 노드의 스타일을 고른다. 각 �
 msgid "**Library**: Panel, Text, Image, Button, Toggle, Slider, Progress bar, Text input, List, Scroll area and the project's components. Click one to add it to the selection, or drag it onto the preview. **Make component** moves a selected frame to `ui/components/<name>.ui` and leaves a `use` in its place."
 msgstr "**Library**: Panel, Text, Image, Button, Toggle, Slider, Progress bar, Text input, List, Scroll area와 프로젝트의 컴포넌트. 클릭하면 선택한 곳에 추가하고, 미리보기로 끌어다 놓을 수도 있다. **Make component**는 선택한 프레임을 `ui/components/<name>.ui`로 옮기고 그 자리에 `use`를 남긴다."
 
-msgid "**Values**: fake view model values so lists and bound texts show (`art/ui/samples/<screen>.values`, not shipped). **From a running game** lists the games and editors playing this project; **Take values** copies the view model that game has bound to the screen, and **Follow** keeps doing it while the game runs."
-msgstr "**Values**: 리스트와 바인딩된 텍스트가 보이도록 넣는 가짜 뷰모델 값(`art/ui/samples/<screen>.values`, 배포되지 않음). **From a running game**은 이 프로젝트를 실행 중인 게임과 에디터를 보여 준다. **Take values**는 그 게임이 이 화면에 바인딩한 뷰모델을 복사하고, **Follow**는 게임이 도는 동안 계속 복사한다."
+msgid "**Values**: fake view model values so lists and bound texts show (`art/ui/samples/<screen>.values`, not shipped). Pictures without a value show a placeholder box. A **value set** keeps the screen in one situation, such as a HUD during a chase: **+** saves the values on screen under a name (`<screen>.<set>.values`), and the list above the preview switches between them. **Everything on** shows every part of the screen at once. **From a running game** lists the games and editors playing this project; **Take values** copies the view model that game has bound to the screen, and **Follow** keeps doing it while the game runs."
+msgstr "**Values**: 리스트와 바인딩된 텍스트가 보이도록 넣는 가짜 뷰모델 값(`art/ui/samples/<screen>.values`, 배포되지 않음). 값이 없는 그림은 자리 표시 상자로 보인다. **값 세트**는 추격 중인 HUD처럼 화면을 한 가지 상황으로 저장한 것이다. **+**는 지금 화면의 값을 이름을 붙여 저장하고(`<screen>.<set>.values`), 미리보기 위 목록에서 세트를 바꾼다. **모두 켜기**는 화면의 모든 부분을 한꺼번에 보여 준다. **From a running game**은 이 프로젝트를 실행 중인 게임과 에디터를 보여 준다. **Take values**는 그 게임이 이 화면에 바인딩한 뷰모델을 복사하고, **Follow**는 게임이 도는 동안 계속 복사한다."
+
+msgid "**View > Show gamepad focus** draws an arrow from each widget to the one every direction leads to. Widgets a gamepad can't get to or can't leave are red and listed under **Problems**; lead to them with `focusUp`, `focusDown`, `focusLeft` and `focusRight` lines. `MkUI.exe --focus-check --project <folder>` checks every screen without a window and fails when it finds one."
+msgstr "**보기 > 게임패드 포커스 보기**는 위젯마다 각 방향이 가리키는 위젯으로 화살표를 그린다. 게임패드로 갈 수 없거나 빠져나올 수 없는 위젯은 빨간색이고 **Problems**에도 나온다. `focusUp`, `focusDown`, `focusLeft`, `focusRight` 줄로 길을 이어 준다. `MkUI.exe --focus-check --project <folder>`는 창 없이 모든 화면을 검사하고, 그런 위젯이 있으면 실패한다."
 
 msgid "`MkUI.exe --project <folder> --file ui/menu.ui` opens a screen directly."
 msgstr "`MkUI.exe --project <folder> --file ui/menu.ui`는 화면을 바로 연다."

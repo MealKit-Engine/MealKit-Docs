@@ -57,12 +57,15 @@ MkAudio is a separate program for sound designers ([MkAudio](https://github.com/
 - **Buses**: the buses with their parent, mix volume and a level meter. The effects button of a bus turns on reverb and sets ducking.
 - **Music**: the music tracks with their stems, tempo, transition and stem parameter. **Play** starts the track (switching on its transition point when another plays), the bar and beat are shown, a slider moves the stem parameter, and the stinger buttons play the selected event on the next beat or bar.
 - **Mix**: snapshots, each with a **preview** box that turns it on in the preview, and reverb sliders to hear buses with reverb.
+- **Loudness**: how loud the preview is to the ear (LUFS) and its highest peak. **Measure loudness** lists every event and track, so one that is much louder than the rest is easy to find.
 - **Preview**: plays the selected event through the same runtime the game uses, with sliders for the parameter, the distance and the occlusion.
 - **Live**: the running development builds of the game and the editor for this project. **Play in game** plays the selected event in the game at the listener, and the game's voices and bus levels are shown.
 
 Ctrl+S saves `assets/sounds.events`; a running game or editor reloads it at once. Ctrl+Z and Ctrl+Y undo and redo.
 
 To notice when a sound changes by accident, run the golden render tests: `MkAudio --golden --project <project folder>` plays every event alone without a sound device and compares how loud it is over time with `tests/audio/<event>.golden`. The first run writes the files; commit them. Later runs print `GOLDEN ok` or `GOLDEN FAIL <event>` with the time and level that differ (within 1.5 dB counts as the same). After an intended change, `--update` rewrites the files.
+
+`MkAudio --loudness --project <project folder>` prints how loud every event and track is; with `--max-peak -1` it fails when one peaks above -1 dB.
 
 ### Music
 
@@ -157,6 +160,6 @@ Assets > Data > Feedback lists the game's event kinds and their reactions. Edits
 ### Particle effects
 
 A particle effect is a burst of glowing or soft particles, one file per effect: `assets/effects/<name>.fx`.
-Open **Assets > Data > Effects** (or the **Effects** command) to choose an effect or make a new one, or edit the `.fx` files in the **MkFx** tool ({doc}`tools`), change its values (count, lifetime, direction and spread, speed, gravity, drag, size and color from start to end, softness, spin, additive) and press **Preview Effect** to play it at the camera focus. Size and color can also go through points in between (`sizeKeys` and `colorKeys`): MkFx draws them as a curve and a ramp, and starts a new effect from a preset such as sparks, smoke or an explosion.
+Open **Assets > Data > Effects** (or the **Effects** command) to choose an effect or make a new one, or edit the `.fx` files in the **MkFx** tool ({doc}`tools`), change its values (count, lifetime, direction and spread, speed, gravity, drag, size and color from start to end, softness, spin, additive) and press **Preview Effect** to play it at the camera focus. Size and color can also go through points in between (`sizeKeys` and `colorKeys`): MkFx draws them as a curve and a ramp, and starts a new effect from a preset such as sparks, smoke or an explosion. Its status bar shows how much one burst draws: above 2 screens, use fewer or smaller particles.
 The values are saved automatically. Put the effect name in a reaction's `effect` field to play it on that event. View code can also play one directly with `ctx.feedback.playEffect(name, position)`.
 Particles are view side only and freeze during hit stop.

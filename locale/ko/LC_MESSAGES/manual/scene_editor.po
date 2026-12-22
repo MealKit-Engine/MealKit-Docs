@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 22:19+0900\n"
+"POT-Creation-Date: 2026-12-22 14:01+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -295,6 +295,12 @@ msgstr "**종류 아이콘**: 계층의 각 줄은 오브젝트 색으로 그린
 
 msgid "**Problems**: a `!` after a name marks something MkRender can see is wrong: a model or image file that doesn't load, a sprite without an image, a kind the project doesn't have, a reflection probe that isn't baked. Red is an error, orange a warning; hover over the row for the reason. Field values (missing rows, required fields) are checked by the MealKit editor, which knows the game's types, and reported in its **Console**."
 msgstr "**문제**: 이름 뒤의 `!`는 MkRender가 알아볼 수 있는 문제를 뜻한다: 불러오지 못하는 모델이나 이미지 파일, 이미지가 없는 스프라이트, 프로젝트에 없는 종류, 굽지 않은 반사 프로브. 빨강은 오류, 주황은 경고이고, 줄에 마우스를 올리면 이유가 보인다. 필드 값(없는 행, 필수 필드)은 게임의 타입을 아는 MealKit 에디터가 검사해 **콘솔**에 알린다."
+
+msgid "**Search words**: besides a name, the search field takes `t:<kind>` (for example `t:spawn`), `is:hidden`, `is:locked` and `has:problem`, alone or together. Enter selects everything found."
+msgstr "**검색어**: 검색란에는 이름 말고도 `t:<kind>`(예: `t:spawn`), `is:hidden`(숨김), `is:locked`(잠금), `has:problem`(문제 있음)을 따로 또는 함께 쓸 수 있다. Enter를 누르면 찾은 것을 모두 선택한다."
+
+msgid "**Selecting**: **Edit > Select all of this kind** selects every object of the selected object's kind that isn't hidden or locked. `Alt+Left` and `Alt+Right` go back and forward through what you selected before."
+msgstr "**선택**: **편집 > 같은 종류 모두 선택**은 선택한 오브젝트와 같은 종류 중 숨기거나 잠그지 않은 것을 모두 선택한다. `Alt+왼쪽`과 `Alt+오른쪽`은 전에 선택했던 것으로 되돌아가거나 다시 앞으로 간다."
 
 msgid "**Radius handles**: fields the game marks with `gizmo=radius` (for example a point light's **Range**) show as rings around the selected object with a round handle. Drag the handle to change the value (`Ctrl` snaps to the move step)."
 msgstr "**반경 핸들**: 게임이 `gizmo=radius`로 표시한 필드(예: 포인트 라이트의 **범위**)는 선택한 오브젝트를 둘러싼 고리와 둥근 핸들로 보인다. 핸들을 끌면 값이 바뀐다(`Ctrl`은 이동 단계에 맞춘다)."

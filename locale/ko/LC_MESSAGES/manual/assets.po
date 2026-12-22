@@ -47,8 +47,8 @@ msgstr "예제 모델(tree, rock, ring, `scenes/materials.scene`이 쓰는 텍�
 msgid "Art style: lighting model and material features"
 msgstr "아트 스타일: 조명 모델과 머티리얼 기능"
 
-msgid "The look of a game is chosen, not programmed: games do not write shaders. There are three parts."
-msgstr "게임의 겉모습은 프로그래밍하지 않고 고른다: 게임은 셰이더를 쓰지 않는다. 세 부분이 있다."
+msgid "The look of a game is mostly chosen, not programmed, and a game needs no shaders of its own. A project can add surface shaders, written by hand or built from a material graph ({doc}`surface_cookbook`). The built-in choices have three parts."
+msgstr "게임의 겉모습은 대부분 프로그래밍하지 않고 고르며, 게임이 직접 셰이더를 쓸 필요는 없다. 프로젝트는 손으로 쓰거나 머티리얼 그래프로 만든 표면 셰이더를 더할 수 있다({doc}`surface_cookbook`). 기본 선택지는 세 부분이다."
 
 msgid "**Lighting model** (Project > Settings, `lightingModel`) sets the shading of the whole game:"
 msgstr "**조명 모델**([파일] > [프로젝트 설정], `lightingModel`)이 게임 전체의 음영을 정한다:"

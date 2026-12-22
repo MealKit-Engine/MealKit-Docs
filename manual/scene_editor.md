@@ -106,6 +106,8 @@ A joint links two solid objects with a physics constraint. It is invisible in th
 
 - **Kind icons**: each row in the hierarchy starts with an icon for its kind (box, model, spawn point, area, light, camera, probe, sprite, other game kinds) drawn in the object's color.
 - **Problems**: a `!` after a name marks something MkRender can see is wrong: a model or image file that doesn't load, a sprite without an image, a kind the project doesn't have, a reflection probe that isn't baked. Red is an error, orange a warning; hover over the row for the reason. Field values (missing rows, required fields) are checked by the MealKit editor, which knows the game's types, and reported in its **Console**.
+- **Search words**: besides a name, the search field takes `t:<kind>` (for example `t:spawn`), `is:hidden`, `is:locked` and `has:problem`, alone or together. Enter selects everything found.
+- **Selecting**: **Edit > Select all of this kind** selects every object of the selected object's kind that isn't hidden or locked. `Alt+Left` and `Alt+Right` go back and forward through what you selected before.
 - **Radius handles**: fields the game marks with `gizmo=radius` (for example a point light's **Range**) show as rings around the selected object with a round handle. Drag the handle to change the value (`Ctrl` snaps to the move step).
 
 ## Look Dev
