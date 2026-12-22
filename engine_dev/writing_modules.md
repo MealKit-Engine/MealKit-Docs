@@ -21,6 +21,7 @@ The repository root is the module folder. When a game adds the module, these are
 | `sim/` | State (`MEALKIT_STRUCT`) and system functions. Deterministic, checked by SimCheck |
 | `view/` | Drawing, view model helpers, effects |
 | `app/` | Screens and session code the game calls from its own `app/` (through `ctx.match`). Built like `view/`, never into the headless build; no `main` or game module macro |
+| `editor/` | Editor windows of the module's own and its demo (below). Compiled only for the editor |
 | `assets/<kind>/` | Only the kind folders of a project's `assets/` (`ui/`, `tables/`, `sounds/` and so on). Text for the module's screens goes in `assets/strings/<language>.txt`, read under the project's own table |
 | `art/` | Source files of external tools. Not shipped, not in the content hash |
 | `docs/index.md` | The module's documentation in English; `docs/index.ko.md` is an optional Korean version |
@@ -59,6 +60,32 @@ requires
 - Asset paths are `modules/<name>/<kind>/...` (resolved to `modules/<name>/assets/<kind>/...`). A table example: `MEALKIT_TABLE(ItemDef, "modules/inventory/tables/items.table", 0)`.
 - Games may change your files. Keep components small so that a game can copy one into its own `assets/` instead.
 
+## Demo and editor windows
+
+Give every module a demo. It is a `.cpp` in `editor/` that runs the module's real functions without a game, with the parts of `mealkit/editor/ModuleDemo.h`; the template has a small one:
+
+```cpp
+#include "cooldown/sim/Cooldown.h"
+#include "mealkit/editor/ModuleDemo.h"
+
+MEALKIT_MODULE_DEMO(cooldown_demo, "cooldown", "Use three skills and watch them come back") {
+    static mealkit::editor::ModuleDemo demo = mealkit::editor::ModuleDemo::atGameRate();
+    const mealkit::u32 steps = demo.begin(window, "One or two sentences: what it does.");
+    ...
+    demo.lookFor({{"Press Meteor twice", "The second press is refused and says how long is left."}});
+    demo.events();
+    demo.code("...");
+}
+```
+
+- Draw the state as it is and put the module's settings beside it.
+- In `lookFor`, name the rules people get wrong, each as something to try and what it shows.
+- `demo.code` is the shortest code that connects the module.
+
+A window that belongs to the module, such as an editor for its files, is `MEALKIT_MODULE_WINDOW(id, "module", "Title", "summary")` in the same folder. It gets the project folder and, during play, the running game. Keep what it computes in headers your `tests/` can include: `editor/` itself is not built there.
+
+Files of a format only your module knows go in the project's `assets/<module>/`. The engine ships them and compares them between players without knowing what they are.
+
 ## Tests and CI
 
 `tests/` holds unit tests with their own `CMakeLists.txt` that links the engine core, so a module builds without a game:
@@ -75,7 +102,7 @@ powershell -File tools/check_module.ps1 -Module <module folder> -Engine <MealKit
 
 ## Documentation
 
-`docs/index.md` is one page with these sections: overview, Adding (the code to paste), Usage, How it works (algorithm and determinism notes), Version history. The registry site draws it for every version, and games get the matching copy with the module. Relative links point into your repository.
+`docs/index.md` is one page with these sections: overview, In the editor (a picture of the demo), Adding (the code to paste), Usage, How it works (algorithm and determinism notes), Version history. The registry site draws it for every version, and games get the matching copy with the module. Relative links point into your repository.
 
 ## Publishing and registering
 

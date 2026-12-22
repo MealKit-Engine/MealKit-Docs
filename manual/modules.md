@@ -15,11 +15,12 @@ A module is a folder `modules/<name>/` in your project:
 | `sim/` | Simulation code. Checked by SimCheck like your own `source/sim/` |
 | `view/` | Drawing, view models, effects |
 | `app/` | Screens and session code your own `app/` calls (for example the `screens` module's title, lobby and results screens) |
+| `editor/` | The module's own editor windows and its demo. Only in the editor, never in your shipped game |
 | `assets/<kind>/` | `.ui`, `.table`, sounds and so on, with the same kind folders as your `assets/`. `assets/strings/<language>.txt` holds the module's text; a line with the same key in your own `assets/strings/` wins |
 | `docs/index.md` | The module's documentation for the version you have |
 | `module.files` | Written by the module tool: where the module came from and a hash of every file |
 
-The build picks up `modules/*/sim/`, `modules/*/view/` and `modules/*/app/` the same way as your `source/`, so you do not change your `CMakeLists.txt`. Module code is in the simulation version, so players with different module code cannot join each other, like any other simulation change.
+The build picks up `modules/*/sim/`, `modules/*/view/`, `modules/*/app/` and `modules/*/editor/` the same way as your `source/`, so you do not change your `CMakeLists.txt`. Module code is in the simulation version, so players with different module code cannot join each other, like any other simulation change.
 
 Engine modules (renderer, physics, sound, networking, ...) are folders here too and use the same commands; see {doc}`../engine_dev/engine_modules`.
 
@@ -43,6 +44,20 @@ powershell -ExecutionPolicy Bypass -File tools\module.ps1 add -Project D:\Games\
 ```{warning}
 Module code runs inside the editor and the game. The registry checks that a module builds, not what it does. Read the code you add.
 ```
+
+## Trying a module: demos and module windows
+
+Once the game code is built, a module's page in the Modules window has a button for each window the module brings. They are also in **Window > Module Windows** and in the command palette.
+
+**Demo** shows what the module does, on its real code and without your game: something to press or move, the module's settings beside it, what to look for, what happened, and at the end the lines your game needs. Try a module there before you connect it.
+
+Some modules have a window you work in. Its files are in your project:
+
+- **hfsm > Graph** draws a character's states and the transitions between them, and edits `assets/hfsm/<name>.hfsm`. During play it lights up the states a character is in, when the game says which characters use the chart.
+- **dialogue > Scripts** plays the conversations in `assets/dialogue/` without starting the game.
+- **screens > Screens** shows which screens are the module's and which are yours, and makes your own copy of one.
+
+Files only a module reads are in `assets/<module>/`. They are always shipped, and players whose files differ cannot join each other.
 
 ## Connecting a module
 

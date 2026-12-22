@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-21 20:26+0900\n"
+"POT-Creation-Date: 2026-12-23 02:24+0900\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -525,6 +525,12 @@ msgstr "`--upgrade`"
 
 msgid "Upgrade the project right away"
 msgstr "프로젝트를 바로 업그레이드"
+
+msgid "`--module-window <module>/<title>`"
+msgstr "`--module-window <모듈>/<제목>`"
+
+msgid "Start with this window of a source module open, for example `hfsm/Graph` or `hfsm/Demo`"
+msgstr "소스 모듈의 이 창을 연 채로 시작합니다. 예: `hfsm/Graph`, `hfsm/Demo`"
 
 msgid "`--project-settings`"
 msgstr "`--project-settings`"

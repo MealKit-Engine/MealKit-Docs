@@ -100,6 +100,7 @@ Window options (`--bot`, `--vsync`, `--fps`, `--size`, `--debug`, `--mute`, `--d
 | `--build-game` | Build the game code first |
 | `--export` | Make a release build |
 | `--upgrade` | Upgrade the project right away |
+| `--module-window <module>/<title>` | Start with this window of a source module open, for example `hfsm/Graph` or `hfsm/Demo` |
 | `--project-settings` | Start with the Project Settings window open |
 | `--tables`, `--sounds`, `--feedback` | Start with the Tables, Sounds or Feedback panel open |
 | `--ui` | Start with the UI tab in front (the screen list; screens are edited in the MkUI Designer) |

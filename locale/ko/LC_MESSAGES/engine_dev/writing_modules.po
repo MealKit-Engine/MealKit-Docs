@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 20:26+0900\n"
+"POT-Creation-Date: 2026-12-23 02:24+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -76,6 +76,12 @@ msgstr "`app/`"
 
 msgid "Screens and session code the game calls from its own `app/` (through `ctx.match`). Built like `view/`, never into the headless build; no `main` or game module macro"
 msgstr "게임이 자기 `app/`에서 부르는 화면·세션 코드 (`ctx.match`를 거칩니다). `view/`처럼 빌드되고 헤드리스 빌드에는 들어가지 않습니다. `main`이나 게임 모듈 매크로는 두지 않습니다"
+
+msgid "`editor/`"
+msgstr "`editor/`"
+
+msgid "Editor windows of the module's own and its demo (below). Compiled only for the editor"
+msgstr "모듈 자신의 에디터 창과 데모(아래). 에디터용으로만 컴파일합니다"
 
 msgid "`assets/<kind>/`"
 msgstr "`assets/<kind>/`"
@@ -178,6 +184,53 @@ msgstr "에셋 경로는 `modules/<이름>/<종류>/...`입니다(`modules/<이�
 msgid "Games may change your files. Keep components small so that a game can copy one into its own `assets/` instead."
 msgstr "게임은 모듈 파일을 고칠 수 있습니다. 게임이 고치는 대신 자기 `assets/`에 복사해 쓸 수 있도록 컴포넌트를 작게 두세요."
 
+msgid "Demo and editor windows"
+msgstr "데모와 에디터 창"
+
+msgid "Give every module a demo. It is a `.cpp` in `editor/` that runs the module's real functions without a game, with the parts of `mealkit/editor/ModuleDemo.h`; the template has a small one:"
+msgstr "모든 모듈에 데모를 만드세요. `editor/`에 있는 `.cpp`로, 게임 없이 모듈의 실제 함수를 `mealkit/editor/ModuleDemo.h`의 부품으로 실행합니다. 템플릿에 작은 예가 있습니다:"
+
+#, python-brace-format
+msgid ""
+"#include \"cooldown/sim/Cooldown.h\"\n"
+"#include \"mealkit/editor/ModuleDemo.h\"\n"
+"\n"
+"MEALKIT_MODULE_DEMO(cooldown_demo, \"cooldown\", \"Use three skills and watch them come back\") {\n"
+"    static mealkit::editor::ModuleDemo demo = mealkit::editor::ModuleDemo::atGameRate();\n"
+"    const mealkit::u32 steps = demo.begin(window, \"One or two sentences: what it does.\");\n"
+"    ...\n"
+"    demo.lookFor({{\"Press Meteor twice\", \"The second press is refused and says how long is left.\"}});\n"
+"    demo.events();\n"
+"    demo.code(\"...\");\n"
+"}\n"
+msgstr ""
+"#include \"cooldown/sim/Cooldown.h\"\n"
+"#include \"mealkit/editor/ModuleDemo.h\"\n"
+"\n"
+"MEALKIT_MODULE_DEMO(cooldown_demo, \"cooldown\", \"Use three skills and watch them come back\") {\n"
+"    static mealkit::editor::ModuleDemo demo = mealkit::editor::ModuleDemo::atGameRate();\n"
+"    const mealkit::u32 steps = demo.begin(window, \"One or two sentences: what it does.\");\n"
+"    ...\n"
+"    demo.lookFor({{\"Press Meteor twice\", \"The second press is refused and says how long is left.\"}});\n"
+"    demo.events();\n"
+"    demo.code(\"...\");\n"
+"}\n"
+
+msgid "Draw the state as it is and put the module's settings beside it."
+msgstr "상태를 있는 그대로 그리고 그 옆에 모듈의 설정을 놓으세요."
+
+msgid "In `lookFor`, name the rules people get wrong, each as something to try and what it shows."
+msgstr "`lookFor`에는 사람들이 틀리기 쉬운 규칙을 적습니다. 하나마다 해 볼 일과 그 결과를 씁니다."
+
+msgid "`demo.code` is the shortest code that connects the module."
+msgstr "`demo.code`는 모듈을 연결하는 가장 짧은 코드입니다."
+
+msgid "A window that belongs to the module, such as an editor for its files, is `MEALKIT_MODULE_WINDOW(id, \"module\", \"Title\", \"summary\")` in the same folder. It gets the project folder and, during play, the running game. Keep what it computes in headers your `tests/` can include: `editor/` itself is not built there."
+msgstr "모듈 파일을 고치는 편집기처럼 모듈에 속한 창은 같은 폴더의 `MEALKIT_MODULE_WINDOW(id, \"module\", \"Title\", \"summary\")`입니다. 프로젝트 폴더와, 플레이 중에는 실행 중인 게임을 받습니다. 계산하는 부분은 `tests/`에서 포함할 수 있는 헤더에 두세요. `editor/` 자체는 거기서 빌드하지 않습니다."
+
+msgid "Files of a format only your module knows go in the project's `assets/<module>/`. The engine ships them and compares them between players without knowing what they are."
+msgstr "모듈만 아는 형식의 파일은 프로젝트의 `assets/<모듈>/`에 둡니다. 엔진은 무슨 파일인지 몰라도 게임에 넣고, 플레이어끼리 같은지 비교합니다."
+
 msgid "Tests and CI"
 msgstr "시험과 CI"
 
@@ -196,8 +249,8 @@ msgstr "powershell -File tools/check_module.ps1 -Module <module folder> -Engine 
 msgid "Documentation"
 msgstr "문서"
 
-msgid "`docs/index.md` is one page with these sections: overview, Adding (the code to paste), Usage, How it works (algorithm and determinism notes), Version history. The registry site draws it for every version, and games get the matching copy with the module. Relative links point into your repository."
-msgstr "`docs/index.md`는 이런 절로 된 한 페이지입니다: 개요, Adding(붙일 코드), Usage(사용법), How it works(알고리즘과 결정론 주의점), Version history(버전 기록). 레지스트리 사이트가 버전마다 그리고, 게임은 모듈과 같이 그 버전의 문서를 받습니다. 상대 링크는 모듈 저장소를 가리킵니다."
+msgid "`docs/index.md` is one page with these sections: overview, In the editor (a picture of the demo), Adding (the code to paste), Usage, How it works (algorithm and determinism notes), Version history. The registry site draws it for every version, and games get the matching copy with the module. Relative links point into your repository."
+msgstr "`docs/index.md`는 이런 절로 된 한 페이지입니다: 개요, In the editor(데모 그림), Adding(붙일 코드), Usage(사용법), How it works(알고리즘과 결정론 주의점), Version history(버전 기록). 레지스트리 사이트가 버전마다 그리고, 게임은 모듈과 같이 그 버전의 문서를 받습니다. 상대 링크는 모듈 저장소를 가리킵니다."
 
 msgid "Publishing and registering"
 msgstr "올리기와 등록"

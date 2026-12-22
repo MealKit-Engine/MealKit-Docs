@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 20:26+0900\n"
+"POT-Creation-Date: 2026-12-23 02:24+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -65,6 +65,12 @@ msgstr "`app/`"
 msgid "Screens and session code your own `app/` calls (for example the `screens` module's title, lobby and results screens)"
 msgstr "내 `app/`이 부르는 화면·세션 코드 (예: `screens` 모듈의 타이틀, 로비, 결과 화면)"
 
+msgid "`editor/`"
+msgstr "`editor/`"
+
+msgid "The module's own editor windows and its demo. Only in the editor, never in your shipped game"
+msgstr "모듈 자신의 에디터 창과 데모. 에디터에만 있고 출시 게임에는 들어가지 않습니다"
+
 msgid "`assets/<kind>/`"
 msgstr "`assets/<kind>/`"
 
@@ -83,8 +89,8 @@ msgstr "`module.files`"
 msgid "Written by the module tool: where the module came from and a hash of every file"
 msgstr "모듈 도구가 씁니다: 모듈을 어디서 받았는지와 파일마다의 해시"
 
-msgid "The build picks up `modules/*/sim/`, `modules/*/view/` and `modules/*/app/` the same way as your `source/`, so you do not change your `CMakeLists.txt`. Module code is in the simulation version, so players with different module code cannot join each other, like any other simulation change."
-msgstr "빌드는 `modules/*/sim/`, `modules/*/view/`, `modules/*/app/`을 `source/`와 같은 방식으로 모으므로 `CMakeLists.txt`를 고치지 않습니다. 모듈 코드는 시뮬레이션 버전에 들어가므로, 다른 시뮬레이션 변경과 마찬가지로 모듈 코드가 다른 플레이어끼리는 접속할 수 없습니다."
+msgid "The build picks up `modules/*/sim/`, `modules/*/view/`, `modules/*/app/` and `modules/*/editor/` the same way as your `source/`, so you do not change your `CMakeLists.txt`. Module code is in the simulation version, so players with different module code cannot join each other, like any other simulation change."
+msgstr "빌드는 `modules/*/sim/`, `modules/*/view/`, `modules/*/app/`, `modules/*/editor/`를 `source/`와 같은 방식으로 모으므로 `CMakeLists.txt`를 고치지 않습니다. 모듈 코드는 시뮬레이션 버전에 들어가므로, 다른 시뮬레이션 변경과 마찬가지로 모듈 코드가 다른 플레이어끼리는 접속할 수 없습니다."
 
 #, python-brace-format
 msgid "Engine modules (renderer, physics, sound, networking, ...) are folders here too and use the same commands; see {doc}`../engine_dev/engine_modules`."
@@ -120,6 +126,30 @@ msgstr "`search`는 프로젝트 없이도, 네트워크 연결 없이도 됩니
 
 msgid "Module code runs inside the editor and the game. The registry checks that a module builds, not what it does. Read the code you add."
 msgstr "모듈 코드는 에디터와 게임 안에서 실행됩니다. 레지스트리는 모듈이 빌드되는지만 확인하고 하는 일은 검토하지 않습니다. 추가하는 코드를 읽어 보세요."
+
+msgid "Trying a module: demos and module windows"
+msgstr "모듈 써 보기: 데모와 모듈 창"
+
+msgid "Once the game code is built, a module's page in the Modules window has a button for each window the module brings. They are also in **Window > Module Windows** and in the command palette."
+msgstr "게임 코드를 빌드하면 모듈 창의 모듈 페이지에 그 모듈이 가져온 창마다 버튼이 생깁니다. **창 > 모듈 창 모음**과 명령 팔레트에도 있습니다."
+
+msgid "**Demo** shows what the module does, on its real code and without your game: something to press or move, the module's settings beside it, what to look for, what happened, and at the end the lines your game needs. Try a module there before you connect it."
+msgstr "**데모**는 모듈이 하는 일을 게임 없이 실제 코드로 보여 줍니다: 누르거나 움직일 것, 그 옆의 모듈 설정, 눈여겨볼 점, 일어난 일, 그리고 끝에 게임에 필요한 코드가 있습니다. 모듈을 연결하기 전에 여기서 써 보세요."
+
+msgid "Some modules have a window you work in. Its files are in your project:"
+msgstr "작업용 창이 있는 모듈도 있습니다. 파일은 프로젝트에 있습니다:"
+
+msgid "**hfsm > Graph** draws a character's states and the transitions between them, and edits `assets/hfsm/<name>.hfsm`. During play it lights up the states a character is in, when the game says which characters use the chart."
+msgstr "**hfsm > Graph**는 캐릭터의 상태와 상태 사이의 전환을 그리고 `assets/hfsm/<이름>.hfsm`을 편집합니다. 어떤 캐릭터가 이 차트를 쓰는지 게임이 알려 주면, 플레이 중에 캐릭터가 있는 상태를 밝게 표시합니다."
+
+msgid "**dialogue > Scripts** plays the conversations in `assets/dialogue/` without starting the game."
+msgstr "**dialogue > Scripts**는 게임을 시작하지 않고 `assets/dialogue/`의 대화를 재생합니다."
+
+msgid "**screens > Screens** shows which screens are the module's and which are yours, and makes your own copy of one."
+msgstr "**screens > Screens**는 어떤 화면이 모듈의 것이고 어떤 화면이 내 것인지 보여 주고, 화면을 내 사본으로 만들어 줍니다."
+
+msgid "Files only a module reads are in `assets/<module>/`. They are always shipped, and players whose files differ cannot join each other."
+msgstr "모듈만 읽는 파일은 `assets/<모듈>/`에 있습니다. 항상 게임에 들어가며, 파일이 다른 플레이어끼리는 접속할 수 없습니다."
 
 msgid "Connecting a module"
 msgstr "모듈 붙이기"
