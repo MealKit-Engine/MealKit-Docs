@@ -358,6 +358,7 @@ It is drawn as a small keycap. A `prompt` line in `theme.ui` replaces it with a 
 | `sweepFrom <degrees> [back]` | Where it starts, clockwise from the top; `back` runs counterclockwise |
 | `clip round` | Cuts the children to the node's rounded corners: round portraits |
 | `mask <picture>` | Shows the node and its children only where the picture is opaque |
+| `blend invert` | The node's own shape, picture or text turns what is behind it to its negative: white all of it, black nothing, by its opacity. A white frame over the whole screen with an `opacityField` is a flash |
 
 ### Long lists
 

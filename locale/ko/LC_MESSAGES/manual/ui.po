@@ -801,6 +801,12 @@ msgstr "`mask <그림>`"
 msgid "Shows the node and its children only where the picture is opaque"
 msgstr "그림이 불투명한 곳에서만 노드와 자식을 보여 준다"
 
+msgid "`blend invert`"
+msgstr "`blend invert`"
+
+msgid "The node's own shape, picture or text turns what is behind it to its negative: white all of it, black nothing, by its opacity. A white frame over the whole screen with an `opacityField` is a flash"
+msgstr "노드 자신의 도형, 그림, 글이 뒤에 있는 것의 색을 반전한다. 흰색이면 전부, 검은색이면 그대로이고 불투명도만큼 섞인다. 화면 전체를 덮는 흰 프레임에 `opacityField`를 쓰면 번쩍임이 된다"
+
 msgid "Long lists"
 msgstr "긴 목록"
 
