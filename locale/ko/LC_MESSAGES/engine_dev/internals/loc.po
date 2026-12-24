@@ -1,11 +1,12 @@
 # Korean translation of the MealKit documentation.
-# This file is distributed under the same license as the MealKit documentation (CC BY 4.0).
+# This file is distributed under the same license as the MealKit
+# documentation (CC BY 4.0).
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 20:26+0900\n"
+"POT-Creation-Date: 2026-12-24 12:34+0900\n"
 "PO-Revision-Date: 2026-10-19 13:15+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -64,6 +65,10 @@ msgstr "`=`가 없거나 키가 틀린 줄은 줄 번호와 함께 알리고 건
 msgid "The tools use the same function, so the game and the checks always read files the same way."
 msgstr "도구도 같은 함수를 써서, 게임과 검사가 언제나 파일을 똑같이 읽는다."
 
+#, python-brace-format
+msgid "Folders set with `setAssetOverlays` ({engine}`engine/core/platform/include/mealkit/platform/Paths.h`) add their `strings/<language>.txt` over the project's file, and a later folder wins. That is how a mod brings its own text."
+msgstr "`setAssetOverlays`({engine}`engine/core/platform/include/mealkit/platform/Paths.h`)로 정한 폴더는 자기 `strings/<language>.txt`를 프로젝트의 파일 위에 얹고, 뒤의 폴더가 이긴다. 모드가 자기 글을 가져오는 방법이다."
+
 msgid "Looking up a key"
 msgstr "키 찾기"
 
@@ -115,8 +120,8 @@ msgstr "어느 글꼴에도 없는 글자는 오류 `STR001`이다. 그 글자�
 msgid "When everything is found, it writes the stamp file. The build reruns the check only when a string file or a font changes."
 msgstr "모두 찾으면 스탬프 파일을 쓴다. 빌드는 문자열 파일이나 글꼴이 바뀔 때만 검사를 다시 한다."
 
-msgid "The tool reads the files with its own small reader instead of linking the engine library, so it can be built before the engine. Its format is the same as `readStringsFile`."
-msgstr "이 도구는 엔진 라이브러리를 링크하지 않고 자기 작은 읽기 코드로 파일을 읽는다. 그래서 엔진보다 먼저 빌드할 수 있다. 형식은 `readStringsFile`과 같다."
+msgid "String files elsewhere, such as those of mods the game ships, join the check with `mealkit_add_game(... STRINGS content/Mods/*/strings/*.txt)`. The tool reads the files with its own small reader instead of linking the engine library, so it can be built before the engine. Its format is the same as `readStringsFile`."
+msgstr "게임이 함께 내는 모드의 글처럼 다른 곳에 있는 문자열 파일은 `mealkit_add_game(... STRINGS content/Mods/*/strings/*.txt)`로 이 검사에 넣는다. 이 도구는 엔진 라이브러리를 링크하지 않고 자기 작은 읽기 코드로 파일을 읽는다. 그래서 엔진보다 먼저 빌드할 수 있다. 형식은 `readStringsFile`과 같다."
 
 #, python-brace-format
 msgid "Why fonts are baked at run time instead of shipping a fixed set of 2,350 Hangul syllables is in {engine}`docs/CODING_MODEL.md` (the table \"Considered but not changed\")."

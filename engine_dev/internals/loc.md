@@ -25,6 +25,8 @@ lobby.waiting = Waiting for the host ({count} waiting)
 
 The tools use the same function, so the game and the checks always read files the same way.
 
+Folders set with `setAssetOverlays` ({engine}`engine/core/platform/include/mealkit/platform/Paths.h`) add their `strings/<language>.txt` over the project's file, and a later folder wins. That is how a mod brings its own text.
+
 ## Looking up a key
 
 `loc::Strings` keeps two tables: the language being shown and the fallback language (the project setting `language`).
@@ -60,6 +62,7 @@ mealkit_stringcheck <stamp file> --fonts <project>/assets/fonts <project>/assets
 4. A character that is in no font is an error `STR001`, written in the MSVC format `file(line): error ...` with the first line where it appears, so the IDE can jump to it.
 5. When everything is found, it writes the stamp file. The build reruns the check only when a string file or a font changes.
 
+String files elsewhere, such as those of mods the game ships, join the check with `mealkit_add_game(... STRINGS content/Mods/*/strings/*.txt)`.
 The tool reads the files with its own small reader instead of linking the engine library, so it can be built before the engine. Its format is the same as `readStringsFile`.
 
 Why fonts are baked at run time instead of shipping a fixed set of 2,350 Hangul syllables is in {engine}`docs/CODING_MODEL.md` (the table "Considered but not changed").

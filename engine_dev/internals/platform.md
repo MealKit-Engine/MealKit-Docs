@@ -86,6 +86,8 @@ XInput was chosen over SDL3 because SDL3's gamepad support alone would take abou
 
 Step 2 lets a development build in `build\windows\Release\bin` find the repository's `assets` folder without copying it. Step 1 exists for the editor: `MealKitEditor.exe` lives inside the engine repository, so without a root it would find the engine's own `assets` instead of the open project's (see {doc}`editor`).
 
+`setAssetOverlays(folders)` lays folders over the project's assets, such as a mod's folder. `findAssetFile` then looks for `textures/...` in them first, the last folder before the others. Only pictures and text are found there: anything the simulation reads always comes from the project or a pack, which the content hash covers.
+
 ### Reading and writing
 
 - `readTextFile` reads a whole file in 16 KB blocks.

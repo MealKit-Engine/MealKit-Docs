@@ -39,6 +39,7 @@ Opening and closing rooms is engine work, and the game only calls `ctx.match` (`
 |---|---|
 | `playOffline()`, `host()`, `hostOnline()`, `join(address)` | From the menu. Each goes to the lobby; `join` also takes the address of a room from `rooms()` (fill the list while the join screen is open with `setBrowsing(true)`) |
 | `start()` | Host, in the lobby |
+| `setRoomTag(tag)` | Any time: your own word for the room, such as its mode. Others see it as `RoomEntry::tag` in `rooms()`. Set it on guests too, because the room is announced by whoever is its host |
 | `returnToLobby()` | Host, after the results. Every player goes back to the lobby; one session hosts any number of matches |
 | `leave()` | Anywhere: closes the session and goes back to the menu |
 | `phase()`, `error()` | Which screen to show: menu, connecting, lobby, match or ended (with the reason) |
@@ -46,6 +47,7 @@ Opening and closing rooms is engine work, and the game only calls `ctx.match` (`
 During a match the example shows each player's ping next to their name and, when the match waits for someone's inputs for more than 0.15 seconds, "Waiting for P3..." at the top. `ctx.session.pingMs(player)` is the round trip time the host measured to each player (the lobby list has it too, `LobbyMember::pingMs`), and `ctx.session.waitingFor()` is the set of players the match waits for. Players can turn the display off in the settings (Game, network status).
 
 In the lobby, `ctx.session` has the players (`lobbyMembers()`: name, ready, host, the loadout they picked), `setLocalName`, `setLocalReady` and the chat (`sendChat`, `chatLog`). Chat lines go through the host, so everyone sees them in the same order; they are not part of the match and are not recorded.
+The host manages the room through `ctx.session`: `kickPlayer(player)` removes a player (also during a match), `passHost(player)` makes someone else the host, and `movePlayer(player, to)` changes places; the last two work in the lobby. A removed player is told so and can't come back while that host keeps the room, unless they restart the game. The host can sit in any place, so look for `LobbyMember::host` instead of player 0.
 When the match must end is decided by the simulation (the match flow: waiting, countdown, playing, round end, results; {doc}`game_code`, "Match flow"), so every peer shows the results on the same tick.
 The engine calls `GameInstance::start` one frame after the session starts the match (so the loading screen is drawn) and `GameInstance::stop` when the match is over.
 A game that draws these screens returns `true` from `GameInstance::menus()`; the engine then leaves `Esc` and `Enter` to the game.

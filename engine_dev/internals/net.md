@@ -92,6 +92,8 @@ Ticks are kept in a ring buffer of 256 slots (`kTickWindow`, about 8.5 seconds a
 One session hosts many matches. `returnToLobby()` on the host puts it back in `Lobby` and clears everyone's ready flag; its lobby packets tell the clients to leave the match too. Each `startMatch` raises the **match index**, which travels in the start and lobby packets, and its low byte in every input and bundle packet, so a late packet from the previous match is dropped.
 A player who leaves the lobby frees their number for the next one; `startMatch` renumbers the players without gaps. `openOffline()` gives solo play the same lobby, and `reset()` closes the session and returns to `Idle` (the name and content hash stay).
 
+The host can also manage the room. `kickPlayer` ends a player's session with `RejectReason::Kicked` and refuses that session token and address while this host keeps the room. `movePlayer` swaps two places in the lobby. `passHost` tells everyone who the new host is; they connect to it, and the old host stays as a player in its place. Between direct UDP peers this needs the same reachability as host migration.
+
 A peer that sends nothing for 10 seconds times out. In the lobby it is removed. During a match, the match ends, because lockstep cannot go on without one player's inputs.
 A loadout is at most 128 bytes (`kMaxLoadoutBytes`), so the start packet holds 8 players.
 
@@ -124,7 +126,7 @@ Because the host numbers every line, all players see the chat in the same order,
 
 ### LAN rooms
 
-{engine}`modules/net/include/mealkit/net/Rooms.h` lets players find rooms without typing an address. While a hosted room waits in the lobby, `RoomAnnouncer` sends a small packet every second (game name, host name, build id, content hash, players, maximum, session port) to the broadcast address and to 127.0.0.1 on UDP port 27199. A room hosted on 127.0.0.1 only sends to 127.0.0.1.
+{engine}`modules/net/include/mealkit/net/Rooms.h` lets players find rooms without typing an address. While a hosted room waits in the lobby, `RoomAnnouncer` sends a small packet every second (game name, host name, build id, content hash, players, maximum, session port, the game's room tag) to the broadcast address and to 127.0.0.1 on UDP port 27199. A room hosted on 127.0.0.1 only sends to 127.0.0.1.
 `RoomFinder` listens on that port with `openShared`, so several games on one PC can listen at once, keeps rooms of the same game name, merges the two copies of a room on the same PC, and drops a room after 3.5 seconds without an announcement. The game service compares the build id and content hash to gray out rooms it could not join.
 
 ### Desync detection

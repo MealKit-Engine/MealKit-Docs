@@ -1,11 +1,12 @@
 # Korean translation of the MealKit documentation.
-# This file is distributed under the same license as the MealKit documentation (CC BY 4.0).
+# This file is distributed under the same license as the MealKit
+# documentation (CC BY 4.0).
 #
 msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-21 20:26+0900\n"
+"POT-Creation-Date: 2026-12-24 12:34+0900\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -97,6 +98,12 @@ msgstr "`start()`"
 msgid "Host, in the lobby"
 msgstr "방장, 로비에서"
 
+msgid "`setRoomTag(tag)`"
+msgstr "`setRoomTag(tag)`"
+
+msgid "Any time: your own word for the room, such as its mode. Others see it as `RoomEntry::tag` in `rooms()`. Set it on guests too, because the room is announced by whoever is its host"
+msgstr "아무 때나: 모드처럼 게임이 정한 방 표시. 다른 사람은 `rooms()`의 `RoomEntry::tag`로 본다. 방은 그때의 방장이 알리므로 손님 쪽에서도 정해 둔다"
+
 msgid "`returnToLobby()`"
 msgstr "`returnToLobby()`"
 
@@ -119,8 +126,8 @@ msgid "During a match the example shows each player's ping next to their name an
 msgstr "매치 중 예제는 이름 옆에 플레이어마다 핑을 보이고, 매치가 누군가의 입력을 0.15초 넘게 기다리면 위쪽에 \"P3 기다리는 중...\"을 보인다. `ctx.session.pingMs(player)`는 호스트가 잰 플레이어별 왕복 시간이고(로비 명단에도 `LobbyMember::pingMs`로 있다), `ctx.session.waitingFor()`는 매치가 기다리는 플레이어 묶음이다. 플레이어는 설정(게임, 네트워크 상태)에서 표시를 끌 수 있다."
 
 #, python-brace-format
-msgid "In the lobby, `ctx.session` has the players (`lobbyMembers()`: name, ready, host, the loadout they picked), `setLocalName`, `setLocalReady` and the chat (`sendChat`, `chatLog`). Chat lines go through the host, so everyone sees them in the same order; they are not part of the match and are not recorded. When the match must end is decided by the simulation (the match flow: waiting, countdown, playing, round end, results; {doc}`game_code`, \"Match flow\"), so every peer shows the results on the same tick. The engine calls `GameInstance::start` one frame after the session starts the match (so the loading screen is drawn) and `GameInstance::stop` when the match is over. A game that draws these screens returns `true` from `GameInstance::menus()`; the engine then leaves `Esc` and `Enter` to the game."
-msgstr "로비에서는 `ctx.session`에 사람 목록(`lobbyMembers()`: 이름, 준비, 방장, 고른 로드아웃), `setLocalName`, `setLocalReady`, 채팅(`sendChat`, `chatLog`)이 있다. 채팅 줄은 호스트를 거쳐 모두 같은 순서로 보고, 매치의 일부가 아니라 기록되지 않는다. 매치가 언제 끝나는지는 시뮬레이션이 정하므로(매치 흐름: 대기, 카운트다운, 경기, 라운드 끝, 결과. {doc}`game_code`, \"매치 흐름\") 모든 피어가 같은 틱에 결과를 보인다. 엔진은 세션이 매치를 시작하고 한 프레임 뒤(로딩 화면을 그리게) `GameInstance::start`를, 매치가 끝나면 `GameInstance::stop`을 부른다. 이 화면들을 그리는 게임은 `GameInstance::menus()`에서 `true`를 돌려주고, 그러면 엔진은 `Esc`와 `Enter`를 게임에 맡긴다."
+msgid "In the lobby, `ctx.session` has the players (`lobbyMembers()`: name, ready, host, the loadout they picked), `setLocalName`, `setLocalReady` and the chat (`sendChat`, `chatLog`). Chat lines go through the host, so everyone sees them in the same order; they are not part of the match and are not recorded. The host manages the room through `ctx.session`: `kickPlayer(player)` removes a player (also during a match), `passHost(player)` makes someone else the host, and `movePlayer(player, to)` changes places; the last two work in the lobby. A removed player is told so and can't come back while that host keeps the room, unless they restart the game. The host can sit in any place, so look for `LobbyMember::host` instead of player 0. When the match must end is decided by the simulation (the match flow: waiting, countdown, playing, round end, results; {doc}`game_code`, \"Match flow\"), so every peer shows the results on the same tick. The engine calls `GameInstance::start` one frame after the session starts the match (so the loading screen is drawn) and `GameInstance::stop` when the match is over. A game that draws these screens returns `true` from `GameInstance::menus()`; the engine then leaves `Esc` and `Enter` to the game."
+msgstr "로비에서는 `ctx.session`에 사람 목록(`lobbyMembers()`: 이름, 준비, 방장, 고른 로드아웃), `setLocalName`, `setLocalReady`, 채팅(`sendChat`, `chatLog`)이 있다. 채팅 줄은 호스트를 거쳐 모두 같은 순서로 보고, 매치의 일부가 아니라 기록되지 않는다. 방장은 `ctx.session`으로 방을 관리한다. `kickPlayer(player)`는 플레이어를 내보내고(매치 중에도), `passHost(player)`는 다른 사람을 방장으로 만들고, `movePlayer(player, to)`는 자리를 바꾼다. 뒤의 둘은 로비에서만 된다. 내보낸 플레이어는 그렇다는 안내를 보고, 게임을 다시 켜지 않는 한 그 방장이 방을 갖고 있는 동안 돌아올 수 없다. 방장은 어느 자리에나 있을 수 있으니 플레이어 0이 아니라 `LobbyMember::host`로 찾는다. 매치가 언제 끝나는지는 시뮬레이션이 정하므로(매치 흐름: 대기, 카운트다운, 경기, 라운드 끝, 결과. {doc}`game_code`, \"매치 흐름\") 모든 피어가 같은 틱에 결과를 보인다. 엔진은 세션이 매치를 시작하고 한 프레임 뒤(로딩 화면을 그리게) `GameInstance::start`를, 매치가 끝나면 `GameInstance::stop`을 부른다. 이 화면들을 그리는 게임은 `GameInstance::menus()`에서 `true`를 돌려주고, 그러면 엔진은 `Esc`와 `Enter`를 게임에 맡긴다."
 
 msgid "Commands"
 msgstr "명령"

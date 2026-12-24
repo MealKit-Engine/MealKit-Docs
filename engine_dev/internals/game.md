@@ -90,7 +90,7 @@ Only game targets see that header, so the engine macros that expand in game code
 ## Match service
 
 `game::MatchService` ({engine}`modules/game/include/mealkit/game/MatchService.h`) owns the lockstep session and is what a game's menus call through `ctx.match`: `playOffline`, `host`, `hostOnline`, `join`, `joinOnline`, `start`, `returnToLobby`, `leave`, `setBrowsing` and `rooms`. The exe, editor play and player windows each create one; the command line uses the same calls.
-`phase()` maps the session state to what the screen flow needs (menu, opening an online lobby, connecting, lobby, running, ended). `update` runs the online service, opens the session when an online lobby is ready (owner hosts on the platform relay, others join it), joins an accepted invite from the menu, updates the session, announces a hosted lobby on the LAN, and refreshes the room list while browsing.
+`phase()` maps the session state to what the screen flow needs (menu, opening an online lobby, connecting, lobby, running, ended). `update` runs the online service, opens the session when an online lobby is ready (owner hosts on the platform relay, others join it), joins an accepted invite from the menu, updates the session, announces the lobby on the LAN when this player is its host (also after the room was handed over), and refreshes the room list while browsing.
 The default player name is the online account name, otherwise the computer's user name (`userName()`); a game can set another with `ctx.session.setLocalName`.
 
 ## Frontend

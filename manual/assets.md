@@ -143,6 +143,16 @@ A table registered with `reflect::kTableView` is display-only and stays out of t
 
 **Change numbers by a percentage**: pick a cell range as above, type a percent next to the row filter (`+10` is 10 percent more, `-20` is 20 percent less) and press **Scale Selected**. Only number cells of the range change (integers round to the nearest whole number, times are scaled in seconds); the `id` column, text, choices and colours are left alone. The status line counts what changed, and one undo brings everything back.
 
+### Tables a tool writes
+
+Some games also read tab separated tables of their own (`content/<name>.txt`), often written by a tool, such as places measured from original art. When the project has a `content/tables.txt` that describes them, the Tables panel lists them after the definition tables, with the name, unit and meaning of each column.
+
+- Changing a row of a table that a tool writes puts the corrected row in `content/hand/<name>.txt`, which no tool writes, so running the tool again keeps your change. Those rows are tinted, and one button gives the tool's row back.
+- A table written by hand changes in place.
+- These tables are not shared in a co-edit session.
+
+Programmers read them in the game with `data::mergeHandRows` ({engine}`modules/data/include/mealkit/data/TextTable.h` describes both files).
+
 ### Rule rows
 
 With the `objects` source module, designers build map gimmicks from table rows instead of new code. Programmers declare the list of effects (such as a speed multiplier) and a row type with four fields: when (`Enter`, `Inside`, `Exit`, `Timer`), effect, amount and duration. Each row goes in `tables/rules.table`, and a rule zone (an area) or a rule timer placed in the scene picks a row, for example "inside the mud: speed ×0.6". A duration of 0 means the effect lasts while the player is inside, or while the timer is on. The rows are table data in the content hash, so every peer runs them the same way. The module's docs ("Rule rows") show the code to add.
@@ -163,6 +173,7 @@ The view side uses only keys: `ctx.strings.get("menu.start")`, or `ctx.strings.f
 - The default language is `language` in the project settings (`ko`). The game picks another with `--lang en` (later, the settings screen).
 - A key missing in the chosen language comes from the default language; a key missing everywhere shows the key name and logs one warning.
 - The tables are reloaded when they change.
+- A mod's folder can bring its own text and pictures: after `setAssetOverlays({folder})` (`mealkit/platform/Paths.h`), `<folder>/strings/<language>.txt` is read over the project's table and `<folder>/textures/` is searched before the project's.
 - **Every character must be in a font.** Before the game builds, `mealkit_stringcheck` checks that each character of the tables is in one of the fonts in `assets/fonts` (`.ttf`, `.otf`, `.ttc`). A missing one stops the build with `error STR001` and the line. Put a font's license next to it as a `.txt` file; the release build adds it to the notices.
 
 The example uses Pretendard (SIL Open Font License) for Korean and English.

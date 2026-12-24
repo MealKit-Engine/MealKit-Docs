@@ -75,6 +75,14 @@ For spreadsheets (Google Sheets, Excel):
 - `exportTableCsv` writes a header row of `id` and every field path (taken from a row with default values, so all rows give the same columns), then one line per row. Cells with commas, quotes or line breaks are quoted.
 - `importTableCsv` parses RFC 4180 CSV (quoted commas and line breaks, `""` for a quote, an Excel byte order mark at the start) and **replaces** the table with the CSV contents. The first column must be `id`. Ids are checked with the same rules as table files.
 
+## Text tables
+
+`TextTable` ({engine}`modules/data/include/mealkit/data/TextTable.h`) handles tab separated tables that a tool writes or whose rows have several shapes. They have no reflected row type; `<folder>/tables.txt` describes their columns for people.
+
+`mergeHandRows(made, hand)` lays the rows of `<folder>/hand/<name>` over the made ones. A hand row replaces the made rows with the same key cells, stands at the end when there are none, and `-` after the key leaves them out. The game and the editor call the same function, so both see the same rows.
+`TextTable` edits only one file, the hand file when a tool writes the table, and keeps its comments and other lines. Undo stores that file's whole text.
+These tables are not in the engine's content hash. A game whose simulation reads one must hash it itself.
+
 ## Content hash
 
 `data::hashTables` adds every simulation table (not `kTableView`) to the content hash: its path, the row count, and each row's id and values. Fields declared with `MEALKIT_VIEW_FIELD` are left out, so view-only values in a simulation table can differ between peers.

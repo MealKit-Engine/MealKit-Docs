@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 20:26+0900\n"
+"POT-Creation-Date: 2026-12-24 12:34+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -154,6 +154,16 @@ msgstr "`exportTableCsv`는 `id`와 모든 필드 경로로 된 머리 줄(기�
 
 msgid "`importTableCsv` parses RFC 4180 CSV (quoted commas and line breaks, `\"\"` for a quote, an Excel byte order mark at the start) and **replaces** the table with the CSV contents. The first column must be `id`. Ids are checked with the same rules as table files."
 msgstr "`importTableCsv`는 RFC 4180 CSV(따옴표 안의 쉼표와 줄바꿈, 따옴표는 `\"\"`, 맨 앞의 Excel 바이트 순서 표시)를 읽고 표를 CSV 내용으로 **바꾼다**. 첫 열은 `id`여야 한다. id는 표 파일과 같은 규칙으로 검사한다."
+
+msgid "Text tables"
+msgstr "글 표"
+
+#, python-brace-format
+msgid "`TextTable` ({engine}`modules/data/include/mealkit/data/TextTable.h`) handles tab separated tables that a tool writes or whose rows have several shapes. They have no reflected row type; `<folder>/tables.txt` describes their columns for people."
+msgstr "`TextTable`({engine}`modules/data/include/mealkit/data/TextTable.h`)은 도구가 쓰거나 행의 모양이 여러 가지인, 탭으로 나눈 표를 다룬다. 리플렉션된 행 타입이 없고, `<folder>/tables.txt`가 사람을 위해 열을 설명한다."
+
+msgid "`mergeHandRows(made, hand)` lays the rows of `<folder>/hand/<name>` over the made ones. A hand row replaces the made rows with the same key cells, stands at the end when there are none, and `-` after the key leaves them out. The game and the editor call the same function, so both see the same rows. `TextTable` edits only one file, the hand file when a tool writes the table, and keeps its comments and other lines. Undo stores that file's whole text. These tables are not in the engine's content hash. A game whose simulation reads one must hash it itself."
+msgstr "`mergeHandRows(made, hand)`는 도구가 쓴 행 위에 `<folder>/hand/<name>`의 행을 얹는다. 손으로 쓴 행은 키 칸이 같은 도구의 행을 대신하고, 같은 행이 없으면 끝에 붙고, 키 뒤에 `-`를 쓰면 그 행을 뺀다. 게임과 에디터가 같은 함수를 부르므로 둘 다 같은 행을 본다. `TextTable`은 파일 하나만 고친다. 도구가 쓰는 표면 손 파일이고, 주석과 다른 줄은 그대로 둔다. 되돌리기는 그 파일의 글 전체를 보관한다. 이 표들은 엔진의 콘텐츠 해시에 들어가지 않는다. 시뮬레이션이 읽는 표라면 게임이 직접 해시해야 한다."
 
 msgid "Content hash"
 msgstr "콘텐츠 해시"
