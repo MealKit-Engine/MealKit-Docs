@@ -31,19 +31,27 @@ An `event <name>` block is one event and a `mixbus <name>` block defines a bus; 
 
 | Keys | Meaning |
 |---|---|
-| `clips`, `container` | Sound files (paths under `assets/`, separated by spaces). `random` picks one each time, `switch` picks by the parameter, `blend` crossfades by the parameter |
+| `clips`, `container` | Sound files (paths under `assets/`, separated by spaces). `random` picks one each time, `switch` picks by the parameter, `blend` crossfades by the parameter, `sequence` plays them in order, one per play |
+| `weights` | For `random`: how often each clip is picked next to the others, one number per clip (`3 1`; missing is 1, 0 is never) |
 | `param`, `paramMin`, `paramMax` | The parameter that drives the container and the curves |
 | `volume`, `pitch`, `volumeRandom`, `pitchRandom` | Base volume and pitch, and random variation each time |
 | `volumeAtMin` ... `lowpassAtMax` | Curves: volume, pitch and low-pass filter at the start and end of the parameter range |
+| `delay`, `delayRandom` | Seconds before the sound starts, and up to this much more at random |
+| `fadeIn`, `fadeOut` | Seconds to fade in, and the shortest fade when the sound is stopped |
+| `repeatMin`, `repeatMax` | For ambience such as birds: after a clip ends the next one plays after a time between the two (seconds), until the sound is stopped |
 | `spatial`, `minDistance`, `maxDistance` | 3D position; full volume within the minimum distance, silent beyond the maximum |
+| `falloff` | How it gets quieter in between: `linear` (default), `inverse` (as in open air: fast near the sound, then a long quiet tail) or `squared` (between the two) |
+| `doppler` | How much the pitch changes when the sound or the listener moves (1 is real, 0 is off, the default) |
 | `bus` | Mix bus: `music`, `sfx`, `ui`, `voice`, or a bus defined with `mixbus` |
 | `loop`, `stream` | Loop; stream from disk instead of loading into memory (music) |
+| `bank` | The clips are in memory only while this bank is loaded (below) |
 | `priority`, `maxInstances`, `steal`, `cooldown` | Voice management (below) |
 | `occlusionVolume`, `occlusionLowpass` | How a 3D sound is heard when something stands between it and the listener: volume multiplier and low-pass cutoff when fully blocked (defaults 0.35 and 1200 Hz) |
 | `subtitle`, `subtitleSeconds` | A game string key shown at the bottom of the screen when the sound plays (players turn subtitles on or off in the settings), and for how long. Plays of the same key share one line. The screen is `assets/ui/subtitles.ui` |
+| `lineWait` | For dialogue lines (below): the seconds a line waits for its turn before it is dropped (default 5) |
 
 A `mixbus` block sets a bus's `parent` (default `master`) and its mix `volume`, which is multiplied by the player's volume setting for that bus.
-`reverb true` gives the bus reverb from reverb zones (below). `duckBy <bus>` lowers this bus while anything plays on the other bus or its children: down to `duckVolume`, in `duckAttack` seconds, and back in `duckRelease` seconds. Voice lines over music is the usual case.
+`reverb true` gives the bus reverb from reverb zones (below). `duckBy <bus>` lowers this bus while anything plays on the other bus or its children: down to `duckVolume`, in `duckAttack` seconds, and back in `duckRelease` seconds. Voice lines over music is the usual case. The other effects of a bus are in [Bus effects](#bus-effects).
 The file is reloaded when it changes, also during play. The engine moves the listener with the camera.
 Files written in format 1 (engine 0.7.12 and older) read as they are.
 Projects made with engine 0.5.1 or older have `assets/sounds.table` instead; the engine still reads it with a warning, and `tools\upgrade_project.ps1` converts it to `sounds.events`.
@@ -54,11 +62,13 @@ MkAudio is a separate program for sound designers ([MkAudio](https://github.com/
 
 - **Events**: the list of events, with add, duplicate and delete. Events with a missing clip are red. Double-click an event to play it.
 - **Event**: every setting of the selected event. Clips are picked from the `.wav` and `.ogg` files under `assets/`. Each clip shows its waveform and length; click it to hear that file alone. The volume, pitch and low-pass curves are drawn over the parameter range; drag their end points. The 3D section draws the distance fade.
-- **Buses**: the buses with their parent, mix volume and a level meter. The effects button of a bus turns on reverb and sets ducking.
+- **Buses**: the buses with their parent, mix volume and a level meter. The effects button of a bus turns on reverb, sets ducking and holds the bus effects (below).
 - **Music**: the music tracks with their stems, tempo, transition and stem parameter. **Play** starts the track (switching on its transition point when another plays), the bar and beat are shown, a slider moves the stem parameter, and the stinger buttons play the selected event on the next beat or bar.
 - **Mix**: snapshots, each with a **preview** box that turns it on in the preview, and reverb sliders to hear buses with reverb.
 - **Loudness**: how loud the preview is to the ear (LUFS) and its highest peak. **Measure loudness** lists every event and track, so one that is much louder than the rest is easy to find.
-- **Preview**: plays the selected event through the same runtime the game uses, with sliders for the parameter, the distance and the occlusion.
+- **Preview**: plays the selected event through the same runtime the game uses, with sliders for the parameter, the distance and the occlusion. It can also say the event as a dialogue line.
+- **Problems**: checks the events as you edit, for example missing or unreadable clips, buses nobody defined, settings that do nothing, music stems of different lengths and audio files nothing uses. Click one to go to the event.
+- **Profiler**: the last 30 seconds of the preview or of a running game: how many sounds were mixed, the level, a row per event, which sounds were dropped and why, and the memory each bank takes. It records only while it is open.
 - **Live**: the running development builds of the game and the editor for this project. **Play in game** plays the selected event in the game at the listener, and the game's voices and bus levels are shown.
 
 Ctrl+S saves `assets/sounds.events`; a running game or editor reloads it at once. Ctrl+Z and Ctrl+Y undo and redo.
@@ -66,6 +76,9 @@ Ctrl+S saves `assets/sounds.events`; a running game or editor reloads it at once
 To notice when a sound changes by accident, run the golden render tests: `MkAudio --golden --project <project folder>` plays every event alone without a sound device and compares how loud it is over time with `tests/audio/<event>.golden`. The first run writes the files; commit them. Later runs print `GOLDEN ok` or `GOLDEN FAIL <event>` with the time and level that differ (within 1.5 dB counts as the same). After an intended change, `--update` rewrites the files.
 
 `MkAudio --loudness --project <project folder>` prints how loud every event and track is; with `--max-peak -1` it fails when one peaks above -1 dB.
+**Bring to** in the Loudness panel sets the volume of an event, or of all of them, to a loudness you give.
+
+`MkAudio --check --project <project folder>` prints what the Problems panel shows and fails on an error, with `--strict` also on a warning, and with `--max-memory <MB>` when the clips need more memory than that. `MkAudio --render <folder> --project <project folder>` writes every event as a WAV file, as the game would play it alone.
 
 ### Music
 
@@ -85,6 +98,7 @@ stemParam tension
 | `crossfade` | Seconds the old track fades out and this one fades in at the switch |
 | `stemParam`, `paramMin`, `paramMax`, `stemFade` | The first stem always plays; the others come in one after another as this game parameter rises from `paramMin` to `paramMax` (`ctx.audio.setGlobalParam("tension", 0.8f)`), each taking `stemFade` seconds |
 | `volume`, `bus`, `loop` | Track volume, bus (default `music`), looping |
+| `loopStart`, `loopEnd` | Seconds the loop goes back to and from (`loopEnd` 0 is the end of the file). What is before `loopStart` is an intro that plays once |
 
 `ctx.audio.stinger("victory", audio::Quantize::Bar)` plays a sound event on the next beat or bar of the playing music (right away when none plays). `ctx.audio.music()` tells the playing track, the bar and the beat.
 
@@ -115,11 +129,60 @@ Physics impact sounds come from `PhysicsWorld::setContactEvents`; the contacts c
 
 ### Sounds panel
 
-Assets > Data > Sounds, and Window > More Diagnostics > Sound Monitor in the MealKit editor show the output buses with level meters and volume, the playing voices (mixed or virtual, audibility, distance), the most recently culled plays and why (cooldown, voice limit, missing clip ...), and a preview of the selected event. Events are edited in MkAudio.
+Assets > Data > Sounds, and Window > More Diagnostics > Sound Monitor in the MealKit editor show the output buses with level meters and volume, the playing voices (mixed or virtual, audibility, distance), the dialogue lines that play and wait, the banks with their memory, the most recently culled plays and why (cooldown, voice limit, missing clip ...), and a preview of the selected event. Events are edited in MkAudio.
 
 ### Sound size in exported games
 
 When the game is exported, WAV files are packed as Ogg Vorbis to make them smaller. Keep your sources as WAV: paths in the event file don't change. **Shipped sound: Ogg Vorbis quality** in **Project Settings** sets the quality from 1 to 10 (default 5); 0 packs the WAV files unchanged.
+
+### Bus effects
+
+A `mixbus` block can have these effects. They work on everything that plays on the bus and its children, and cost nothing while they are off:
+
+```text
+mixbus master
+limiter true
+
+mixbus music
+compressor true
+compThreshold -24
+sidechain voice
+```
+
+| Keys | Meaning |
+|---|---|
+| `highpass` | Cuts the sound below this frequency (Hz, 0 is off) |
+| `eqLow`, `eqMid`, `eqHigh` | Turns the low, middle and high tones up or down (dB, 0 is off). `eqLowHz`, `eqMidHz` and `eqHighHz` move the bands (200, 1000 and 5000 Hz) |
+| `compressor`, `compThreshold`, `compRatio`, `compAttack`, `compRelease`, `compMakeup` | Turns the bus down while it is louder than the threshold (dB): with a ratio of 4, a sound 8 dB over it ends up 2 dB over it. Attack and release are in seconds, makeup is dB added afterwards |
+| `sidechain` | The compressor listens to this other bus instead, so the bus makes room by how loud the other one is. `duckBy` is the simple way: it goes down by a fixed amount while anything plays |
+| `echoTime`, `echoFeedback`, `echoMix` | Repeats the sound after this many seconds (0 is off, up to 2); how much of each repeat comes back, and how loud the repeats are |
+| `limiter`, `ceiling` | Never lets the bus go over the ceiling (dB, default -1). Usually on `master`, so many sounds at once do not distort. The bus sounds 5 ms later |
+
+### Dialogue lines
+
+Spoken lines should not talk over each other. `say` plays an event as a **dialogue line**, and only one line plays at a time:
+
+```cpp
+ctx.audio.say("guard_alarm", guardPosition); // or say2D for a voice with no position
+```
+
+- A line waits while another one plays. The event with the higher `priority` goes first, and it interrupts a line of lower priority.
+- A line that waited longer than its event's `lineWait` is dropped, because it would come too late. An event that already waits is not added twice.
+- The subtitle shows when the line starts, for as long as it lasts.
+
+`ctx.audio.stopLines()` stops the line that plays and all that wait; call it when the match ends. Put the events on the `voice` bus and give the music `duckBy voice`, and the music goes down under them.
+
+### Banks
+
+Clips that are not streamed are loaded when the event file is read, and stay in memory. In a game with many sounds, give the events that only some matches need a `bank`, and load the banks of a match when it starts:
+
+```cpp
+void GameSession::start(game::GameContext& ctx, ...) {
+    ctx.audio.setBanks({"forest", "wolves"});
+```
+
+After `setBanks` exactly these banks are loaded: the new ones are added, those not in the list are freed, and the ones already there are not loaded again. It returns when the clips are ready, so call it in `start`, where the loading screen hides the wait. `loadBank` and `unloadBank` change one bank.
+An event whose bank is not loaded still plays, but it is read from disk at that moment and the log warns about it. Events without a `bank`, such as menu sounds, are always in memory. The banks stay loaded after the match, until the next `setBanks`; when you stop playing in the editor, they are unloaded.
 
 ## Feedback file
 

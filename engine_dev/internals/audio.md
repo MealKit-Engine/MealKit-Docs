@@ -32,8 +32,11 @@ When there is no output device, `init` returns `false`, every later call does no
 | Request | What it does |
 |---|---|
 | `POST audio/play` | Body `event=<name>&p.<parameter>=<value>...`: plays the event at the listener's position (so 3D events are heard up close) |
+| `POST audio/say` | The same body: plays the event as a dialogue line. Only the event's own parameter is used |
 | `POST audio/reload` | Reads the events file again now |
-| `GET audio/state` | The file, the number of events, voice counts, the playing voices and the buses with their levels |
+| `GET audio/state` | The file, the number of events, voice counts and clip memory, the playing voices, the buses with their levels, music, snapshots, dialogue lines, banks, and the sounds that were dropped with the reason |
+
+`audio/state?since=<number>` returns only the drops after that number, oldest first. `dropSeq` is the newest number: a tool sends it as `since` the next time, so it sees every drop once, as long as no more than 256 came in between. When `dropSeq` is smaller than the number the tool remembers, the audio was started again; when the first drop is not `since + 1`, more than the last 256 were dropped in between.
 
 The service asks for the audio engine on each request, so it answers 503 when there is none (the editor before a project is open).
 
@@ -44,12 +47,12 @@ Work on the runtime happens in a MkAudio checkout, which has its own tests (mixi
 ## Sound events
 
 A game plays an event name, never a file: `ctx.audio.play("hit", position, {{"speed", 6.0f}})`.
-Events are `event` blocks of `assets/sounds.events`, read by the runtime's `mkaudio::parseEvents` ({engine}`third_party/mkaudio/include/mkaudio/Events.h`) into `mkaudio::EventDef`: clips, container, a parameter and its curve, random volume and pitch, distances, bus, loop, stream, priority, instance limit, steal rule, cooldown and subtitle. `mixbus` blocks become `BusDef` values (parent and mix volume) for `Mixer::setBuses`.
+Events are `event` blocks of `assets/sounds.events`, read by the runtime's `mkaudio::parseEvents` ({engine}`third_party/mkaudio/include/mkaudio/Events.h`) into `mkaudio::EventDef`: clips, container, a parameter and its curve, random volume and pitch, delay, fades, repeats, distances and falloff, bus, bank, loop, stream, priority, instance limit, steal rule, cooldown and subtitle. `mixbus` blocks become `BusDef` values (parent, mix volume, effects) for `Mixer::setBuses`.
 
 - The file is view-only, outside the content hash. Every 0.25 seconds `update` checks its write time and reads it again when it changed, so an edit is heard during play. MkAudio also asks for a reload at once after saving (below).
 - If the project still has the old `assets/sounds.table`, the glue turns its `row` lines into `event` lines (the keys are the same), reads it and warns; `tools\upgrade_project.ps1` converts the file.
 - On reload, each event keeps its last play time (for the cooldown) and its last clip. Playing sounds find their event again by name; a sound whose event was removed stops.
-- Clips that are not streamed are decoded into memory when the events are read (`MA_SOUND_FLAG_DECODE`). Playing one makes a copy of the decoded sound (`ma_sound_init_copy`), so no disk read happens during play. Streamed clips are opened from the file each time they start.
+- Clips that are not streamed are decoded into memory when the events are read (`MA_SOUND_FLAG_DECODE`), or when their bank is loaded (below). Playing one makes a copy of the decoded sound (`ma_sound_init_copy`), so no disk read happens during play. Streamed clips are opened from the file each time they start.
 
 ## Voices
 
@@ -68,14 +71,14 @@ Once per frame, `Engine::update` does three steps.
 1. While the cooldown runs, requests are dropped (`cooldown`).
 2. When more requests for one event arrive in the same frame than `maxInstances`, only the strongest ones are kept (`same frame`). Ten hits in one frame do not play ten sounds.
 3. When the event already has `maxInstances` voices, one is stolen: the oldest or the quietest, by the `steal` field. With `steal = none` the new request is dropped (`max instances`).
-4. `start` picks a random volume and pitch inside the ranges and chooses the clip. A `switch` container rounds the parameter to a clip index. A `random` container never picks the clip it played last time (it draws from the other clips).
+4. `start` picks a random volume and pitch inside the ranges and chooses the clip. A `switch` container rounds the parameter to a clip index. A `random` container never picks the clip it played last time (it draws from the other clips, by their `weights`). A `sequence` container goes through its clips in order.
 
 ### 2. Choosing real voices
 
 `manageVoices`:
 
 1. Releases voices that finished or faded out.
-2. Computes each voice's **audibility**: volume × curve volume × distance attenuation. Distance attenuation is linear: 1 inside `minDistance`, 0 beyond `maxDistance`.
+2. Computes each voice's **audibility**: volume × curve volume × distance attenuation. Distance attenuation is 1 inside `minDistance` and 0 beyond `maxDistance`; the event's `falloff` sets the curve between them (linear, inverse or squared).
 3. Sorts voices by (priority + 1) × audibility, newest first on ties.
 4. Walks the list. The first `maxVoices` voices with audibility of at least 0.002 are real: a new or returning voice is created in miniaudio, an existing one gets its new volume, pitch, position and filter.
 5. Any other voice: a one-shot sound is dropped (`inaudible` or `voice limit`); a loop becomes virtual. Its play position is saved and its miniaudio sound is freed. A virtual voice advances its position by `dt × pitch` each frame, and when it becomes real again it continues from that position (modulo the clip length), so a far-away engine hum does not restart from the beginning.
@@ -91,7 +94,16 @@ Once per frame, `Engine::update` does three steps.
 
 `stop(handle, fade)` fades the volume to 0 over the given time, then the voice is released.
 
-Every dropped request is added to a list of the last 64 drops with its reason. The editor's Sounds panel shows that list, the voices (`voices()`) and the bus meters.
+Every dropped request is added to a list of the last 256 drops with its reason, its time and a number that goes up by one. The editor's Sounds panel shows that list, the voices (`voices()`), the dialogue lines, the banks and the bus meters; tools read it through the live service (above).
+
+## Dialogue lines
+
+`say` puts a line in a list instead of taking a voice slot. Each update, before pending requests start, `updateLines` drops lines that waited longer than their event's `lineWait` (`line waited too long`), then looks at the waiting line with the highest priority. If no line plays, it is requested like any other sound, 0.2 seconds after the last one ended. If a line of lower priority plays, that one is stopped (`line interrupted`) and the new one starts. So a line goes through the same steps as every voice, and its volume, position and bus work the same. Once it is mixed, its subtitle gets the length of the clip.
+
+## Banks
+
+The mixer keeps the names of the loaded banks. A clip is in memory when it is not streamed and an event that uses it has no bank or a loaded one. `loadBank` decodes what is missing on the calling thread and returns; `unloadBank` frees the clips no such event uses. Playing sounds go on.
+The glue's `setBanks` compares the list with what is loaded: it loads the new banks first and unloads the others after that, so a clip that an old and a new bank share stays in memory. Both sets are in memory for that moment. `resetMatch` (play stops in the editor) unloads all banks. The game names its banks in code, in `GameInstance::start` ({engine}`docs/DECISIONS.md` 2026-12-24).
 
 ## Subtitles
 
@@ -110,16 +122,20 @@ The FX node (next section) ends with a peak meter that keeps the peak, falling b
 
 Each bus has one custom node after its group instead of a plain meter: bus group → FX node → parent group. The node runs on the audio thread and does, in order:
 
+- a high-pass and a three-band equalizer (low shelf, peak, high shelf), each skipped at 0;
 - a 2-pole low-pass (snapshots), skipped when no snapshot filters the bus;
+- a compressor. It follows the peak level of the bus, or with a `sidechain` the last level of the other bus;
+- an echo: a delay line of up to 2 seconds that feeds back into itself and loses some highs each time;
 - reverb, only on buses with `reverb true`: an own Freeverb (8 combs and 4 allpasses per channel, the public-domain algorithm) added on top of the dry sound. The main thread eases the values toward `setReverb`'s target and the node eases the amount across each block; when the amount reaches 0 the buffers are cleared so an old tail never returns;
+- a limiter that looks 5 ms ahead, so the gain is already down when a peak arrives;
 - the peak meter.
 
-The main thread writes the node's settings as atomics every update; the buffers are allocated on the main thread before reverb is switched on.
+The main thread writes the node's settings as atomics every update; the buffers are allocated on the main thread before an effect is switched on. An effect that is off has no buffer and does no work per sample.
 Bus volume is the player volume × mix volume × ducking × snapshot volume. Ducking follows the trigger bus: a bus counts as sounding when a mixed voice or a music track plays on it or on one of its children.
 
 ## Music
 
-Music tracks are not voices: each track holds one streamed `ma_sound` per stem. `playMusic` finds the next beat or bar of the current track from its start frame and tempo (at least 50 ms ahead, since the audio thread mixes in blocks), schedules the new stems with `ma_sound_set_start_time_in_pcm_frames` plus a fade-in from that frame, and the old stems with `ma_sound_set_stop_time_with_fade_in_pcm_frames`. So the switch is exact to the sample no matter when the game calls it. Stems loop independently and stay together because they have the same length.
+Music tracks are not voices: each track holds one streamed `ma_sound` per stem. `playMusic` finds the next beat or bar of the current track from its start frame and tempo (at least 50 ms ahead, since the audio thread mixes in blocks), schedules the new stems with `ma_sound_set_start_time_in_pcm_frames` plus a fade-in from that frame, and the old stems with `ma_sound_set_stop_time_with_fade_in_pcm_frames`. So the switch is exact to the sample no matter when the game calls it. Stems loop independently (the whole file, or from `loopEnd` back to `loopStart`) and stay together because they have the same length.
 Each update moves every stem's weight toward its target from the stem parameter (a global parameter), and stopped tracks are freed a little after their end. Stingers are ordinary voices with a start frame on the music's grid.
 
 ## Occlusion and reverb zones
@@ -131,7 +147,7 @@ Reverb zones come from the scene's `reverb_zone` objects at match start. Each up
 
 Every frame `game::Frontend` passes the camera position and forward direction to `setListener` ({engine}`modules/game/src/mealkit/game/Frontend.cpp`). Spatial voices get their position each time parameters are applied.
 MealKit uses a left-handed coordinate system and miniaudio a right-handed one, so z is negated for the listener and every sound position.
-miniaudio then does panning and attenuation (linear model with the event's minimum and maximum distance). The engine computes the same linear attenuation itself for audibility, so the choice of real voices matches what is heard.
+miniaudio then does the panning, the Doppler effect and the linear attenuation with the event's minimum and maximum distance; for the other falloffs the mixer multiplies the volume by `mkaudio::attenuation`. The mixer uses the same function for audibility, so the choice of real voices matches what is heard.
 
 Randomness here (volume, pitch, clip choice) uses the runtime's own small PCG32 generator seeded from the clock. It is view side only, so it does not need to be deterministic.
 
@@ -147,7 +163,10 @@ Randomness here (volume, pitch, clip choice) uses the runtime's own small PCG32 
 | No immediate repeat | `start` | Random containers draw from the clips other than the last one. |
 | Virtual voices | `manageVoices` | Inaudible or over-limit loops stop mixing but keep counting their position, and resume in place. |
 | Priority × audibility ranking | `manageVoices` | Chooses the voices to mix by importance times estimated loudness. |
-| Linear distance attenuation | `estimate`, `ma_attenuation_model_linear` | Full volume inside the minimum distance, silent beyond the maximum. The same model is used for ranking and for mixing. |
+| Distance attenuation curves | `attenuation`, `estimate` | Full volume inside the minimum distance, silent beyond the maximum, one of three curves between. The same function is used for ranking and for mixing. |
+| Line queue | `say`, `updateLines` | One dialogue line plays at a time; the rest wait by priority and expire. |
+| Banks | `loadBank`, `freeUnused`, `Engine::setBanks` | Clips are in memory only while an event that needs them is loaded. |
+| Numbered drop list | `cull`, `CullInfo::number` | Each dropped sound has a number, so a tool that polls asks only for the new ones. |
 | Parameter curves | `apply` | One parameter drives volume, pitch and low-pass cutoff by linear interpolation. |
 | Crossfade blend container | `apply` | Triangle weights between neighbouring clips make a smooth blend along the parameter. |
 | Audio graph with groups | `Impl::bus` | Buses are miniaudio sound groups chained to the master, so one volume change affects all sounds of a bus. |
