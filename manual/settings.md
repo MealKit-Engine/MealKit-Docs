@@ -10,7 +10,7 @@ Every game gets the same settings without writing them: display, audio, controls
 | Audio | Master, music, effects, interface and voice volume (the audio buses), mute when the window is in the background, the output preset (headphones, TV, night) when the game's sound file has any ({doc}`sound`). Surround speakers, and 3D sound for headphones when the game has it |
 | Controls | Mouse and gamepad sensitivity, invert Y |
 | Keys | One row per button action: press it, then press the new key (Esc cancels). A key used by another action is marked. Reset restores the project's keys |
-| Game | Language, interface size, subtitles, network status (ping and the player a match is waiting for), screen shake, screen flashes, hit stop, color blindness correction |
+| Game | Language, voice language (when the game has recordings in two languages or more), interface size, subtitles, network status (ping and the player a match is waiting for), screen shake, screen flashes, hit stop, color blindness correction |
 
 **Accessibility**: screen shake and screen flashes scale what the feedback file does (0 % turns them off), and hit stop can be turned off; these change only the picture. Subtitles show a line at the bottom of the screen while a sound with a subtitle plays (see {doc}`sound`). **Color blindness correction** (protanopia, deuteranopia, tritanopia) shifts the colors those players cannot tell apart into ones they can; it is folded into the scene's color LUT, so it costs nothing extra.
 

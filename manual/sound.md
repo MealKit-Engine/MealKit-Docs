@@ -735,6 +735,65 @@ ctx.audio.say("guard_alarm", guardPosition); // or say2D for a voice with no pos
 
 `ctx.audio.stopLines()` stops the line that plays and all that wait; call it when the match ends. Put the events on the `voice` bus and give the music `duckBy voice`, and the music goes down under them.
 
+### Picking a line by situation
+
+A character often has several lines for one occasion. Give them the same `dialogue`, say who speaks and when each fits, and let the code say only the dialogue:
+
+```text
+event line.guard.hello
+clips voices/guard/hello.wav
+bus voice
+subtitle line.guard.hello
+dialogue greet
+speaker guard
+
+event line.guard.hurt
+clips voices/guard/hurt.wav
+bus voice
+subtitle line.guard.hurt
+dialogue greet
+speaker guard
+if health < 0.3 and situation = combat
+priority 5
+```
+
+```cpp
+ctx.audio.say("greet", guardPosition,
+              {audio::stateParam("speaker", "guard"), {"health", 0.2f}, audio::stateParam("situation", "combat")});
+```
+
+- Of the lines whose `speaker` and conditions fit, the one with the most conditions is said. Among equals the choice changes, and none comes twice until all were said.
+- A condition is a parameter, one of `= != < <= > >=`, and a number or a state name; `and` joins several. A value nobody gave makes the condition false.
+- The line is chosen when `say` is called, not when its turn comes. If none fits, nothing is said, and **[Sounds]** shows "no line fits".
+
+The subtitle shows the speaker's name when the string tables have the key `speaker.guard`. A line that is long can change its subtitle on the way: `cue 2.4 line.guard.hello.2` shows that key from second 2.4 on, `cue 4 -` hides it, and a language at the end (`cue 2.9 line.guard.hello.2 en`) makes a time for that recording only.
+
+### Voices in several languages
+
+Put each language in its own folder, and leave the language out of the clip name. `clips voices/guard/hello.wav` plays the first of these that is there:
+
+1. `assets/voices/<player's language>/guard/hello.wav`
+1. `assets/voices/<project's language>/guard/hello.wav`
+1. `assets/voices/guard/hello.wav`
+
+So a game with only English voices still speaks for a Korean player, with Korean subtitles. When there are voices in two languages or more, the settings screen has **Voice language** ({doc}`settings`). An exported game contains every language, or only those in the project setting `voiceLanguages`.
+
+In MkAudio, **Dialogue > Recordings** lists every line with its text and what is recorded, a placeholder or missing in each language. Without a window: `MkAudio --recordings --project <folder>`.
+
+**Tables.** Writers can work in a spreadsheet: **Dialogue > Export table...** writes a CSV file with one line of dialogue per row, **Import table...** shows what is new, changed or gone before it takes anything over. The texts go to `assets/strings/`.
+
+**Placeholder voices.** To hear a scene before the recording session, set up a text-to-speech program of your own in **Dialogue > Voice program...**; none comes with MkAudio, and its licence is yours to check. The program is kept in your user folder, never in the project. Placeholders are marked, and the check warns about them until a real recording has replaced them.
+
+### Moving lips
+
+With `mouth true` in the event, `ctx.audio.mouthOf("guard")` tells how far the guard's mouth is open now, 0 to 1. Use it in the view to turn a jaw bone or scale a mouth:
+
+```cpp
+const f32 open = ctx.audio.mouthOf("guard"); // 0 when the guard says nothing
+```
+
+It is the loudness of the recording, whatever the distance and the volume, and not the shape of the sounds: "a" and "m" look alike. It is for the picture only, so never use it for rules of the game.
+
 ### Banks
 
 Clips that are not streamed are loaded when the event file is read, and stay in memory. In a game with many sounds, give the events that only some matches need a `bank`, and load the banks of a match when it starts:

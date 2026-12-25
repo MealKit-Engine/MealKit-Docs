@@ -1577,6 +1577,105 @@ msgstr "자막은 대사가 시작할 때 나오고, 대사가 이어지는 동�
 msgid "`ctx.audio.stopLines()` stops the line that plays and all that wait; call it when the match ends. Put the events on the `voice` bus and give the music `duckBy voice`, and the music goes down under them."
 msgstr "`ctx.audio.stopLines()`는 나오는 대사와 기다리는 대사를 모두 멈춘다. 매치가 끝날 때 부른다. 이벤트를 `voice` 버스에 두고 음악에 `duckBy voice`를 주면 대사가 나오는 동안 음악이 작아진다."
 
+msgid "Picking a line by situation"
+msgstr "상황에 맞는 대사 고르기"
+
+msgid "A character often has several lines for one occasion. Give them the same `dialogue`, say who speaks and when each fits, and let the code say only the dialogue:"
+msgstr "캐릭터는 한 상황에 대사가 여러 개인 경우가 많다. 이벤트들에 같은 `dialogue`를 주고 누가 언제 하는 말인지 적으면, 코드는 대화 이름만 말한다:"
+
+msgid ""
+"event line.guard.hello\n"
+"clips voices/guard/hello.wav\n"
+"bus voice\n"
+"subtitle line.guard.hello\n"
+"dialogue greet\n"
+"speaker guard\n"
+"\n"
+"event line.guard.hurt\n"
+"clips voices/guard/hurt.wav\n"
+"bus voice\n"
+"subtitle line.guard.hurt\n"
+"dialogue greet\n"
+"speaker guard\n"
+"if health < 0.3 and situation = combat\n"
+"priority 5\n"
+msgstr ""
+"event line.guard.hello\n"
+"clips voices/guard/hello.wav\n"
+"bus voice\n"
+"subtitle line.guard.hello\n"
+"dialogue greet\n"
+"speaker guard\n"
+"\n"
+"event line.guard.hurt\n"
+"clips voices/guard/hurt.wav\n"
+"bus voice\n"
+"subtitle line.guard.hurt\n"
+"dialogue greet\n"
+"speaker guard\n"
+"if health < 0.3 and situation = combat\n"
+"priority 5\n"
+
+#, python-brace-format
+msgid ""
+"ctx.audio.say(\"greet\", guardPosition,\n"
+"              {audio::stateParam(\"speaker\", \"guard\"), {\"health\", 0.2f}, audio::stateParam(\"situation\", \"combat\")});\n"
+msgstr ""
+"ctx.audio.say(\"greet\", guardPosition,\n"
+"              {audio::stateParam(\"speaker\", \"guard\"), {\"health\", 0.2f}, audio::stateParam(\"situation\", \"combat\")});\n"
+
+msgid "Of the lines whose `speaker` and conditions fit, the one with the most conditions is said. Among equals the choice changes, and none comes twice until all were said."
+msgstr "`speaker`와 조건이 모두 맞는 대사 가운데 조건이 가장 많은 것을 말한다. 같으면 돌아가며 고르고, 모두 말하기 전에는 되풀이하지 않는다."
+
+msgid "A condition is a parameter, one of `= != < <= > >=`, and a number or a state name; `and` joins several. A value nobody gave makes the condition false."
+msgstr "조건은 파라미터, `= != < <= > >=` 가운데 하나, 숫자나 상태 이름이고, 여러 개는 `and`로 잇는다. 아무도 주지 않은 값이면 조건은 거짓이다."
+
+msgid "The line is chosen when `say` is called, not when its turn comes. If none fits, nothing is said, and **[Sounds]** shows \"no line fits\"."
+msgstr "대사는 차례가 올 때가 아니라 `say`를 부를 때 고른다. 맞는 것이 없으면 말하지 않고, **[소리]**에 \"no line fits\"가 나온다."
+
+msgid "The subtitle shows the speaker's name when the string tables have the key `speaker.guard`. A line that is long can change its subtitle on the way: `cue 2.4 line.guard.hello.2` shows that key from second 2.4 on, `cue 4 -` hides it, and a language at the end (`cue 2.9 line.guard.hello.2 en`) makes a time for that recording only."
+msgstr "문자열 표에 `speaker.guard` 키가 있으면 자막에 말하는 사람 이름이 나온다. 긴 대사는 중간에 자막을 바꿀 수 있다. `cue 2.4 line.guard.hello.2`는 2.4초부터 그 키를 보여 주고, `cue 4 -`는 자막을 숨기고, 끝에 언어를 적으면(`cue 2.9 line.guard.hello.2 en`) 그 언어의 녹음에만 쓰는 시각이 된다."
+
+msgid "Voices in several languages"
+msgstr "여러 언어의 음성"
+
+msgid "Put each language in its own folder, and leave the language out of the clip name. `clips voices/guard/hello.wav` plays the first of these that is there:"
+msgstr "언어마다 폴더를 따로 만들고, 클립 이름에는 언어를 적지 않는다. `clips voices/guard/hello.wav`는 다음 가운데 있는 첫 파일을 재생한다:"
+
+msgid "`assets/voices/<player's language>/guard/hello.wav`"
+msgstr "`assets/voices/<플레이어 언어>/guard/hello.wav`"
+
+msgid "`assets/voices/<project's language>/guard/hello.wav`"
+msgstr "`assets/voices/<프로젝트 언어>/guard/hello.wav`"
+
+msgid "`assets/voices/guard/hello.wav`"
+msgstr "`assets/voices/guard/hello.wav`"
+
+#, python-brace-format
+msgid "So a game with only English voices still speaks for a Korean player, with Korean subtitles. When there are voices in two languages or more, the settings screen has **Voice language** ({doc}`settings`). An exported game contains every language, or only those in the project setting `voiceLanguages`."
+msgstr "그래서 영어 음성만 있는 게임도 한국어 플레이어에게 한국어 자막과 함께 영어로 말한다. 음성이 두 언어 이상이면 설정 화면에 **음성 언어**가 나온다({doc}`settings`). 내보낸 게임에는 모든 언어가 들어가며, 프로젝트 설정 `voiceLanguages`에 적으면 그 언어만 들어간다."
+
+msgid "In MkAudio, **Dialogue > Recordings** lists every line with its text and what is recorded, a placeholder or missing in each language. Without a window: `MkAudio --recordings --project <folder>`."
+msgstr "MkAudio의 **대화 > 녹음**은 모든 대사의 글과 함께 언어마다 녹음됨, 임시 음성, 없음을 보여 준다. 창 없이는 `MkAudio --recordings --project <폴더>`를 쓴다."
+
+msgid "**Tables.** Writers can work in a spreadsheet: **Dialogue > Export table...** writes a CSV file with one line of dialogue per row, **Import table...** shows what is new, changed or gone before it takes anything over. The texts go to `assets/strings/`."
+msgstr "**표.** 작가는 스프레드시트에서 일할 수 있다. **대화 > 표 내보내기...**는 한 줄에 대사 하나씩 CSV 파일로 쓰고, **표 가져오기...**는 새것, 바뀐 것, 사라진 것을 먼저 보여 준 다음 반영한다. 글은 `assets/strings/`에 들어간다."
+
+msgid "**Placeholder voices.** To hear a scene before the recording session, set up a text-to-speech program of your own in **Dialogue > Voice program...**; none comes with MkAudio, and its licence is yours to check. The program is kept in your user folder, never in the project. Placeholders are marked, and the check warns about them until a real recording has replaced them."
+msgstr "**임시 음성.** 녹음 전에 장면을 들어 보려면 **대화 > 음성 프로그램...**에 직접 구한 음성 합성 프로그램을 지정한다. MkAudio에는 들어 있지 않으며, 라이선스는 직접 확인해야 한다. 프로그램 설정은 프로젝트가 아니라 사용자 폴더에 저장된다. 임시 음성은 표시되고, 실제 녹음으로 바뀔 때까지 검사가 경고한다."
+
+msgid "Moving lips"
+msgstr "입 움직이기"
+
+msgid "With `mouth true` in the event, `ctx.audio.mouthOf(\"guard\")` tells how far the guard's mouth is open now, 0 to 1. Use it in the view to turn a jaw bone or scale a mouth:"
+msgstr "이벤트에 `mouth true`를 적으면 `ctx.audio.mouthOf(\"guard\")`가 지금 경비병의 입이 벌어진 정도를 0에서 1로 알려 준다. 뷰에서 턱 뼈를 돌리거나 입 크기를 바꾸는 데 쓴다:"
+
+msgid "const f32 open = ctx.audio.mouthOf(\"guard\"); // 0 when the guard says nothing\n"
+msgstr "const f32 open = ctx.audio.mouthOf(\"guard\"); // 0 when the guard says nothing\n"
+
+msgid "It is the loudness of the recording, whatever the distance and the volume, and not the shape of the sounds: \"a\" and \"m\" look alike. It is for the picture only, so never use it for rules of the game."
+msgstr "거리나 볼륨과 상관없는 녹음 자체의 크기이며, 소리의 모양은 아니다. \"아\"와 \"음\"이 비슷하게 보인다. 보여 주기 위한 값이므로 게임 규칙에는 쓰지 않는다."
+
 msgid "Banks"
 msgstr "뱅크"
 

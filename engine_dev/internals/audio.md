@@ -37,6 +37,7 @@ When there is no output device, `init` returns `false`, every later call does no
 | `POST audio/preview` | Plays the events file in the body instead of the one on disk (below) |
 | `POST audio/snapshot`, `POST audio/output` | Turns a snapshot on or off or sets its intensity; chooses the output preset. 404 for a name the file does not have |
 | `POST audio/music` | `track`, `section`, `next=1` or `stop=1`, with `at`: plays music, goes to a section, skips in a playlist or stops |
+| `POST audio/language` | `language`: voices of that folder of `assets/voices/`, until the settings change it |
 | `GET audio/state` | The file, the number of events, voice counts and clip memory, the playing voices, the buses with their levels, music, snapshots, dialogue lines, banks, and the sounds that were dropped with the reason |
 
 `audio/state?since=<number>` returns only the drops after that number, oldest first. `dropSeq` is the newest number: a tool sends it as `since` the next time, so it sees every drop once, as long as no more than 256 came in between. When `dropSeq` is smaller than the number the tool remembers, the audio was started again; when the first drop is not `since + 1`, more than the last 256 were dropped in between.
@@ -131,6 +132,18 @@ Every dropped request is added to a list of the last 256 drops with its reason, 
 ## Dialogue lines
 
 `say` puts a line in a list instead of taking a voice slot. Each update, before pending requests start, `updateLines` drops lines that waited longer than their event's `lineWait` (`line waited too long`), then looks at the waiting line with the highest priority. If no line plays, it is requested like any other sound, 0.2 seconds after the last one ended. If a line of lower priority plays, that one is stopped (`line interrupted`) and the new one starts. So a line goes through the same steps as every voice, and its volume, position and bus work the same. Once it is mixed, its subtitle gets the length of the clip.
+
+### Dialogues
+
+`say` first looks for an event of that name, then for a dialogue: `setEvents` keeps a map from each `dialogue` name to its events, empty when the file has none. The choice is made in `say`, so the waiting list only ever holds events.
+
+### Languages
+
+The mixer knows no folders. The glue's `findClip` turns a clip name `voices/a.wav` into the file of the player's language, then of the project's, then the name as it is written. `setLanguage` resolves all clips again and calls `setEvents`, as a hot reload does, but only when some event has a clip in `voices/`; buses, snapshots and music are not touched. It also tells the mixer which language is heard, which picks the `cue` lines. The settings module calls it, only when the player's language changes. The cook step has the same rule (`addVoiceFiles` in module-game), because no text file names `voices/en/a.wav`.
+
+### Mouth value
+
+With `mouth true` the source around the clip measures the loudness of every 10 ms before volume, distance and bus, so lips don't close because the speaker is far away. The audio thread writes one atomic number per voice; the main thread smooths it in `mouth` and `mouthOf`. Other events aren't measured.
 
 ## Banks
 

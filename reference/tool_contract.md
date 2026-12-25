@@ -90,6 +90,7 @@ A tool can let unsaved edits of the events file be heard with `POST audio/previe
 `GET audio/state?notices=<number>` also gives what sounds and music did after that number: started, ended, markers, beats. An engine older than mkaudio 0.13.0 leaves it out.
 `POST audio/music` plays a track or playlist, goes to a section of the track that plays, takes the next track of a playlist or stops the music (mkaudio 0.14.0).
 `audio/state` also says how much of a voice is blocked, its room and whether it comes through a portal, and lists the rooms and portals (mkaudio 0.15.0).
+`audio/language` changes the language of the voices, and `audio/state` tells it, with the speaker of each line and the subtitles on the screen (mkaudio 0.16.0).
 
 ### Security
 

@@ -62,8 +62,8 @@ msgstr "버튼 액션마다 한 줄: 누른 다음 새 키를 누른다(Esc는 �
 msgid "Game"
 msgstr "게임"
 
-msgid "Language, interface size, subtitles, network status (ping and the player a match is waiting for), screen shake, screen flashes, hit stop, color blindness correction"
-msgstr "언어, 인터페이스 크기, 자막, 네트워크 상태(핑, 매치가 기다리는 플레이어), 화면 흔들림, 화면 번쩍임, 화면 정지, 색각 이상 보정"
+msgid "Language, voice language (when the game has recordings in two languages or more), interface size, subtitles, network status (ping and the player a match is waiting for), screen shake, screen flashes, hit stop, color blindness correction"
+msgstr "언어, 음성 언어(게임에 두 언어 이상의 녹음이 있으면), 인터페이스 크기, 자막, 네트워크 상태(핑, 매치가 기다리는 플레이어), 화면 흔들림, 화면 번쩍임, 화면 정지, 색각 이상 보정"
 
 #, python-brace-format
 msgid "**Accessibility**: screen shake and screen flashes scale what the feedback file does (0 % turns them off), and hit stop can be turned off; these change only the picture. Subtitles show a line at the bottom of the screen while a sound with a subtitle plays (see {doc}`sound`). **Color blindness correction** (protanopia, deuteranopia, tritanopia) shifts the colors those players cannot tell apart into ones they can; it is folded into the scene's color LUT, so it costs nothing extra."
