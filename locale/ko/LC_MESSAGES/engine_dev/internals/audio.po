@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 17:27+0000\n"
+"POT-Creation-Date: 2026-12-25 02:10+0000\n"
 "PO-Revision-Date: 2026-10-19 13:15+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -79,14 +79,14 @@ msgstr "하는 일"
 msgid "`POST audio/play`"
 msgstr "`POST audio/play`"
 
-msgid "Body `event=<name>&p.<parameter>=<value>...`: plays the event at the listener's position (so 3D events are heard up close)"
-msgstr "본문 `event=<이름>&p.<파라미터>=<값>...`: 리스너 자리에서 이벤트를 재생한다(그래서 3D 이벤트도 가까이에서 들린다)"
+msgid "Body `event=<name>&p.<parameter>=<value>...`, where the value is a number or the name of a state: plays the event at the listener's position (so 3D events are heard up close)"
+msgstr "본문 `event=<이름>&p.<파라미터>=<값>...`(값은 숫자나 상태 이름): 리스너 자리에서 이벤트를 재생한다(그래서 3D 이벤트도 가까이에서 들린다)"
 
 msgid "`POST audio/say`"
 msgstr "`POST audio/say`"
 
-msgid "The same body: plays the event as a dialogue line. Only the event's own parameter is used"
-msgstr "같은 본문: 이벤트를 대사로 재생한다. 이벤트 자신의 파라미터만 쓴다"
+msgid "The same body, up to 16 parameters: plays the event as a dialogue line"
+msgstr "같은 본문, 파라미터는 16개까지: 이벤트를 대사로 재생한다"
 
 msgid "`POST audio/reload`"
 msgstr "`POST audio/reload`"
@@ -130,6 +130,28 @@ msgstr "다시 읽어도 이벤트마다 마지막 재생 시각(쿨다운용)�
 
 msgid "Clips that are not streamed are decoded into memory when the events are read (`MA_SOUND_FLAG_DECODE`), or when their bank is loaded (below). Playing one makes a copy of the decoded sound (`ma_sound_init_copy`), so no disk read happens during play. Streamed clips are opened from the file each time they start."
 msgstr "스트리밍하지 않는 클립은 이벤트를 읽을 때나 뱅크를 불러올 때(아래) 메모리에 풀어 둔다(`MA_SOUND_FLAG_DECODE`). 재생하면 풀어 둔 소리를 복사하므로(`ma_sound_init_copy`) 재생 중에 디스크를 읽지 않는다. 스트리밍 클립은 시작할 때마다 파일을 연다."
+
+msgid "Events with parameters and parts"
+msgstr "파라미터와 부분이 있는 이벤트"
+
+#, python-brace-format
+msgid "An event of format 3 can start from a preset and declare parameters, modulators, curves, clips and groups ({engine}`third_party/mkaudio/include/mkaudio/EventParts.h`). The reader resolves presets, so the mixer only sees events with their final values. `setEvents` compiles such an event into a `Program` ({engine}`third_party/mkaudio/src/Program.h`): names become indices, and each group knows its children and its parameter. An event without any of it has no program and takes the path described below, with nothing added."
+msgstr "형식 3의 이벤트는 프리셋에서 시작하고 파라미터, 모듈레이터, 곡선, 클립, 그룹을 선언할 수 있다({engine}`third_party/mkaudio/include/mkaudio/EventParts.h`). 프리셋은 읽을 때 풀리므로 믹서는 마지막 값이 들어간 이벤트만 본다. `setEvents`는 이런 이벤트를 `Program`으로 컴파일한다({engine}`third_party/mkaudio/src/Program.h`): 이름은 번호가 되고, 그룹마다 자식과 파라미터를 안다. 이런 것이 없는 이벤트는 `Program`이 없고, 더해지는 일 없이 아래에 적은 길을 간다."
+
+msgid "Each update, before the voices are ranked, the mixer works out for a voice with a program:"
+msgstr "매 업데이트, 목소리의 순위를 매기기 전에 믹서는 `Program`이 있는 목소리마다 다음을 계산한다:"
+
+msgid "The parameters. The value given to the sound wins, then the measured one (`.source`), then the global one, then the default. It is cut to the range and moves at most `.speed` per second. A state is looked up by name in the event's own parameter, so a global state can mean a different number in each event."
+msgstr "파라미터. 소리에 준 값이 가장 앞서고, 그다음이 잰 값(`.source`), 전역 값, 기본값이다. 범위에서 잘리고 초당 최대 `.speed`만큼 움직인다. 상태는 이벤트 자신의 파라미터에서 이름으로 찾으므로, 전역 상태 하나가 이벤트마다 다른 숫자를 뜻할 수 있다."
+
+msgid "The modulators, from the time since the last update. A follower reads the level of its bus."
+msgstr "모듈레이터. 지난 업데이트 뒤로 흐른 시간으로 움직인다. follower는 자기 버스의 레벨을 읽는다."
+
+msgid "The curves. Those on the same volume or pitch multiply, for low-pass the lowest one counts."
+msgstr "곡선. 같은 볼륨이나 피치에 걸린 것은 곱하고, 로우패스는 가장 낮은 것을 쓴다."
+
+msgid "The result is the volume, pitch and cutoff of the event and of each part that plays. The audio thread eases the volumes over 10 ms, so an LFO does not click between two frames. When a sound starts, the groups pick from the event downward; a switch without a match drops the sound (`nothing picked`). `Mixer::values`, which the glue passes on as `Engine::values`, tells the parameters and modulators of a playing sound now; the Sounds panel shows them."
+msgstr "결과는 이벤트와 재생되는 부분마다의 볼륨, 피치, 차단 주파수다. 오디오 스레드가 볼륨을 10 ms에 걸쳐 옮기므로 LFO가 두 프레임 사이에서 딱딱거리지 않는다. 소리가 시작할 때는 이벤트에서 아래로 내려가며 그룹이 고르고, 맞는 것이 없는 스위치는 소리를 버린다(`nothing picked`). 접착층이 `Engine::values`로 넘겨 주는 `Mixer::values`는 재생 중인 소리의 파라미터와 모듈레이터의 지금 값을 알려 준다. [소리] 패널이 이것을 보여 준다."
 
 msgid "Voices"
 msgstr "목소리"
@@ -403,8 +425,17 @@ msgstr "파라미터 곡선"
 msgid "`apply`"
 msgstr "`apply`"
 
-msgid "One parameter drives volume, pitch and low-pass cutoff by linear interpolation."
-msgstr "파라미터 하나가 선형 보간으로 볼륨, 피치, 로우패스 차단 주파수를 움직인다."
+msgid "The short form: one parameter drives volume, pitch and low-pass cutoff by linear interpolation."
+msgstr "짧은 형식: 파라미터 하나가 선형 보간으로 볼륨, 피치, 로우패스 차단 주파수를 움직인다."
+
+msgid "Compiled events"
+msgstr "컴파일한 이벤트"
+
+msgid "`Program`"
+msgstr "`Program`"
+
+msgid "Names of parameters, parts and curve targets are resolved once when the file is read, so while a sound plays only the values the game gives are matched by name."
+msgstr "파라미터, 부분, 곡선 대상의 이름은 파일을 읽을 때 한 번만 찾는다. 그래서 소리가 나는 동안에는 게임이 준 값만 이름으로 맞춘다."
 
 msgid "Crossfade blend container"
 msgstr "크로스페이드 블렌드 컨테이너"

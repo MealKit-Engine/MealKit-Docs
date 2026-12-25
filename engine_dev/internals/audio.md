@@ -31,8 +31,8 @@ When there is no output device, `init` returns `false`, every later call does no
 
 | Request | What it does |
 |---|---|
-| `POST audio/play` | Body `event=<name>&p.<parameter>=<value>...`: plays the event at the listener's position (so 3D events are heard up close) |
-| `POST audio/say` | The same body: plays the event as a dialogue line. Only the event's own parameter is used |
+| `POST audio/play` | Body `event=<name>&p.<parameter>=<value>...`, where the value is a number or the name of a state: plays the event at the listener's position (so 3D events are heard up close) |
+| `POST audio/say` | The same body, up to 16 parameters: plays the event as a dialogue line |
 | `POST audio/reload` | Reads the events file again now |
 | `GET audio/state` | The file, the number of events, voice counts and clip memory, the playing voices, the buses with their levels, music, snapshots, dialogue lines, banks, and the sounds that were dropped with the reason |
 
@@ -53,6 +53,20 @@ Events are `event` blocks of `assets/sounds.events`, read by the runtime's `mkau
 - If the project still has the old `assets/sounds.table`, the glue turns its `row` lines into `event` lines (the keys are the same), reads it and warns; `tools\upgrade_project.ps1` converts the file.
 - On reload, each event keeps its last play time (for the cooldown) and its last clip. Playing sounds find their event again by name; a sound whose event was removed stops.
 - Clips that are not streamed are decoded into memory when the events are read (`MA_SOUND_FLAG_DECODE`), or when their bank is loaded (below). Playing one makes a copy of the decoded sound (`ma_sound_init_copy`), so no disk read happens during play. Streamed clips are opened from the file each time they start.
+
+### Events with parameters and parts
+
+An event of format 3 can start from a preset and declare parameters, modulators, curves, clips and groups ({engine}`third_party/mkaudio/include/mkaudio/EventParts.h`). The reader resolves presets, so the mixer only sees events with their final values.
+`setEvents` compiles such an event into a `Program` ({engine}`third_party/mkaudio/src/Program.h`): names become indices, and each group knows its children and its parameter. An event without any of it has no program and takes the path described below, with nothing added.
+
+Each update, before the voices are ranked, the mixer works out for a voice with a program:
+
+1. The parameters. The value given to the sound wins, then the measured one (`.source`), then the global one, then the default. It is cut to the range and moves at most `.speed` per second. A state is looked up by name in the event's own parameter, so a global state can mean a different number in each event.
+2. The modulators, from the time since the last update. A follower reads the level of its bus.
+3. The curves. Those on the same volume or pitch multiply, for low-pass the lowest one counts.
+
+The result is the volume, pitch and cutoff of the event and of each part that plays. The audio thread eases the volumes over 10 ms, so an LFO does not click between two frames.
+When a sound starts, the groups pick from the event downward; a switch without a match drops the sound (`nothing picked`). `Mixer::values`, which the glue passes on as `Engine::values`, tells the parameters and modulators of a playing sound now; the Sounds panel shows them.
 
 ## Voices
 
@@ -167,7 +181,8 @@ Randomness here (volume, pitch, clip choice) uses the runtime's own small PCG32 
 | Line queue | `say`, `updateLines` | One dialogue line plays at a time; the rest wait by priority and expire. |
 | Banks | `loadBank`, `freeUnused`, `Engine::setBanks` | Clips are in memory only while an event that needs them is loaded. |
 | Numbered drop list | `cull`, `CullInfo::number` | Each dropped sound has a number, so a tool that polls asks only for the new ones. |
-| Parameter curves | `apply` | One parameter drives volume, pitch and low-pass cutoff by linear interpolation. |
+| Parameter curves | `apply` | The short form: one parameter drives volume, pitch and low-pass cutoff by linear interpolation. |
+| Compiled events | `Program` | Names of parameters, parts and curve targets are resolved once when the file is read, so while a sound plays only the values the game gives are matched by name. |
 | Crossfade blend container | `apply` | Triangle weights between neighbouring clips make a smooth blend along the parameter. |
 | Audio graph with groups | `Impl::bus` | Buses are miniaudio sound groups chained to the master, so one volume change affects all sounds of a bus. |
 | Peak meter with decay | `fxProcess` | The bus FX node tracks the peak level and lets it fall slowly, read through an atomic. |

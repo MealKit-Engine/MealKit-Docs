@@ -56,17 +56,127 @@ The file is reloaded when it changes, also during play. The engine moves the lis
 Files written in format 1 (engine 0.7.12 and older) read as they are.
 Projects made with engine 0.5.1 or older have `assets/sounds.table` instead; the engine still reads it with a warning, and `tools\upgrade_project.ps1` converts it to `sounds.events`.
 
+### Presets
+
+A `preset` block holds values that many events share, such as the distance and the variation of every footstep. An event starts from it with `base` and writes only what differs:
+
+```text
+@format audio-events 3
+
+preset footstep
+volumeRandom 0.1
+pitchRandom 0.05
+maxDistance 25
+
+event step_wood
+base footstep
+clips sounds/step_wood_1.wav sounds/step_wood_2.wav
+
+event step_giant
+base footstep
+clips sounds/step_giant.wav
+maxDistance 80
+```
+
+When the preset changes, every event made from it follows, except where it has its own value. A preset can have a `base` too. Presets come before the events in the file.
+
+### Parameters and curves
+
+`param` with `volumeAtMin` ... `lowpassAtMax` is the short form: one parameter and straight lines. An event can also declare any number of parameters, and curves with as many points as needed:
+
+```text
+event engine
+clips sounds/engine.wav
+loop true
+parameter rpm
+rpm.max 7000
+rpm.speed 4000
+parameter far
+far.max 120
+far.source distance
+curve rpm pitch 0:0.6 3000:1:smooth 7000:1.5
+curve far lowpass 10:20000:exp 120:1500
+```
+
+`parameter rpm` declares one, and the lines that begin with `rpm.` set it:
+
+| Line | Meaning |
+|---|---|
+| `.min`, `.max` | The range (0 to 1 if left out); values outside it are cut off |
+| `.default` | The value when nobody gives one (the minimum if left out) |
+| `.speed` | How fast it moves to a new value, in units per second (0 is at once). A new sound starts right at its value |
+| `.source` | The engine measures it: `distance` (meters to the listener), `angle` (degrees from where the listener looks, 0 to 180) or `speed` (how fast the sound moves, in meters per second; the game moves it with `setPosition`) |
+| `.state` | A name for a value (below) |
+
+Game code gives the values when it plays the sound, or later: `ctx.audio.setParam(handle, "rpm", 3200.0f)`. `ctx.audio.setGlobalParam("rain", 0.7f)` gives one to every sound that wasn't told itself, and a value given to the sound also wins over `.source`.
+
+A `curve` line has the parameter, what it changes, and the points as `value:result`. It changes `volume`, `pitch` or `lowpass` (Hz). A word after a point shapes the way to the next one: `smooth`, `in` (slow, then fast), `out` (fast, then slow), `exp` (even steps for the ear, good for `lowpass`) or `hold` (stays, then jumps); without a word it is a straight line. Several curves on the same volume or pitch multiply, and for `lowpass` the lowest counts.
+
+### States and switches
+
+A state is a name for a value of a parameter, so code can say `wood` instead of a number:
+
+```text
+event step
+base footstep
+container switch
+param surface
+parameter surface
+surface.max 1
+surface.state grass 0
+surface.state wood 1
+group grass random
+grass.clips sounds/step_grass_1.wav sounds/step_grass_2.wav
+grass.when grass
+clip wood sounds/step_wood.wav
+wood.when wood
+wood.volume 0.8
+```
+
+```cpp
+ctx.audio.play("step", position, {audio::stateParam("surface", "wood")});
+ctx.audio.setGlobalParam("weather", "rain"); // every event looks the state up in its own parameter
+```
+
+A `clip` or `group` line declares a part of the event with a name of its own, so it can have its own `volume`, `pitch`, `volumeRandom` and `pitchRandom`, and curves can change it alone (`curve speed wood.volume 0:0 5:1`). In a `switch`, `.when` is the state (or number) that picks the part; a part without `.when` plays when no other fits. If nothing fits, the sound is dropped with the reason "nothing picked". In a `blend`, `.when` is the value where the part is at full volume. A group picks from its clips by its own container, and `.in` puts a part inside a group.
+
+### Modulators
+
+A modulator moves by itself between 0 and 1, and a curve puts it on something:
+
+```text
+event alarm
+clips sounds/alarm.wav
+loop true
+modulator wobble lfo
+wobble.rate 3
+modulator swell adsr
+swell.attack 0.5
+swell.release 1
+curve wobble pitch 0:0.95 1:1.05
+curve swell volume 0:0 1:1
+```
+
+| Kind | What it does | Settings |
+|---|---|---|
+| `lfo` | Goes up and down in a loop | `.rate` (times per second, up to about 20), `.shape` (`sine`, `triangle`, `square`, `saw`, `random`), `.phase` (0 to 1) |
+| `adsr` | Rises when the sound starts, falls to a level, and fades when the game stops the sound | `.attack`, `.decay`, `.release` (seconds), `.sustain` (0 to 1) |
+| `follower` | Follows how loud a bus is | `.bus`, `.min` and `.max` (the dB that count as 0 and 1), `.attack`, `.release` (seconds) |
+
+An event made from a preset also takes its parameters, curves, modulators and parts. `none curves` (or `parameters`, `modulators`, `structure`) leaves them out, and a line such as `rpm.max 9000` changes one in place.
+A file that uses any of this is format 3; MkAudio writes format 2 as long as nothing in the file needs more, so older engines can read it. `track` lines and the times of clips can be written already, but the engine doesn't play them yet.
+
 ### MkAudio
 
 MkAudio is a separate program for sound designers ([MkAudio](https://github.com/MealKit-Engine/MkAudio), free, MIT). Open it from the editor's **Tools** menu once it is installed ({doc}`tools`), or start it with `MkAudio --project <project folder>`.
 
 - **Events**: the list of events, with add, duplicate and delete. Events with a missing clip are red. Double-click an event to play it.
-- **Event**: every setting of the selected event. Clips are picked from the `.wav` and `.ogg` files under `assets/`. Each clip shows its waveform and length; click it to hear that file alone. The volume, pitch and low-pass curves are drawn over the parameter range; drag their end points. The 3D section draws the distance fade.
+- **Event**: every setting of the selected event. Clips are picked from the `.wav` and `.ogg` files under `assets/`. Each clip shows its waveform and length; click it to hear that file alone. Parameters, modulators and curves have a graph each: double-click a curve to add a point, drag to move one, right-click for the shapes. The **Preset** row picks a preset; values that differ from it are bold. The 3D section draws the distance fade.
 - **Buses**: the buses with their parent, mix volume and a level meter. The effects button of a bus turns on reverb, sets ducking and holds the bus effects (below).
 - **Music**: the music tracks with their stems, tempo, transition and stem parameter. **Play** starts the track (switching on its transition point when another plays), the bar and beat are shown, a slider moves the stem parameter, and the stinger buttons play the selected event on the next beat or bar.
 - **Mix**: snapshots, each with a **preview** box that turns it on in the preview, and reverb sliders to hear buses with reverb.
 - **Loudness**: how loud the preview is to the ear (LUFS) and its highest peak. **Measure loudness** lists every event and track, so one that is much louder than the rest is easy to find.
-- **Preview**: plays the selected event through the same runtime the game uses, with sliders for the parameter, the distance and the occlusion. It can also say the event as a dialogue line.
+- **Preview**: plays the selected event through the same runtime the game uses, with a slider for each parameter (a list for one with states), the distance and the occlusion. It can also say the event as a dialogue line.
 - **Problems**: checks the events as you edit, for example missing or unreadable clips, buses nobody defined, settings that do nothing, music stems of different lengths and audio files nothing uses. Click one to go to the event.
 - **Profiler**: the last 30 seconds of the preview or of a running game: how many sounds were mixed, the level, a row per event, which sounds were dropped and why, and the memory each bank takes. It records only while it is open.
 - **Live**: the running development builds of the game and the editor for this project. **Play in game** plays the selected event in the game at the listener, and the game's voices and bus levels are shown.
@@ -129,7 +239,7 @@ Physics impact sounds come from `PhysicsWorld::setContactEvents`; the contacts c
 
 ### Sounds panel
 
-Assets > Data > Sounds, and Window > More Diagnostics > Sound Monitor in the MealKit editor show the output buses with level meters and volume, the playing voices (mixed or virtual, audibility, distance), the dialogue lines that play and wait, the banks with their memory, the most recently culled plays and why (cooldown, voice limit, missing clip ...), and a preview of the selected event. Events are edited in MkAudio.
+Assets > Data > Sounds, and Window > More Diagnostics > Sound Monitor in the MealKit editor show the output buses with level meters and volume, the playing voices (mixed or virtual, audibility, distance), the dialogue lines that play and wait, the banks with their memory, the most recently culled plays and why (cooldown, voice limit, missing clip ...), and a preview of the selected event with a slider or a list of states for each of its parameters. A parameter the engine measures can be given a value there too. Events are edited in MkAudio.
 
 ### Sound size in exported games
 
