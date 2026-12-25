@@ -89,6 +89,7 @@ A tool can let unsaved edits of the events file be heard with `POST audio/previe
 `POST audio/snapshot` turns a snapshot on or off or sets its intensity, and `POST audio/output` chooses the output preset. An engine older than mkaudio 0.12.0 answers 404 to both.
 `GET audio/state?notices=<number>` also gives what sounds and music did after that number: started, ended, markers, beats. An engine older than mkaudio 0.13.0 leaves it out.
 `POST audio/music` plays a track or playlist, goes to a section of the track that plays, takes the next track of a playlist or stops the music (mkaudio 0.14.0).
+`audio/state` also says how much of a voice is blocked, its room and whether it comes through a portal, and lists the rooms and portals (mkaudio 0.15.0).
 
 ### Security
 

@@ -214,12 +214,26 @@ Listeners run in one place, at the end of `Mixer::update` on the main thread. Ev
 ## Floor materials
 
 `setSurfaces` keeps an oriented box for each scene object with a field `surface`: its scale, or the bounds of its model. A terrain is asked for its height. The two callbacks in `SurfaceShapes` answer that, so `modules/audio` needs no asset module; `game::setSceneSounds` fills them for the game and for play in the editor.
-`surfaceAt` goes straight down from 0.25 m above the position, 3 m at most, and takes the highest hit. It uses no physics ray, which would hit the walking character itself. `play` with a position asks it only for events that declare a parameter `surface` with states; the list of these events is made when the file is read.
+`surfaceAt` goes straight down from 0.25 m above the position, 3 m at most, and takes the highest hit. It uses no physics ray, which would hit the walking character itself. `play` with a position asks it only for events that declare a parameter `surface` with states; the list of these events is made when the file is read. Inside the bounds of a marked model it takes what lies below, and the model only when there is nothing; a tilemap gives a box for each run of solid cells.
 
 ## Occlusion and reverb zones
 
 The runtime only takes numbers: `emitters()` lists the mixed 3D voices and `setOcclusion(handle, amount)` sets one (eased over 0.12 s into volume and low-pass, which uses the voice's low-pass node). The glue casts the rays: each update it checks up to 4 voices in turn with `PhysicsWorld::castRay` from the listener, stopping 1.5 m short of the sound so the body making it does not hide it. It reads the physics world between ticks on the main thread; the game exe and editor play pass `GameInstance::physics()` every frame, so audio never keeps a world from a finished match.
 Reverb zones come from the scene's `reverb_zone` objects at match start. Each update the glue finds the smallest box around the listener (boxes may be rotated) and calls `setReverb` with its values and fade time when the zone changes.
+
+With 5 rays (`EngineDesc::occlusionRays`), with `material` lines or with several listeners another path runs: rays to the middle and to four points on a disc of the sound's size, 8 rays per frame on average, loud and new sounds first. The middle ray goes on behind each body it hits, three walls at most, and multiplies what their materials let through. The material is the marked scene object at the place of the hit. With 1 ray and no materials the code above runs unchanged.
+
+### Rooms and portals
+
+`setReverbZones(scene)` also collects the rooms (zones with a field `room`) and the `sound_portal` boxes, and hands both to the mixer, which finds the way through the doors. The glue reads the field and the kind by name, so it builds with a scene module that doesn't know them. `portals()` tells the rooms on both sides of each portal, looked up 0.3 m in front of it and behind it.
+
+### Opening the device again
+
+`setSurround` and the first use of a spatializer call `restart`: the mixer is shut down and started with other values, and the glue puts back the bus volumes, snapshots, output preset, effect values, banks, rooms, audition, listeners, streams and the music at its place. Subscriptions and streams therefore have ids of the glue's own, not the mixer's. Playing sounds are lost without a notice. If the device doesn't open with more speakers, it opens in stereo.
+
+### Headphones (HRTF)
+
+The mixer knows only the interface `mkaudio::Spatializer`. `mealkit_hrtf` ({engine}`modules/audio/src/mealkit/audio/hrtf/Hrtf.cpp`) wraps the one that MkAudio builds from Steam Audio's source, and exists only when that source is in `third_party/steamaudio` (or `MEALKIT_STEAMAUDIO_DIR`); the CMake option `MEALKIT_HRTF` turns it off. The table is read by a job when the player first turns headphones on, and sounds stay panned until it is ready. `resetMatch` drops the spatializer, since its code may be in the game DLL.
 
 ## 3D sound
 

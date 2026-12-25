@@ -44,8 +44,8 @@ msgid "Audio"
 msgstr "소리"
 
 #, python-brace-format
-msgid "Master, music, effects, interface and voice volume (the audio buses), mute when the window is in the background, the output preset (headphones, TV, night) when the game's sound file has any ({doc}`sound`)"
-msgstr "전체·배경음·효과음·인터페이스·음성 볼륨(오디오 버스), 창이 뒤에 있으면 소리 끄기, 게임의 소리 파일에 있으면 출력 프리셋(헤드폰, TV, 밤, {doc}`sound`)"
+msgid "Master, music, effects, interface and voice volume (the audio buses), mute when the window is in the background, the output preset (headphones, TV, night) when the game's sound file has any ({doc}`sound`). Surround speakers, and 3D sound for headphones when the game has it"
+msgstr "전체·배경음·효과음·인터페이스·음성 볼륨(오디오 버스), 창이 뒤에 있으면 소리 끄기, 게임의 소리 파일에 있으면 출력 프리셋(헤드폰, TV, 밤, {doc}`sound`). 서라운드 스피커, 그리고 게임에 있으면 헤드폰 입체 음향"
 
 msgid "Controls"
 msgstr "조작"

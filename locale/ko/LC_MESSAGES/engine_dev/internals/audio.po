@@ -385,14 +385,36 @@ msgstr "`mealkit_soundnames`({engine}`engine/tools/SoundNames.cpp`)는 런타임
 msgid "Floor materials"
 msgstr "바닥 재질"
 
-msgid "`setSurfaces` keeps an oriented box for each scene object with a field `surface`: its scale, or the bounds of its model. A terrain is asked for its height. The two callbacks in `SurfaceShapes` answer that, so `modules/audio` needs no asset module; `game::setSceneSounds` fills them for the game and for play in the editor. `surfaceAt` goes straight down from 0.25 m above the position, 3 m at most, and takes the highest hit. It uses no physics ray, which would hit the walking character itself. `play` with a position asks it only for events that declare a parameter `surface` with states; the list of these events is made when the file is read."
-msgstr "`setSurfaces`는 `surface` 필드가 있는 씬 오브젝트마다 회전된 상자를 하나씩 가진다. 크기는 오브젝트의 스케일이나 모델을 감싸는 상자다. 지형에는 높이를 묻는다. 이 둘은 `SurfaceShapes`의 콜백이 답하므로 `modules/audio`에 asset 모듈이 필요 없다. 게임과 에디터 플레이에서는 `game::setSceneSounds`가 콜백을 채운다. `surfaceAt`은 위치보다 0.25 m 위에서 곧장 아래로 최대 3 m를 보고, 가장 높은 곳을 고른다. 걷는 캐릭터 자신에 맞을 수 있는 물리 광선은 쓰지 않는다. 위치가 있는 `play`는 상태가 있는 `surface` 파라미터를 선언한 이벤트에만 이것을 물어보며, 그 이벤트 목록은 파일을 읽을 때 만든다."
+msgid "`setSurfaces` keeps an oriented box for each scene object with a field `surface`: its scale, or the bounds of its model. A terrain is asked for its height. The two callbacks in `SurfaceShapes` answer that, so `modules/audio` needs no asset module; `game::setSceneSounds` fills them for the game and for play in the editor. `surfaceAt` goes straight down from 0.25 m above the position, 3 m at most, and takes the highest hit. It uses no physics ray, which would hit the walking character itself. `play` with a position asks it only for events that declare a parameter `surface` with states; the list of these events is made when the file is read. Inside the bounds of a marked model it takes what lies below, and the model only when there is nothing; a tilemap gives a box for each run of solid cells."
+msgstr "`setSurfaces`는 `surface` 필드가 있는 씬 오브젝트마다 회전된 상자를 하나씩 가진다. 크기는 오브젝트의 스케일이나 모델을 감싸는 상자다. 지형에는 높이를 묻는다. 이 둘은 `SurfaceShapes`의 콜백이 답하므로 `modules/audio`에 asset 모듈이 필요 없다. 게임과 에디터 플레이에서는 `game::setSceneSounds`가 콜백을 채운다. `surfaceAt`은 위치보다 0.25 m 위에서 곧장 아래로 최대 3 m를 보고, 가장 높은 곳을 고른다. 걷는 캐릭터 자신에 맞을 수 있는 물리 광선은 쓰지 않는다. 위치가 있는 `play`는 상태가 있는 `surface` 파라미터를 선언한 이벤트에만 이것을 물어보며, 그 이벤트 목록은 파일을 읽을 때 만든다. 표시된 모델의 경계 상자 안이면 그 아래에 있는 것을 고르고, 아무것도 없을 때만 그 모델을 쓴다. 타일맵은 이어진 단단한 칸마다 상자를 하나씩 낸다."
 
 msgid "Occlusion and reverb zones"
 msgstr "가림과 잔향 영역"
 
 msgid "The runtime only takes numbers: `emitters()` lists the mixed 3D voices and `setOcclusion(handle, amount)` sets one (eased over 0.12 s into volume and low-pass, which uses the voice's low-pass node). The glue casts the rays: each update it checks up to 4 voices in turn with `PhysicsWorld::castRay` from the listener, stopping 1.5 m short of the sound so the body making it does not hide it. It reads the physics world between ticks on the main thread; the game exe and editor play pass `GameInstance::physics()` every frame, so audio never keeps a world from a finished match. Reverb zones come from the scene's `reverb_zone` objects at match start. Each update the glue finds the smallest box around the listener (boxes may be rotated) and calls `setReverb` with its values and fade time when the zone changes."
 msgstr "런타임은 숫자만 받는다: `emitters()`는 믹스되는 3D 목소리를 나열하고 `setOcclusion(handle, amount)`가 하나를 정한다(0.12초에 걸쳐 볼륨과 로우패스로 바뀌며, 목소리의 로우패스 노드를 쓴다). 광선은 글루가 쏜다: 매 업데이트 리스너에서 `PhysicsWorld::castRay`로 목소리를 최대 4개씩 차례로 확인하고, 소리를 내는 몸체가 소리를 가리지 않도록 소리 1.5 m 앞에서 멈춘다. 물리 월드는 메인 스레드에서 틱 사이에 읽는다. 게임 exe와 에디터 플레이가 매 프레임 `GameInstance::physics()`를 넘기므로 오디오가 끝난 매치의 월드를 들고 있는 일은 없다. 잔향 영역은 매치 시작 때 씬의 `reverb_zone` 오브젝트에서 온다. 매 업데이트 글루는 리스너를 감싸는 가장 작은 상자(회전된 상자도)를 찾고, 영역이 바뀌면 그 값과 바뀌는 시간으로 `setReverb`를 부른다."
+
+msgid "With 5 rays (`EngineDesc::occlusionRays`), with `material` lines or with several listeners another path runs: rays to the middle and to four points on a disc of the sound's size, 8 rays per frame on average, loud and new sounds first. The middle ray goes on behind each body it hits, three walls at most, and multiplies what their materials let through. The material is the marked scene object at the place of the hit. With 1 ray and no materials the code above runs unchanged."
+msgstr "광선 5개(`EngineDesc::occlusionRays`), `material` 줄, 여러 리스너 가운데 하나라도 쓰면 다른 경로를 탄다. 소리의 가운데와, 소리 크기만 한 원판 위의 네 점으로 광선을 쏜다. 프레임마다 평균 8개이고 크게 들리는 소리와 새 소리가 먼저다. 가운데 광선은 맞은 몸체 뒤로 벽 세 개까지 이어지며, 재질이 통과시키는 양을 곱한다. 재질은 맞은 자리에 있는, 표시된 씬 오브젝트의 것이다. 광선 1개에 재질이 없으면 위의 코드가 그대로 돈다."
+
+msgid "Rooms and portals"
+msgstr "방과 포털"
+
+msgid "`setReverbZones(scene)` also collects the rooms (zones with a field `room`) and the `sound_portal` boxes, and hands both to the mixer, which finds the way through the doors. The glue reads the field and the kind by name, so it builds with a scene module that doesn't know them. `portals()` tells the rooms on both sides of each portal, looked up 0.3 m in front of it and behind it."
+msgstr "`setReverbZones(scene)`은 방(`room` 필드가 있는 영역)과 `sound_portal` 상자도 모아 믹서에 넘기고, 문을 지나는 길은 믹서가 찾는다. 글루는 필드와 종류를 이름으로 읽으므로 이것을 모르는 씬 모듈과도 빌드된다. `portals()`는 포털 양쪽의 방을 알려 주며, 앞뒤 0.3 m 지점에서 찾는다."
+
+msgid "Opening the device again"
+msgstr "장치 다시 열기"
+
+msgid "`setSurround` and the first use of a spatializer call `restart`: the mixer is shut down and started with other values, and the glue puts back the bus volumes, snapshots, output preset, effect values, banks, rooms, audition, listeners, streams and the music at its place. Subscriptions and streams therefore have ids of the glue's own, not the mixer's. Playing sounds are lost without a notice. If the device doesn't open with more speakers, it opens in stereo."
+msgstr "`setSurround`와 스페이셜라이저의 첫 사용은 `restart`를 부른다. 믹서를 닫고 다른 값으로 다시 연 다음, 글루가 버스 볼륨, 스냅샷, 출력 프리셋, 효과 값, 뱅크, 방, 음소거·솔로, 리스너, 스트림, 하던 자리의 음악을 되돌린다. 그래서 구독과 스트림의 번호는 믹서 것이 아니라 글루 자신의 것이다. 재생 중인 소리는 알림 없이 사라진다. 스피커를 늘려 열지 못하면 스테레오로 연다."
+
+msgid "Headphones (HRTF)"
+msgstr "헤드폰(HRTF)"
+
+#, python-brace-format
+msgid "The mixer knows only the interface `mkaudio::Spatializer`. `mealkit_hrtf` ({engine}`modules/audio/src/mealkit/audio/hrtf/Hrtf.cpp`) wraps the one that MkAudio builds from Steam Audio's source, and exists only when that source is in `third_party/steamaudio` (or `MEALKIT_STEAMAUDIO_DIR`); the CMake option `MEALKIT_HRTF` turns it off. The table is read by a job when the player first turns headphones on, and sounds stay panned until it is ready. `resetMatch` drops the spatializer, since its code may be in the game DLL."
+msgstr "믹서는 `mkaudio::Spatializer` 인터페이스만 안다. `mealkit_hrtf`({engine}`modules/audio/src/mealkit/audio/hrtf/Hrtf.cpp`)는 MkAudio가 Steam Audio 소스로 만드는 구현을 감싼다. 그 소스가 `third_party/steamaudio`(또는 `MEALKIT_STEAMAUDIO_DIR`)에 있을 때만 생기고, CMake 옵션 `MEALKIT_HRTF`로 끌 수 있다. 플레이어가 헤드폰을 처음 켤 때 잡이 표를 읽고, 준비될 때까지는 패닝으로 들린다. 코드가 게임 DLL에 있을 수 있어서 `resetMatch`는 스페이셜라이저를 버린다."
 
 msgid "3D sound"
 msgstr "3D 소리"

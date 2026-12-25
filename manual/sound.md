@@ -374,7 +374,7 @@ jump outro stop
 - `at`: where the jump can happen: `end` of the section (default), `bar`, `beat`, `immediate`, or the name of a `marker`.
 - `if threat = boss and health < 0.3`: only while this holds. For "or", write a second line. `chance 0.5` lets the line hold only sometimes.
 - `fill drum_roll 2` plays a sound event for two beats between the parts. `keep` lands on the same bar and beat of the other section. `fade` crosses over in that many seconds.
-- **The order is the priority**: the first line that fits wins. In the example, `a` repeats until the boss comes.
+- **The order is the priority**: the earliest point comes first; at the same point the first line that fits wins. In the example, `a` repeats until the boss comes.
 - A condition is read 0.2 seconds before the point, since files need time to open. A later change waits for the next point.
 - Without a line that fits, the next section in time follows.
 
@@ -395,7 +395,7 @@ enter * at beat fill hit_fill 1
 - `land`: `start` (default), `same` (the same bar and beat, for two versions of one song), `section <name>` or `marker <name>`.
 - `out` and `in` are the fades in seconds. What a line leaves out comes from `transition` and `crossfade`.
 
-**Stems with their own settings.** `stem choir sounds/choir.wav` adds a stem with its own `choir.volume`, and `curve threat choir.volume 0:0 1:1` lets a parameter move it. A track plays at most 8 stems at once.
+**Stems with their own settings.** `stem choir sounds/choir.wav` adds a stem with its own `choir.volume`, and `curve threat choir.volume 0:0 1:1` lets a parameter move it. A track can have at most 8 stems, those in groups included.
 A `group` picks stems at random, so a loop doesn't sound the same each time:
 
 ```text
@@ -437,6 +437,9 @@ audio::Subscription m_beat;
 // GameSession::start
 m_beat = ctx.audio.listen(audio::noticeBit(audio::NoticeKind::MusicBeat), "arena",
                           [this](const audio::Notice&) { m_flash = 1.0f; });
+
+// GameSession::stop
+m_beat.reset();
 ```
 
 | Kind | When |
@@ -449,7 +452,7 @@ m_beat = ctx.audio.listen(audio::noticeBit(audio::NoticeKind::MusicBeat), "arena
 | `MusicMarker` | The track passes one of its markers: `marker drop 32.5` in the `music` block, in seconds |
 
 - Join several kinds with `|`. The name is an event or a track, and an empty name means all. `listen(handle, kinds, ...)` follows one playing sound.
-- `listen` returns a `Subscription`, and the callback works as long as that exists. Keep it in the object the callback uses, such as the match object. The end of a match ends all of them.
+- `listen` returns a `Subscription`, and the callback works as long as that exists. Keep it in the object the callback uses, such as the match object, and call `reset()` in its `stop()`: the exported game keeps the match object longer than the match. In the editor, stopping play ends all callbacks as well.
 - Callbacks run on the main thread once per frame, after the ticks. They may play and stop sounds. `late` tells how many seconds ago the moment was.
 - **Callbacks are for the picture and the sound only.** Never change the game state or the player's input from one: machines run at different frame rates, so the match would differ between players and in replays. A rule that follows the music counts ticks instead, since the tempo and the tick rate are known.
 - Never wait for a callback either, for example to end an intro. A machine without a sound device gets none.
@@ -516,6 +519,70 @@ ctx.settings.set(values);
 The engine muffles 3D sounds behind walls: every frame it checks a few of the playing 3D sounds with a physics ray from the listener, and a blocked sound eases to its event's `occlusionVolume` and `occlusionLowpass`. This needs the game to return its physics world from `GameInstance::physics()` (the sample does).
 A **reverb zone** is a scene object (**Add > Reverb zone** in MkRender): a box with room size, damping, amount, width and a change time. While the listener is inside it (the smallest one when zones overlap), buses with `reverb true` get that reverb, and it fades back out when the listener leaves. Reverb zones are view only and outside the content hash, so players may differ in them.
 
+By default a sound is behind a wall or it is not. In `GameInstance::start`, `ctx.audio.setOcclusionRays(5)` checks five points of a sound instead of one, so a sound half behind a corner is half muffled. It stays within a fixed number of rays per frame.
+
+### Wall materials
+
+`material` lines at the top of the events file, before the first block, say how much comes through one wall:
+
+```text
+material wood volume 0.35 lowpass 1200
+material concrete volume 0.05 lowpass 400
+material default volume 0.2 lowpass 800
+```
+
+- The name is the text field `surface` of the scene object, the same as for footsteps. `default` is for walls without a line of their own; without it they muffle like `occlusionVolume` and `occlusionLowpass` of the event.
+- A sound is followed through up to three walls, and each one takes its share. Two walls in one model with one collision body count once.
+
+### Rooms and doors
+
+A sound in the next room comes through the open door, not straight through the wall. This needs rooms and portals in the scene:
+
+- A room is a reverb zone with a name in the field `room`. Zones with the same name are one room, for an L shape. Everything outside the zones is one more room.
+- A portal is a **Sound portal** object (`sound_portal`): a flat box in the doorway, as large as the opening. Its thinnest side is the way through, and there must be a different room 30 cm in front of it and behind it.
+- The field `open` is how far it is open at the start (0 to 1). Game code follows the door it draws with `ctx.audio.setPortalOpen("cellar_door", amount)`, where the name is the object's.
+
+The sound then seems to come from the door, quieter and duller the further the way bends. Through a closed door you hear what the wall lets through. Rooms and portals are view only, like reverb zones, and need module-scene 0.3.23. Without rooms nothing is computed.
+
+### Size, direction and distance
+
+```text
+event generator
+clips sounds/generator.wav
+size 2.5
+coneInner 90
+coneOuter 200
+coneVolume 0.3
+coneLowpass 2500
+parameter far
+far.source distance
+far.max 40
+curve far lowpass 5:20000:exp 40:2500
+curve far flat 1:1 4:0
+```
+
+- `size`: the radius of the source in meters. Close by, a big thing is heard from a wide angle and not from one point.
+- `coneInner`, `coneOuter`: full angles in degrees. Inside the inner one the sound is as it is, outside the outer one it has `coneVolume` and `coneLowpass`. It needs the direction from the game, `ctx.audio.setDirection(handle, forward)`; without a call the sound is the same all around.
+- A parameter with `source distance` can move `lowpass`, `flat` (1: heard without a direction, 0: from its place), `spread` (degrees) or a send such as `send.hall`.
+
+### Surround speakers and headphones
+
+The standard settings screen (settings module 0.2.3) has two more rows under **Audio**, both off at first:
+
+- **Surround speakers** (`audio.surround`) plays 5.1 or 7.1 when the device has it, and stereo otherwise. Changing it opens the sound device again: sounds that play end, and the music goes on at its place. `sub 0.3` in a `mixbus` block sends the lowest tones of that bus to the subwoofer.
+- **3D sound for headphones** (`audio.headphones`) lets the player hear above, below and behind (HRTF). The row is only there when the game has it.
+
+Headphone sound is an extra library, so other games don't grow. It is made from the source of Steam Audio (Apache-2.0), which is **not part of the engine yet**; until it is, the lines below do nothing. In the game's `CMakeLists.txt`, after `mealkit_add_game`:
+
+```cmake
+if(TARGET mealkit_hrtf)
+    target_link_libraries(${game_target} PRIVATE mealkit_hrtf)
+    target_compile_definitions(${game_target} PRIVATE GAME_HRTF=1)
+endif()
+```
+
+Put the measured ears, `cipic_124.sofa` from the CIPIC database, into `assets/hrtf/` and call `audio::useHrtf(ctx.audio)` (`mealkit/audio/Hrtf.h`) in `GameInstance::start`, inside `#if GAME_HRTF`. The file is 3.6 MB and is read in the background when the player first turns the setting on. Name CIPIC and Steam Audio in your game's notices.
+
 ### Voice management
 
 The engine mixes at most `audioVoices` voices at once (Project Settings, default 32). Voices beyond that, and voices too far or too quiet to hear, become **virtual**: they keep counting their play position without being mixed, and come back when they are audible again.
@@ -541,7 +608,7 @@ ctx.audio.playMusic(sounds::music::arena);
 
 ### Sounds panel
 
-Assets > Data > Sounds, and Window > More Diagnostics > Sound Monitor in the MealKit editor show the output buses with level meters and volume (their effects and sends when you hold the mouse over a slider), the output preset, the playing voices (mixed or virtual, audibility, distance), the dialogue lines that play and wait, the banks with their memory, the most recently culled plays and why (cooldown, voice limit, missing clip, chance ...), and a preview of the selected event with a slider or a list of states for each of its parameters. A parameter the engine measures can be given a value there too, and the clips that play in the event are listed with their times. Hold the mouse over a playing voice to see the same for a sound of the game. Events are edited in MkAudio.
+Assets > Data > Sounds, and Window > More Diagnostics > Sound Monitor in the MealKit editor show the output buses with level meters and volume (their effects and sends when you hold the mouse over a slider), the output preset, the playing voices (mixed or virtual, audibility, distance, how much is blocked, and with rooms the way the sound takes), the rooms and portals (red: a portal with the same room on both sides), the dialogue lines that play and wait, the banks with their memory, the most recently culled plays and why (cooldown, voice limit, missing clip, chance ...), and a preview of the selected event with a slider or a list of states for each of its parameters. A parameter the engine measures can be given a value there too, and the clips that play in the event are listed with their times. Hold the mouse over a playing voice to see the same for a sound of the game. Events are edited in MkAudio.
 
 ### Sound size in exported games
 
