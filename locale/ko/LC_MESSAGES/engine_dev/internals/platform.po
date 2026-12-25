@@ -208,8 +208,8 @@ msgstr "마우스 버튼을 누르면 모든 버튼을 뗄 때까지 마우스�
 msgid "When the window loses focus, all keys and buttons are cleared and the cursor is released, so no key stays stuck down."
 msgstr "창이 포커스를 잃으면 모든 키와 버튼을 지우고 커서를 놓아주므로, 눌린 채로 남는 키가 없다."
 
-msgid "Typed text comes from `WM_CHAR`: UTF-16 units (joined when a character takes two) become UTF-8 in `text()`, after the input method has composed them, so Korean works. Backspaces are counted separately (`backspaces()`, key repeat included). Text input widgets use these."
-msgstr "친 글자는 `WM_CHAR`에서 온다: UTF-16 단위(두 개로 오는 글자는 합친다)가 입력기 조합이 끝난 뒤 `text()`에 UTF-8로 들어가므로 한글이 된다. 지우기는 따로 센다(`backspaces()`, 키 반복 포함). 글자 입력 위젯이 이것을 쓴다."
+msgid "Typed text comes from `WM_CHAR`: UTF-16 units (joined when a character takes two) become UTF-8 in `text()`, after the input method has composed them, so Korean works. Backspaces are counted separately (`backspaces()`, key repeat included). Text input widgets use these. The other editing keys come in order, repeats included, from `presses()`, and `clipboardText`/`setClipboardText` reach the system clipboard."
+msgstr "친 글자는 `WM_CHAR`에서 온다: UTF-16 단위(두 개로 오는 글자는 합친다)가 입력기 조합이 끝난 뒤 `text()`에 UTF-8로 들어가므로 한글이 된다. 지우기는 따로 센다(`backspaces()`, 키 반복 포함). 글자 입력 위젯이 이것을 쓴다. 다른 편집 키는 `presses()`에서 누른 차례대로(반복 포함) 오고, `clipboardText`/`setClipboardText`가 시스템 클립보드를 읽고 쓴다."
 
 msgid "`close()` makes the next `pumpMessages()` return `false` (a game's Quit button)."
 msgstr "`close()`를 부르면 다음 `pumpMessages()`가 `false`를 돌려준다(게임의 [끝내기] 버튼)."

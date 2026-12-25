@@ -58,7 +58,7 @@ When a port to another system starts, only `platform/<os>/` and the RHI backend 
 - Mouse movement for camera control comes from **Raw Input** (`WM_INPUT`), so it has no pointer acceleration and does not stop at the screen edge. The cursor position comes from `WM_MOUSEMOVE`.
 - Pressing a mouse button captures the mouse to the window until all buttons are up, so a drag that leaves the window still ends.
 - When the window loses focus, all keys and buttons are cleared and the cursor is released, so no key stays stuck down.
-- Typed text comes from `WM_CHAR`: UTF-16 units (joined when a character takes two) become UTF-8 in `text()`, after the input method has composed them, so Korean works. Backspaces are counted separately (`backspaces()`, key repeat included). Text input widgets use these.
+- Typed text comes from `WM_CHAR`: UTF-16 units (joined when a character takes two) become UTF-8 in `text()`, after the input method has composed them, so Korean works. Backspaces are counted separately (`backspaces()`, key repeat included). Text input widgets use these. The other editing keys come in order, repeats included, from `presses()`, and `clipboardText`/`setClipboardText` reach the system clipboard.
 - `close()` makes the next `pumpMessages()` return `false` (a game's Quit button).
 
 Game code does not read `Input` directly. It reads named actions from `input::Actions`, which the engine fills from `Input` and the gamepad (see {doc}`../../manual/input`). `window.input()` is for engine and debug keys.
