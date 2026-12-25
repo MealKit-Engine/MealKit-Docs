@@ -933,8 +933,8 @@ msgstr ""
 msgid "`section <name> <start> [<end>]` names a part of the files, in seconds. Without an end it goes up to the next section. The words of the lines below (`end`, `bar`, `beat`, `immediate`, `stop`, `start`, `same`, `none`) can't be names. Game code only says what happens, `ctx.audio.setGlobalParam(\"threat\", \"boss\")`, and the `jump` lines say what the music does then:"
 msgstr "`section <이름> <시작> [<끝>]`은 파일의 한 부분에 이름을 붙인다. 단위는 초다. 끝을 비우면 다음 구간까지다. 아래 줄에 쓰는 낱말(`end`, `bar`, `beat`, `immediate`, `stop`, `start`, `same`, `none`)은 이름으로 쓸 수 없다. 게임 코드는 무슨 일이 일어났는지만 말하고(`ctx.audio.setGlobalParam(\"threat\", \"boss\")`), 그때 음악이 어떻게 할지는 `jump` 줄이 정한다:"
 
-msgid "`jump <from> <to>`: the first name is the section that plays, or `*` for any. `stop` instead of the second name ends the track."
-msgstr "`jump <어디서> <어디로>`: 첫 이름은 재생 중인 구간이고, `*`는 모든 구간이다. 둘째 이름 대신 `stop`을 쓰면 트랙이 끝난다."
+msgid "`jump <from> <to>`: the first name is the section that plays, or `*` for any. A `*` line doesn't start the section it names again while that one plays, except `at end`. `stop` instead of the second name ends the track."
+msgstr "`jump <어디서> <어디로>`: 첫 이름은 재생 중인 구간이고, `*`는 모든 구간이다. `*` 줄은 `at end`가 아니면 이미 재생 중인 그 구간을 다시 시작하지 않는다. 둘째 이름 대신 `stop`을 쓰면 트랙이 끝난다."
 
 msgid "`at`: where the jump can happen: `end` of the section (default), `bar`, `beat`, `immediate`, or the name of a `marker`."
 msgstr "`at`: 옮겨 갈 수 있는 지점. 구간의 끝(`end`, 기본), 마디(`bar`), 박자(`beat`), 바로(`immediate`), 또는 `marker`의 이름."
@@ -948,8 +948,8 @@ msgstr "`fill drum_roll 2`는 구간 사이에 소리 이벤트를 두 박자 �
 msgid "**The order is the priority**: the earliest point comes first; at the same point the first line that fits wins. In the example, `a` repeats until the boss comes."
 msgstr "**순서가 우선순위다.** 가장 먼저 오는 지점이 앞서고, 같은 지점에서는 맞는 줄 가운데 첫 줄을 쓴다. 예시에서는 보스가 나올 때까지 `a`가 되풀이된다."
 
-msgid "A condition is read 0.2 seconds before the point, since files need time to open. A later change waits for the next point."
-msgstr "조건은 그 지점보다 0.2초 먼저 읽는다. 파일을 여는 데 시간이 들기 때문이다. 그 뒤에 바뀐 값은 다음 지점까지 기다린다."
+msgid "A condition is read 0.2 seconds before the point (0.05 for `immediate`), since files need time to open. A later change waits for the next point."
+msgstr "조건은 그 지점보다 0.2초(`immediate`는 0.05초) 먼저 읽는다. 파일을 여는 데 시간이 들기 때문이다. 그 뒤에 바뀐 값은 다음 지점까지 기다린다."
 
 msgid "Without a line that fits, the next section in time follows."
 msgstr "맞는 줄이 없으면 시간 순서로 다음 구간이 이어진다."
@@ -980,8 +980,8 @@ msgstr "이름은 트랙, 트랙의 구간, 다른 모든 트랙(`*`), 조용한
 msgid "`land`: `start` (default), `same` (the same bar and beat, for two versions of one song), `section <name>` or `marker <name>`."
 msgstr "`land`: 시작할 곳. `start`(처음, 기본), `same`(같은 마디와 박자, 한 곡의 두 버전에 쓴다), `section <이름>`, `marker <이름>`."
 
-msgid "`out` and `in` are the fades in seconds. What a line leaves out comes from `transition` and `crossfade`."
-msgstr "`out`과 `in`은 페이드 시간(초)이다. 줄에 없는 것은 `transition`과 `crossfade`를 따른다."
+msgid "`out` and `in` are the fades in seconds. What a line leaves out comes from `transition` and `crossfade`. In a playlist, tracks follow each other without a fade unless a line has `out`."
+msgstr "`out`과 `in`은 페이드 시간(초)이다. 줄에 없는 것은 `transition`과 `crossfade`를 따른다. 재생 목록에서는 `out`이 있는 줄이 없으면 트랙이 페이드 없이 이어진다."
 
 msgid "**Stems with their own settings.** `stem choir sounds/choir.wav` adds a stem with its own `choir.volume`, and `curve threat choir.volume 0:0 1:1` lets a parameter move it. A track can have at most 8 stems, those in groups included. A `group` picks stems at random, so a loop doesn't sound the same each time:"
 msgstr "**따로 설정하는 스템.** `stem choir sounds/choir.wav`는 자기 볼륨(`choir.volume`)이 있는 스템을 더하고, `curve threat choir.volume 0:0 1:1`로 파라미터가 그 볼륨을 움직인다. 한 트랙의 스템은 그룹 안의 것까지 합쳐 8개까지다. `group`은 스템을 무작위로 골라서, 되풀이할 때마다 똑같이 들리지 않게 한다:"
@@ -1304,8 +1304,8 @@ msgstr "**서라운드 스피커**(`audio.surround`)는 장치가 5.1이나 7.1�
 msgid "**3D sound for headphones** (`audio.headphones`) lets the player hear above, below and behind (HRTF). The row is only there when the game has it."
 msgstr "**헤드폰 입체 음향**(`audio.headphones`)을 켜면 위, 아래, 뒤에서 나는 소리도 구별된다(HRTF). 이 기능이 있는 게임에서만 줄이 보인다."
 
-msgid "Headphone sound is an extra library, so other games don't grow. It is made from the source of Steam Audio (Apache-2.0), which is **not part of the engine yet**; until it is, the lines below do nothing. In the game's `CMakeLists.txt`, after `mealkit_add_game`:"
-msgstr "헤드폰 입체 음향은 따로 링크하는 라이브러리라서 쓰지 않는 게임은 커지지 않는다. Steam Audio의 소스(Apache-2.0)로 만드는데, 그 소스는 **아직 엔진에 들어 있지 않다**. 들어오기 전까지 아래 줄은 아무 일도 하지 않는다. 게임의 `CMakeLists.txt`에서 `mealkit_add_game` 다음에 쓴다:"
+msgid "Headphone sound is an extra library, so other games don't grow. It is made from the source of Steam Audio (Apache-2.0) in the engine's `third_party/steamaudio`. In the game's `CMakeLists.txt`, after `mealkit_add_game`:"
+msgstr "헤드폰 입체 음향은 따로 링크하는 라이브러리라서 쓰지 않는 게임은 커지지 않는다. 엔진의 `third_party/steamaudio`에 있는 Steam Audio의 소스(Apache-2.0)로 만든다. 게임의 `CMakeLists.txt`에서 `mealkit_add_game` 다음에 쓴다:"
 
 #, python-brace-format
 msgid ""
@@ -1319,8 +1319,8 @@ msgstr ""
 "    target_compile_definitions(${game_target} PRIVATE GAME_HRTF=1)\n"
 "endif()\n"
 
-msgid "Put the measured ears, `cipic_124.sofa` from the CIPIC database, into `assets/hrtf/` and call `audio::useHrtf(ctx.audio)` (`mealkit/audio/Hrtf.h`) in `GameInstance::start`, inside `#if GAME_HRTF`. The file is 3.6 MB and is read in the background when the player first turns the setting on. Name CIPIC and Steam Audio in your game's notices."
-msgstr "측정한 귀 데이터인 CIPIC 데이터베이스의 `cipic_124.sofa`를 `assets/hrtf/`에 넣고, `GameInstance::start`에서 `#if GAME_HRTF` 안에 `audio::useHrtf(ctx.audio)`(`mealkit/audio/Hrtf.h`)를 부른다. 파일은 3.6 MB이고 플레이어가 설정을 처음 켤 때 백그라운드에서 읽는다. 게임의 고지에 CIPIC과 Steam Audio를 적는다."
+msgid "Copy the measured ears, `cipic_124.sofa` from the CIPIC database, from the engine's `third_party/steamaudio/data/` into `assets/hrtf/` and call `audio::useHrtf(ctx.audio)` (`mealkit/audio/Hrtf.h`) in `GameInstance::start`, inside `#if GAME_HRTF`. The file is 3.6 MB and is read in the background when the player first turns the setting on. The export writes the notices of CIPIC and Steam Audio into `THIRD_PARTY_NOTICES.txt`."
+msgstr "측정한 귀 데이터인 CIPIC 데이터베이스의 `cipic_124.sofa`를 엔진의 `third_party/steamaudio/data/`에서 `assets/hrtf/`로 복사하고, `GameInstance::start`에서 `#if GAME_HRTF` 안에 `audio::useHrtf(ctx.audio)`(`mealkit/audio/Hrtf.h`)를 부른다. 파일은 3.6 MB이고 플레이어가 설정을 처음 켤 때 백그라운드에서 읽는다. CIPIC과 Steam Audio의 고지는 내보내기가 `THIRD_PARTY_NOTICES.txt`에 적는다."
 
 msgid "Voice management"
 msgstr "목소리 관리"

@@ -430,12 +430,12 @@ jump outro stop
 
 `section <name> <start> [<end>]` names a part of the files, in seconds. Without an end it goes up to the next section. The words of the lines below (`end`, `bar`, `beat`, `immediate`, `stop`, `start`, `same`, `none`) can't be names. Game code only says what happens, `ctx.audio.setGlobalParam("threat", "boss")`, and the `jump` lines say what the music does then:
 
-- `jump <from> <to>`: the first name is the section that plays, or `*` for any. `stop` instead of the second name ends the track.
+- `jump <from> <to>`: the first name is the section that plays, or `*` for any. A `*` line doesn't start the section it names again while that one plays, except `at end`. `stop` instead of the second name ends the track.
 - `at`: where the jump can happen: `end` of the section (default), `bar`, `beat`, `immediate`, or the name of a `marker`.
 - `if threat = boss and health < 0.3`: only while this holds. For "or", write a second line. `chance 0.5` lets the line hold only sometimes.
 - `fill drum_roll 2` plays a sound event for two beats between the parts. `keep` lands on the same bar and beat of the other section. `fade` crosses over in that many seconds.
 - **The order is the priority**: the earliest point comes first; at the same point the first line that fits wins. In the example, `a` repeats until the boss comes.
-- A condition is read 0.2 seconds before the point, since files need time to open. A later change waits for the next point.
+- A condition is read 0.2 seconds before the point (0.05 for `immediate`), since files need time to open. A later change waits for the next point.
 - Without a line that fits, the next section in time follows.
 
 `ctx.audio.musicGoTo("outro")` jumps by hand, on the next bar if nothing else is given. `ctx.audio.music()` tells the section and the next one.
@@ -453,7 +453,7 @@ enter * at beat fill hit_fill 1
 
 - The name is a track, a section of a track, `*` for any other track, or `none` for silence. The most exact line wins, whatever the order.
 - `land`: `start` (default), `same` (the same bar and beat, for two versions of one song), `section <name>` or `marker <name>`.
-- `out` and `in` are the fades in seconds. What a line leaves out comes from `transition` and `crossfade`.
+- `out` and `in` are the fades in seconds. What a line leaves out comes from `transition` and `crossfade`. In a playlist, tracks follow each other without a fade unless a line has `out`.
 
 **Stems with their own settings.** `stem choir sounds/choir.wav` adds a stem with its own `choir.volume`, and `curve threat choir.volume 0:0 1:1` lets a parameter move it. A track can have at most 8 stems, those in groups included.
 A `group` picks stems at random, so a loop doesn't sound the same each time:
@@ -632,7 +632,7 @@ The standard settings screen (settings module 0.2.3) has two more rows under **A
 - **Surround speakers** (`audio.surround`) plays 5.1 or 7.1 when the device has it, and stereo otherwise. Changing it opens the sound device again: sounds that play end, and the music goes on at its place (a playlist starts with its first track). A loop doesn't come back by itself: listen for its `Ended` and start it again. `sub 0.3` in a `mixbus` block sends the lowest tones of that bus to the subwoofer.
 - **3D sound for headphones** (`audio.headphones`) lets the player hear above, below and behind (HRTF). The row is only there when the game has it.
 
-Headphone sound is an extra library, so other games don't grow. It is made from the source of Steam Audio (Apache-2.0), which is **not part of the engine yet**; until it is, the lines below do nothing. In the game's `CMakeLists.txt`, after `mealkit_add_game`:
+Headphone sound is an extra library, so other games don't grow. It is made from the source of Steam Audio (Apache-2.0) in the engine's `third_party/steamaudio`. In the game's `CMakeLists.txt`, after `mealkit_add_game`:
 
 ```cmake
 if(TARGET mealkit_hrtf)
@@ -641,7 +641,7 @@ if(TARGET mealkit_hrtf)
 endif()
 ```
 
-Put the measured ears, `cipic_124.sofa` from the CIPIC database, into `assets/hrtf/` and call `audio::useHrtf(ctx.audio)` (`mealkit/audio/Hrtf.h`) in `GameInstance::start`, inside `#if GAME_HRTF`. The file is 3.6 MB and is read in the background when the player first turns the setting on. Name CIPIC and Steam Audio in your game's notices.
+Copy the measured ears, `cipic_124.sofa` from the CIPIC database, from the engine's `third_party/steamaudio/data/` into `assets/hrtf/` and call `audio::useHrtf(ctx.audio)` (`mealkit/audio/Hrtf.h`) in `GameInstance::start`, inside `#if GAME_HRTF`. The file is 3.6 MB and is read in the background when the player first turns the setting on. The export writes the notices of CIPIC and Steam Audio into `THIRD_PARTY_NOTICES.txt`.
 
 ### Voice management
 
