@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 03:26+0000\n"
+"POT-Creation-Date: 2026-12-25 04:47+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -449,6 +449,12 @@ msgstr "`.loop`"
 msgid "Clips: this one goes round by itself while the sound plays"
 msgstr "클립: 소리가 나는 동안 이 클립만 스스로 반복한다"
 
+msgid "`.loopFrom`, `.loopTo`"
+msgstr "`.loopFrom`, `.loopTo`"
+
+msgid "Clips with `.loop`: the part that repeats, in seconds of the file (\"Loop points\" below)"
+msgstr "`.loop`이 있는 클립: 반복되는 구간, 파일의 초 단위 (아래 \"반복 지점\")"
+
 msgid "With `loop true` an event with tracks or a `length` comes round as a whole, not clip by clip: from `loopStart` to `length` (seconds; without `length`, to the end of the last clip), and each round picks its clips again."
 msgstr "`loop true`이면 트랙이나 `length`가 있는 이벤트는 클립 하나하나가 아니라 전체가 반복된다: `loopStart`에서 `length`까지(초, `length`가 없으면 마지막 클립의 끝까지) 돌고, 돌 때마다 클립을 다시 고른다."
 
@@ -565,8 +571,8 @@ msgstr "MkAudio"
 msgid "MkAudio is a separate program for sound designers ([MkAudio](https://github.com/MealKit-Engine/MkAudio), free, MIT). Open it from the editor's **Tools** menu once it is installed ({doc}`tools`), or start it with `MkAudio --project <project folder>`."
 msgstr "MkAudio는 사운드 디자이너용 별도 프로그램이다([MkAudio](https://github.com/MealKit-Engine/MkAudio), 무료, MIT). 설치하면 에디터 **도구** 메뉴에서 열거나({doc}`tools`) `MkAudio --project <프로젝트 폴더>`로 실행한다."
 
-msgid "**Events**: the list of events, with add, duplicate and delete. Events with a missing clip are red. Double-click an event to play it."
-msgstr "**Events**: 이벤트 목록과 추가·복제·지우기. 클립이 없는 이벤트는 빨갛다. 두 번 누르면 재생한다."
+msgid "**Events**: the list of events, with add, duplicate and delete. Events with a missing clip are red. Double-click an event to play it. Ctrl and Shift click select several, and a change then goes to all of them. Events can have a folder, tags (search for `tag:combat`) and a color, and be muted or soloed while you listen."
+msgstr "**Events**: 이벤트 목록. 추가, 복제, 삭제를 한다. 클립이 없는 이벤트는 빨간색이다. 이벤트를 더블클릭하면 재생한다. Ctrl과 Shift를 누르고 클릭하면 여러 개를 고르고, 이때 값을 바꾸면 모두 바뀐다. 이벤트에 폴더, 태그(`tag:combat`으로 검색), 색을 줄 수 있고, 듣는 동안 음소거하거나 솔로로 들을 수 있다."
 
 msgid "**Event**: every setting of the selected event. Clips are picked from the `.wav` and `.ogg` files under `assets/`. Each clip shows its waveform and length; click it to hear that file alone. Parameters, modulators and curves have a graph each: double-click a curve to add a point, drag to move one, right-click for the shapes. The **Preset** row picks a preset; values that differ from it are bold. The 3D section draws the distance fade."
 msgstr "**Event**: 고른 이벤트의 모든 설정. 클립은 `assets/` 아래의 `.wav`·`.ogg` 파일에서 고른다. 클립마다 파형과 길이가 보이고, 누르면 그 파일만 들려준다. 파라미터, 모듈레이터, 곡선마다 그래프가 있다: 곡선은 두 번 눌러 점을 더하고, 끌어서 옮기고, 오른쪽 버튼으로 모양을 고른다. **Preset** 줄에서 프리셋을 고르며, 프리셋과 다른 값은 굵게 보인다. 3D 칸은 거리에 따른 감쇠를 그린다."
@@ -580,8 +586,8 @@ msgstr "**Music**: 음악 트랙과 그 스템, 템포, 전환, 스템 파라미
 msgid "**Mix**: snapshots, each with a **preview** box that turns it on in the preview, and reverb sliders to hear buses with reverb."
 msgstr "**Mix**: 스냅샷. 각각 미리 듣기에서 켜는 **preview** 상자가 있고, 잔향이 켜진 버스를 들어 보는 잔향 슬라이더가 있다."
 
-msgid "**Loudness**: how loud the preview is to the ear (LUFS) and its highest peak. **Measure loudness** lists every event and track, so one that is much louder than the rest is easy to find."
-msgstr "**Loudness**: 미리보기가 귀에 얼마나 크게 들리는지(LUFS)와 가장 높은 피크. **Measure loudness**는 모든 이벤트와 음악 트랙을 표로 보여 주므로, 나머지보다 훨씬 큰 소리를 쉽게 찾는다."
+msgid "**Loudness**: how loud the preview is to the ear (LUFS) and its highest peak. **Measure loudness** lists every event and track, so one that is much louder than the rest is easy to find. **Spectrum** shows how loud each pitch of a bus is now, with a line for the peaks."
+msgstr "**Loudness**: 미리보기가 귀에 얼마나 크게 들리는지(LUFS)와 가장 높은 피크. **Measure loudness**는 모든 이벤트와 음악 트랙을 표로 보여 주므로, 나머지보다 훨씬 큰 소리를 쉽게 찾는다. **Spectrum**은 지금 버스의 소리가 음높이마다 얼마나 큰지와 피크 선을 보여 준다."
 
 msgid "**Preview**: plays the selected event through the same runtime the game uses, with a slider for each parameter (a list for one with states), the distance and the occlusion. It can also say the event as a dialogue line."
 msgstr "**Preview**: 게임과 같은 런타임으로 고른 이벤트를 재생하고, 파라미터마다(상태가 있으면 목록), 그리고 거리와 가림에 슬라이더가 있다. 이벤트를 대사로 재생할 수도 있다."
@@ -594,6 +600,82 @@ msgstr "**Profiler**: 미리 듣기나 실행 중인 게임의 최근 30초: 섞
 
 msgid "**Live**: the running development builds of the game and the editor for this project. **Play in game** plays the selected event in the game at the listener, and the game's voices and bus levels are shown."
 msgstr "**Live**: 이 프로젝트의 실행 중인 게임 개발 빌드와 에디터. **Play in game**은 고른 이벤트를 게임의 리스너 자리에서 재생하고, 게임의 목소리와 버스 레벨을 보여 준다."
+
+msgid "Hearing edits in the running game"
+msgstr "실행 중인 게임에서 편집한 소리 듣기"
+
+msgid "**Hear edits before saving** in the **Live** panel is on by default: unsaved edits, mute and solo go to the running game at once, and its playing sounds change. Nothing is written: the game goes back to the saved file when you turn it off or close MkAudio, at the latest 5 seconds later. In a multiplayer match only your own game changes. Saving makes the edit permanent. A game built with an older engine can't do this; save to hear changes there. When two copies of MkAudio are open, the game plays the one that was edited last, and the other says so in its **Live** panel."
+msgstr "**Live** 패널의 **Hear edits before saving**(저장 전에 편집 듣기)은 기본으로 켜져 있다. 저장하지 않은 편집, 음소거, 솔로가 실행 중인 게임에 바로 가고, 재생 중인 소리도 바뀐다. 파일은 쓰지 않는다. 이것을 끄거나 MkAudio를 닫으면 게임은 늦어도 5초 뒤에 저장된 파일로 돌아간다. 멀티플레이 중에는 내 게임만 바뀐다. 저장하면 편집이 남는다. 오래된 엔진으로 빌드한 게임은 이 기능을 쓸 수 없으니 저장해서 듣는다. MkAudio를 두 개 열어 두면 게임은 마지막에 편집한 쪽을 들려주고, 다른 쪽은 **Live** 패널에 그 사실을 표시한다."
+
+msgid "Dropping files"
+msgstr "파일 끌어다 놓기"
+
+msgid "Drop `.wav` or `.ogg` files on MkAudio:"
+msgstr "`.wav`나 `.ogg` 파일을 MkAudio에 끌어다 놓는다:"
+
+msgid "On the event list they become events. Files that differ only in their number become one random event: `hit_1.wav` to `hit_5.wav` make `hit`. Dropped on an event, the new ones get its folder and bus; dropped on a folder, they go into it."
+msgstr "이벤트 목록에 놓으면 이벤트가 된다. 번호만 다른 파일들은 무작위 이벤트 하나가 된다: `hit_1.wav`부터 `hit_5.wav`는 `hit`가 된다. 이벤트 위에 놓으면 새 이벤트가 그 폴더와 버스를 받고, 폴더 위에 놓으면 그 폴더에 들어간다."
+
+msgid "On the **Event** panel they are added to the selected event as clips."
+msgstr "**Event** 패널에 놓으면 고른 이벤트에 클립으로 더한다."
+
+msgid "On the **Music** panel they become one track, with the files as its stems."
+msgstr "**Music** 패널에 놓으면 파일들을 스템으로 하는 트랙 하나가 된다."
+
+msgid "Files from outside the project are copied to `assets/sounds/`, with `_` for a space in the name. The same file is not copied twice, and a different one with a name that is taken gets a number, so nothing is overwritten. Undo takes back the events, not the copies. For more than 200 files or 500 MB, MkAudio asks first."
+msgstr "프로젝트 밖의 파일은 `assets/sounds/`로 복사하고, 이름의 공백은 `_`로 바꾼다. 같은 파일은 두 번 복사하지 않고, 이름이 겹치는 다른 파일에는 번호를 붙이므로 덮어쓰는 파일이 없다. 실행 취소는 이벤트만 되돌리고 복사한 파일은 남긴다. 파일이 200개나 500 MB를 넘으면 먼저 묻는다."
+
+msgid "When another program renders over a clip, MkAudio and the running game read it again by themselves. If it still can't be read after 10 seconds, MkAudio says so and the old sound stays."
+msgstr "다른 프로그램이 클립을 다시 렌더링하면 MkAudio와 실행 중인 게임이 알아서 다시 읽는다. 10초가 지나도 읽을 수 없으면 MkAudio가 알려 주고, 전의 소리가 남는다."
+
+msgid "Loop points"
+msgstr "반복 지점"
+
+msgid "A clip that loops repeats whole. To play an attack first and then repeat only a part, turn on **Loop** for the clip and move the ends of the bar under its waveform, or write it in the file:"
+msgstr "반복하는 클립은 전체를 반복한다. 앞부분을 한 번 재생하고 일부만 반복하려면 클립의 **Loop**를 켜고 파형 아래 막대의 양 끝을 옮기거나 파일에 쓴다:"
+
+msgid ""
+"event engine\n"
+"clip motor sounds/motor.wav\n"
+"motor.loop true\n"
+"motor.loopFrom 0.8\n"
+"motor.loopTo 3.2\n"
+msgstr ""
+"event engine\n"
+"clip motor sounds/motor.wav\n"
+"motor.loop true\n"
+"motor.loopFrom 0.8\n"
+"motor.loopTo 3.2\n"
+
+msgid "It plays from the start to 3.2 seconds, and then 0.8 to 3.2 again and again. The WAV itself is not changed. Streamed clips always repeat whole. **Play the seam** starts one second before the loop goes back and keeps playing while you move the points. The lines at the sides of the waveform trim the clip, and the dots at the top fade it. A music track has the same editor for its loop."
+msgstr "처음부터 3.2초까지 재생한 다음 0.8초에서 3.2초를 계속 반복한다. WAV 파일은 바뀌지 않는다. 스트리밍하는 클립은 항상 전체를 반복한다. **Play the seam**(이음매 듣기)은 되돌아가기 1초 전부터 재생하고, 지점을 옮기는 동안에도 계속 재생한다. 파형 양옆의 선으로 클립을 자르고, 위쪽의 점으로 페이드를 준다. 음악 트랙의 반복 구간도 같은 편집기로 고친다."
+
+msgid "MkAudio also reads the markers and the loop an audio editor wrote into a WAV. **Copy into the event** takes them; the markers only when the event has a timeline."
+msgstr "MkAudio는 오디오 편집기가 WAV에 적어 둔 마커와 반복 구간도 읽는다. **Copy into the event**(이벤트로 복사)로 가져오며, 마커는 타임라인이 있는 이벤트에만 가져온다."
+
+msgid "Comparing versions"
+msgstr "버전 비교"
+
+msgid "The clock beside the name of an event lists what it was since MkAudio was opened. A click plays a version, and **Go back to this** brings it back. **Compare** next to it keeps the event as A while you go on in B, and the `` ` `` key switches between them. Saving always writes B. **Keep A** or **Keep B** ends it."
+msgstr "이벤트 이름 옆의 시계는 MkAudio를 연 뒤 그 이벤트가 어땠는지 보여 준다. 버전을 누르면 재생하고, **Go back to this**(이 버전으로)를 누르면 되돌린다. 그 옆의 **Compare**(비교)는 지금 이벤트를 A로 남기고 편집은 B에서 이어 가며, `` ` `` 키로 둘을 바꿔 듣는다. 저장하면 항상 B를 쓴다. **Keep A**나 **Keep B**로 끝낸다."
+
+msgid "Hearing sounds together"
+msgstr "여러 소리 함께 듣기"
+
+msgid "**Soundboard** and **Top view** are closed at first; open them in the **View** menu."
+msgstr "**Soundboard**(사운드보드)와 **Top view**(위에서 보기)는 처음에 닫혀 있다. **View** 메뉴에서 연다."
+
+msgid "**Soundboard**: drag events onto a board and give each a volume, a place, a start time and a time after which it plays again. **Play all** starts them. With **In the game** they also play in the running game, at its listener and not at their places."
+msgstr "**Soundboard**: 이벤트를 보드에 끌어다 놓고 볼륨, 위치, 시작 시간, 다시 재생할 간격을 준다. **Play all**로 모두 시작한다. **In the game**을 켜면 실행 중인 게임에서도 재생하는데, 정한 위치가 아니라 게임의 리스너 자리에서 난다."
+
+msgid "**Top view**: the sounds of the board, or the event you preview, and the listener from above. Drag them, or the tip of the listener's arrow to turn it, and the distance and direction are heard at once. The wheel zooms, and Shift snaps to 1 m."
+msgstr "**Top view**: 보드의 소리들이나 미리 듣는 이벤트, 그리고 리스너를 위에서 본다. 끌어서 옮기거나 리스너의 화살표 끝을 끌어 돌리면 거리와 방향이 바로 들린다. 휠로 확대하고, Shift를 누르면 1 m에 맞춰 움직인다."
+
+msgid "Boards are kept in your user folder, not in the project."
+msgstr "보드는 프로젝트가 아니라 사용자 폴더에 저장된다."
+
+msgid "Saving and checking"
+msgstr "저장과 검사"
 
 msgid "Ctrl+S saves `assets/sounds.events`; a running game or editor reloads it at once. Ctrl+Z and Ctrl+Y undo and redo."
 msgstr "Ctrl+S로 `assets/sounds.events`를 저장하면 실행 중인 게임·에디터가 바로 다시 읽는다. Ctrl+Z·Ctrl+Y는 되돌리기·다시 하기."

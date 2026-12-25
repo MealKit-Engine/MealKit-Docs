@@ -33,10 +33,14 @@ When there is no output device, `init` returns `false`, every later call does no
 |---|---|
 | `POST audio/play` | Body `event=<name>&p.<parameter>=<value>...`, where the value is a number or the name of a state: plays the event at the listener's position (so 3D events are heard up close) |
 | `POST audio/say` | The same body, up to 16 parameters: plays the event as a dialogue line |
-| `POST audio/reload` | Reads the events file again now |
+| `POST audio/reload` | Reads the events file again now, which ends a preview. With `clips` (names, one per line) it reads only those clips again |
+| `POST audio/preview` | Plays the events file in the body instead of the one on disk (below) |
 | `GET audio/state` | The file, the number of events, voice counts and clip memory, the playing voices, the buses with their levels, music, snapshots, dialogue lines, banks, and the sounds that were dropped with the reason |
 
 `audio/state?since=<number>` returns only the drops after that number, oldest first. `dropSeq` is the newest number: a tool sends it as `since` the next time, so it sees every drop once, as long as no more than 256 came in between. When `dropSeq` is smaller than the number the tool remembers, the audio was started again; when the first drop is not `since + 1`, more than the last 256 were dropped in between.
+
+`audio/preview` carries the whole file a tool has open. `Engine::previewEvents` reads it into a new `EventFile`, and only a text without errors goes on to `Impl::apply`, the same function that loading a file ends in. `setEvents` keeps the playing sounds, so an edit is heard in them.
+Every request of the session sets the preview back to 5 seconds, and `update` counts them down by its `dt`, at most 0.25 seconds each time. At zero, on a change of the file on disk and on `audio/reload`, `loadEvents` reads the file on disk and clears mute and solo. Nothing here writes a file or reaches the simulation. A text costs about as much as loading the file: about 5 ms on a desktop CPU for 2,000 events, on the main thread. MkAudio sends one at most every 0.15 seconds.
 
 The service asks for the audio engine on each request, so it answers 503 when there is none (the editor before a project is open).
 
@@ -69,8 +73,14 @@ The result is the volume, pitch and cutoff of the event and of each part that pl
 When a sound starts, the groups pick from the event downward; a switch without a match drops the sound (`nothing picked`). `Mixer::values`, which the glue passes on as `Engine::values`, tells the parameters and modulators of a playing sound now, and `Mixer::parts` the clips inside it; the Sounds panel shows them, and the live service lists the parameters of each voice.
 
 An event with a track, a start or end part, a `length`, or a part that starts later in a layer runs on a **timeline**. The voice remembers the engine frame its timeline began at. Each update opens the clips that start within the next 0.2 seconds and gives miniaudio their exact start frame, so the times hold no matter when the update came.
-Trims, loops and the fades of a clip are done by a small data source around the decoded clip (`Slice`), on the audio thread and to the frame. A timeline that becomes virtual only keeps counting; when it is heard again, the clips in progress open at their place.
+Trims, loops and the fades of a clip are done by a small data source around the decoded clip (`Slice`), on the audio thread and to the frame. A clip with a loop region (`loopFrom`, `loopTo`) plays up to `loopTo` and then repeats the region, in the same data source.
+A timeline that becomes virtual only keeps counting; when it is heard again, the clips in progress open at their place.
 `stop` fades the running clips and starts the end part, and the voice is released when that is over.
+
+### Mute, solo and clips read again
+
+`Mixer::setAudition` silences events and buses while a tool listens. It isn't part of the events file. Mute wins over solo, with any solo everything else is silent, and silenced sounds go on, so they come back where they would be. In a game it only works during a preview (`Engine::setAudition`).
+`Mixer::reloadClip` reads one clip file again after another program wrote it; the sounds that use it go on with the new one. When the file can't be read, the old one stays.
 
 ## Voices
 

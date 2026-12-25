@@ -85,6 +85,8 @@ All paths start with `url` (it contains the token). Responses are JSON.
 The topic `stats` sends the performance numbers about four times a second: frame times, and when present `game` (tick, simulation time), `session` (players, round trip, traffic), `render` (draw calls, GPU time, memory) and `audio` (voices).
 Requests are handled on the engine's main thread between frames, so a service changes engine state safely.
 
+A tool can let unsaved edits of the events file be heard with `POST audio/preview`: a form body with a random word as `session` and the whole file as `text`. The engine writes nothing. The preview ends 5 seconds after the last request of that session, or when the file on disk changes; `end=1` ends it at once. A text with errors is refused (400) and changes nothing, and an engine older than mkaudio 0.11.0 answers 404. The fields and answers are in the contract's "Audio service".
+
 ### Security
 
 The server listens on `127.0.0.1` only, and the token in every path comes from the info file, which only programs on this computer can read. A request with a browser `Origin` header is refused unless it comes from the server itself or the service allows that origin (the Penpot service allows Penpot), so a web page cannot call it.

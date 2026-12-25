@@ -174,6 +174,7 @@ All tracks play side by side. `.in` puts a clip or a group on a track, and `.at`
 | `.from`, `.to` | Clips: the seconds of the file to play, so a long recording can be cut without a new file |
 | `.fadeIn`, `.fadeOut` | Clips: seconds to fade at the two ends of what is played |
 | `.loop` | Clips: this one goes round by itself while the sound plays |
+| `.loopFrom`, `.loopTo` | Clips with `.loop`: the part that repeats, in seconds of the file ("Loop points" below) |
 
 With `loop true` an event with tracks or a `length` comes round as a whole, not clip by clip: from `loopStart` to `length` (seconds; without `length`, to the end of the last clip), and each round picks its clips again.
 
@@ -229,16 +230,66 @@ A file that uses any of this is format 3; MkAudio writes format 2 as long as not
 
 MkAudio is a separate program for sound designers ([MkAudio](https://github.com/MealKit-Engine/MkAudio), free, MIT). Open it from the editor's **Tools** menu once it is installed ({doc}`tools`), or start it with `MkAudio --project <project folder>`.
 
-- **Events**: the list of events, with add, duplicate and delete. Events with a missing clip are red. Double-click an event to play it.
+- **Events**: the list of events, with add, duplicate and delete. Events with a missing clip are red. Double-click an event to play it. Ctrl and Shift click select several, and a change then goes to all of them. Events can have a folder, tags (search for `tag:combat`) and a color, and be muted or soloed while you listen.
 - **Event**: every setting of the selected event. Clips are picked from the `.wav` and `.ogg` files under `assets/`. Each clip shows its waveform and length; click it to hear that file alone. Parameters, modulators and curves have a graph each: double-click a curve to add a point, drag to move one, right-click for the shapes. The **Preset** row picks a preset; values that differ from it are bold. The 3D section draws the distance fade.
 - **Buses**: the buses with their parent, mix volume and a level meter. The effects button of a bus turns on reverb, sets ducking and holds the bus effects (below).
 - **Music**: the music tracks with their stems, tempo, transition and stem parameter. **Play** starts the track (switching on its transition point when another plays), the bar and beat are shown, a slider moves the stem parameter, and the stinger buttons play the selected event on the next beat or bar.
 - **Mix**: snapshots, each with a **preview** box that turns it on in the preview, and reverb sliders to hear buses with reverb.
-- **Loudness**: how loud the preview is to the ear (LUFS) and its highest peak. **Measure loudness** lists every event and track, so one that is much louder than the rest is easy to find.
+- **Loudness**: how loud the preview is to the ear (LUFS) and its highest peak. **Measure loudness** lists every event and track, so one that is much louder than the rest is easy to find. **Spectrum** shows how loud each pitch of a bus is now, with a line for the peaks.
 - **Preview**: plays the selected event through the same runtime the game uses, with a slider for each parameter (a list for one with states), the distance and the occlusion. It can also say the event as a dialogue line.
 - **Problems**: checks the events as you edit, for example missing or unreadable clips, buses nobody defined, settings that do nothing, music stems of different lengths and audio files nothing uses. Click one to go to the event.
 - **Profiler**: the last 30 seconds of the preview or of a running game: how many sounds were mixed, the level, a row per event, which sounds were dropped and why, and the memory each bank takes. It records only while it is open.
 - **Live**: the running development builds of the game and the editor for this project. **Play in game** plays the selected event in the game at the listener, and the game's voices and bus levels are shown.
+
+#### Hearing edits in the running game
+
+**Hear edits before saving** in the **Live** panel is on by default: unsaved edits, mute and solo go to the running game at once, and its playing sounds change. Nothing is written: the game goes back to the saved file when you turn it off or close MkAudio, at the latest 5 seconds later. In a multiplayer match only your own game changes. Saving makes the edit permanent.
+A game built with an older engine can't do this; save to hear changes there. When two copies of MkAudio are open, the game plays the one that was edited last, and the other says so in its **Live** panel.
+
+#### Dropping files
+
+Drop `.wav` or `.ogg` files on MkAudio:
+
+- On the event list they become events. Files that differ only in their number become one random event: `hit_1.wav` to `hit_5.wav` make `hit`. Dropped on an event, the new ones get its folder and bus; dropped on a folder, they go into it.
+- On the **Event** panel they are added to the selected event as clips.
+- On the **Music** panel they become one track, with the files as its stems.
+
+Files from outside the project are copied to `assets/sounds/`, with `_` for a space in the name. The same file is not copied twice, and a different one with a name that is taken gets a number, so nothing is overwritten. Undo takes back the events, not the copies. For more than 200 files or 500 MB, MkAudio asks first.
+
+When another program renders over a clip, MkAudio and the running game read it again by themselves. If it still can't be read after 10 seconds, MkAudio says so and the old sound stays.
+
+#### Loop points
+
+A clip that loops repeats whole. To play an attack first and then repeat only a part, turn on **Loop** for the clip and move the ends of the bar under its waveform, or write it in the file:
+
+```text
+event engine
+clip motor sounds/motor.wav
+motor.loop true
+motor.loopFrom 0.8
+motor.loopTo 3.2
+```
+
+It plays from the start to 3.2 seconds, and then 0.8 to 3.2 again and again. The WAV itself is not changed. Streamed clips always repeat whole.
+**Play the seam** starts one second before the loop goes back and keeps playing while you move the points. The lines at the sides of the waveform trim the clip, and the dots at the top fade it. A music track has the same editor for its loop.
+
+MkAudio also reads the markers and the loop an audio editor wrote into a WAV. **Copy into the event** takes them; the markers only when the event has a timeline.
+
+#### Comparing versions
+
+The clock beside the name of an event lists what it was since MkAudio was opened. A click plays a version, and **Go back to this** brings it back.
+**Compare** next to it keeps the event as A while you go on in B, and the `` ` `` key switches between them. Saving always writes B. **Keep A** or **Keep B** ends it.
+
+#### Hearing sounds together
+
+**Soundboard** and **Top view** are closed at first; open them in the **View** menu.
+
+- **Soundboard**: drag events onto a board and give each a volume, a place, a start time and a time after which it plays again. **Play all** starts them. With **In the game** they also play in the running game, at its listener and not at their places.
+- **Top view**: the sounds of the board, or the event you preview, and the listener from above. Drag them, or the tip of the listener's arrow to turn it, and the distance and direction are heard at once. The wheel zooms, and Shift snaps to 1 m.
+
+Boards are kept in your user folder, not in the project.
+
+#### Saving and checking
 
 Ctrl+S saves `assets/sounds.events`; a running game or editor reloads it at once. Ctrl+Z and Ctrl+Y undo and redo.
 
