@@ -118,6 +118,24 @@ msgstr "`POST audio/language`"
 msgid "`language`: voices of that folder of `assets/voices/`, until the settings change it"
 msgstr "`language`: `assets/voices/`의 그 폴더에 있는 음성으로 들려준다. 설정이 바꿀 때까지 이어진다"
 
+msgid "`POST audio/record`, `GET audio/record`, `GET audio/record/data`"
+msgstr "`POST audio/record`, `GET audio/record`, `GET audio/record/data`"
+
+msgid "Starts and stops a recording of the mixer, says how long it is, and gives its chunks"
+msgstr "믹서의 녹화를 시작하고 멈추고, 길이를 알려 주고, 조각을 준다"
+
+msgid "`POST audio/profile`"
+msgstr "`POST audio/profile`"
+
+msgid "`on`: CPU numbers in `audio/state`"
+msgstr "`on`: `audio/state`에 CPU 숫자를 넣는다"
+
+msgid "`POST audio/encode`"
+msgstr "`POST audio/encode`"
+
+msgid "`clip` and `codec`: a clip as the cook step would pack it"
+msgstr "`clip`과 `codec`: 클립을 쿡 단계가 담는 그대로 준다"
+
 msgid "`GET audio/state`"
 msgstr "`GET audio/state`"
 
@@ -297,6 +315,30 @@ msgstr "뱅크"
 #, python-brace-format
 msgid "The mixer keeps the names of the loaded banks. A clip is in memory when it is not streamed and an event that uses it has no bank or a loaded one. `loadBank` decodes what is missing on the calling thread and returns; `unloadBank` frees the clips no such event uses. Playing sounds go on. The glue's `setBanks` compares the list with what is loaded: it loads the new banks first and unloads the others after that, so a clip that an old and a new bank share stays in memory. Both sets are in memory for that moment. `resetMatch` (play stops in the editor) unloads all banks. The game names its banks in code, in `GameInstance::start` ({engine}`docs/DECISIONS.md` 2026-12-24)."
 msgstr "믹서는 불러온 뱅크의 이름을 갖고 있다. 스트리밍하지 않는 클립은, 그 클립을 쓰는 이벤트에 뱅크가 없거나 불러온 뱅크일 때 메모리에 있다. `loadBank`는 없는 클립을 부른 스레드에서 풀고 돌아오며, `unloadBank`는 그런 이벤트가 더는 쓰지 않는 클립을 해제한다. 재생 중인 소리는 이어진다. 접착층의 `setBanks`는 목록을 지금 불러온 것과 비교한다: 새 뱅크를 먼저 불러오고 나머지를 그다음에 내리므로, 옛 뱅크와 새 뱅크가 같이 쓰는 클립은 메모리에 남는다. 그 순간에는 두 묶음이 모두 메모리에 있다. `resetMatch`(에디터에서 플레이를 멈출 때)는 모든 뱅크를 내린다. 뱅크 이름은 게임 코드가 `GameInstance::start`에서 정한다({engine}`docs/DECISIONS.md` 2026-12-24)."
+
+msgid "Loading in the background"
+msgstr "뒤에서 불러오기"
+
+msgid "`loadBankAsync` gives the mixer's jobs to `jobs::run`, at most two at a time. A job only decodes a file into its own memory; the mixer takes the result in `update`, so all of its state still belongs to the main thread. The files themselves are read on the main thread, one per frame, when they come from a pack: whether two threads may read packs has not been tested, so `Desc::readFileThreadSafe` stays off. In browsers and on a single core there is no pool, and the mixer decodes for about 2 ms per `update` instead."
+msgstr "`loadBankAsync`는 믹서의 작업을 `jobs::run`에 한 번에 둘까지 넘긴다. 작업은 파일을 자기 메모리에 풀기만 하고, 결과는 믹서가 `update`에서 가져간다. 그래서 믹서의 상태는 여전히 메인 스레드만 다룬다. 팩에서 오는 파일은 메인 스레드가 프레임마다 하나씩 읽는다. 두 스레드가 팩을 함께 읽어도 되는지 시험하지 않았으므로 `Desc::readFileThreadSafe`는 꺼 둔다. 브라우저와 코어가 하나인 기기에는 풀이 없어서 믹서가 `update`마다 2 ms쯤 직접 푼다."
+
+msgid "The glue takes the job pool only while something loads. `shutdown` and `restart` wait for the jobs after the mixer has cancelled them."
+msgstr "글루는 불러오는 동안에만 작업 풀을 잡는다. `shutdown`과 `restart`는 믹서가 취소한 작업이 끝나기를 기다린다."
+
+msgid "Codecs in the pack"
+msgstr "팩 안의 코덱"
+
+msgid "The cook step decides per clip (`clipCodecs` in module-game): the `compress` line of the event, or of its presets, goes before the project's setting for the platform. Only the text of the events file is read for this; the mixer ignores the key. A file keeps its path, and the decoder goes by the content. Android uses the desktop's pack unless the project has `soundCodecAndroid`; then the export cooks one of its own (`--cook-android`)."
+msgstr "쿡 단계는 클립마다 코덱을 정한다(module-game의 `clipCodecs`). 이벤트나 그 프리셋의 `compress` 줄이 프로젝트의 플랫폼 설정보다 앞선다. 이때는 이벤트 파일의 글만 읽으며, 믹서는 그 키를 무시한다. 파일의 경로는 그대로이고 디코더는 내용을 보고 고른다. Android는 데스크톱의 팩을 쓰다가 프로젝트에 `soundCodecAndroid`가 있으면 내보낼 때 따로 만든다(`--cook-android`)."
+
+msgid "`mealkit_audio_opus` compiles one small source file into the game, which calls `Engine::setClipDecoders` before `main`. The mixer asks these decoders first, and they refuse everything that isn't Ogg Opus, so WAV and Vorbis files take the same way as before. The editor doesn't get them: it unloads the game's library, and it plays the WAV files anyway."
+msgstr "`mealkit_audio_opus`는 작은 소스 파일 하나를 게임에 함께 컴파일하며, 그 파일이 `main` 전에 `Engine::setClipDecoders`를 부른다. 믹서는 이 디코더에 먼저 묻고, 디코더는 Ogg Opus가 아니면 모두 거절한다. 그래서 WAV와 Vorbis는 전과 같은 길로 간다. 에디터에는 넣지 않는다. 에디터는 게임의 라이브러리를 내리기도 하고, 어차피 WAV 파일을 재생한다."
+
+msgid "Recording and profiling"
+msgstr "녹화와 측정"
+
+msgid "`startRecording` creates a `mkaudio::SessionRecorder`, and `update` hands it the mixer after every frame. Without one it is a single test of a pointer. The recording is a ring of chunks of one second, so a tool fetches the ones it doesn't have yet with `audio/record/data`, and its copy survives a crash of the game up to the last request. `setProfiling` reads the clock around every effect. It ends 5 seconds after the last call, and each `audio/state` counts as one while it is on."
+msgstr "`startRecording`은 `mkaudio::SessionRecorder`를 만들고, `update`는 프레임마다 믹서를 그것에 넘긴다. 없으면 포인터를 한 번 볼 뿐이다. 녹화는 1초짜리 조각의 고리라서 도구는 아직 없는 조각만 `audio/record/data`로 가져가며, 게임이 죽어도 마지막 요청까지는 도구에 남는다. `setProfiling`은 효과마다 앞뒤로 시계를 읽는다. 마지막 호출에서 5초 뒤에 끝나며, 켜져 있는 동안에는 `audio/state`도 호출로 친다."
 
 msgid "Subtitles"
 msgstr "자막"

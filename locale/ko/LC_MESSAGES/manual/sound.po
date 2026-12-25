@@ -659,6 +659,18 @@ msgstr "버전 비교"
 msgid "The clock beside the name of an event lists what it was since MkAudio was opened. A click plays a version, and **Go back to this** brings it back. **Compare** next to it keeps the event as A while you go on in B, and the `` ` `` key switches between them. Saving always writes B. **Keep A** or **Keep B** ends it."
 msgstr "이벤트 이름 옆의 시계는 MkAudio를 연 뒤 그 이벤트가 어땠는지 보여 준다. 버전을 누르면 재생하고, **Go back to this**(이 버전으로)를 누르면 되돌린다. 그 옆의 **Compare**(비교)는 지금 이벤트를 A로 남기고 편집은 B에서 이어 가며, `` ` `` 키로 둘을 바꿔 듣는다. 저장하면 항상 B를 쓴다. **Keep A**나 **Keep B**로 끝낸다."
 
+msgid "Unused and unknown events"
+msgstr "쓰지 않는 이벤트와 모르는 이벤트"
+
+msgid "`MkAudio --check --project <project folder>` also reads the game's code, its feedback tables and scenes. It warns about names the code plays that no event has, and about events nothing plays. When the code lies somewhere else, add `--code <folder>`, once for each folder."
+msgstr "`MkAudio --check --project <프로젝트 폴더>`는 게임 코드와 피드백 표, 씬도 읽는다. 코드가 재생하는데 그런 이벤트가 없는 이름과, 아무 데서도 재생하지 않는 이벤트를 알려 준다. 코드가 다른 곳에 있으면 폴더마다 `--code <폴더>`를 더한다."
+
+msgid "A name that the code puts together can't be seen. `play(\"step_\" + ground)` counts for every event that starts with `step_`; for anything else write a comment with the names, where `*` stands for the rest:"
+msgstr "코드가 이어 붙여 만드는 이름은 알 수 없다. `play(\"step_\" + ground)`는 `step_`으로 시작하는 모든 이벤트를 쓰는 것으로 친다. 그 밖에는 이름을 주석으로 적는다. `*`는 나머지 아무 글자나 뜻한다:"
+
+msgid "// sounds: boss.intro boss.phase*\n"
+msgstr "// sounds: boss.intro boss.phase*\n"
+
 msgid "Hearing sounds together"
 msgstr "여러 소리 함께 듣기"
 
@@ -673,6 +685,25 @@ msgstr "**Top view**: 보드의 소리들이나 미리 듣는 이벤트, 그리�
 
 msgid "Boards are kept in your user folder, not in the project."
 msgstr "보드는 프로젝트가 아니라 사용자 폴더에 저장된다."
+
+msgid "Recording and CPU"
+msgstr "녹화와 CPU"
+
+msgid "The Profiler of MkAudio can **Record** a running game: which sounds played, how loud, what was dropped and why, the buses and the music, 30 times a second. Drag the time bar afterwards to see any moment again, which answers \"why was this sound missing?\". **Save...** keeps the recording as a file for somebody else. The sound itself is recorded only when you ask for it, and only the last 120 seconds."
+msgstr "MkAudio의 프로파일러는 실행 중인 게임을 **녹화**할 수 있다. 어떤 소리가 얼마나 크게 났는지, 무엇이 왜 빠졌는지, 버스와 음악의 상태를 1초에 30번 담는다. 그 뒤 시간 막대를 끌면 어느 순간이든 다시 볼 수 있어서 \"이 소리가 왜 안 났지?\"에 답이 나온다. **저장...**은 녹화를 파일로 남겨 다른 사람에게 줄 수 있게 한다. 소리 자체는 원할 때만, 마지막 120초만 녹음한다."
+
+msgid "A phone or a browser has no connection to the tool. There the game records by itself, and you open the file in MkAudio:"
+msgstr "휴대폰과 브라우저에는 도구와의 연결이 없다. 그때는 게임이 스스로 녹화하고, 그 파일을 MkAudio에서 연다:"
+
+msgid ""
+"ctx.audio.startRecording();\n"
+"ctx.audio.saveRecording(userDataDirectory() + \"/sound.mkas\"); // later\n"
+msgstr ""
+"ctx.audio.startRecording();\n"
+"ctx.audio.saveRecording(userDataDirectory() + \"/sound.mkas\"); // later\n"
+
+msgid "The **CPU** table shows how busy the audio thread is and what the effects of each bus cost. Over 100 % the sound crackles. It is measured only while you look at the table, and the numbers of a debug build say little."
+msgstr "**CPU** 표는 오디오 스레드가 얼마나 바쁜지, 버스마다 효과가 얼마나 드는지 보여 준다. 100 %를 넘으면 소리가 지직거린다. 표를 보는 동안에만 재며, 디버그 빌드의 숫자는 별 뜻이 없다."
 
 msgid "Saving and checking"
 msgstr "저장과 검사"
@@ -1263,6 +1294,78 @@ msgstr "내보낸 게임의 소리 크기"
 msgid "When the game is exported, WAV files are packed as Ogg Vorbis to make them smaller. Keep your sources as WAV: paths in the event file don't change. **Shipped sound: Ogg Vorbis quality** in **Project Settings** sets the quality from 1 to 10 (default 5); 0 packs the WAV files unchanged."
 msgstr "게임을 내보낼 때 WAV 파일은 크기를 줄이려고 Ogg Vorbis로 묶인다. 원본은 WAV로 두면 된다. 이벤트 파일의 경로는 바뀌지 않는다. **프로젝트 설정**의 **배포 소리: Ogg Vorbis 품질**로 품질을 1~10 사이에서 정한다(기본 5). 0이면 WAV를 그대로 묶는다."
 
+msgid "Compression per platform and event"
+msgstr "플랫폼과 이벤트마다 다른 압축"
+
+msgid "**Project Settings** has a sound codec for desktop, Android and browsers. Left empty, everything is as described above, browsers get ADPCM, and Android gets the same files as the desktop."
+msgstr "**프로젝트 설정**에는 데스크톱, Android, 브라우저용 소리 코덱이 있다. 비워 두면 위에서 설명한 대로이고, 브라우저는 ADPCM을, Android는 데스크톱과 같은 파일을 받는다."
+
+msgid "Codec"
+msgstr "코덱"
+
+msgid "What it is for"
+msgstr "쓰는 곳"
+
+msgid "`none`"
+msgstr "`none`"
+
+msgid "The WAV file, unchanged"
+msgstr "WAV 파일 그대로"
+
+msgid "`vorbis 1` to `vorbis 10`"
+msgstr "`vorbis 1`부터 `vorbis 10`까지"
+
+msgid "Everything; 5 is the usual quality"
+msgstr "모든 소리. 보통 품질은 5이다"
+
+msgid "`opus 16` to `opus 256`"
+msgstr "`opus 16`부터 `opus 256`까지"
+
+msgid "Voices at 32 and effects at 64 to 96 kbit/s are good starting points; much smaller for speech. Needs the library below"
+msgstr "음성은 32, 효과음은 64~96 kbit/s에서 시작하면 좋다. 말소리가 훨씬 작아진다. 아래 라이브러리가 필요하다"
+
+msgid "`adpcm`"
+msgstr "`adpcm`"
+
+msgid "Browsers: cheap to decode, at most 24 kHz"
+msgstr "브라우저. 풀기가 가볍고 최대 24 kHz이다"
+
+msgid "One event can ask for something else, on every platform. A `preset` can say it for many:"
+msgstr "한 이벤트만 다르게 할 수도 있으며, 이때는 모든 플랫폼에 적용된다. `preset`에 적으면 여러 이벤트에 한꺼번에 적용된다:"
+
+msgid ""
+"preset voice_line\n"
+"bus voice\n"
+"compress opus 32\n"
+"\n"
+"event ui.click\n"
+"clips sounds/click.wav\n"
+"compress none\n"
+msgstr ""
+"preset voice_line\n"
+"bus voice\n"
+"compress opus 32\n"
+"\n"
+"event ui.click\n"
+"clips sounds/click.wav\n"
+"compress none\n"
+
+msgid "A clip that several events use gets the best of what they ask for. Music never becomes Opus, because its stems must stay together to the sample. The log of the export lists how much each codec saved and the ten largest sounds. **Listen as shipped** in MkAudio plays a clip as it will sound, while the game runs."
+msgstr "여러 이벤트가 함께 쓰는 클립은 그 가운데 가장 좋은 것으로 압축한다. 음악은 스템이 샘플 단위로 맞아야 하므로 Opus가 되지 않는다. 내보내기 로그에는 코덱마다 얼마나 줄었는지와 가장 큰 소리 열 개가 나온다. 게임이 실행 중이면 MkAudio의 **배포된 소리로 듣기**로 클립이 어떻게 들릴지 들어 볼 수 있다."
+
+msgid "Opus needs a library in the game, so that games without it don't grow. Without these lines in `CMakeLists.txt`, after `mealkit_add_game`, the export stops and says so:"
+msgstr "Opus를 쓰려면 게임에 라이브러리를 넣어야 한다. 그래서 쓰지 않는 게임은 커지지 않는다. `CMakeLists.txt`의 `mealkit_add_game` 다음에 이 줄이 없으면 내보내기가 멈추고 알려 준다:"
+
+#, python-brace-format
+msgid ""
+"if(TARGET mealkit_audio_opus)\n"
+"    target_link_libraries(${game_target} PRIVATE mealkit_audio_opus)\n"
+"endif()\n"
+msgstr ""
+"if(TARGET mealkit_audio_opus)\n"
+"    target_link_libraries(${game_target} PRIVATE mealkit_audio_opus)\n"
+"endif()\n"
+
 msgid "Bus effects"
 msgstr "버스 효과"
 
@@ -1691,6 +1794,22 @@ msgstr ""
 
 msgid "After `setBanks` exactly these banks are loaded: the new ones are added, those not in the list are freed, and the ones already there are not loaded again. It returns when the clips are ready, so call it in `start`, where the loading screen hides the wait. `loadBank` and `unloadBank` change one bank. An event whose bank is not loaded still plays, but it is read from disk at that moment and the log warns about it. Events without a `bank`, such as menu sounds, are always in memory. The banks stay loaded after the match, until the next `setBanks`; when you stop playing in the editor, they are unloaded."
 msgstr "`setBanks` 뒤에는 정확히 이 뱅크들만 불러와 있다: 새 뱅크는 더하고, 목록에 없는 뱅크는 내리고, 이미 있는 뱅크는 다시 불러오지 않는다. 클립이 준비되면 돌아오므로, 로딩 화면이 기다림을 가려 주는 `start`에서 부른다. `loadBank`와 `unloadBank`는 뱅크 하나를 바꾼다. 뱅크를 불러오지 않은 이벤트도 재생되지만, 그 순간에 디스크에서 읽고 로그에 경고가 남는다. 메뉴 소리처럼 `bank`가 없는 이벤트는 늘 메모리에 있다. 뱅크는 매치가 끝나도 다음 `setBanks`까지 남아 있고, 에디터에서 플레이를 멈추면 내려간다."
+
+msgid "Loading banks while the screen moves"
+msgstr "화면을 움직이면서 뱅크 불러오기"
+
+msgid "`setBanks` holds the game up until everything is decoded. `loadBankAsync` returns at once and loads in the background, so a loading bar can move:"
+msgstr "`setBanks`는 모두 풀 때까지 게임을 멈춘다. `loadBankAsync`는 바로 돌아오고 뒤에서 불러오므로 로딩 막대가 움직일 수 있다:"
+
+msgid ""
+"ctx.audio.loadBankAsync(\"forest\"); // when the loading screen opens\n"
+"m_bar = ctx.audio.bankProgress(\"forest\"); // every frame; 1 is done\n"
+msgstr ""
+"ctx.audio.loadBankAsync(\"forest\"); // when the loading screen opens\n"
+"m_bar = ctx.audio.bankProgress(\"forest\"); // every frame; 1 is done\n"
+
+msgid "Sounds of the bank can play before it is ready; they are read from disk. `setBanks` or `loadBank` with the same bank waits for the rest. A file that is missing gives a warning in the log and doesn't stop the bar."
+msgstr "뱅크가 준비되기 전에도 그 소리를 재생할 수 있으며, 디스크에서 읽는다. 같은 뱅크로 `setBanks`나 `loadBank`를 부르면 나머지를 기다린다. 없는 파일은 로그에 경고로 남을 뿐 막대를 멈추지 않는다."
 
 msgid "Feedback file"
 msgstr "연출 파일 (Feedback file)"

@@ -91,6 +91,7 @@ A tool can let unsaved edits of the events file be heard with `POST audio/previe
 `POST audio/music` plays a track or playlist, goes to a section of the track that plays, takes the next track of a playlist or stops the music (mkaudio 0.14.0).
 `audio/state` also says how much of a voice is blocked, its room and whether it comes through a portal, and lists the rooms and portals with their places, and the listeners, enough for a map (mkaudio 0.15.0).
 `audio/language` changes the language of the voices, and `audio/state` tells it, with the speaker of each line and the subtitles on the screen (mkaudio 0.16.0).
+`audio/record` records what the mixer does, `audio/profile` adds CPU numbers to `audio/state`, and `audio/encode` gives a clip as the export would pack it (mkaudio 0.17.0).
 
 ### Security
 

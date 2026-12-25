@@ -280,6 +280,16 @@ MkAudio also reads the markers and the loop an audio editor wrote into a WAV. **
 The clock beside the name of an event lists what it was since MkAudio was opened. A click plays a version, and **Go back to this** brings it back.
 **Compare** next to it keeps the event as A while you go on in B, and the `` ` `` key switches between them. Saving always writes B. **Keep A** or **Keep B** ends it.
 
+#### Unused and unknown events
+
+`MkAudio --check --project <project folder>` also reads the game's code, its feedback tables and scenes. It warns about names the code plays that no event has, and about events nothing plays. When the code lies somewhere else, add `--code <folder>`, once for each folder.
+
+A name that the code puts together can't be seen. `play("step_" + ground)` counts for every event that starts with `step_`; for anything else write a comment with the names, where `*` stands for the rest:
+
+```cpp
+// sounds: boss.intro boss.phase*
+```
+
 #### Hearing sounds together
 
 **Soundboard** and **Top view** are closed at first; open them in the **View** menu.
@@ -288,6 +298,19 @@ The clock beside the name of an event lists what it was since MkAudio was opened
 - **Top view**: the sounds of the board, or the event you preview, and the listener from above. Drag them, or the tip of the listener's arrow to turn it, and the distance and direction are heard at once. The wheel zooms, and Shift snaps to 1 m.
 
 Boards are kept in your user folder, not in the project.
+
+#### Recording and CPU
+
+The Profiler of MkAudio can **Record** a running game: which sounds played, how loud, what was dropped and why, the buses and the music, 30 times a second. Drag the time bar afterwards to see any moment again, which answers "why was this sound missing?". **Save...** keeps the recording as a file for somebody else. The sound itself is recorded only when you ask for it, and only the last 120 seconds.
+
+A phone or a browser has no connection to the tool. There the game records by itself, and you open the file in MkAudio:
+
+```cpp
+ctx.audio.startRecording();
+ctx.audio.saveRecording(userDataDirectory() + "/sound.mkas"); // later
+```
+
+The **CPU** table shows how busy the audio thread is and what the effects of each bus cost. Over 100 % the sound crackles. It is measured only while you look at the table, and the numbers of a debug build say little.
 
 #### Saving and checking
 
@@ -614,6 +637,39 @@ Assets > Data > Sounds, and Window > More Diagnostics > Sound Monitor in the Mea
 
 When the game is exported, WAV files are packed as Ogg Vorbis to make them smaller. Keep your sources as WAV: paths in the event file don't change. **Shipped sound: Ogg Vorbis quality** in **Project Settings** sets the quality from 1 to 10 (default 5); 0 packs the WAV files unchanged.
 
+### Compression per platform and event
+
+**Project Settings** has a sound codec for desktop, Android and browsers. Left empty, everything is as described above, browsers get ADPCM, and Android gets the same files as the desktop.
+
+| Codec | What it is for |
+|---|---|
+| `none` | The WAV file, unchanged |
+| `vorbis 1` to `vorbis 10` | Everything; 5 is the usual quality |
+| `opus 16` to `opus 256` | Voices at 32 and effects at 64 to 96 kbit/s are good starting points; much smaller for speech. Needs the library below |
+| `adpcm` | Browsers: cheap to decode, at most 24 kHz |
+
+One event can ask for something else, on every platform. A `preset` can say it for many:
+
+```text
+preset voice_line
+bus voice
+compress opus 32
+
+event ui.click
+clips sounds/click.wav
+compress none
+```
+
+A clip that several events use gets the best of what they ask for. Music never becomes Opus, because its stems must stay together to the sample. The log of the export lists how much each codec saved and the ten largest sounds. **Listen as shipped** in MkAudio plays a clip as it will sound, while the game runs.
+
+Opus needs a library in the game, so that games without it don't grow. Without these lines in `CMakeLists.txt`, after `mealkit_add_game`, the export stops and says so:
+
+```cmake
+if(TARGET mealkit_audio_opus)
+    target_link_libraries(${game_target} PRIVATE mealkit_audio_opus)
+endif()
+```
+
 ### Bus effects
 
 A `mixbus` block can have these fixed effects, always in the order of the table. They work on everything that plays on the bus and its children, and cost nothing while they are off:
@@ -805,6 +861,17 @@ void GameSession::start(game::GameContext& ctx, ...) {
 
 After `setBanks` exactly these banks are loaded: the new ones are added, those not in the list are freed, and the ones already there are not loaded again. It returns when the clips are ready, so call it in `start`, where the loading screen hides the wait. `loadBank` and `unloadBank` change one bank.
 An event whose bank is not loaded still plays, but it is read from disk at that moment and the log warns about it. Events without a `bank`, such as menu sounds, are always in memory. The banks stay loaded after the match, until the next `setBanks`; when you stop playing in the editor, they are unloaded.
+
+### Loading banks while the screen moves
+
+`setBanks` holds the game up until everything is decoded. `loadBankAsync` returns at once and loads in the background, so a loading bar can move:
+
+```cpp
+ctx.audio.loadBankAsync("forest"); // when the loading screen opens
+m_bar = ctx.audio.bankProgress("forest"); // every frame; 1 is done
+```
+
+Sounds of the bank can play before it is ready; they are read from disk. `setBanks` or `loadBank` with the same bank waits for the rest. A file that is missing gives a warning in the log and doesn't stop the bar.
 
 ## Feedback file
 

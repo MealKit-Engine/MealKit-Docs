@@ -38,6 +38,9 @@ When there is no output device, `init` returns `false`, every later call does no
 | `POST audio/snapshot`, `POST audio/output` | Turns a snapshot on or off or sets its intensity; chooses the output preset. 404 for a name the file does not have |
 | `POST audio/music` | `track`, `section`, `next=1` or `stop=1`, with `at`: plays music, goes to a section, skips in a playlist or stops |
 | `POST audio/language` | `language`: voices of that folder of `assets/voices/`, until the settings change it |
+| `POST audio/record`, `GET audio/record`, `GET audio/record/data` | Starts and stops a recording of the mixer, says how long it is, and gives its chunks |
+| `POST audio/profile` | `on`: CPU numbers in `audio/state` |
+| `POST audio/encode` | `clip` and `codec`: a clip as the cook step would pack it |
 | `GET audio/state` | The file, the number of events, voice counts and clip memory, the playing voices, the buses with their levels, music, snapshots, dialogue lines, banks, and the sounds that were dropped with the reason |
 
 `audio/state?since=<number>` returns only the drops after that number, oldest first. `dropSeq` is the newest number: a tool sends it as `since` the next time, so it sees every drop once, as long as no more than 256 came in between. When `dropSeq` is smaller than the number the tool remembers, the audio was started again; when the first drop is not `since + 1`, more than the last 256 were dropped in between.
@@ -149,6 +152,22 @@ With `mouth true` the source around the clip measures the loudness of every 10 m
 
 The mixer keeps the names of the loaded banks. A clip is in memory when it is not streamed and an event that uses it has no bank or a loaded one. `loadBank` decodes what is missing on the calling thread and returns; `unloadBank` frees the clips no such event uses. Playing sounds go on.
 The glue's `setBanks` compares the list with what is loaded: it loads the new banks first and unloads the others after that, so a clip that an old and a new bank share stays in memory. Both sets are in memory for that moment. `resetMatch` (play stops in the editor) unloads all banks. The game names its banks in code, in `GameInstance::start` ({engine}`docs/DECISIONS.md` 2026-12-24).
+
+### Loading in the background
+
+`loadBankAsync` gives the mixer's jobs to `jobs::run`, at most two at a time. A job only decodes a file into its own memory; the mixer takes the result in `update`, so all of its state still belongs to the main thread. The files themselves are read on the main thread, one per frame, when they come from a pack: whether two threads may read packs has not been tested, so `Desc::readFileThreadSafe` stays off. In browsers and on a single core there is no pool, and the mixer decodes for about 2 ms per `update` instead.
+
+The glue takes the job pool only while something loads. `shutdown` and `restart` wait for the jobs after the mixer has cancelled them.
+
+### Codecs in the pack
+
+The cook step decides per clip (`clipCodecs` in module-game): the `compress` line of the event, or of its presets, goes before the project's setting for the platform. Only the text of the events file is read for this; the mixer ignores the key. A file keeps its path, and the decoder goes by the content. Android uses the desktop's pack unless the project has `soundCodecAndroid`; then the export cooks one of its own (`--cook-android`).
+
+`mealkit_audio_opus` compiles one small source file into the game, which calls `Engine::setClipDecoders` before `main`. The mixer asks these decoders first, and they refuse everything that isn't Ogg Opus, so WAV and Vorbis files take the same way as before. The editor doesn't get them: it unloads the game's library, and it plays the WAV files anyway.
+
+### Recording and profiling
+
+`startRecording` creates a `mkaudio::SessionRecorder`, and `update` hands it the mixer after every frame. Without one it is a single test of a pointer. The recording is a ring of chunks of one second, so a tool fetches the ones it doesn't have yet with `audio/record/data`, and its copy survives a crash of the game up to the last request. `setProfiling` reads the clock around every effect. It ends 5 seconds after the last call, and each `audio/state` counts as one while it is on.
 
 ## Subtitles
 
