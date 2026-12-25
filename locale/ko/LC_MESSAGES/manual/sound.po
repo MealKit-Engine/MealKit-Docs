@@ -1652,8 +1652,8 @@ msgid "`assets/voices/guard/hello.wav`"
 msgstr "`assets/voices/guard/hello.wav`"
 
 #, python-brace-format
-msgid "So a game with only English voices still speaks for a Korean player, with Korean subtitles. When there are voices in two languages or more, the settings screen has **Voice language** ({doc}`settings`). An exported game contains every language, or only those in the project setting `voiceLanguages`."
-msgstr "그래서 영어 음성만 있는 게임도 한국어 플레이어에게 한국어 자막과 함께 영어로 말한다. 음성이 두 언어 이상이면 설정 화면에 **음성 언어**가 나온다({doc}`settings`). 내보낸 게임에는 모든 언어가 들어가며, 프로젝트 설정 `voiceLanguages`에 적으면 그 언어만 들어간다."
+msgid "When none of them is there, the recording of any other language is played. So a game with only English voices still speaks for a Korean player, with Korean subtitles. When there are voices in two languages or more, the settings screen has **Voice language** ({doc}`settings`). An exported game contains every language, or only those in the project setting `voiceLanguages`."
+msgstr "셋 다 없으면 다른 아무 언어의 녹음을 재생한다. 그래서 영어 음성만 있는 게임도 한국어 플레이어에게 한국어 자막과 함께 영어로 말한다. 음성이 두 언어 이상이면 설정 화면에 **음성 언어**가 나온다({doc}`settings`). 내보낸 게임에는 모든 언어가 들어가며, 프로젝트 설정 `voiceLanguages`에 적으면 그 언어만 들어간다."
 
 msgid "In MkAudio, **Dialogue > Recordings** lists every line with its text and what is recorded, a placeholder or missing in each language. Without a window: `MkAudio --recordings --project <folder>`."
 msgstr "MkAudio의 **대화 > 녹음**은 모든 대사의 글과 함께 언어마다 녹음됨, 임시 음성, 없음을 보여 준다. 창 없이는 `MkAudio --recordings --project <폴더>`를 쓴다."

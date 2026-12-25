@@ -139,7 +139,7 @@ Every dropped request is added to a list of the last 256 drops with its reason, 
 
 ### Languages
 
-The mixer knows no folders. The glue's `findClip` turns a clip name `voices/a.wav` into the file of the player's language, then of the project's, then the name as it is written. `setLanguage` resolves all clips again and calls `setEvents`, as a hot reload does, but only when some event has a clip in `voices/`; buses, snapshots and music are not touched. It also tells the mixer which language is heard, which picks the `cue` lines. The settings module calls it, only when the player's language changes. The cook step has the same rule (`addVoiceFiles` in module-game), because no text file names `voices/en/a.wav`.
+The mixer knows no folders. The glue's `findClip` turns a clip name `voices/a.wav` into the file of the player's language, then of the project's, then the name as it is written, and at last of any other language that has it. `setLanguage` resolves all clips again and calls `setEvents`, as a hot reload does, but only when some event has a clip in `voices/`; buses, snapshots and music are not touched. `languageOf` tells the mixer which language a file is spoken in, which picks the `cue` lines: a missing Korean recording is heard in English, with the English times. The settings module calls it, only when the player's language changes. The cook step has the same rule (`addVoiceFiles` in module-game), because no text file names `voices/en/a.wav`.
 
 ### Mouth value
 

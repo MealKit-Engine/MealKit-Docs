@@ -776,7 +776,7 @@ Put each language in its own folder, and leave the language out of the clip name
 1. `assets/voices/<project's language>/guard/hello.wav`
 1. `assets/voices/guard/hello.wav`
 
-So a game with only English voices still speaks for a Korean player, with Korean subtitles. When there are voices in two languages or more, the settings screen has **Voice language** ({doc}`settings`). An exported game contains every language, or only those in the project setting `voiceLanguages`.
+When none of them is there, the recording of any other language is played. So a game with only English voices still speaks for a Korean player, with Korean subtitles. When there are voices in two languages or more, the settings screen has **Voice language** ({doc}`settings`). An exported game contains every language, or only those in the project setting `voiceLanguages`.
 
 In MkAudio, **Dialogue > Recordings** lists every line with its text and what is recorded, a placeholder or missing in each language. Without a window: `MkAudio --recordings --project <folder>`.
 
