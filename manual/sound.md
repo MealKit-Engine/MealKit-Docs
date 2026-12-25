@@ -430,7 +430,7 @@ jump outro stop
 
 `section <name> <start> [<end>]` names a part of the files, in seconds. Without an end it goes up to the next section. The words of the lines below (`end`, `bar`, `beat`, `immediate`, `stop`, `start`, `same`, `none`) can't be names. Game code only says what happens, `ctx.audio.setGlobalParam("threat", "boss")`, and the `jump` lines say what the music does then:
 
-- `jump <from> <to>`: the first name is the section that plays, or `*` for any. A `*` line doesn't start the section it names again while that one plays, except `at end`. `stop` instead of the second name ends the track.
+- `jump <from> <to>`: the first name is the section that plays, or `*` for any. A `*` line doesn't start the section it names again while that one plays, except `at end`; `jump a a at immediate` does nothing for the same reason. `stop` instead of the second name ends the track.
 - `at`: where the jump can happen: `end` of the section (default), `bar`, `beat`, `immediate`, or the name of a `marker`.
 - `if threat = boss and health < 0.3`: only while this holds. For "or", write a second line. `chance 0.5` lets the line hold only sometimes.
 - `fill drum_roll 2` plays a sound event for two beats between the parts. `keep` lands on the same bar and beat of the other section. `fade` crosses over in that many seconds.
