@@ -41,15 +41,30 @@ gettext_uuid = False
 # Because Sphinx's own code block translation rereads the translation as reST ("::"), the content disappears in MyST documents.
 gettext_additional_targets = []
 
-html_theme = "sphinx_rtd_theme"
+# Same look as the main site (mealkit-engine.github.io): dark only, its header, colors in _static/custom.css.
+# _templates replaces the theme's header and web fonts.
+html_theme = "shibuya"
 html_title = f"MealKit {version} documentation"
 html_static_path = ["_static"]
-# Pretendard, the suite's UI font, over the theme's Lato and Roboto Slab
+html_favicon = "_static/logo.svg"
+templates_path = ["_templates"]
+html_copy_source = False
+html_context = {
+    "languages": [("English", "/en/latest/%s.html", "en"), ("한국어", "/ko/latest/%s.html", "ko")],
+}
+# Pretendard, the suite's UI font
 html_css_files = [
     "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
     "custom.css",
 ]
-html_theme_options = {"navigation_depth": 3}
+html_js_files = ["header.js"]
+html_theme_options = {
+    "color_mode": "dark",
+    "dark_code": True,
+    "accent_color": "orange",
+    "github_url": "https://github.com/MealKit-Engine/MealKit",
+    "show_ai_links": False,
+}
 
 # The engine repo isn't public yet, so it's excluded from link checks (remove once public)
 linkcheck_ignore = [engine_repo + r"(/.*)?$"]

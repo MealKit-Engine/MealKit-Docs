@@ -1,5 +1,78 @@
-/* Pretendard for body text and headings; code keeps the theme's monospace, icons keep FontAwesome */
-body, h1, h2, h3, h4, h5, h6, legend, input, select, textarea, .rst-content .toctree-wrapper > p.caption,
-.btn, .wy-menu-vertical header, .wy-menu-vertical p.caption, .wy-nav-top a, .wy-side-nav-search > a {
-  font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+/* The main site's colors and sizes (mealkit-engine.github.io, src/styles/base.css) over the Shibuya theme */
+@media (min-width: 1536px) { html { font-size: 125%; } }
+:root, html.dark, html.light {
+  --sy-s-navbar-height: calc(4rem + 1px);
+  --sy-f-text: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+  --sy-f-heading: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+  --sy-c-background: #101214;
+  --sy-c-background-contrast: #0b0d0e;
+  --sy-c-surface: #1a1d20;
+  --sy-c-text: #d5dae1;
+  --sy-c-heading: #eff2f6;
+  --sy-c-bold: #eff2f6;
+  --sy-c-light: #a9b0bb;
+  --sy-c-divider: #2c3035;
+  --sy-c-border: #2c3035;
+  --sy-c-link: #ffb04d;
+  --sy-c-link-hover: #ffc885;
+  --sy-c-foot-background: #101214;
+  --sy-c-foot-divider: #2c3035;
+  --sy-c-foot-text: #a9b0bb;
+  /* Code and table heads are gray; the accent is for links */
+  --yue-c-code-text: #eff2f6;
+  --yue-c-code-background: #0b0d0e;
+  --yue-c-th-background: #1a1d20;
+  --code-block-background: #0b0d0e;
 }
+:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+
+/* Header: the same on all three sites (main site: src/components/widgets/Header.astro). 4rem high, 72rem wide, 2rem logo, 2.5rem buttons */
+.mk-head { position: sticky; top: 0; z-index: 30; background: #101214; border-bottom: 1px solid #2c3035; font-size: 1rem; line-height: 1.5; }
+.mk-bar { position: relative; display: flex; align-items: center; gap: .25rem; width: 100%; max-width: 72rem; height: 4rem; margin: 0 auto; padding: 0 1rem; box-sizing: border-box; }
+.mk-brand { display: flex; align-items: center; gap: .625rem; margin-right: auto; font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; color: #eff2f6; text-decoration: none; }
+.mk-brand img { width: 2rem; height: 2rem; }
+.mk-nav { display: flex; gap: 2rem; }
+.mk-nav a { font-weight: 600; color: #eff2f6; text-decoration: none; text-underline-offset: 4px; }
+.mk-nav a:hover { text-decoration: underline; }
+.mk-nav a[aria-current] { color: #ffb04d; }
+.mk-menu { display: flex; align-items: center; gap: 1rem; margin-right: 1rem; }
+.mk-tool { display: grid; place-items: center; box-sizing: border-box; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: .5rem; background: none; color: #a9b0bb; list-style: none; cursor: pointer; }
+.mk-tool::-webkit-details-marker { display: none; }
+.mk-tool:hover, .mk-lang[open] > .mk-tool { background: #0b0d0e; color: #eff2f6; }
+.mk-tool svg { width: 1.25rem; height: 1.25rem; }
+.mk-lang { position: relative; }
+.mk-lang ul { position: absolute; top: 100%; right: 0; min-width: 10rem; margin: .5rem 0 0; padding: .25rem; box-sizing: border-box; list-style: none; background: #1a1d20; border: 1px solid #2c3035; border-radius: .5rem; box-shadow: 0 10px 15px -3px #0006; }
+.mk-lang li { margin: 0; }
+.mk-lang a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem .75rem; border-radius: .375rem; font-size: .875rem; line-height: 1.25rem; color: #a9b0bb; text-decoration: none; }
+.mk-lang a:hover { background: #31363c; color: #eff2f6; }
+.mk-lang a[aria-current] { font-weight: 600; color: #eff2f6; }
+.mk-lang a svg { display: none; width: 1rem; height: 1rem; color: #ffb04d; }
+.mk-lang a[aria-current] svg { display: block; }
+.mk-menu-button { display: none; }
+@media (min-width: 768px) { .mk-bar { padding: 0 1.5rem; } }
+@media (max-width: 767px) {
+  .mk-menu-button { display: grid; }
+  .mk-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding: 0 1rem 1rem; background: #101214; border-bottom: 1px solid #2c3035; }
+  .mk-menu[data-open] { display: block; }
+  .mk-nav { flex-direction: column; gap: 0; }
+  .mk-nav a { padding: .625rem 0; }
+}
+
+/* Search: the middle of the header; first in the phone menu */
+.mk-menu .searchbox input { padding: .5rem .875rem; font-size: 1rem; line-height: 1.375rem; border: 1px solid #2c3035; border-radius: .5rem; }
+.mk-menu .searchbox kbd { top: 50%; margin: 0 .625rem 0 0; transform: translateY(-50%); }
+@media (min-width: 768px) { .mk-menu .searchbox { width: 14rem; } }
+@media (min-width: 1024px) { .mk-menu .searchbox { position: absolute; left: 50%; width: calc(100% - 49rem); transform: translateX(-50%); } }
+@media (max-width: 767px) { .mk-menu .searchbox { margin: .5rem 0; } .sy-breadcrumbs, .sy-main > div > div { padding-left: 1rem; padding-right: 1rem; } }
+
+/* The page is as wide as the header */
+.sy-container { max-width: 72rem; }
+@media (min-width: 768px) { .sy-lside { width: 15rem; } .sy-main { width: calc(100% - 15rem); } }
+@media (min-width: 1280px) {
+  .sy-rside { width: 14rem; }
+  .sy-main { width: calc(100% - 29rem); }
+  .sy-main > div > div { padding-left: 1.5rem; padding-right: 2rem; }
+}
+
+/* Read the Docs' floating menu repeats the header's language list (there is only one version) */
+readthedocs-flyout { display: none; }
