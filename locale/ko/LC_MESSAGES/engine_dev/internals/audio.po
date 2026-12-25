@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 02:10+0000\n"
+"POT-Creation-Date: 2026-12-25 02:38+0000\n"
 "PO-Revision-Date: 2026-10-19 13:15+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -150,8 +150,11 @@ msgstr "모듈레이터. 지난 업데이트 뒤로 흐른 시간으로 움직�
 msgid "The curves. Those on the same volume or pitch multiply, for low-pass the lowest one counts."
 msgstr "곡선. 같은 볼륨이나 피치에 걸린 것은 곱하고, 로우패스는 가장 낮은 것을 쓴다."
 
-msgid "The result is the volume, pitch and cutoff of the event and of each part that plays. The audio thread eases the volumes over 10 ms, so an LFO does not click between two frames. When a sound starts, the groups pick from the event downward; a switch without a match drops the sound (`nothing picked`). `Mixer::values`, which the glue passes on as `Engine::values`, tells the parameters and modulators of a playing sound now; the Sounds panel shows them."
-msgstr "결과는 이벤트와 재생되는 부분마다의 볼륨, 피치, 차단 주파수다. 오디오 스레드가 볼륨을 10 ms에 걸쳐 옮기므로 LFO가 두 프레임 사이에서 딱딱거리지 않는다. 소리가 시작할 때는 이벤트에서 아래로 내려가며 그룹이 고르고, 맞는 것이 없는 스위치는 소리를 버린다(`nothing picked`). 접착층이 `Engine::values`로 넘겨 주는 `Mixer::values`는 재생 중인 소리의 파라미터와 모듈레이터의 지금 값을 알려 준다. [소리] 패널이 이것을 보여 준다."
+msgid "The result is the volume, pitch and cutoff of the event and of each part that plays. The audio thread eases the volumes over 10 ms, so an LFO does not click between two frames. When a sound starts, the groups pick from the event downward; a switch without a match drops the sound (`nothing picked`). `Mixer::values`, which the glue passes on as `Engine::values`, tells the parameters and modulators of a playing sound now, and `Mixer::parts` the clips inside it; the Sounds panel shows them, and the live service lists the parameters of each voice."
+msgstr "결과는 이벤트와 재생되는 부분마다의 볼륨, 피치, 차단 주파수다. 오디오 스레드가 볼륨을 10 ms에 걸쳐 옮기므로 LFO가 두 프레임 사이에서 딱딱거리지 않는다. 소리가 시작할 때는 이벤트에서 아래로 내려가며 그룹이 고르고, 맞는 것이 없는 스위치는 소리를 버린다(`nothing picked`). 접착층이 `Engine::values`로 넘겨 주는 `Mixer::values`는 재생 중인 소리의 파라미터와 모듈레이터의 지금 값을, `Mixer::parts`는 그 안의 클립을 알려 준다. [소리] 패널이 이것을 보여 주고, 라이브 서비스는 목소리마다 파라미터를 적는다."
+
+msgid "An event with a track, a start or end part, a `length`, or a part that starts later in a layer runs on a **timeline**. The voice remembers the engine frame its timeline began at. Each update opens the clips that start within the next 0.2 seconds and gives miniaudio their exact start frame, so the times hold no matter when the update came. Trims, loops and the fades of a clip are done by a small data source around the decoded clip (`Slice`), on the audio thread and to the frame. A timeline that becomes virtual only keeps counting; when it is heard again, the clips in progress open at their place. `stop` fades the running clips and starts the end part, and the voice is released when that is over."
+msgstr "트랙, 시작·끝 부분, `length`가 있거나 레이어 안에서 늦게 시작하는 부분이 있는 이벤트는 **타임라인**으로 돈다. 목소리는 타임라인이 시작한 엔진 프레임을 기억한다. 업데이트마다 앞으로 0.2초 안에 시작할 클립을 열고 miniaudio에 정확한 시작 프레임을 준다. 그래서 업데이트가 언제 오든 시각이 맞는다. 클립의 자르기, 반복, 페이드는 풀어 둔 클립을 감싼 작은 데이터 소스(`Slice`)가 오디오 스레드에서 프레임 단위로 한다. 가상이 된 타임라인은 시간만 세고, 다시 들리게 되면 진행 중인 클립을 제자리에서 연다. `stop`은 재생 중인 클립을 줄이고 끝 부분을 시작하며, 그것이 끝나면 목소리를 놓아준다."
 
 msgid "Voices"
 msgstr "목소리"
@@ -180,8 +183,8 @@ msgstr "한 이벤트의 요청이 한 프레임에 `maxInstances`보다 많이 
 msgid "When the event already has `maxInstances` voices, one is stolen: the oldest or the quietest, by the `steal` field. With `steal = none` the new request is dropped (`max instances`)."
 msgstr "이벤트가 이미 목소리를 `maxInstances`개 갖고 있으면 하나를 뺏는다: `steal` 필드에 따라 가장 오래된 것이나 가장 작은 것. `steal = none`이면 새 요청을 버린다(`max instances`)."
 
-msgid "`start` picks a random volume and pitch inside the ranges and chooses the clip. A `switch` container rounds the parameter to a clip index. A `random` container never picks the clip it played last time (it draws from the other clips, by their `weights`). A `sequence` container goes through its clips in order."
-msgstr "`start`가 범위 안에서 무작위 볼륨과 피치를 고르고 클립을 정한다. `switch` 컨테이너는 파라미터를 반올림해 클립 번호로 쓴다. `random` 컨테이너는 지난번 클립을 다시 고르지 않는다(나머지 클립에서 `weights`에 따라 뽑는다). `sequence` 컨테이너는 클립을 순서대로 낸다."
+msgid "`start` picks a random volume and pitch inside the ranges and chooses the clip. A `switch` container rounds the parameter to a clip index. A `random` container never picks the clip it played last time (it draws from the other clips, by their `weights`). A `sequence` container goes through its clips in order, and a `shuffle` container deals a mixed set of all clips before it mixes them again. An event that misses its `chance` is dropped before this step (`chance`), and `scatterMax` moves the sound to a random place around its position."
+msgstr "`start`가 범위 안에서 무작위 볼륨과 피치를 고르고 클립을 정한다. `switch` 컨테이너는 파라미터를 반올림해 클립 번호로 쓴다. `random` 컨테이너는 지난번 클립을 다시 고르지 않는다(나머지 클립에서 `weights`에 따라 뽑는다). `sequence` 컨테이너는 클립을 순서대로 내고, `shuffle` 컨테이너는 모든 클립을 섞어 한 번씩 낸 뒤 다시 섞는다. `chance`에 걸리지 않은 이벤트는 이 단계 전에 버리고(`chance`), `scatterMax`는 소리를 제자리 둘레의 무작위 자리로 옮긴다."
 
 msgid "2. Choosing real voices"
 msgstr "2. 실제 목소리 고르기"
@@ -427,6 +430,15 @@ msgstr "`apply`"
 
 msgid "The short form: one parameter drives volume, pitch and low-pass cutoff by linear interpolation."
 msgstr "짧은 형식: 파라미터 하나가 선형 보간으로 볼륨, 피치, 로우패스 차단 주파수를 움직인다."
+
+msgid "Look-ahead scheduling"
+msgstr "앞을 내다보는 예약"
+
+msgid "timeline of a `Program`"
+msgstr "`Program`의 타임라인"
+
+msgid "Clips are opened shortly before their time and started at an exact frame by the audio thread."
+msgstr "클립을 시작 시각 조금 전에 열고, 오디오 스레드가 정확한 프레임에 시작한다."
 
 msgid "Compiled events"
 msgstr "컴파일한 이벤트"

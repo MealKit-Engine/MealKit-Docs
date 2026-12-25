@@ -31,8 +31,11 @@ An `event <name>` block is one event and a `mixbus <name>` block defines a bus; 
 
 | Keys | Meaning |
 |---|---|
-| `clips`, `container` | Sound files (paths under `assets/`, separated by spaces). `random` picks one each time, `switch` picks by the parameter, `blend` crossfades by the parameter, `sequence` plays them in order, one per play |
+| `clips`, `container` | Sound files (paths under `assets/`, separated by spaces). `random` picks one each time, `switch` picks by the parameter, `blend` crossfades by the parameter, `sequence` plays them in order, one per play, `shuffle` plays every clip once in random order before any comes again, `layer` plays all of them together |
 | `weights` | For `random`: how often each clip is picked next to the others, one number per clip (`3 1`; missing is 1, 0 is never) |
+| `avoid` | For `random`: this many last picks are not picked again (default 1; 0 allows the same clip twice in a row) |
+| `chance` | How likely a play is heard at all, 0 to 1 (default 1). A miss is dropped with the reason "chance" |
+| `scatterMin`, `scatterMax`, `scatterHeight` | For 3D sounds: each play is heard from a random place this many meters around its position, and up to `scatterHeight` above or below it. For birds, leaves or distant shots |
 | `param`, `paramMin`, `paramMax` | The parameter that drives the container and the curves |
 | `volume`, `pitch`, `volumeRandom`, `pitchRandom` | Base volume and pitch, and random variation each time |
 | `volumeAtMin` ... `lowpassAtMax` | Curves: volume, pitch and low-pass filter at the start and end of the parameter range |
@@ -140,6 +143,62 @@ ctx.audio.setGlobalParam("weather", "rain"); // every event looks the state up i
 
 A `clip` or `group` line declares a part of the event with a name of its own, so it can have its own `volume`, `pitch`, `volumeRandom` and `pitchRandom`, and curves can change it alone (`curve speed wood.volume 0:0 5:1`). In a `switch`, `.when` is the state (or number) that picks the part; a part without `.when` plays when no other fits. If nothing fits, the sound is dropped with the reason "nothing picked". In a `blend`, `.when` is the value where the part is at full volume. A group picks from its clips by its own container, and `.in` puts a part inside a group.
 
+### Tracks and times
+
+With tracks an event is made of several clips that start at their own times. The game still plays one sound:
+
+```text
+event explosion
+track body
+track debris
+debris.volume 0.7
+clip boom sounds/boom.wav
+boom.in body
+boom.to 1.2
+boom.fadeOut 0.3
+group rocks shuffle
+rocks.in debris
+rocks.at 0.35
+rocks.chance 0.8
+rocks.clips sounds/rocks_1.wav sounds/rocks_2.wav sounds/rocks_3.wav
+```
+
+All tracks play side by side. `.in` puts a clip or a group on a track, and `.at` is the second it starts at. Groups can be inside groups, for example a `random` of steps inside a `switch` of surfaces. These lines set a part:
+
+| Line | Meaning |
+|---|---|
+| `.at` | The second it starts at, on a track or in a `layer` |
+| `.chance` | How likely it plays, 0 to 1. The rest of the event plays without it |
+| `.weight`, `.avoid` | As in the event: how often a `random` group picks this part, and how many last picks a group leaves out |
+| `.volume`, `.volumeRandom`, `.pitch`, `.pitchRandom` | Its own volume and pitch, on top of those of the event |
+| `.from`, `.to` | Clips: the seconds of the file to play, so a long recording can be cut without a new file |
+| `.fadeIn`, `.fadeOut` | Clips: seconds to fade at the two ends of what is played |
+| `.loop` | Clips: this one goes round by itself while the sound plays |
+
+With `loop true` an event with tracks or a `length` comes round as a whole, not clip by clip: from `loopStart` to `length` (seconds; without `length`, to the end of the last clip), and each round picks its clips again.
+
+The clips of the next round are picked up to 0.2 seconds before it begins. A state or value that reaches a `switch` later than that counts from the round after.
+
+### Start and end parts
+
+An engine starts, runs and dies down. `.part start` marks what plays first, `.part end` what plays when the game stops the sound; the rest of the event runs in between:
+
+```text
+event engine
+loop true
+clips sounds/engine_run.wav
+clip ignition sounds/engine_start.wav
+ignition.part start
+clip shutdown sounds/engine_stop.wav
+shutdown.part end
+```
+
+`ctx.audio.stop(handle)` fades out the running part and plays the end part, and the sound counts as playing until that is over. A second `stop` cuts it off. A sound that is stopped while it can't be heard ends without its end part.
+
+- Until the end part is over, the sound also counts for `maxInstances`.
+- When the event has only start and end parts and no tracks or `length`, as here, `loop true` repeats the clips of the running part by themselves. They are picked once and not again.
+- The running part is picked up to 0.2 seconds before the start part is over, so a parameter set by then still chooses its clip.
+
 ### Modulators
 
 A modulator moves by itself between 0 and 1, and a curve puts it on something:
@@ -160,11 +219,11 @@ curve swell volume 0:0 1:1
 | Kind | What it does | Settings |
 |---|---|---|
 | `lfo` | Goes up and down in a loop | `.rate` (times per second, up to about 20), `.shape` (`sine`, `triangle`, `square`, `saw`, `random`), `.phase` (0 to 1) |
-| `adsr` | Rises when the sound starts, falls to a level, and fades when the game stops the sound | `.attack`, `.decay`, `.release` (seconds), `.sustain` (0 to 1) |
+| `adsr` | Rises when the sound starts, falls to a level, and fades when the game stops the sound. That fade is only waited for when a curve puts it on the `volume` of the event itself, not on that of a part | `.attack`, `.decay`, `.release` (seconds), `.sustain` (0 to 1) |
 | `follower` | Follows how loud a bus is | `.bus`, `.min` and `.max` (the dB that count as 0 and 1), `.attack`, `.release` (seconds) |
 
 An event made from a preset also takes its parameters, curves, modulators and parts. `none curves` (or `parameters`, `modulators`, `structure`) leaves them out, and a line such as `rpm.max 9000` changes one in place.
-A file that uses any of this is format 3; MkAudio writes format 2 as long as nothing in the file needs more, so older engines can read it. `track` lines and the times of clips can be written already, but the engine doesn't play them yet.
+A file that uses any of this is format 3; MkAudio writes format 2 as long as nothing in the file needs more, so older engines can read it.
 
 ### MkAudio
 
@@ -239,7 +298,7 @@ Physics impact sounds come from `PhysicsWorld::setContactEvents`; the contacts c
 
 ### Sounds panel
 
-Assets > Data > Sounds, and Window > More Diagnostics > Sound Monitor in the MealKit editor show the output buses with level meters and volume, the playing voices (mixed or virtual, audibility, distance), the dialogue lines that play and wait, the banks with their memory, the most recently culled plays and why (cooldown, voice limit, missing clip ...), and a preview of the selected event with a slider or a list of states for each of its parameters. A parameter the engine measures can be given a value there too. Events are edited in MkAudio.
+Assets > Data > Sounds, and Window > More Diagnostics > Sound Monitor in the MealKit editor show the output buses with level meters and volume, the playing voices (mixed or virtual, audibility, distance), the dialogue lines that play and wait, the banks with their memory, the most recently culled plays and why (cooldown, voice limit, missing clip, chance ...), and a preview of the selected event with a slider or a list of states for each of its parameters. A parameter the engine measures can be given a value there too, and the clips that play in the event are listed with their times. Hold the mouse over a playing voice to see the same for a sound of the game. Events are edited in MkAudio.
 
 ### Sound size in exported games
 

@@ -66,7 +66,11 @@ Each update, before the voices are ranked, the mixer works out for a voice with 
 3. The curves. Those on the same volume or pitch multiply, for low-pass the lowest one counts.
 
 The result is the volume, pitch and cutoff of the event and of each part that plays. The audio thread eases the volumes over 10 ms, so an LFO does not click between two frames.
-When a sound starts, the groups pick from the event downward; a switch without a match drops the sound (`nothing picked`). `Mixer::values`, which the glue passes on as `Engine::values`, tells the parameters and modulators of a playing sound now; the Sounds panel shows them.
+When a sound starts, the groups pick from the event downward; a switch without a match drops the sound (`nothing picked`). `Mixer::values`, which the glue passes on as `Engine::values`, tells the parameters and modulators of a playing sound now, and `Mixer::parts` the clips inside it; the Sounds panel shows them, and the live service lists the parameters of each voice.
+
+An event with a track, a start or end part, a `length`, or a part that starts later in a layer runs on a **timeline**. The voice remembers the engine frame its timeline began at. Each update opens the clips that start within the next 0.2 seconds and gives miniaudio their exact start frame, so the times hold no matter when the update came.
+Trims, loops and the fades of a clip are done by a small data source around the decoded clip (`Slice`), on the audio thread and to the frame. A timeline that becomes virtual only keeps counting; when it is heard again, the clips in progress open at their place.
+`stop` fades the running clips and starts the end part, and the voice is released when that is over.
 
 ## Voices
 
@@ -85,7 +89,7 @@ Once per frame, `Engine::update` does three steps.
 1. While the cooldown runs, requests are dropped (`cooldown`).
 2. When more requests for one event arrive in the same frame than `maxInstances`, only the strongest ones are kept (`same frame`). Ten hits in one frame do not play ten sounds.
 3. When the event already has `maxInstances` voices, one is stolen: the oldest or the quietest, by the `steal` field. With `steal = none` the new request is dropped (`max instances`).
-4. `start` picks a random volume and pitch inside the ranges and chooses the clip. A `switch` container rounds the parameter to a clip index. A `random` container never picks the clip it played last time (it draws from the other clips, by their `weights`). A `sequence` container goes through its clips in order.
+4. `start` picks a random volume and pitch inside the ranges and chooses the clip. A `switch` container rounds the parameter to a clip index. A `random` container never picks the clip it played last time (it draws from the other clips, by their `weights`). A `sequence` container goes through its clips in order, and a `shuffle` container deals a mixed set of all clips before it mixes them again. An event that misses its `chance` is dropped before this step (`chance`), and `scatterMax` moves the sound to a random place around its position.
 
 ### 2. Choosing real voices
 
@@ -182,6 +186,7 @@ Randomness here (volume, pitch, clip choice) uses the runtime's own small PCG32 
 | Banks | `loadBank`, `freeUnused`, `Engine::setBanks` | Clips are in memory only while an event that needs them is loaded. |
 | Numbered drop list | `cull`, `CullInfo::number` | Each dropped sound has a number, so a tool that polls asks only for the new ones. |
 | Parameter curves | `apply` | The short form: one parameter drives volume, pitch and low-pass cutoff by linear interpolation. |
+| Look-ahead scheduling | timeline of a `Program` | Clips are opened shortly before their time and started at an exact frame by the audio thread. |
 | Compiled events | `Program` | Names of parameters, parts and curve targets are resolved once when the file is read, so while a sound plays only the values the game gives are matched by name. |
 | Crossfade blend container | `apply` | Triangle weights between neighbouring clips make a smooth blend along the parameter. |
 | Audio graph with groups | `Impl::bus` | Buses are miniaudio sound groups chained to the master, so one volume change affects all sounds of a bus. |
