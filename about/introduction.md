@@ -8,7 +8,7 @@ It runs on Windows (DirectX 12 or Vulkan), Linux (Vulkan or WebGPU), Android (Vu
 - **Must have**: 3D and multiplayer.
 - A light, fast engine comes before any one game. Games built on the engine may change.
 - Many platforms, with DirectX 12 as the reference. OS APIs are called only behind the platform layer (`mealkit/platform/`) and graphics APIs only behind the thin RHI (`mkrhi` in MkRender, with `modules/rhi` as the engine's glue). Features are not lowered to fit another API.
-- Goals: release on PC, mobile, web and consoles, editors on Windows, macOS and Linux, and crossplay between all platforms (roadmap stage 5). Simulation code has no platform branches. 2D games are not supported.
+- Goals: release on PC, mobile, web and consoles, editors on Windows, macOS and Linux, and crossplay between all platforms (roadmap stage 5). Simulation code has no platform branches. 2D games run on the 3D engine, seen from the side by an orthographic camera (the `empty2d` template).
 - No game is built in the engine repository. Engine features are proven by using them in the reference samples under `samples/`.
 - The engine repository builds only deterministic simulation, lockstep networking, the renderer and the editor, and takes everything else from finished external tools and libraries. Authoring tools (Blender, Penpot, Effekseer, VS Code) are used freely.
   Where no free tool fits a role's workflow, MealKit builds a small tool of its own (the first is audio) in a separate repository under the MIT license, opened from the editor. MealKit is this family: the engine and editor in the middle, a tool for each role around it.
@@ -31,14 +31,14 @@ It runs on Windows (DirectX 12 or Vulkan), Linux (Vulkan or WebGPU), Android (Vu
 | Editor | The general-purpose editor `MealKitEditor` (Dear ImGui, Korean and English): game DLL hot reload, docking windows (Assets, Inspector, Modules, Console, Profiler, Simulation State), read-only scene view, tuning, tables, feedback, effects and project settings, play mode (several players, pause, rewind), game code builds and build profiles. Projects are listed and created by MealKit Manager |
 | Scene editor | MkRender (separate program on the engine's renderer): hierarchy, inspector, gizmos, prefabs, terrain and scatter brushes, environment, probe baking; plays through the editor |
 
-Measurements (Intel Core Ultra 5 125U integrated graphics, 1280×720, vsync off, Release, 2,000 boxes + 9 models):
+Measurements (Intel Core Ultra 5 125U integrated graphics, Linux with Vulkan, 1280×720, vsync off, the sandbox sample with 2,000 moving bodies):
 
 | Item | Value |
 |---|---|
-| Frame | about 3,500 fps (0.28 ms), 4 draw calls |
-| Simulation (Jolt, per tick) | about 2.5 ms while falling → about 0.9 ms once stacked and asleep |
-| 4-player network (8,000 boxes) | about 5 KB/s total sent by the host, independent of the number of objects |
-| Executables | shipped game about 1.4 MB (static CRT, no redistributable needed). Editor: `MealKitEditor.exe` 1.8 MB + `mealkit.dll` 2.7 MB, game DLL about 0.1 MB |
+| Frame | about 350 fps (2.8 ms), 30 draw calls |
+| Simulation (Jolt, per tick) | about 0.6 ms on average |
+| 4-player network | about 8 to 10 KB/s sent by the host, independent of the number of objects |
+| Executables | shipped game under 10 MB for each reference sample (one static executable, no redistributable needed) |
 
 The performance budget of the default settings is in {doc}`../manual/performance`.
 
