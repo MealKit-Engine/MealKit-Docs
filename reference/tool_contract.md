@@ -88,6 +88,7 @@ Requests are handled on the engine's main thread between frames, so a service ch
 A tool can let unsaved edits of the events file be heard with `POST audio/preview`: a form body with a random word as `session` and the whole file as `text`. The engine writes nothing. The preview ends 5 seconds after the last request of that session, or when the file on disk changes; `end=1` ends it at once. A text with errors is refused (400) and changes nothing, and an engine older than mkaudio 0.11.0 answers 404. The fields and answers are in the contract's "Audio service".
 `POST audio/snapshot` turns a snapshot on or off or sets its intensity, and `POST audio/output` chooses the output preset. An engine older than mkaudio 0.12.0 answers 404 to both.
 `GET audio/state?notices=<number>` also gives what sounds and music did after that number: started, ended, markers, beats. An engine older than mkaudio 0.13.0 leaves it out.
+`POST audio/music` plays a track or playlist, goes to a section of the track that plays, takes the next track of a playlist or stops the music (mkaudio 0.14.0).
 
 ### Security
 

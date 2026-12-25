@@ -106,6 +106,12 @@ msgstr "`POST audio/snapshot`, `POST audio/output`"
 msgid "Turns a snapshot on or off or sets its intensity; chooses the output preset. 404 for a name the file does not have"
 msgstr "스냅샷을 켜거나 끄고 세기를 정한다. 출력 프리셋을 고른다. 파일에 없는 이름이면 404"
 
+msgid "`POST audio/music`"
+msgstr "`POST audio/music`"
+
+msgid "`track`, `section`, `next=1` or `stop=1`, with `at`: plays music, goes to a section, skips in a playlist or stops"
+msgstr "`track`, `section`, `next=1`, `stop=1` 중 하나와 `at`: 음악을 재생하고, 구간으로 가고, 재생 목록에서 건너뛰거나 멈춘다"
+
 msgid "`GET audio/state`"
 msgstr "`GET audio/state`"
 
@@ -353,6 +359,13 @@ msgstr "음악"
 msgid "Music tracks are not voices: each track holds one streamed `ma_sound` per stem. `playMusic` finds the next beat or bar of the current track from its start frame and tempo (at least 50 ms ahead, since the audio thread mixes in blocks), schedules the new stems with `ma_sound_set_start_time_in_pcm_frames` plus a fade-in from that frame, and the old stems with `ma_sound_set_stop_time_with_fade_in_pcm_frames`. So the switch is exact to the sample no matter when the game calls it. Stems loop independently (the whole file, or from `loopEnd` back to `loopStart`) and stay together because they have the same length. Each update moves every stem's weight toward its target from the stem parameter (a global parameter), and stopped tracks are freed a little after their end. Stingers are ordinary voices with a start frame on the music's grid."
 msgstr "음악 트랙은 목소리가 아니다: 트랙마다 스템별로 스트리밍 `ma_sound`를 하나씩 가진다. `playMusic`은 현재 트랙의 시작 프레임과 템포로 다음 박자나 마디를 찾고(오디오 스레드가 블록 단위로 섞으므로 최소 50 ms 앞), 새 스템은 `ma_sound_set_start_time_in_pcm_frames`와 그 프레임부터의 페이드 인으로, 이전 스템은 `ma_sound_set_stop_time_with_fade_in_pcm_frames`로 예약한다. 그래서 게임이 언제 부르든 전환은 샘플 단위로 정확하다. 스템은 각자 반복하지만(파일 전체, 또는 `loopEnd`에서 `loopStart`로) 길이가 같아서 함께 맞는다. 매 업데이트 각 스템의 가중치를 스템 파라미터(전역 파라미터)에서 나온 목표로 옮기고, 멈춘 트랙은 끝난 뒤 조금 있다 해제한다. 스팅어는 음악 격자 위의 시작 프레임을 가진 보통 목소리다."
 
+msgid "Sections, jumps and playlists"
+msgstr "구간, 이동, 재생 목록"
+
+#, python-brace-format
+msgid "A track with `section`, `jump`, `tempo`, `stem`, `group` or `tracks` lines gets a compiled graph ({engine}`third_party/mkaudio/src/MusicGraph.h`). A track without them has none and runs the code above unchanged, so old files keep their sound. Each update works out the next point where the music can leave the section. 0.2 seconds before it the conditions are read, and the first jump line that fits is taken. The mixer then opens a second set of stems at the landing place and gives both sets their exact frame, so the cut is exact however late the update came. The audio thread decides nothing. Sections that follow each other in the file, and a section that loops to itself without a condition, open nothing. The graph has its own random numbers, so music with groups does not change which clips events pick."
+msgstr "`section`, `jump`, `tempo`, `stem`, `group`, `tracks` 줄이 있는 트랙은 그래프로 컴파일된다({engine}`third_party/mkaudio/src/MusicGraph.h`). 이런 줄이 없는 트랙에는 그래프가 없고 위의 코드를 그대로 쓰므로, 예전 파일은 소리가 그대로다. 업데이트마다 음악이 구간을 떠날 수 있는 다음 지점을 계산한다. 그 0.2초 전에 조건을 읽고 맞는 첫 `jump` 줄을 고른다. 그러면 믹서가 도착할 곳에서 스템을 한 벌 더 열고 두 벌에 정확한 프레임을 준다. 그래서 업데이트가 늦어도 정확한 지점에서 바뀐다. 오디오 스레드는 아무것도 정하지 않는다. 파일에서 이어지는 구간과 조건 없이 자신으로 되돌아가는 구간은 아무것도 새로 열지 않는다. 그래프는 난수를 따로 쓰므로, 그룹이 있는 음악이 이벤트가 고르는 클립을 바꾸지 않는다."
+
 msgid "Callbacks"
 msgstr "콜백"
 
@@ -507,6 +520,15 @@ msgstr "`apply`"
 
 msgid "The short form: one parameter drives volume, pitch and low-pass cutoff by linear interpolation."
 msgstr "짧은 형식: 파라미터 하나가 선형 보간으로 볼륨, 피치, 로우패스 차단 주파수를 움직인다."
+
+msgid "Music graph"
+msgstr "음악 그래프"
+
+msgid "`MusicGraph`, `updateMusic`"
+msgstr "`MusicGraph`, `updateMusic`"
+
+msgid "Sections and jumps are compiled from the file; a jump is decided 0.2 s ahead and prepared as a second set of stems."
+msgstr "구간과 이동을 파일에서 컴파일한다. 이동은 0.2초 먼저 정하고 스템 한 벌을 더 준비한다."
 
 msgid "Look-ahead scheduling"
 msgstr "앞을 내다보는 예약"

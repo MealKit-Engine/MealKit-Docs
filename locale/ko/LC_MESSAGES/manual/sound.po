@@ -785,6 +785,146 @@ msgstr "반복이 돌아가는 지점과 떠나는 지점의 초(`loopEnd` 0은 
 msgid "`ctx.audio.stinger(\"victory\", audio::Quantize::Bar)` plays a sound event on the next beat or bar of the playing music (right away when none plays). `ctx.audio.music()` tells the playing track, the bar and the beat."
 msgstr "`ctx.audio.stinger(\"victory\", audio::Quantize::Bar)`는 재생 중인 음악의 다음 박자나 마디에 소리 이벤트를 재생한다 (음악이 없으면 바로). `ctx.audio.music()`은 재생 중인 트랙과 마디, 박자를 알려 준다."
 
+msgid "Music with sections"
+msgstr "구간이 있는 음악"
+
+msgid "A track can have named parts and rules for moving between them, so the music follows the game:"
+msgstr "트랙은 이름 붙인 구간과 구간 사이를 옮겨 가는 규칙을 가질 수 있다. 그러면 음악이 게임을 따라간다:"
+
+msgid ""
+"music battle\n"
+"stems sounds/battle_bass.wav sounds/battle_drums.wav\n"
+"bpm 120\n"
+"parameter threat\n"
+"threat.state calm 0\n"
+"threat.state boss 1\n"
+"section intro 0\n"
+"section a 8\n"
+"section b 24 48\n"
+"section outro 48 56\n"
+"jump a b at bar if threat = boss\n"
+"jump a a\n"
+"jump b a at end if threat = calm fill drum_roll 2\n"
+"jump b b\n"
+"jump outro stop\n"
+msgstr ""
+"music battle\n"
+"stems sounds/battle_bass.wav sounds/battle_drums.wav\n"
+"bpm 120\n"
+"parameter threat\n"
+"threat.state calm 0\n"
+"threat.state boss 1\n"
+"section intro 0\n"
+"section a 8\n"
+"section b 24 48\n"
+"section outro 48 56\n"
+"jump a b at bar if threat = boss\n"
+"jump a a\n"
+"jump b a at end if threat = calm fill drum_roll 2\n"
+"jump b b\n"
+"jump outro stop\n"
+
+msgid "`section <name> <start> [<end>]` names a part of the files, in seconds. Without an end it goes up to the next section. The words of the lines below (`end`, `bar`, `beat`, `immediate`, `stop`, `start`, `same`, `none`) can't be names. Game code only says what happens, `ctx.audio.setGlobalParam(\"threat\", \"boss\")`, and the `jump` lines say what the music does then:"
+msgstr "`section <이름> <시작> [<끝>]`은 파일의 한 부분에 이름을 붙인다. 단위는 초다. 끝을 비우면 다음 구간까지다. 아래 줄에 쓰는 낱말(`end`, `bar`, `beat`, `immediate`, `stop`, `start`, `same`, `none`)은 이름으로 쓸 수 없다. 게임 코드는 무슨 일이 일어났는지만 말하고(`ctx.audio.setGlobalParam(\"threat\", \"boss\")`), 그때 음악이 어떻게 할지는 `jump` 줄이 정한다:"
+
+msgid "`jump <from> <to>`: the first name is the section that plays, or `*` for any. `stop` instead of the second name ends the track."
+msgstr "`jump <어디서> <어디로>`: 첫 이름은 재생 중인 구간이고, `*`는 모든 구간이다. 둘째 이름 대신 `stop`을 쓰면 트랙이 끝난다."
+
+msgid "`at`: where the jump can happen: `end` of the section (default), `bar`, `beat`, `immediate`, or the name of a `marker`."
+msgstr "`at`: 옮겨 갈 수 있는 지점. 구간의 끝(`end`, 기본), 마디(`bar`), 박자(`beat`), 바로(`immediate`), 또는 `marker`의 이름."
+
+msgid "`if threat = boss and health < 0.3`: only while this holds. For \"or\", write a second line. `chance 0.5` lets the line hold only sometimes."
+msgstr "`if threat = boss and health < 0.3`: 이 조건이 맞을 때만 옮겨 간다. \"또는\"은 줄을 하나 더 쓴다. `chance 0.5`를 쓰면 가끔만 맞는다."
+
+msgid "`fill drum_roll 2` plays a sound event for two beats between the parts. `keep` lands on the same bar and beat of the other section. `fade` crosses over in that many seconds."
+msgstr "`fill drum_roll 2`는 구간 사이에 소리 이벤트를 두 박자 동안 재생한다. `keep`은 옮겨 간 구간의 같은 마디, 같은 박자에서 이어 간다. `fade`는 그 초만큼 겹쳐서 넘어간다."
+
+msgid "**The order is the priority**: the first line that fits wins. In the example, `a` repeats until the boss comes."
+msgstr "**순서가 우선순위다.** 맞는 줄 가운데 첫 줄을 쓴다. 예시에서는 보스가 나올 때까지 `a`가 되풀이된다."
+
+msgid "A condition is read 0.2 seconds before the point, since files need time to open. A later change waits for the next point."
+msgstr "조건은 그 지점보다 0.2초 먼저 읽는다. 파일을 여는 데 시간이 들기 때문이다. 그 뒤에 바뀐 값은 다음 지점까지 기다린다."
+
+msgid "Without a line that fits, the next section in time follows."
+msgstr "맞는 줄이 없으면 시간 순서로 다음 구간이 이어진다."
+
+msgid "`ctx.audio.musicGoTo(\"outro\")` jumps by hand, on the next bar if nothing else is given. `ctx.audio.music()` tells the section and the next one."
+msgstr "`ctx.audio.musicGoTo(\"outro\")`는 코드에서 직접 옮긴다. 따로 정하지 않으면 다음 마디에서 옮긴다. `ctx.audio.music()`은 지금 구간과 다음 구간을 알려 준다."
+
+msgid "**Tempo changes.** `tempo 48 140 3` sets 140 BPM and three beats per bar from second 48 on. `bpm`, `beatsPerBar` and `offset` are the first part."
+msgstr "**템포 변화.** `tempo 48 140 3`은 48초부터 140 BPM에 한 마디 3박으로 바꾼다. 첫 부분은 `bpm`, `beatsPerBar`, `offset`이다."
+
+msgid "**From one track to another.** `enter` lines stand in the track that is entered:"
+msgstr "**다른 트랙에서 넘어오기.** `enter` 줄은 들어가는 쪽 트랙에 쓴다:"
+
+msgid ""
+"music battle\n"
+"enter explore at bar land same in 1 out 1\n"
+"enter explore.cave at beat land section b\n"
+"enter * at beat fill hit_fill 1\n"
+msgstr ""
+"music battle\n"
+"enter explore at bar land same in 1 out 1\n"
+"enter explore.cave at beat land section b\n"
+"enter * at beat fill hit_fill 1\n"
+
+msgid "The name is a track, a section of a track, `*` for any other track, or `none` for silence. The most exact line wins, whatever the order."
+msgstr "이름은 트랙, 트랙의 구간, 다른 모든 트랙(`*`), 조용한 상태(`none`) 중 하나다. 순서와 상관없이 가장 정확하게 맞는 줄을 쓴다."
+
+msgid "`land`: `start` (default), `same` (the same bar and beat, for two versions of one song), `section <name>` or `marker <name>`."
+msgstr "`land`: 시작할 곳. `start`(처음, 기본), `same`(같은 마디와 박자, 한 곡의 두 버전에 쓴다), `section <이름>`, `marker <이름>`."
+
+msgid "`out` and `in` are the fades in seconds. What a line leaves out comes from `transition` and `crossfade`."
+msgstr "`out`과 `in`은 페이드 시간(초)이다. 줄에 없는 것은 `transition`과 `crossfade`를 따른다."
+
+msgid "**Stems with their own settings.** `stem choir sounds/choir.wav` adds a stem with its own `choir.volume`, and `curve threat choir.volume 0:0 1:1` lets a parameter move it. A track plays at most 8 stems at once. A `group` picks stems at random, so a loop doesn't sound the same each time:"
+msgstr "**따로 설정하는 스템.** `stem choir sounds/choir.wav`는 자기 볼륨(`choir.volume`)이 있는 스템을 더하고, `curve threat choir.volume 0:0 1:1`로 파라미터가 그 볼륨을 움직인다. 한 트랙은 스템을 한 번에 8개까지 재생한다. `group`은 스템을 무작위로 골라서, 되풀이할 때마다 똑같이 들리지 않게 한다:"
+
+msgid ""
+"group perc random\n"
+"perc.count 2\n"
+"stem shaker sounds/shaker.wav\n"
+"shaker.in perc\n"
+"stem conga sounds/conga.wav\n"
+"conga.in perc\n"
+"stem clap sounds/clap.wav\n"
+"clap.in perc\n"
+msgstr ""
+"group perc random\n"
+"perc.count 2\n"
+"stem shaker sounds/shaker.wav\n"
+"shaker.in perc\n"
+"stem conga sounds/conga.wav\n"
+"conga.in perc\n"
+"stem clap sounds/clap.wav\n"
+"clap.in perc\n"
+
+msgid "It picks again at each section (`perc.every section`), or once when the track starts (`play`)."
+msgstr "구간마다 다시 고르거나(`perc.every section`), 트랙이 시작할 때 한 번 고른다(`play`)."
+
+msgid "**Playlists.** A `music` block with `tracks` instead of stems plays other tracks:"
+msgstr "**재생 목록.** 스템 대신 `tracks`가 있는 `music` 블록은 다른 트랙들을 재생한다:"
+
+msgid ""
+"music radio\n"
+"tracks song_a song_b song_c\n"
+"order shuffle\n"
+"gap 1\n"
+msgstr ""
+"music radio\n"
+"tracks song_a song_b song_c\n"
+"order shuffle\n"
+"gap 1\n"
+
+msgid "`order` is `sequence`, `shuffle` or `random`, `gap` the seconds of silence between tracks, and `repeats` the number of rounds (0 is for ever). `ctx.audio.playMusic(\"radio\")` starts it and `ctx.audio.musicNext()` skips a track."
+msgstr "`order`는 `sequence`(차례로), `shuffle`(섞어서), `random`(무작위) 중 하나고, `gap`은 트랙 사이의 쉬는 시간(초), `repeats`는 몇 바퀴 돌지(0은 끝없이)다. `ctx.audio.playMusic(\"radio\")`로 시작하고 `ctx.audio.musicNext()`로 트랙을 건너뛴다."
+
+msgid "**Quieter under stingers.** `stingerDuck 0.5` turns the track down to half while a stinger plays. `stingerAttack` and `stingerRelease` are the seconds down and up again."
+msgstr "**스팅어 아래에서 작아지기.** `stingerDuck 0.5`는 스팅어가 나는 동안 트랙을 절반으로 줄인다. `stingerAttack`과 `stingerRelease`는 줄어드는 시간과 돌아오는 시간(초)이다."
+
+msgid "Music is only for the ears: players in one match may hear different sections, and the simulation can't ask for them. An engine older than mkaudio 0.14.0 plays only the `stems` of such a track, in a loop, and nothing for a playlist."
+msgstr "음악은 듣기 위한 것일 뿐이다. 같은 매치의 플레이어끼리 다른 구간을 들을 수 있고, 시뮬레이션은 구간을 물어볼 수 없다. mkaudio 0.14.0보다 오래된 엔진은 이런 트랙의 `stems`만 되풀이해 재생하고, 재생 목록은 재생하지 않는다."
+
 msgid "Callbacks"
 msgstr "콜백"
 
@@ -833,6 +973,12 @@ msgstr "`MusicBeat`, `MusicBar`"
 
 msgid "Every beat and every bar of the track, with `beat` and `bar`"
 msgstr "트랙의 박자마다, 마디마다. `beat`와 `bar`가 있다"
+
+msgid "`MusicSection`"
+msgstr "`MusicSection`"
+
+msgid "A section begins, also when it repeats; `marker` has its name"
+msgstr "구간이 시작될 때. 되풀이될 때도 온다. `marker`에 그 이름이 있다"
 
 msgid "`MusicMarker`"
 msgstr "`MusicMarker`"

@@ -346,6 +346,86 @@ stemParam tension
 
 `ctx.audio.stinger("victory", audio::Quantize::Bar)` plays a sound event on the next beat or bar of the playing music (right away when none plays). `ctx.audio.music()` tells the playing track, the bar and the beat.
 
+### Music with sections
+
+A track can have named parts and rules for moving between them, so the music follows the game:
+
+```text
+music battle
+stems sounds/battle_bass.wav sounds/battle_drums.wav
+bpm 120
+parameter threat
+threat.state calm 0
+threat.state boss 1
+section intro 0
+section a 8
+section b 24 48
+section outro 48 56
+jump a b at bar if threat = boss
+jump a a
+jump b a at end if threat = calm fill drum_roll 2
+jump b b
+jump outro stop
+```
+
+`section <name> <start> [<end>]` names a part of the files, in seconds. Without an end it goes up to the next section. The words of the lines below (`end`, `bar`, `beat`, `immediate`, `stop`, `start`, `same`, `none`) can't be names. Game code only says what happens, `ctx.audio.setGlobalParam("threat", "boss")`, and the `jump` lines say what the music does then:
+
+- `jump <from> <to>`: the first name is the section that plays, or `*` for any. `stop` instead of the second name ends the track.
+- `at`: where the jump can happen: `end` of the section (default), `bar`, `beat`, `immediate`, or the name of a `marker`.
+- `if threat = boss and health < 0.3`: only while this holds. For "or", write a second line. `chance 0.5` lets the line hold only sometimes.
+- `fill drum_roll 2` plays a sound event for two beats between the parts. `keep` lands on the same bar and beat of the other section. `fade` crosses over in that many seconds.
+- **The order is the priority**: the first line that fits wins. In the example, `a` repeats until the boss comes.
+- A condition is read 0.2 seconds before the point, since files need time to open. A later change waits for the next point.
+- Without a line that fits, the next section in time follows.
+
+`ctx.audio.musicGoTo("outro")` jumps by hand, on the next bar if nothing else is given. `ctx.audio.music()` tells the section and the next one.
+
+**Tempo changes.** `tempo 48 140 3` sets 140 BPM and three beats per bar from second 48 on. `bpm`, `beatsPerBar` and `offset` are the first part.
+
+**From one track to another.** `enter` lines stand in the track that is entered:
+
+```text
+music battle
+enter explore at bar land same in 1 out 1
+enter explore.cave at beat land section b
+enter * at beat fill hit_fill 1
+```
+
+- The name is a track, a section of a track, `*` for any other track, or `none` for silence. The most exact line wins, whatever the order.
+- `land`: `start` (default), `same` (the same bar and beat, for two versions of one song), `section <name>` or `marker <name>`.
+- `out` and `in` are the fades in seconds. What a line leaves out comes from `transition` and `crossfade`.
+
+**Stems with their own settings.** `stem choir sounds/choir.wav` adds a stem with its own `choir.volume`, and `curve threat choir.volume 0:0 1:1` lets a parameter move it. A track plays at most 8 stems at once.
+A `group` picks stems at random, so a loop doesn't sound the same each time:
+
+```text
+group perc random
+perc.count 2
+stem shaker sounds/shaker.wav
+shaker.in perc
+stem conga sounds/conga.wav
+conga.in perc
+stem clap sounds/clap.wav
+clap.in perc
+```
+
+It picks again at each section (`perc.every section`), or once when the track starts (`play`).
+
+**Playlists.** A `music` block with `tracks` instead of stems plays other tracks:
+
+```text
+music radio
+tracks song_a song_b song_c
+order shuffle
+gap 1
+```
+
+`order` is `sequence`, `shuffle` or `random`, `gap` the seconds of silence between tracks, and `repeats` the number of rounds (0 is for ever). `ctx.audio.playMusic("radio")` starts it and `ctx.audio.musicNext()` skips a track.
+
+**Quieter under stingers.** `stingerDuck 0.5` turns the track down to half while a stinger plays. `stingerAttack` and `stingerRelease` are the seconds down and up again.
+
+Music is only for the ears: players in one match may hear different sections, and the simulation can't ask for them. An engine older than mkaudio 0.14.0 plays only the `stems` of such a track, in a loop, and nothing for a playlist.
+
 ### Callbacks
 
 Game code can listen to what the sound does, for example to flash a light on the beat:
@@ -365,6 +445,7 @@ m_beat = ctx.audio.listen(audio::noticeBit(audio::NoticeKind::MusicBeat), "arena
 | `Marker` | A playing sound passes a `marker` line of its event; `marker` has its name |
 | `MusicStarted`, `MusicEnded` | A track begins or is over |
 | `MusicBeat`, `MusicBar` | Every beat and every bar of the track, with `beat` and `bar` |
+| `MusicSection` | A section begins, also when it repeats; `marker` has its name |
 | `MusicMarker` | The track passes one of its markers: `marker drop 32.5` in the `music` block, in seconds |
 
 - Join several kinds with `|`. The name is an event or a track, and an empty name means all. `listen(handle, kinds, ...)` follows one playing sound.

@@ -36,6 +36,7 @@ When there is no output device, `init` returns `false`, every later call does no
 | `POST audio/reload` | Reads the events file again now, which ends a preview. With `clips` (names, one per line) it reads only those clips again |
 | `POST audio/preview` | Plays the events file in the body instead of the one on disk (below) |
 | `POST audio/snapshot`, `POST audio/output` | Turns a snapshot on or off or sets its intensity; chooses the output preset. 404 for a name the file does not have |
+| `POST audio/music` | `track`, `section`, `next=1` or `stop=1`, with `at`: plays music, goes to a section, skips in a playlist or stops |
 | `GET audio/state` | The file, the number of events, voice counts and clip memory, the playing voices, the buses with their levels, music, snapshots, dialogue lines, banks, and the sounds that were dropped with the reason |
 
 `audio/state?since=<number>` returns only the drops after that number, oldest first. `dropSeq` is the newest number: a tool sends it as `since` the next time, so it sees every drop once, as long as no more than 256 came in between. When `dropSeq` is smaller than the number the tool remembers, the audio was started again; when the first drop is not `since + 1`, more than the last 256 were dropped in between.
@@ -194,6 +195,12 @@ Volumes and low-pass cutoffs of snapshots multiply as before. A `set` value star
 Music tracks are not voices: each track holds one streamed `ma_sound` per stem. `playMusic` finds the next beat or bar of the current track from its start frame and tempo (at least 50 ms ahead, since the audio thread mixes in blocks), schedules the new stems with `ma_sound_set_start_time_in_pcm_frames` plus a fade-in from that frame, and the old stems with `ma_sound_set_stop_time_with_fade_in_pcm_frames`. So the switch is exact to the sample no matter when the game calls it. Stems loop independently (the whole file, or from `loopEnd` back to `loopStart`) and stay together because they have the same length.
 Each update moves every stem's weight toward its target from the stem parameter (a global parameter), and stopped tracks are freed a little after their end. Stingers are ordinary voices with a start frame on the music's grid.
 
+### Sections, jumps and playlists
+
+A track with `section`, `jump`, `tempo`, `stem`, `group` or `tracks` lines gets a compiled graph ({engine}`third_party/mkaudio/src/MusicGraph.h`). A track without them has none and runs the code above unchanged, so old files keep their sound.
+Each update works out the next point where the music can leave the section. 0.2 seconds before it the conditions are read, and the first jump line that fits is taken. The mixer then opens a second set of stems at the landing place and gives both sets their exact frame, so the cut is exact however late the update came. The audio thread decides nothing.
+Sections that follow each other in the file, and a section that loops to itself without a condition, open nothing. The graph has its own random numbers, so music with groups does not change which clips events pick.
+
 ## Callbacks
 
 Listeners run in one place, at the end of `Mixer::update` on the main thread. Everything that happens before is only noted, with the engine frame it falls on, and then handed out in the order of the frames. Beats and markers are worked out from engine frames; the audio thread never calls anybody. So a callback may play, stop or listen, and never runs inside a caller's `play` or `stop`. A kind nobody listens to is not even noted.
@@ -239,6 +246,7 @@ Randomness here (volume, pitch, clip choice) uses the runtime's own small PCG32 
 | Banks | `loadBank`, `freeUnused`, `Engine::setBanks` | Clips are in memory only while an event that needs them is loaded. |
 | Numbered drop list | `cull`, `CullInfo::number` | Each dropped sound has a number, so a tool that polls asks only for the new ones. |
 | Parameter curves | `apply` | The short form: one parameter drives volume, pitch and low-pass cutoff by linear interpolation. |
+| Music graph | `MusicGraph`, `updateMusic` | Sections and jumps are compiled from the file; a jump is decided 0.2 s ahead and prepared as a second set of stems. |
 | Look-ahead scheduling | timeline of a `Program` | Clips are opened shortly before their time and started at an exact frame by the audio thread. |
 | Compiled events | `Program` | Names of parameters, parts and curve targets are resolved once when the file is read, so while a sound plays only the values the game gives are matched by name. |
 | Crossfade blend container | `apply` | Triangle weights between neighbouring clips make a smooth blend along the parameter. |
