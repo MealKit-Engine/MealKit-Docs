@@ -258,7 +258,7 @@ ctx.audio.setPosition(m_motor, position);
 | `ui` | `shape` (`sine`, `triangle`, `square`, `noise`), `freq` (880 Hz, 20 to 16000), `to` (0; the frequency at the end), `length` (0.1 s, 0.005 to 5), `attack` (0.002 s), `decay` (0.08 s), `click` (0, 0 to 1), `bright` (0.5, 0 to 1) |
 
 - A `synth` takes the same keys as a clip (`.volume`, `.pitch`, `.at`, `.in` a group, `.when`), and both can be in one group. A curve can move every key of the table except `cylinders`, `length` and `shape`; it writes the value itself, in the unit of the key.
-- `wind` and `engine` go on forever, so give the event `loop true`. Without it they end after `length` seconds (2 if you don't say).
+- `wind` and `engine` go on forever, so give the event `loop true`. Without it they end after `length` seconds (2 if you don't say). They also end after `length` in a looping event that comes round, which is one with a `length`, a `track` or a part that begins later: the sound plays that long in each round and is silent until the next. MkAudio's check warns about it.
 - Each play is a little different. `.seed 1` (or any number above 0) makes it the same every time.
 
 In MkAudio, **Add > Sound without a file** makes one, with a slider for each key and a gas pedal to try a motor. An older engine warns and leaves the part silent. The co-op sample has a quiet wind made this way.
@@ -629,7 +629,7 @@ curve far flat 1:1 4:0
 
 The standard settings screen (settings module 0.2.3) has two more rows under **Audio**, both off at first:
 
-- **Surround speakers** (`audio.surround`) plays 5.1 or 7.1 when the device has it, and stereo otherwise. Changing it opens the sound device again: sounds that play end, and the music goes on at its place (a playlist starts with its first track). A loop doesn't come back by itself: listen for its `Ended` and start it again. `sub 0.3` in a `mixbus` block sends the lowest tones of that bus to the subwoofer.
+- **Surround speakers** (`audio.surround`) plays 5.1 or 7.1 when the device has it, and stereo otherwise. Changing it opens the sound device again: sounds that play end, and the music goes on at its place (a playlist starts with its first track). A loop doesn't come back by itself: listen for its `Ended` and start it again, or ask every frame, as the co-op sample does with its wind: `if (!ctx.audio.playing(m_wind)) m_wind = ctx.audio.play2D("wind");`. `sub 0.3` in a `mixbus` block sends the lowest tones of that bus to the subwoofer.
 - **3D sound for headphones** (`audio.headphones`) lets the player hear above, below and behind (HRTF). The row is only there when the game has it.
 
 Headphone sound is an extra library, so other games don't grow. It is made from the source of Steam Audio (Apache-2.0) in the engine's `third_party/steamaudio`. In the game's `CMakeLists.txt`, after `mealkit_add_game`:

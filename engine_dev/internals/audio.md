@@ -159,7 +159,7 @@ The glue's `setBanks` compares the list with what is loaded: it loads the new ba
 
 ### Loading in the background
 
-`loadBankAsync` gives the mixer's jobs to `jobs::run`, at most two at a time. A job only decodes a file into its own memory; the mixer takes the result in `update`, so all of its state still belongs to the main thread. The files themselves are read on the main thread, one per frame, when they come from a pack: whether two threads may read packs has not been tested, so `Desc::readFileThreadSafe` stays off. In browsers and on a single core there is no pool, and the mixer decodes for about 2 ms per `update` instead.
+`loadBankAsync` gives the mixer's jobs to `jobs::run`, at most two at a time. A job only reads and decodes a file into its own memory; the mixer takes the result in `update`, so all of its state still belongs to the main thread. The job also reads the file, from a pack too: `Desc::readFileThreadSafe` is on, because `pack::read` holds a lock while it reads. A read on the main thread at the same moment waits for it. In browsers and on a single core there is no pool, and the mixer decodes for about 2 ms per `update` instead.
 
 The glue takes the job pool only while something loads. `shutdown` and `restart` wait for the jobs after the mixer has cancelled them.
 

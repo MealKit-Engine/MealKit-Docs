@@ -325,8 +325,8 @@ msgstr "믹서는 불러온 뱅크의 이름을 갖고 있다. 스트리밍하�
 msgid "Loading in the background"
 msgstr "뒤에서 불러오기"
 
-msgid "`loadBankAsync` gives the mixer's jobs to `jobs::run`, at most two at a time. A job only decodes a file into its own memory; the mixer takes the result in `update`, so all of its state still belongs to the main thread. The files themselves are read on the main thread, one per frame, when they come from a pack: whether two threads may read packs has not been tested, so `Desc::readFileThreadSafe` stays off. In browsers and on a single core there is no pool, and the mixer decodes for about 2 ms per `update` instead."
-msgstr "`loadBankAsync`는 믹서의 작업을 `jobs::run`에 한 번에 둘까지 넘긴다. 작업은 파일을 자기 메모리에 풀기만 하고, 결과는 믹서가 `update`에서 가져간다. 그래서 믹서의 상태는 여전히 메인 스레드만 다룬다. 팩에서 오는 파일은 메인 스레드가 프레임마다 하나씩 읽는다. 두 스레드가 팩을 함께 읽어도 되는지 시험하지 않았으므로 `Desc::readFileThreadSafe`는 꺼 둔다. 브라우저와 코어가 하나인 기기에는 풀이 없어서 믹서가 `update`마다 2 ms쯤 직접 푼다."
+msgid "`loadBankAsync` gives the mixer's jobs to `jobs::run`, at most two at a time. A job only reads and decodes a file into its own memory; the mixer takes the result in `update`, so all of its state still belongs to the main thread. The job also reads the file, from a pack too: `Desc::readFileThreadSafe` is on, because `pack::read` holds a lock while it reads. A read on the main thread at the same moment waits for it. In browsers and on a single core there is no pool, and the mixer decodes for about 2 ms per `update` instead."
+msgstr "`loadBankAsync`는 믹서의 작업을 `jobs::run`에 한 번에 둘까지 넘긴다. 작업은 파일을 읽어 자기 메모리에 풀기만 하고, 결과는 믹서가 `update`에서 가져간다. 그래서 믹서의 상태는 여전히 메인 스레드만 다룬다. 파일도 작업이 읽으며, 팩에 있는 파일도 같다. `pack::read`가 읽는 동안 잠금을 잡으므로 `Desc::readFileThreadSafe`를 켜 둔다. 그 순간 메인 스레드가 다른 파일을 읽으면 기다린다. 브라우저와 코어가 하나인 기기에는 풀이 없어서 믹서가 `update`마다 2 ms쯤 직접 푼다."
 
 msgid "The glue takes the job pool only while something loads. `shutdown` and `restart` wait for the jobs after the mixer has cancelled them."
 msgstr "글루는 불러오는 동안에만 작업 풀을 잡는다. `shutdown`과 `restart`는 믹서가 취소한 작업이 끝나기를 기다린다."
