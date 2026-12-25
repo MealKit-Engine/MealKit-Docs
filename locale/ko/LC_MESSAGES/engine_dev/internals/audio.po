@@ -115,6 +115,9 @@ msgstr "파일, 이벤트 수, 목소리 수와 클립 메모리, 재생 중인 
 msgid "`audio/state?since=<number>` returns only the drops after that number, oldest first. `dropSeq` is the newest number: a tool sends it as `since` the next time, so it sees every drop once, as long as no more than 256 came in between. When `dropSeq` is smaller than the number the tool remembers, the audio was started again; when the first drop is not `since + 1`, more than the last 256 were dropped in between."
 msgstr "`audio/state?since=<number>`는 그 번호 뒤에 버려진 소리만 오래된 것부터 돌려준다. `dropSeq`는 가장 새 번호다: 도구가 다음에 `since`로 보내면, 그 사이에 버려진 소리가 256개를 넘지 않는 한 모두 한 번씩 본다. `dropSeq`가 도구가 기억하는 번호보다 작으면 오디오가 다시 시작된 것이고, 첫 항목이 `since + 1`이 아니면 그 사이에 최근 256개보다 많이 버려진 것이다."
 
+msgid "`audio/state?notices=<number>` works the same way for callbacks (below): `noticeSeq` and `notices` say what sounds and music did after that number. The glue adds its own listener on the first such request and removes it when nobody has asked for 5 seconds, so a game without a tool pays nothing."
+msgstr "`audio/state?notices=<번호>`는 콜백(아래)에 대해 같은 방식으로 동작한다. `noticeSeq`와 `notices`가 그 번호 다음에 소리와 음악에서 일어난 일을 알려 준다. 글루는 이런 요청이 처음 오면 자기 리스너를 더하고, 5초 동안 아무도 묻지 않으면 뺀다. 그래서 도구가 없는 게임에는 비용이 없다."
+
 msgid "`audio/preview` carries the whole file a tool has open. `Engine::previewEvents` reads it into a new `EventFile`, and only a text without errors goes on to `Impl::apply`, the same function that loading a file ends in. `setEvents` keeps the playing sounds, so an edit is heard in them. Every request of the session sets the preview back to 5 seconds, and `update` counts them down by its `dt`, at most 0.25 seconds each time. At zero, on a change of the file on disk and on `audio/reload`, `loadEvents` reads the file on disk and clears mute and solo. Nothing here writes a file or reaches the simulation. A text costs about as much as loading the file: about 5 ms on a desktop CPU for 2,000 events, on the main thread. MkAudio sends one at most every 0.15 seconds."
 msgstr "`audio/preview`는 도구가 열어 둔 파일 전체를 보낸다. `Engine::previewEvents`는 이것을 새 `EventFile`로 읽고, 오류가 없는 텍스트만 `Impl::apply`로 넘긴다. 파일을 불러올 때도 마지막에 거치는 함수다. `setEvents`는 재생 중인 소리를 유지하므로 그 소리에서도 편집이 들린다. 세션의 요청이 올 때마다 남은 시간은 다시 5초가 되고, `update`가 `dt`만큼, 한 번에 최대 0.25초씩 줄인다. 0이 되거나 디스크의 파일이 바뀌거나 `audio/reload`가 오면 `loadEvents`가 디스크의 파일을 읽고 음소거와 솔로를 푼다. 여기서 파일을 쓰거나 시뮬레이션에 닿는 것은 없다. 텍스트 하나의 비용은 파일을 불러올 때와 비슷하다: 이벤트 2,000개에 데스크톱 CPU로 약 5ms, 메인 스레드에서 든다. MkAudio는 0.15초에 한 번까지만 보낸다."
 
@@ -350,6 +353,28 @@ msgstr "음악"
 msgid "Music tracks are not voices: each track holds one streamed `ma_sound` per stem. `playMusic` finds the next beat or bar of the current track from its start frame and tempo (at least 50 ms ahead, since the audio thread mixes in blocks), schedules the new stems with `ma_sound_set_start_time_in_pcm_frames` plus a fade-in from that frame, and the old stems with `ma_sound_set_stop_time_with_fade_in_pcm_frames`. So the switch is exact to the sample no matter when the game calls it. Stems loop independently (the whole file, or from `loopEnd` back to `loopStart`) and stay together because they have the same length. Each update moves every stem's weight toward its target from the stem parameter (a global parameter), and stopped tracks are freed a little after their end. Stingers are ordinary voices with a start frame on the music's grid."
 msgstr "음악 트랙은 목소리가 아니다: 트랙마다 스템별로 스트리밍 `ma_sound`를 하나씩 가진다. `playMusic`은 현재 트랙의 시작 프레임과 템포로 다음 박자나 마디를 찾고(오디오 스레드가 블록 단위로 섞으므로 최소 50 ms 앞), 새 스템은 `ma_sound_set_start_time_in_pcm_frames`와 그 프레임부터의 페이드 인으로, 이전 스템은 `ma_sound_set_stop_time_with_fade_in_pcm_frames`로 예약한다. 그래서 게임이 언제 부르든 전환은 샘플 단위로 정확하다. 스템은 각자 반복하지만(파일 전체, 또는 `loopEnd`에서 `loopStart`로) 길이가 같아서 함께 맞는다. 매 업데이트 각 스템의 가중치를 스템 파라미터(전역 파라미터)에서 나온 목표로 옮기고, 멈춘 트랙은 끝난 뒤 조금 있다 해제한다. 스팅어는 음악 격자 위의 시작 프레임을 가진 보통 목소리다."
 
+msgid "Callbacks"
+msgstr "콜백"
+
+msgid "Listeners run in one place, at the end of `Mixer::update` on the main thread. Everything that happens before is only noted, with the engine frame it falls on, and then handed out in the order of the frames. Beats and markers are worked out from engine frames; the audio thread never calls anybody. So a callback may play, stop or listen, and never runs inside a caller's `play` or `stop`. A kind nobody listens to is not even noted."
+msgstr "리스너는 한곳, 메인 스레드의 `Mixer::update` 끝에서만 불린다. 그전에 일어난 일은 해당하는 엔진 프레임과 함께 적어 두었다가 프레임 순서로 건네준다. 박자와 마커는 엔진 프레임으로 계산하며, 오디오 스레드는 아무도 부르지 않는다. 그래서 콜백 안에서 재생하고, 멈추고, 리스너를 더해도 되고, 부른 쪽의 `play`나 `stop` 안에서 콜백이 불리는 일도 없다. 아무도 듣지 않는 종류는 적어 두지도 않는다."
+
+msgid "`Engine::listen` returns a `Subscription`, which removes the listener when it is destroyed. It holds a weak pointer to a token of the engine, so it may outlive the engine. `resetMatch` drops all listeners and makes a new token: it runs before the editor unloads the game DLL, and after it no code of the game is held."
+msgstr "`Engine::listen`은 `Subscription`을 돌려주고, 이것이 사라지면 리스너도 빠진다. 엔진의 토큰을 약한 포인터로 들고 있어서 엔진보다 오래 살아도 된다. `resetMatch`는 리스너를 모두 버리고 토큰을 새로 만든다. 에디터가 게임 DLL을 내리기 전에 불리므로, 그 뒤에는 게임의 코드를 들고 있지 않다."
+
+msgid "Sound names"
+msgstr "소리 이름"
+
+#, python-brace-format
+msgid "`mealkit_soundnames` ({engine}`engine/tools/SoundNames.cpp`) reads `assets/sounds.events` with the runtime's reader and writes `mealkit_sounds.h` with `mkaudio::namesHeader`. `mealkit_add_game` runs it before the view code is compiled. The header is written only when its text changes, so an edit of a volume compiles nothing. SimCheck refuses it and `mkaudio/` in `sim/` (`SIM009`)."
+msgstr "`mealkit_soundnames`({engine}`engine/tools/SoundNames.cpp`)는 런타임의 읽기 코드로 `assets/sounds.events`를 읽고 `mkaudio::namesHeader`로 `mealkit_sounds.h`를 쓴다. `mealkit_add_game`이 보기 코드를 컴파일하기 전에 실행한다. 헤더는 글이 달라질 때만 쓰므로, 볼륨을 고쳐도 다시 컴파일되지 않는다. SimCheck는 `sim/`에서 이 헤더와 `mkaudio/`를 막는다(`SIM009`)."
+
+msgid "Floor materials"
+msgstr "바닥 재질"
+
+msgid "`setSurfaces` keeps an oriented box for each scene object with a field `surface`: its scale, or the bounds of its model. A terrain is asked for its height. The two callbacks in `SurfaceShapes` answer that, so `modules/audio` needs no asset module; `game::setSceneSounds` fills them for the game and for play in the editor. `surfaceAt` goes straight down from 0.25 m above the position, 3 m at most, and takes the highest hit. It uses no physics ray, which would hit the walking character itself. `play` with a position asks it only for events that declare a parameter `surface` with states; the list of these events is made when the file is read."
+msgstr "`setSurfaces`는 `surface` 필드가 있는 씬 오브젝트마다 회전된 상자를 하나씩 가진다. 크기는 오브젝트의 스케일이나 모델을 감싸는 상자다. 지형에는 높이를 묻는다. 이 둘은 `SurfaceShapes`의 콜백이 답하므로 `modules/audio`에 asset 모듈이 필요 없다. 게임과 에디터 플레이에서는 `game::setSceneSounds`가 콜백을 채운다. `surfaceAt`은 위치보다 0.25 m 위에서 곧장 아래로 최대 3 m를 보고, 가장 높은 곳을 고른다. 걷는 캐릭터 자신에 맞을 수 있는 물리 광선은 쓰지 않는다. 위치가 있는 `play`는 상태가 있는 `surface` 파라미터를 선언한 이벤트에만 이것을 물어보며, 그 이벤트 목록은 파일을 읽을 때 만든다."
+
 msgid "Occlusion and reverb zones"
 msgstr "가림과 잔향 영역"
 
@@ -575,6 +600,24 @@ msgstr "HDR 창"
 
 msgid "The loudest sound sets the top, and the others are placed under it."
 msgstr "가장 큰 소리가 꼭대기를 정하고, 나머지는 그 아래에 놓인다."
+
+msgid "Collected callbacks"
+msgstr "모아서 부르는 콜백"
+
+msgid "`Mixer::listen`, `Mixer::update`"
+msgstr "`Mixer::listen`, `Mixer::update`"
+
+msgid "What happened is noted and handed out at one known point of the frame, so a callback can call the mixer again."
+msgstr "일어난 일을 적어 두었다가 프레임의 정해진 지점에서 건네주므로, 콜백이 믹서를 다시 불러도 된다."
+
+msgid "Generated names"
+msgstr "만들어 내는 이름"
+
+msgid "`mealkit_soundnames`"
+msgstr "`mealkit_soundnames`"
+
+msgid "The build turns the names in the data into constants, so a wrong name does not compile."
+msgstr "빌드가 데이터의 이름을 상수로 바꾸므로, 틀린 이름은 컴파일되지 않는다."
 
 msgid "Occlusion rays in turn"
 msgstr "차례로 쏘는 가림 광선"

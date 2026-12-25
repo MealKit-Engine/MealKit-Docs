@@ -300,6 +300,30 @@ To notice when a sound changes by accident, run the golden render tests: `MkAudi
 
 `MkAudio --check --project <project folder>` prints what the Problems panel shows and fails on an error, with `--strict` also on a warning, and with `--max-memory <MB>` when the clips need more memory than that. `MkAudio --render <folder> --project <project folder>` writes every event as a WAV file, as the game would play it alone.
 
+### Footsteps by surface
+
+An event that has a parameter named `surface` with states, like the one above, gets the floor by itself. Give the floor objects of a scene a field `surface` with the name of the material. In the `.scene` file:
+
+```text
+field surface wood
+```
+
+- `ctx.audio.play("step", position)` then looks for the marked floor under the position (up to 3 m down) and plays with its state. A `surface` that the code gives wins. Without a marked floor, or with a material the event has no state for, the event's default plays.
+- Any object can carry the field. The floor is the box of a solid, the bounds of a model, or the height of a terrain.
+- An unmarked floor on top of a marked one is not seen. Mark every floor that players walk on, or none under it.
+- The floors are taken when the match starts, so a platform that moves keeps its first place.
+- The field is only for the view (scene module 0.3.22 or newer): players may differ in it, and the simulation can't read it. Slippery ice needs a field of its own.
+
+The steps themselves come from the animation: an `event 0.25 Footstep` line in the `.anim` file ({doc}`assets`) plays the reaction `Footstep` of the feedback file at the character, and that reaction names the sound:
+
+```text
+reaction Footstep
+  sound step
+  effect dust
+```
+
+`ctx.audio.surfaceAt(position)` tells the material, for example to choose the dust.
+
 ### Music
 
 A `music <name>` block is a track. Its `stems` are files of the same length that play together and loop. Game code starts a track with `ctx.audio.playMusic("arena")` and stops it with `ctx.audio.stopMusic(seconds)`.
@@ -321,6 +345,33 @@ stemParam tension
 | `loopStart`, `loopEnd` | Seconds the loop goes back to and from (`loopEnd` 0 is the end of the file). What is before `loopStart` is an intro that plays once |
 
 `ctx.audio.stinger("victory", audio::Quantize::Bar)` plays a sound event on the next beat or bar of the playing music (right away when none plays). `ctx.audio.music()` tells the playing track, the bar and the beat.
+
+### Callbacks
+
+Game code can listen to what the sound does, for example to flash a light on the beat:
+
+```cpp
+// GameSession.h
+audio::Subscription m_beat;
+
+// GameSession::start
+m_beat = ctx.audio.listen(audio::noticeBit(audio::NoticeKind::MusicBeat), "arena",
+                          [this](const audio::Notice&) { m_flash = 1.0f; });
+```
+
+| Kind | When |
+|---|---|
+| `Started`, `Ended` | A sound begins, and is over. `reason` tells why: `Finished`, `Stopped`, `Cut` (another sound took its place) or `Dropped` (it never began) |
+| `Marker` | A playing sound passes a `marker` line of its event; `marker` has its name |
+| `MusicStarted`, `MusicEnded` | A track begins or is over |
+| `MusicBeat`, `MusicBar` | Every beat and every bar of the track, with `beat` and `bar` |
+| `MusicMarker` | The track passes one of its markers: `marker drop 32.5` in the `music` block, in seconds |
+
+- Join several kinds with `|`. The name is an event or a track, and an empty name means all. `listen(handle, kinds, ...)` follows one playing sound.
+- `listen` returns a `Subscription`, and the callback works as long as that exists. Keep it in the object the callback uses, such as the match object. The end of a match ends all of them.
+- Callbacks run on the main thread once per frame, after the ticks. They may play and stop sounds. `late` tells how many seconds ago the moment was.
+- **Callbacks are for the picture and the sound only.** Never change the game state or the player's input from one: machines run at different frame rates, so the match would differ between players and in replays. A rule that follows the music counts ticks instead, since the tempo and the tick rate are known.
+- Never wait for a callback either, for example to end an intro. A machine without a sound device gets none.
 
 ### Snapshots
 
@@ -349,7 +400,7 @@ set sfx eqHigh -12
 - `priority`: where a snapshot with a higher number sets the same thing, the lower one is not heard. With equal numbers volumes multiply, and the later one in the file sets the value.
 - `ctx.audio.setSnapshotIntensity("underwater", 0.5f)` lets half of it be heard, for example by how deep the player is.
 
-`ctx.audio.setEffect("weapons", "grit", "drive", 12.0f)` changes one value from code, until the file is read again.
+`ctx.audio.setEffect("weapons", "grit", "drive", 12.0f)` changes one value from code. It lasts until the file is read again or the match ends.
 
 ### Output presets
 
@@ -369,7 +420,15 @@ set master night.on 1
 ```
 
 In the **Mix** panel, MkAudio adds ready-made ones for headphones, a TV and the night. The effect stands on `master` and is off, so it costs nothing until the player chooses the preset.
-An options menu offers the names in `ctx.audio.outputs()` and calls `ctx.audio.setOutput("night")`, or `setOutput("")` for none. The choice stays when a match ends. The standard settings screen has no row for it yet, so a game adds its own and saves the name.
+
+The player chooses in the standard settings screen (settings module 0.2.2 or newer): **Audio** has the row **Output preset** when the events file has any. The choice is saved with the other settings and stays when a match ends. The row uses the strings `settings.audio.output` and `settings.audio.output.none`; a string `settings.audio.output.<name>` gives a preset a nicer name.
+A game with its own options menu offers the names in `ctx.audio.outputs()` and sets the setting, which applies and saves it:
+
+```cpp
+settings::Settings values = ctx.settings.values();
+values.audio.output = "night"; // empty: none
+ctx.settings.set(values);
+```
 
 ### Walls and rooms
 
@@ -382,6 +441,22 @@ The engine mixes at most `audioVoices` voices at once (Project Settings, default
 Several plays of the same event in one frame are merged into one louder voice. An event can limit its own instances (`maxInstances`, with `steal`: `oldest`, `quietest` or `none`) and repeats (`cooldown`).
 The simulation never plays sounds. It leaves tick events, and the view side turns them into sounds, so sound never affects the game state.
 Physics impact sounds come from `PhysicsWorld::setContactEvents`; the contacts come in the same order whatever the number of physics threads.
+
+### Sound names in code
+
+A typing mistake in an event name is found only when the sound doesn't play. The build therefore writes the names of `assets/sounds.events` into a header:
+
+```cpp
+#include "mealkit_sounds.h"
+
+ctx.audio.play(sounds::event::hit, position);
+ctx.audio.playMusic(sounds::music::arena);
+```
+
+- There is one namespace each for `event`, `music`, `snapshot`, `bus`, `param` and `marker`. A renamed event is then a build error, and the code editor completes the names.
+- `-` and `.` become `_`: `ui.click` is `sounds::event::ui_click`. When two names would become the same, both are left out and a comment in the header says so.
+- The header is written again when the names change, and changing a volume compiles nothing. It lies in the build folder, so don't commit it. The names as text (`"hit"`) keep working.
+- `sim/` can't include it (SimCheck `SIM009`): the simulation leaves tick events and never plays a sound.
 
 ### Sounds panel
 
@@ -494,7 +569,7 @@ clips sounds/step.wav
 loudness -20
 ```
 
-- Alone, the step plays 20 dB down. While an explosion is near it isn't heard at all, because it is more than 30 dB under it, and it comes back within `hdrRelease` seconds (default 0.5).
+- Alone, the step plays 20 dB down. While an explosion is near it isn't heard at all, because it is more than 30 dB under it, and it comes back gradually afterwards. `hdrRelease` sets how fast (a time constant in seconds, default 0.5).
 - `loudness` is how loud the thing really is, not how loud it should play. Distance counts too: a far explosion pushes less.
 - Sounds with `loudness 0` and nothing louder on the bus play as without HDR. Music takes no part; use `duckBy` for it.
 

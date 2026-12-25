@@ -7,7 +7,7 @@ Every game gets the same settings without writing them: display, audio, controls
 | Tab | Settings |
 |---|---|
 | Display | Window mode (windowed, borderless window, fullscreen), resolution of the window, vertical sync, frame limit, render scale, graphics quality, field of view, brightness, bloom, anti-aliasing, film grain, chromatic aberration |
-| Audio | Master, music, effects, interface and voice volume (the audio buses), mute when the window is in the background |
+| Audio | Master, music, effects, interface and voice volume (the audio buses), mute when the window is in the background, the output preset (headphones, TV, night) when the game's sound file has any ({doc}`sound`) |
 | Controls | Mouse and gamepad sensitivity, invert Y |
 | Keys | One row per button action: press it, then press the new key (Esc cancels). A key used by another action is marked. Reset restores the project's keys |
 | Game | Language, interface size, subtitles, network status (ping and the player a match is waiting for), screen shake, screen flashes, hit stop, color blindness correction |

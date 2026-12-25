@@ -40,6 +40,8 @@ When there is no output device, `init` returns `false`, every later call does no
 
 `audio/state?since=<number>` returns only the drops after that number, oldest first. `dropSeq` is the newest number: a tool sends it as `since` the next time, so it sees every drop once, as long as no more than 256 came in between. When `dropSeq` is smaller than the number the tool remembers, the audio was started again; when the first drop is not `since + 1`, more than the last 256 were dropped in between.
 
+`audio/state?notices=<number>` works the same way for callbacks (below): `noticeSeq` and `notices` say what sounds and music did after that number. The glue adds its own listener on the first such request and removes it when nobody has asked for 5 seconds, so a game without a tool pays nothing.
+
 `audio/preview` carries the whole file a tool has open. `Engine::previewEvents` reads it into a new `EventFile`, and only a text without errors goes on to `Impl::apply`, the same function that loading a file ends in. `setEvents` keeps the playing sounds, so an edit is heard in them.
 Every request of the session sets the preview back to 5 seconds, and `update` counts them down by its `dt`, at most 0.25 seconds each time. At zero, on a change of the file on disk and on `audio/reload`, `loadEvents` reads the file on disk and clears mute and solo. Nothing here writes a file or reaches the simulation. A text costs about as much as loading the file: about 5 ms on a desktop CPU for 2,000 events, on the main thread. MkAudio sends one at most every 0.15 seconds.
 
@@ -192,6 +194,21 @@ Volumes and low-pass cutoffs of snapshots multiply as before. A `set` value star
 Music tracks are not voices: each track holds one streamed `ma_sound` per stem. `playMusic` finds the next beat or bar of the current track from its start frame and tempo (at least 50 ms ahead, since the audio thread mixes in blocks), schedules the new stems with `ma_sound_set_start_time_in_pcm_frames` plus a fade-in from that frame, and the old stems with `ma_sound_set_stop_time_with_fade_in_pcm_frames`. So the switch is exact to the sample no matter when the game calls it. Stems loop independently (the whole file, or from `loopEnd` back to `loopStart`) and stay together because they have the same length.
 Each update moves every stem's weight toward its target from the stem parameter (a global parameter), and stopped tracks are freed a little after their end. Stingers are ordinary voices with a start frame on the music's grid.
 
+## Callbacks
+
+Listeners run in one place, at the end of `Mixer::update` on the main thread. Everything that happens before is only noted, with the engine frame it falls on, and then handed out in the order of the frames. Beats and markers are worked out from engine frames; the audio thread never calls anybody. So a callback may play, stop or listen, and never runs inside a caller's `play` or `stop`. A kind nobody listens to is not even noted.
+
+`Engine::listen` returns a `Subscription`, which removes the listener when it is destroyed. It holds a weak pointer to a token of the engine, so it may outlive the engine. `resetMatch` drops all listeners and makes a new token: it runs before the editor unloads the game DLL, and after it no code of the game is held.
+
+## Sound names
+
+`mealkit_soundnames` ({engine}`engine/tools/SoundNames.cpp`) reads `assets/sounds.events` with the runtime's reader and writes `mealkit_sounds.h` with `mkaudio::namesHeader`. `mealkit_add_game` runs it before the view code is compiled. The header is written only when its text changes, so an edit of a volume compiles nothing. SimCheck refuses it and `mkaudio/` in `sim/` (`SIM009`).
+
+## Floor materials
+
+`setSurfaces` keeps an oriented box for each scene object with a field `surface`: its scale, or the bounds of its model. A terrain is asked for its height. The two callbacks in `SurfaceShapes` answer that, so `modules/audio` needs no asset module; `game::setSceneSounds` fills them for the game and for play in the editor.
+`surfaceAt` goes straight down from 0.25 m above the position, 3 m at most, and takes the highest hit. It uses no physics ray, which would hit the walking character itself. `play` with a position asks it only for events that declare a parameter `surface` with states; the list of these events is made when the file is read.
+
 ## Occlusion and reverb zones
 
 The runtime only takes numbers: `emitters()` lists the mixed 3D voices and `setOcclusion(handle, amount)` sets one (eased over 0.12 s into volume and low-pass, which uses the voice's low-pass node). The glue casts the rays: each update it checks up to 4 voices in turn with `PhysicsWorld::castRay` from the listener, stopping 1.5 m short of the sound so the body making it does not hide it. It reads the physics world between ticks on the main thread; the game exe and editor play pass `GameInstance::physics()` every frame, so audio never keeps a world from a finished match.
@@ -233,6 +250,8 @@ Randomness here (volume, pitch, clip choice) uses the runtime's own small PCG32 
 | Swapped effect chains | `effect` lines of a bus or event | Chains are built on the main thread and handed over with one atomic pointer, so the audio thread never waits or allocates. |
 | Partitioned convolution | `convolution` | Long recordings are applied block by block in the frequency domain. |
 | HDR window | `manageVoices` | The loudest sound sets the top, and the others are placed under it. |
+| Collected callbacks | `Mixer::listen`, `Mixer::update` | What happened is noted and handed out at one known point of the frame, so a callback can call the mixer again. |
+| Generated names | `mealkit_soundnames` | The build turns the names in the data into constants, so a wrong name does not compile. |
 | Occlusion rays in turn | `Engine::Impl::occlusion` | A fixed number of rays per frame, rotated over the playing 3D voices, with eased results. |
 | Decode once, copy to play | `decode`, `ma_sound_init_copy` | Effects are decoded when the table loads; each play shares the decoded data. |
 | Streaming | `MA_SOUND_FLAG_STREAM` | Long music is read from disk while it plays instead of being decoded into memory. |

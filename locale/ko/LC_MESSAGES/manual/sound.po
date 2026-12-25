@@ -689,6 +689,46 @@ msgstr "`MkAudio --loudness --project <project folder>`는 모든 이벤트와 �
 msgid "`MkAudio --check --project <project folder>` prints what the Problems panel shows and fails on an error, with `--strict` also on a warning, and with `--max-memory <MB>` when the clips need more memory than that. `MkAudio --render <folder> --project <project folder>` writes every event as a WAV file, as the game would play it alone."
 msgstr "`MkAudio --check --project <project folder>`는 Problems 패널의 내용을 출력하고 오류가 있으면 실패한다. `--strict`를 붙이면 경고에도 실패하고, `--max-memory <MB>`를 붙이면 클립이 그보다 많은 메모리를 쓸 때 실패한다. `MkAudio --render <folder> --project <project folder>`는 모든 이벤트를 게임이 하나만 재생할 때와 똑같은 소리의 WAV 파일로 쓴다."
 
+msgid "Footsteps by surface"
+msgstr "바닥 재질별 발소리"
+
+msgid "An event that has a parameter named `surface` with states, like the one above, gets the floor by itself. Give the floor objects of a scene a field `surface` with the name of the material. In the `.scene` file:"
+msgstr "위의 이벤트처럼 `surface`라는 파라미터와 상태가 있는 이벤트는 바닥을 스스로 알아낸다. 씬의 바닥 오브젝트에 `surface` 필드를 두고 재질 이름을 적는다. `.scene` 파일에서는:"
+
+msgid "field surface wood\n"
+msgstr "field surface wood\n"
+
+msgid "`ctx.audio.play(\"step\", position)` then looks for the marked floor under the position (up to 3 m down) and plays with its state. A `surface` that the code gives wins. Without a marked floor, or with a material the event has no state for, the event's default plays."
+msgstr "그러면 `ctx.audio.play(\"step\", position)`이 그 위치 아래(최대 3 m)에서 재질이 적힌 바닥을 찾아 그 상태로 재생한다. 코드에서 `surface`를 주면 그 값이 이긴다. 적힌 바닥이 없거나 이벤트에 그 재질의 상태가 없으면 이벤트의 기본값으로 난다."
+
+msgid "Any object can carry the field. The floor is the box of a solid, the bounds of a model, or the height of a terrain."
+msgstr "어떤 오브젝트든 이 필드를 가질 수 있다. 단단한 상자는 그 상자, 모델은 모델을 감싸는 상자, 지형은 지형의 높이가 바닥이 된다."
+
+msgid "An unmarked floor on top of a marked one is not seen. Mark every floor that players walk on, or none under it."
+msgstr "적힌 바닥 위에 놓인, 적히지 않은 바닥은 알아채지 못한다. 플레이어가 걷는 바닥에는 모두 적거나, 그 아래 바닥에도 적지 않는다."
+
+msgid "The floors are taken when the match starts, so a platform that moves keeps its first place."
+msgstr "바닥은 매치가 시작할 때 읽으므로, 움직이는 발판은 처음 자리로 남는다."
+
+msgid "The field is only for the view (scene module 0.3.22 or newer): players may differ in it, and the simulation can't read it. Slippery ice needs a field of its own."
+msgstr "이 필드는 보기 전용이다(scene 모듈 0.3.22 이상). 플레이어끼리 달라도 되고 시뮬레이션은 읽을 수 없다. 미끄러운 얼음 같은 규칙에는 따로 필드를 둔다."
+
+#, python-brace-format
+msgid "The steps themselves come from the animation: an `event 0.25 Footstep` line in the `.anim` file ({doc}`assets`) plays the reaction `Footstep` of the feedback file at the character, and that reaction names the sound:"
+msgstr "발소리가 나는 때는 애니메이션이 정한다. `.anim` 파일({doc}`assets`)의 `event 0.25 Footstep` 줄이 캐릭터 위치에서 연출 파일의 `Footstep` 반응을 재생하고, 그 반응에 소리를 적는다:"
+
+msgid ""
+"reaction Footstep\n"
+"  sound step\n"
+"  effect dust\n"
+msgstr ""
+"reaction Footstep\n"
+"  sound step\n"
+"  effect dust\n"
+
+msgid "`ctx.audio.surfaceAt(position)` tells the material, for example to choose the dust."
+msgstr "`ctx.audio.surfaceAt(position)`은 재질을 알려 준다. 예를 들어 먼지 효과를 고를 때 쓴다."
+
 msgid "Music"
 msgstr "음악"
 
@@ -745,6 +785,76 @@ msgstr "반복이 돌아가는 지점과 떠나는 지점의 초(`loopEnd` 0은 
 msgid "`ctx.audio.stinger(\"victory\", audio::Quantize::Bar)` plays a sound event on the next beat or bar of the playing music (right away when none plays). `ctx.audio.music()` tells the playing track, the bar and the beat."
 msgstr "`ctx.audio.stinger(\"victory\", audio::Quantize::Bar)`는 재생 중인 음악의 다음 박자나 마디에 소리 이벤트를 재생한다 (음악이 없으면 바로). `ctx.audio.music()`은 재생 중인 트랙과 마디, 박자를 알려 준다."
 
+msgid "Callbacks"
+msgstr "콜백"
+
+msgid "Game code can listen to what the sound does, for example to flash a light on the beat:"
+msgstr "게임 코드는 소리에서 일어나는 일을 들을 수 있다. 예를 들어 박자에 맞춰 조명을 번쩍인다:"
+
+#, python-brace-format
+msgid ""
+"// GameSession.h\n"
+"audio::Subscription m_beat;\n"
+"\n"
+"// GameSession::start\n"
+"m_beat = ctx.audio.listen(audio::noticeBit(audio::NoticeKind::MusicBeat), \"arena\",\n"
+"                          [this](const audio::Notice&) { m_flash = 1.0f; });\n"
+msgstr ""
+"// GameSession.h\n"
+"audio::Subscription m_beat;\n"
+"\n"
+"// GameSession::start\n"
+"m_beat = ctx.audio.listen(audio::noticeBit(audio::NoticeKind::MusicBeat), \"arena\",\n"
+"                          [this](const audio::Notice&) { m_flash = 1.0f; });\n"
+
+msgid "When"
+msgstr "언제"
+
+msgid "`Started`, `Ended`"
+msgstr "`Started`, `Ended`"
+
+msgid "A sound begins, and is over. `reason` tells why: `Finished`, `Stopped`, `Cut` (another sound took its place) or `Dropped` (it never began)"
+msgstr "소리가 시작될 때와 끝났을 때. `reason`이 이유를 알려 준다: `Finished`(다 재생됨), `Stopped`(멈춤), `Cut`(다른 소리에 자리를 내줌), `Dropped`(시작하지 못함)"
+
+msgid "`Marker`"
+msgstr "`Marker`"
+
+msgid "A playing sound passes a `marker` line of its event; `marker` has its name"
+msgstr "재생 중인 소리가 이벤트의 `marker` 줄을 지날 때. `marker`에 그 이름이 있다"
+
+msgid "`MusicStarted`, `MusicEnded`"
+msgstr "`MusicStarted`, `MusicEnded`"
+
+msgid "A track begins or is over"
+msgstr "트랙이 시작되거나 끝날 때"
+
+msgid "`MusicBeat`, `MusicBar`"
+msgstr "`MusicBeat`, `MusicBar`"
+
+msgid "Every beat and every bar of the track, with `beat` and `bar`"
+msgstr "트랙의 박자마다, 마디마다. `beat`와 `bar`가 있다"
+
+msgid "`MusicMarker`"
+msgstr "`MusicMarker`"
+
+msgid "The track passes one of its markers: `marker drop 32.5` in the `music` block, in seconds"
+msgstr "트랙이 마커를 지날 때. `music` 블록에 `marker drop 32.5`처럼 초로 적는다"
+
+msgid "Join several kinds with `|`. The name is an event or a track, and an empty name means all. `listen(handle, kinds, ...)` follows one playing sound."
+msgstr "여러 종류는 `|`로 묶는다. 이름은 이벤트나 트랙이고, 비우면 전부다. `listen(handle, kinds, ...)`은 재생 중인 소리 하나를 따라간다."
+
+msgid "`listen` returns a `Subscription`, and the callback works as long as that exists. Keep it in the object the callback uses, such as the match object. The end of a match ends all of them."
+msgstr "`listen`은 `Subscription`을 돌려주고, 콜백은 그것이 있는 동안만 불린다. 매치 객체처럼 콜백이 쓰는 객체 안에 둔다. 매치가 끝나면 모두 끝난다."
+
+msgid "Callbacks run on the main thread once per frame, after the ticks. They may play and stop sounds. `late` tells how many seconds ago the moment was."
+msgstr "콜백은 메인 스레드에서 프레임마다 한 번, 틱 다음에 불린다. 콜백 안에서 소리를 재생하고 멈춰도 된다. `late`는 그 순간이 몇 초 전이었는지 알려 준다."
+
+msgid "**Callbacks are for the picture and the sound only.** Never change the game state or the player's input from one: machines run at different frame rates, so the match would differ between players and in replays. A rule that follows the music counts ticks instead, since the tempo and the tick rate are known."
+msgstr "**콜백은 화면과 소리에만 쓴다.** 콜백에서 게임 상태나 플레이어의 입력을 바꾸지 않는다. 컴퓨터마다 프레임 속도가 달라서 플레이어끼리, 또 리플레이에서 매치가 달라진다. 음악을 따르는 규칙은 템포와 틱 속도를 알고 있으니 틱을 센다."
+
+msgid "Never wait for a callback either, for example to end an intro. A machine without a sound device gets none."
+msgstr "인트로를 끝내는 것처럼 콜백을 기다리는 코드도 쓰지 않는다. 소리 장치가 없는 컴퓨터에서는 콜백이 오지 않는다."
+
 msgid "Snapshots"
 msgstr "스냅샷"
 
@@ -790,8 +900,8 @@ msgstr "`priority`: 숫자가 더 큰 스냅샷이 같은 것을 정하면 작�
 msgid "`ctx.audio.setSnapshotIntensity(\"underwater\", 0.5f)` lets half of it be heard, for example by how deep the player is."
 msgstr "`ctx.audio.setSnapshotIntensity(\"underwater\", 0.5f)`는 스냅샷을 절반만 들려준다. 예를 들어 플레이어가 얼마나 깊이 있는지에 맞춘다."
 
-msgid "`ctx.audio.setEffect(\"weapons\", \"grit\", \"drive\", 12.0f)` changes one value from code, until the file is read again."
-msgstr "`ctx.audio.setEffect(\"weapons\", \"grit\", \"drive\", 12.0f)`는 코드에서 값 하나를 바꾸며, 파일을 다시 읽을 때까지 유지된다."
+msgid "`ctx.audio.setEffect(\"weapons\", \"grit\", \"drive\", 12.0f)` changes one value from code. It lasts until the file is read again or the match ends."
+msgstr "`ctx.audio.setEffect(\"weapons\", \"grit\", \"drive\", 12.0f)`는 코드에서 값 하나를 바꾸며, 파일을 다시 읽거나 매치가 끝날 때까지 유지된다."
 
 msgid "Output presets"
 msgstr "출력 프리셋"
@@ -822,8 +932,20 @@ msgstr ""
 "output true\n"
 "set master night.on 1\n"
 
-msgid "In the **Mix** panel, MkAudio adds ready-made ones for headphones, a TV and the night. The effect stands on `master` and is off, so it costs nothing until the player chooses the preset. An options menu offers the names in `ctx.audio.outputs()` and calls `ctx.audio.setOutput(\"night\")`, or `setOutput(\"\")` for none. The choice stays when a match ends. The standard settings screen has no row for it yet, so a game adds its own and saves the name."
-msgstr "**Mix** 패널에서 MkAudio가 헤드폰, TV, 밤용으로 준비된 프리셋을 더해 준다. 효과는 `master`에 꺼진 채로 있으므로, 플레이어가 프리셋을 고르기 전에는 비용이 없다. 옵션 메뉴는 `ctx.audio.outputs()`의 이름을 보여 주고 `ctx.audio.setOutput(\"night\")`을 부른다. 끄려면 `setOutput(\"\")`을 부른다. 매치가 끝나도 선택은 남는다. 표준 설정 화면에는 아직 이 항목이 없으므로, 게임이 직접 만들고 이름을 저장한다."
+msgid "In the **Mix** panel, MkAudio adds ready-made ones for headphones, a TV and the night. The effect stands on `master` and is off, so it costs nothing until the player chooses the preset."
+msgstr "**Mix** 패널에서 MkAudio가 헤드폰, TV, 밤용으로 준비된 프리셋을 더해 준다. 효과는 `master`에 꺼진 채로 있으므로, 플레이어가 프리셋을 고르기 전에는 비용이 없다."
+
+msgid "The player chooses in the standard settings screen (settings module 0.2.2 or newer): **Audio** has the row **Output preset** when the events file has any. The choice is saved with the other settings and stays when a match ends. The row uses the strings `settings.audio.output` and `settings.audio.output.none`; a string `settings.audio.output.<name>` gives a preset a nicer name. A game with its own options menu offers the names in `ctx.audio.outputs()` and sets the setting, which applies and saves it:"
+msgstr "플레이어는 표준 설정 화면에서 고른다(settings 모듈 0.2.2 이상). 이벤트 파일에 출력 프리셋이 있으면 **오디오**에 **출력 프리셋** 줄이 나온다. 선택은 다른 설정과 함께 저장되고 매치가 끝나도 남는다. 이 줄은 문자열 `settings.audio.output`과 `settings.audio.output.none`을 쓰며, 문자열 `settings.audio.output.<이름>`을 두면 프리셋이 더 알아보기 쉬운 이름으로 보인다. 직접 만든 옵션 메뉴가 있는 게임은 `ctx.audio.outputs()`의 이름을 보여 주고 설정 값을 바꾼다. 그러면 적용되고 저장된다:"
+
+msgid ""
+"settings::Settings values = ctx.settings.values();\n"
+"values.audio.output = \"night\"; // empty: none\n"
+"ctx.settings.set(values);\n"
+msgstr ""
+"settings::Settings values = ctx.settings.values();\n"
+"values.audio.output = \"night\"; // empty: none\n"
+"ctx.settings.set(values);\n"
 
 msgid "Walls and rooms"
 msgstr "벽과 방"
@@ -836,6 +958,35 @@ msgstr "목소리 관리"
 
 msgid "The engine mixes at most `audioVoices` voices at once (Project Settings, default 32). Voices beyond that, and voices too far or too quiet to hear, become **virtual**: they keep counting their play position without being mixed, and come back when they are audible again. Several plays of the same event in one frame are merged into one louder voice. An event can limit its own instances (`maxInstances`, with `steal`: `oldest`, `quietest` or `none`) and repeats (`cooldown`). The simulation never plays sounds. It leaves tick events, and the view side turns them into sounds, so sound never affects the game state. Physics impact sounds come from `PhysicsWorld::setContactEvents`; the contacts come in the same order whatever the number of physics threads."
 msgstr "엔진은 한 번에 최대 `audioVoices`개(프로젝트 설정, 기본 32)의 목소리를 믹싱한다. 그보다 많거나 너무 멀거나 작아 들리지 않는 목소리는 **가상 목소리**가 된다: 믹싱하지 않고 재생 위치만 세다가 다시 들릴 때 돌아온다. 한 프레임에 같은 이벤트를 여러 번 내면 더 큰 목소리 하나로 합친다. 이벤트마다 동시 개수(`maxInstances`, 넘치면 `steal`: `oldest`, `quietest`, `none`)와 반복 간격(`cooldown`)을 제한할 수 있다. 시뮬레이션은 소리를 내지 않는다. 틱 이벤트만 남기고 화면 쪽이 소리로 바꾸므로 소리가 게임 상태에 영향을 주지 않는다. 물리 충돌 소리는 `PhysicsWorld::setContactEvents`에서 오고, 충돌 목록은 물리 스레드 수와 상관없이 같은 순서다."
+
+msgid "Sound names in code"
+msgstr "코드에서 쓰는 소리 이름"
+
+msgid "A typing mistake in an event name is found only when the sound doesn't play. The build therefore writes the names of `assets/sounds.events` into a header:"
+msgstr "이벤트 이름을 잘못 쓰면 소리가 나지 않을 때에야 알게 된다. 그래서 빌드가 `assets/sounds.events`의 이름을 헤더로 써 준다:"
+
+msgid ""
+"#include \"mealkit_sounds.h\"\n"
+"\n"
+"ctx.audio.play(sounds::event::hit, position);\n"
+"ctx.audio.playMusic(sounds::music::arena);\n"
+msgstr ""
+"#include \"mealkit_sounds.h\"\n"
+"\n"
+"ctx.audio.play(sounds::event::hit, position);\n"
+"ctx.audio.playMusic(sounds::music::arena);\n"
+
+msgid "There is one namespace each for `event`, `music`, `snapshot`, `bus`, `param` and `marker`. A renamed event is then a build error, and the code editor completes the names."
+msgstr "`event`, `music`, `snapshot`, `bus`, `param`, `marker`마다 네임스페이스가 있다. 이벤트 이름이 바뀌면 빌드 오류로 알 수 있고, 코드 편집기가 이름을 자동 완성한다."
+
+msgid "`-` and `.` become `_`: `ui.click` is `sounds::event::ui_click`. When two names would become the same, both are left out and a comment in the header says so."
+msgstr "`-`와 `.`은 `_`가 된다: `ui.click`은 `sounds::event::ui_click`이다. 두 이름이 같아지면 둘 다 빠지고, 헤더의 주석에 적힌다."
+
+msgid "The header is written again when the names change, and changing a volume compiles nothing. It lies in the build folder, so don't commit it. The names as text (`\"hit\"`) keep working."
+msgstr "헤더는 이름이 바뀔 때만 다시 쓰이므로, 볼륨을 바꿔도 다시 컴파일되지 않는다. 빌드 폴더에 있으니 커밋하지 않는다. 이름을 글자(`\"hit\"`)로 써도 그대로 된다."
+
+msgid "`sim/` can't include it (SimCheck `SIM009`): the simulation leaves tick events and never plays a sound."
+msgstr "`sim/`에서는 포함할 수 없다(SimCheck `SIM009`). 시뮬레이션은 틱 이벤트만 남기고 소리를 재생하지 않는다."
 
 msgid "Sounds panel"
 msgstr "[소리] 패널"
@@ -1133,8 +1284,8 @@ msgstr ""
 "clips sounds/step.wav\n"
 "loudness -20\n"
 
-msgid "Alone, the step plays 20 dB down. While an explosion is near it isn't heard at all, because it is more than 30 dB under it, and it comes back within `hdrRelease` seconds (default 0.5)."
-msgstr "발소리만 있으면 20 dB 작게 난다. 가까이에서 폭발이 나는 동안에는 30 dB 넘게 작으므로 아예 들리지 않고, 끝나면 `hdrRelease`초(기본 0.5)에 걸쳐 돌아온다."
+msgid "Alone, the step plays 20 dB down. While an explosion is near it isn't heard at all, because it is more than 30 dB under it, and it comes back gradually afterwards. `hdrRelease` sets how fast (a time constant in seconds, default 0.5)."
+msgstr "발소리만 있으면 20 dB 작게 난다. 가까이에서 폭발이 나는 동안에는 30 dB 넘게 작으므로 아예 들리지 않고, 끝나면 서서히 돌아온다. 얼마나 빨리 돌아오는지는 `hdrRelease`로 정한다(초 단위 시정수, 기본 0.5)."
 
 msgid "`loudness` is how loud the thing really is, not how loud it should play. Distance counts too: a far explosion pushes less."
 msgstr "`loudness`는 재생할 크기가 아니라 그 소리가 실제로 얼마나 큰지다. 거리도 계산에 들어가서, 먼 폭발은 덜 밀어낸다."
