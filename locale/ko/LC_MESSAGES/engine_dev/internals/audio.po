@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 04:05+0000\n"
+"POT-Creation-Date: 2026-12-25 05:55+0000\n"
 "PO-Revision-Date: 2026-10-19 13:15+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -99,6 +99,12 @@ msgstr "`POST audio/preview`"
 
 msgid "Plays the events file in the body instead of the one on disk (below)"
 msgstr "디스크의 파일 대신 본문의 이벤트 파일로 재생한다 (아래)"
+
+msgid "`POST audio/snapshot`, `POST audio/output`"
+msgstr "`POST audio/snapshot`, `POST audio/output`"
+
+msgid "Turns a snapshot on or off or sets its intensity; chooses the output preset. 404 for a name the file does not have"
+msgstr "스냅샷을 켜거나 끄고 세기를 정한다. 출력 프리셋을 고른다. 파일에 없는 이름이면 404"
 
 msgid "`GET audio/state`"
 msgstr "`GET audio/state`"
@@ -304,8 +310,39 @@ msgstr "5 ms 앞을 보는 리미터. 피크가 올 때는 이미 게인이 내�
 msgid "the peak meter."
 msgstr "최댓값 미터."
 
-msgid "The main thread writes the node's settings as atomics every update; the buffers are allocated on the main thread before an effect is switched on. An effect that is off has no buffer and does no work per sample. Bus volume is the player volume × mix volume × ducking × snapshot volume. Ducking follows the trigger bus: a bus counts as sounding when a mixed voice or a music track plays on it or on one of its children."
-msgstr "메인 스레드는 매 업데이트 노드 설정을 atomic으로 쓴다. 버퍼는 효과를 켜기 전에 메인 스레드에서 할당한다. 꺼진 효과는 버퍼가 없고 샘플마다 하는 일도 없다. 버스 볼륨은 플레이어 볼륨 × 믹스 볼륨 × 더킹 × 스냅샷 볼륨이다. 더킹은 트리거 버스를 따른다: 믹스되는 목소리나 음악 트랙이 그 버스나 자식 버스에서 재생되면 소리 나는 것으로 본다."
+msgid "The main thread writes the node's settings as atomics every update; the buffers are allocated on the main thread before an effect is switched on. An effect that is off has no buffer and does no work per sample. Before the limiter comes the chain of the bus's `effect` lines, when it has any (below). Bus volume is the player volume × mix volume × ducking × snapshot volume. Ducking follows the trigger bus: a bus counts as sounding when a mixed voice or a music track plays on it or on one of its children."
+msgstr "메인 스레드는 매 업데이트 노드 설정을 atomic으로 쓴다. 버퍼는 효과를 켜기 전에 메인 스레드에서 할당한다. 꺼진 효과는 버퍼가 없고 샘플마다 하는 일도 없다. 리미터 앞에는 버스에 `effect` 줄이 있을 때 그 체인(아래)이 온다. 버스 볼륨은 플레이어 볼륨 × 믹스 볼륨 × 더킹 × 스냅샷 볼륨이다. 더킹은 트리거 버스를 따른다: 믹스되는 목소리나 음악 트랙이 그 버스나 자식 버스에서 재생되면 소리 나는 것으로 본다."
+
+msgid "Chains"
+msgstr "체인"
+
+#, python-brace-format
+msgid "An `effect` line is one step of a chain. {engine}`third_party/mkaudio/src/EffectDefs.cpp` has one table of all kinds with their keys, ranges and defaults; the file reader, the checks, the mixer, snapshots, curves and MkAudio's editor all go by it. The main thread builds a chain with all its buffers and then swaps one atomic pointer. The old chain is freed once the audio thread is past the swap. When only values change, the main thread writes atomics and the audio thread eases toward them, so nothing clicks. The audio thread never allocates, locks or frees. `on` is eased too, so a snapshot can switch an effect on without a click. A chain step that is off is skipped, and a bus without `effect` lines has no chain: one pointer is tested."
+msgstr "`effect` 줄 하나가 체인의 한 단계다. {engine}`third_party/mkaudio/src/EffectDefs.cpp`에 모든 종류의 키, 범위, 기본값을 담은 표가 하나 있고, 파일 읽기, 검사, 믹서, 스냅샷, 곡선, MkAudio의 편집기가 모두 이 표를 따른다. 메인 스레드는 버퍼까지 갖춘 체인을 만든 다음 atomic 포인터 하나를 바꾼다. 오디오 스레드가 바뀐 지점을 지나면 이전 체인을 해제한다. 값만 바뀌면 메인 스레드가 atomic을 쓰고 오디오 스레드가 그 값으로 서서히 옮겨 가므로 딱 소리가 나지 않는다. 오디오 스레드는 할당도, 잠금도, 해제도 하지 않는다. `on`도 서서히 바뀌므로 스냅샷이 딱 소리 없이 효과를 켤 수 있다. 꺼진 단계는 건너뛰고, `effect` 줄이 없는 버스에는 체인이 없어서 포인터 하나만 확인한다."
+
+msgid "An event with effects or sends gets a node of its own between its clips and the bus, per playing voice. Its chain works on the finished mix of the event, so the volume from distance and curves is applied after it: a far sound is as distorted as a near one, only quieter. When the sound ends, the node rings on by itself until it is silent."
+msgstr "효과나 보내기가 있는 이벤트는 재생 중인 목소리마다 클립과 버스 사이에 노드를 하나 갖는다. 체인은 이벤트를 다 섞은 소리에 적용되고, 거리와 곡선의 볼륨은 그 뒤에 곱한다. 그래서 먼 소리도 가까운 소리만큼 일그러지고 작게 들릴 뿐이다. 소리가 끝나면 노드는 조용해질 때까지 혼자 울린다."
+
+msgid "`convolution` splits the recording into blocks of 512 samples and multiplies their spectra, which costs about the same for every block and makes the wet sound 512 samples (about 11 ms) late. The recording is decoded and transformed on the main thread."
+msgstr "`convolution`은 녹음을 512샘플 블록으로 나누어 스펙트럼끼리 곱한다. 블록마다 비용이 거의 같고, 울림은 512샘플(약 11 ms) 늦게 나온다. 녹음은 메인 스레드에서 디코딩하고 변환한다."
+
+msgid "Sends"
+msgstr "보내기"
+
+msgid "A send is a second output of a node, connected to another bus group: FX node → tap → parent group, and tap → return. miniaudio would follow a loop without end, so the main thread knows all edges (bus to parent, bus to send) and leaves out a send that would close one. Without sends no tap exists. Each group adds one sample frame of delay, so a copy that takes a longer way arrives a frame or two later than the dry sound."
+msgstr "보내기는 노드의 두 번째 출력이고 다른 버스 그룹에 연결된다: FX 노드 → 탭 → 부모 그룹, 그리고 탭 → 리턴. miniaudio는 순환을 끝없이 따라가므로, 메인 스레드가 모든 연결(버스에서 부모로, 버스에서 보내기로)을 알고 순환을 만드는 보내기를 뺀다. 보내기가 없으면 탭도 없다. 그룹을 지날 때마다 샘플 프레임 하나가 늦어지므로, 더 먼 길로 가는 복사본은 원래 소리보다 한두 프레임 늦게 도착한다."
+
+msgid "HDR"
+msgstr "HDR"
+
+msgid "`manageVoices` works out HDR on the main thread, before the voices are ranked. For each bus with `hdrWindow`, the top is the loudest voice: `loudness` plus the audibility in dB, never below 0. It rises in about 20 ms and falls with `hdrRelease`. Each voice then plays as far under full level as it is under the top. Below the window it is inaudible and becomes virtual like any quiet sound, so HDR also saves voices."
+msgstr "`manageVoices`는 메인 스레드에서 목소리의 순위를 매기기 전에 HDR을 계산한다. `hdrWindow`가 있는 버스마다 가장 큰 목소리가 꼭대기다: `loudness`에 들리는 크기(dB)를 더한 값이고, 0보다 낮아지지 않는다. 꼭대기는 약 20 ms 만에 올라가고 `hdrRelease`에 걸쳐 내려온다. 각 목소리는 꼭대기보다 낮은 만큼 작게 난다. 창보다 아래면 들리지 않는 것으로 보고 다른 작은 소리처럼 가상이 되므로, HDR은 목소리도 아낀다."
+
+msgid "Snapshots with values"
+msgstr "값을 바꾸는 스냅샷"
+
+msgid "Volumes and low-pass cutoffs of snapshots multiply as before. A `set` value starts at the file's value (or that of `setEffect`) and goes through the snapshots that are on, in rising priority, each blending by its weight times its intensity. The output preset comes last. `Engine::resetMatch` turns snapshots off, sets their intensity back to 1 and drops the values of `setEffect`. It leaves the output preset, which belongs to the player."
+msgstr "스냅샷의 볼륨과 로패스 차단 주파수는 전과 같이 합쳐진다. `set` 값은 파일의 값(또는 `setEffect`의 값)에서 시작해 켜져 있는 스냅샷을 우선순위가 낮은 것부터 지나며, 스냅샷마다 가중치 × 세기만큼 섞인다. 출력 프리셋은 맨 마지막이다. `Engine::resetMatch`는 스냅샷을 끄고 세기를 1로 되돌리며 `setEffect`의 값을 지운다. 출력 프리셋은 플레이어의 것이므로 그대로 둔다."
 
 msgid "Music"
 msgstr "음악"
@@ -514,6 +551,30 @@ msgstr "`updateMix`"
 
 msgid "Bus gains move linearly toward targets each update; snapshot cutoffs interpolate in octaves."
 msgstr "버스 게인은 매 업데이트 목표로 선형으로 움직이고, 스냅샷 차단 주파수는 옥타브 단위로 보간한다."
+
+msgid "Swapped effect chains"
+msgstr "교체하는 효과 체인"
+
+msgid "`effect` lines of a bus or event"
+msgstr "버스나 이벤트의 `effect` 줄"
+
+msgid "Chains are built on the main thread and handed over with one atomic pointer, so the audio thread never waits or allocates."
+msgstr "체인을 메인 스레드에서 만들어 atomic 포인터 하나로 넘기므로, 오디오 스레드는 기다리지도 할당하지도 않는다."
+
+msgid "Partitioned convolution"
+msgstr "분할 컨볼루션"
+
+msgid "`convolution`"
+msgstr "`convolution`"
+
+msgid "Long recordings are applied block by block in the frequency domain."
+msgstr "긴 녹음을 주파수 영역에서 블록 단위로 적용한다."
+
+msgid "HDR window"
+msgstr "HDR 창"
+
+msgid "The loudest sound sets the top, and the others are placed under it."
+msgstr "가장 큰 소리가 꼭대기를 정하고, 나머지는 그 아래에 놓인다."
 
 msgid "Occlusion rays in turn"
 msgstr "차례로 쏘는 가림 광선"

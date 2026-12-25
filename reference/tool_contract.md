@@ -86,6 +86,7 @@ The topic `stats` sends the performance numbers about four times a second: frame
 Requests are handled on the engine's main thread between frames, so a service changes engine state safely.
 
 A tool can let unsaved edits of the events file be heard with `POST audio/preview`: a form body with a random word as `session` and the whole file as `text`. The engine writes nothing. The preview ends 5 seconds after the last request of that session, or when the file on disk changes; `end=1` ends it at once. A text with errors is refused (400) and changes nothing, and an engine older than mkaudio 0.11.0 answers 404. The fields and answers are in the contract's "Audio service".
+`POST audio/snapshot` turns a snapshot on or off or sets its intensity, and `POST audio/output` chooses the output preset. An engine older than mkaudio 0.12.0 answers 404 to both.
 
 ### Security
 

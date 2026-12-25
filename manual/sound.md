@@ -232,9 +232,9 @@ MkAudio is a separate program for sound designers ([MkAudio](https://github.com/
 
 - **Events**: the list of events, with add, duplicate and delete. Events with a missing clip are red. Double-click an event to play it. Ctrl and Shift click select several, and a change then goes to all of them. Events can have a folder, tags (search for `tag:combat`) and a color, and be muted or soloed while you listen.
 - **Event**: every setting of the selected event. Clips are picked from the `.wav` and `.ogg` files under `assets/`. Each clip shows its waveform and length; click it to hear that file alone. Parameters, modulators and curves have a graph each: double-click a curve to add a point, drag to move one, right-click for the shapes. The **Preset** row picks a preset; values that differ from it are bold. The 3D section draws the distance fade.
-- **Buses**: the buses with their parent, mix volume and a level meter. The effects button of a bus turns on reverb, sets ducking and holds the bus effects (below).
+- **Buses**: a mixer with a strip per bus: fader, level meter, mute, solo, effects and sends. Drag an effect to change the order. **Table** shows the buses as a list, where the effects button of a bus turns on reverb, sets ducking and holds the fixed effects (below).
 - **Music**: the music tracks with their stems, tempo, transition and stem parameter. **Play** starts the track (switching on its transition point when another plays), the bar and beat are shown, a slider moves the stem parameter, and the stinger buttons play the selected event on the next beat or bar.
-- **Mix**: snapshots, each with a **preview** box that turns it on in the preview, and reverb sliders to hear buses with reverb.
+- **Mix**: snapshots, each with a **preview** box that turns it on in the preview, the output presets, and reverb sliders to hear buses with reverb.
 - **Loudness**: how loud the preview is to the ear (LUFS) and its highest peak. **Measure loudness** lists every event and track, so one that is much louder than the rest is easy to find. **Spectrum** shows how loud each pitch of a bus is now, with a line for the peaks.
 - **Preview**: plays the selected event through the same runtime the game uses, with a slider for each parameter (a list for one with states), the distance and the occlusion. It can also say the event as a dialogue line.
 - **Problems**: checks the events as you edit, for example missing or unreadable clips, buses nobody defined, settings that do nothing, music stems of different lengths and audio files nothing uses. Click one to go to the event.
@@ -335,6 +335,42 @@ lowpass sfx 900
 
 `volume <bus> <value>` multiplies a bus's volume and `lowpass <bus> <Hz>` filters it while the snapshot is on; `fade` is the time to turn it on or off. Game code calls `ctx.audio.setSnapshot("pause", true)`. When several are on, volumes multiply and the lowest cutoff wins.
 
+A snapshot can also change values of effects and sends ([below](#effects-in-any-order)). `set` names the bus, then what, then the value while the snapshot is on:
+
+```text
+snapshot underwater
+priority 10
+set weapons grit.drive 0
+set weapons send.hall 0.8
+set sfx eqHigh -12
+```
+
+- What can be set: a value of an `effect` line (`grit.drive`), `grit.on` (0 or 1), the amount of a send (`send.hall`), or a number of the bus itself (`eqHigh`, `compThreshold`).
+- `priority`: where a snapshot with a higher number sets the same thing, the lower one is not heard. With equal numbers volumes multiply, and the later one in the file sets the value.
+- `ctx.audio.setSnapshotIntensity("underwater", 0.5f)` lets half of it be heard, for example by how deep the player is.
+
+`ctx.audio.setEffect("weapons", "grit", "drive", 12.0f)` changes one value from code, until the file is read again.
+
+### Output presets
+
+A snapshot with `output true` is an **output preset**: how the player listens, not what happens in the game. One is on at a time, on top of all other snapshots.
+
+```text
+mixbus master
+limiter true
+effect night compressor
+night.on false
+night.threshold -30
+night.makeup 8
+
+snapshot night
+output true
+set master night.on 1
+```
+
+In the **Mix** panel, MkAudio adds ready-made ones for headphones, a TV and the night. The effect stands on `master` and is off, so it costs nothing until the player chooses the preset.
+An options menu offers the names in `ctx.audio.outputs()` and calls `ctx.audio.setOutput("night")`, or `setOutput("")` for none. The choice stays when a match ends. The standard settings screen has no row for it yet, so a game adds its own and saves the name.
+
 ### Walls and rooms
 
 The engine muffles 3D sounds behind walls: every frame it checks a few of the playing 3D sounds with a physics ray from the listener, and a blocked sound eases to its event's `occlusionVolume` and `occlusionLowpass`. This needs the game to return its physics world from `GameInstance::physics()` (the sample does).
@@ -349,7 +385,7 @@ Physics impact sounds come from `PhysicsWorld::setContactEvents`; the contacts c
 
 ### Sounds panel
 
-Assets > Data > Sounds, and Window > More Diagnostics > Sound Monitor in the MealKit editor show the output buses with level meters and volume, the playing voices (mixed or virtual, audibility, distance), the dialogue lines that play and wait, the banks with their memory, the most recently culled plays and why (cooldown, voice limit, missing clip, chance ...), and a preview of the selected event with a slider or a list of states for each of its parameters. A parameter the engine measures can be given a value there too, and the clips that play in the event are listed with their times. Hold the mouse over a playing voice to see the same for a sound of the game. Events are edited in MkAudio.
+Assets > Data > Sounds, and Window > More Diagnostics > Sound Monitor in the MealKit editor show the output buses with level meters and volume (their effects and sends when you hold the mouse over a slider), the output preset, the playing voices (mixed or virtual, audibility, distance), the dialogue lines that play and wait, the banks with their memory, the most recently culled plays and why (cooldown, voice limit, missing clip, chance ...), and a preview of the selected event with a slider or a list of states for each of its parameters. A parameter the engine measures can be given a value there too, and the clips that play in the event are listed with their times. Hold the mouse over a playing voice to see the same for a sound of the game. Events are edited in MkAudio.
 
 ### Sound size in exported games
 
@@ -357,7 +393,7 @@ When the game is exported, WAV files are packed as Ogg Vorbis to make them small
 
 ### Bus effects
 
-A `mixbus` block can have these effects. They work on everything that plays on the bus and its children, and cost nothing while they are off:
+A `mixbus` block can have these fixed effects, always in the order of the table. They work on everything that plays on the bus and its children, and cost nothing while they are off:
 
 ```text
 mixbus master
@@ -377,6 +413,90 @@ sidechain voice
 | `sidechain` | The compressor listens to this other bus instead, so the bus makes room by how loud the other one is. `duckBy` is the simple way: it goes down by a fixed amount while anything plays |
 | `echoTime`, `echoFeedback`, `echoMix` | Repeats the sound after this many seconds (0 is off, up to 2); how much of each repeat comes back, and how loud the repeats are |
 | `limiter`, `ceiling` | Never lets the bus go over the ceiling (dB, default -1). Usually on `master`, so many sounds at once do not distort. The bus sounds 5 ms later |
+
+### Effects in any order
+
+An `effect` line adds an effect to a bus or to one event. The effects work in the order of their lines, on a bus after the fixed ones above and before its `limiter`:
+
+```text
+mixbus weapons
+parent sfx
+effect grit distortion
+grit.drive 6
+effect glue compressor
+glue.threshold -20
+
+event radio_call
+clips sounds/call.wav
+effect phone radio
+phone.mix 0.9
+```
+
+The first word is a name you choose, the second the kind. `<name>.<key>` sets a value, and `<name>.on false` switches the effect off; an effect that is off costs nothing.
+
+| Kind | What it does | Keys |
+|---|---|---|
+| `eq` | Turns tones up or down | `highpass`, `eqLow`, `eqMid`, `eqHigh` and their `Hz` keys, as on a bus |
+| `compressor` | Turns loud parts down | `threshold`, `ratio`, `attack`, `release`, `makeup`, `sidechain` |
+| `limiter` | Never lets the sound over the ceiling | `ceiling` |
+| `echo` | Repeats | `time`, `feedback`, `mix` |
+| `reverb` | A room, with its own values and not those of a reverb zone | `room`, `damp`, `width`, `wet`, `dry` |
+| `convolution` | The sound of a real place, from a recording of it (an impulse response) | `ir` (the file), `wet`, `dry`, `gain` |
+| `distortion` | Makes it rough | `drive` (dB), `tone` (Hz, cuts the harsh top), `mix` |
+| `radio` | A phone or walkie-talkie | `low`, `high` (Hz), `drive`, `noise`, `mix` |
+| `chorus`, `flanger` | Makes it wider and moving | `rate`, `depth`, `mix`; the flanger also `feedback` |
+| `tremolo` | Volume goes up and down | `rate`, `depth` |
+| `pitch` | Higher or lower at the same speed. For voices and creatures, not for music; about 25 ms late | `semitones`, `mix` |
+| `stereo` | Narrower or wider; `cross` lets each ear hear some of the other side, which is easier on headphones | `width`, `cross` |
+
+- A bus has at most 8 effects and an event 4. Every sound of an event has its own copy, so put costly ones on a bus, above all `convolution`.
+- The effect of an event rings on after the sound has ended, up to 10 seconds. `playing` is already false then.
+- A curve can move a value of an event's effect: `curve far phone.noise 0:0 50:0.2`.
+
+### Sends and returns
+
+A `send` gives a copy of a bus or an event to another bus. That way many sounds share one reverb, each with its own amount:
+
+```text
+mixbus hall
+effect room reverb
+room.wet 1
+room.dry 0
+
+mixbus weapons
+parent sfx
+send hall 0.25
+
+event shout
+clips sounds/shout.wav
+send hall 0.6
+```
+
+- The bus that gets the copies is called a return. It is a bus like any other: give it `wet 1` and `dry 0`, so it plays only the reverb and not the dry sound a second time.
+- The copy is taken after the effects and the volume: turning `weapons` down turns its reverb down as well.
+- A curve can move the amount, as a factor: `curve far send.hall 0:0.2 40:1`.
+- A send that would lead back to its own bus is left out, and MkAudio says so in **Problems**. `master` has no sends.
+
+### HDR: loud sounds push quiet ones down
+
+With `hdrWindow` a bus makes room for its loudest sound, like eyes that get used to the light. Each event says with `loudness` how loud it is in the world, in dB:
+
+```text
+mixbus sfx
+hdrWindow 30
+
+event explosion
+clips sounds/explosion.wav
+loudness 20
+
+event step
+clips sounds/step.wav
+loudness -20
+```
+
+- Alone, the step plays 20 dB down. While an explosion is near it isn't heard at all, because it is more than 30 dB under it, and it comes back within `hdrRelease` seconds (default 0.5).
+- `loudness` is how loud the thing really is, not how loud it should play. Distance counts too: a far explosion pushes less.
+- Sounds with `loudness 0` and nothing louder on the bus play as without HDR. Music takes no part; use `duckBy` for it.
 
 ### Dialogue lines
 

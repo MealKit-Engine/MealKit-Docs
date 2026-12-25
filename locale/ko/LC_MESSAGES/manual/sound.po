@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 04:47+0000\n"
+"POT-Creation-Date: 2026-12-25 05:56+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -577,14 +577,14 @@ msgstr "**Events**: 이벤트 목록. 추가, 복제, 삭제를 한다. 클립�
 msgid "**Event**: every setting of the selected event. Clips are picked from the `.wav` and `.ogg` files under `assets/`. Each clip shows its waveform and length; click it to hear that file alone. Parameters, modulators and curves have a graph each: double-click a curve to add a point, drag to move one, right-click for the shapes. The **Preset** row picks a preset; values that differ from it are bold. The 3D section draws the distance fade."
 msgstr "**Event**: 고른 이벤트의 모든 설정. 클립은 `assets/` 아래의 `.wav`·`.ogg` 파일에서 고른다. 클립마다 파형과 길이가 보이고, 누르면 그 파일만 들려준다. 파라미터, 모듈레이터, 곡선마다 그래프가 있다: 곡선은 두 번 눌러 점을 더하고, 끌어서 옮기고, 오른쪽 버튼으로 모양을 고른다. **Preset** 줄에서 프리셋을 고르며, 프리셋과 다른 값은 굵게 보인다. 3D 칸은 거리에 따른 감쇠를 그린다."
 
-msgid "**Buses**: the buses with their parent, mix volume and a level meter. The effects button of a bus turns on reverb, sets ducking and holds the bus effects (below)."
-msgstr "**Buses**: 버스와 부모, 믹스 볼륨, 레벨 미터. 버스의 효과 버튼으로 잔향을 켜고 더킹을 정하며, 버스 효과(아래)도 여기에 있다."
+msgid "**Buses**: a mixer with a strip per bus: fader, level meter, mute, solo, effects and sends. Drag an effect to change the order. **Table** shows the buses as a list, where the effects button of a bus turns on reverb, sets ducking and holds the fixed effects (below)."
+msgstr "**Buses**: 버스마다 한 줄씩 있는 믹서. 페이더, 레벨 미터, 음소거, 솔로, 효과, 보내기가 있고, 효과를 끌어 순서를 바꾼다. **Table**은 버스를 목록으로 보여 주며, 거기서 버스의 효과 버튼으로 잔향을 켜고 더킹과 고정 효과(아래)를 정한다."
 
 msgid "**Music**: the music tracks with their stems, tempo, transition and stem parameter. **Play** starts the track (switching on its transition point when another plays), the bar and beat are shown, a slider moves the stem parameter, and the stinger buttons play the selected event on the next beat or bar."
 msgstr "**Music**: 음악 트랙과 그 스템, 템포, 전환, 스템 파라미터. **Play**는 트랙을 시작하고(다른 트랙이 재생 중이면 전환 지점에서 바꾼다), 마디와 박자가 보이며, 슬라이더로 스템 파라미터를 움직이고, 스팅어 버튼은 고른 이벤트를 다음 박자나 마디에 재생한다."
 
-msgid "**Mix**: snapshots, each with a **preview** box that turns it on in the preview, and reverb sliders to hear buses with reverb."
-msgstr "**Mix**: 스냅샷. 각각 미리 듣기에서 켜는 **preview** 상자가 있고, 잔향이 켜진 버스를 들어 보는 잔향 슬라이더가 있다."
+msgid "**Mix**: snapshots, each with a **preview** box that turns it on in the preview, the output presets, and reverb sliders to hear buses with reverb."
+msgstr "**Mix**: 스냅샷. 각각 미리 듣기에서 켜는 **preview** 상자가 있다. 출력 프리셋과, 잔향이 켜진 버스를 들어 보는 잔향 슬라이더도 있다."
 
 msgid "**Loudness**: how loud the preview is to the ear (LUFS) and its highest peak. **Measure loudness** lists every event and track, so one that is much louder than the rest is easy to find. **Spectrum** shows how loud each pitch of a bus is now, with a line for the peaks."
 msgstr "**Loudness**: 미리보기가 귀에 얼마나 크게 들리는지(LUFS)와 가장 높은 피크. **Measure loudness**는 모든 이벤트와 음악 트랙을 표로 보여 주므로, 나머지보다 훨씬 큰 소리를 쉽게 찾는다. **Spectrum**은 지금 버스의 소리가 음높이마다 얼마나 큰지와 피크 선을 보여 준다."
@@ -765,6 +765,66 @@ msgstr ""
 msgid "`volume <bus> <value>` multiplies a bus's volume and `lowpass <bus> <Hz>` filters it while the snapshot is on; `fade` is the time to turn it on or off. Game code calls `ctx.audio.setSnapshot(\"pause\", true)`. When several are on, volumes multiply and the lowest cutoff wins."
 msgstr "스냅샷이 켜진 동안 `volume <버스> <값>`은 버스 볼륨을 곱하고 `lowpass <버스> <Hz>`는 버스를 거른다. `fade`는 켜고 끄는 데 걸리는 시간이다. 게임 코드는 `ctx.audio.setSnapshot(\"pause\", true)`를 부른다. 여러 개가 켜지면 볼륨은 곱해지고 가장 낮은 차단 주파수가 쓰인다."
 
+msgid "A snapshot can also change values of effects and sends ([below](#effects-in-any-order)). `set` names the bus, then what, then the value while the snapshot is on:"
+msgstr "스냅샷은 효과와 보내기의 값도 바꿀 수 있다([아래](#effects-in-any-order)). `set` 뒤에 버스, 바꿀 것, 스냅샷이 켜져 있는 동안의 값을 차례로 쓴다:"
+
+msgid ""
+"snapshot underwater\n"
+"priority 10\n"
+"set weapons grit.drive 0\n"
+"set weapons send.hall 0.8\n"
+"set sfx eqHigh -12\n"
+msgstr ""
+"snapshot underwater\n"
+"priority 10\n"
+"set weapons grit.drive 0\n"
+"set weapons send.hall 0.8\n"
+"set sfx eqHigh -12\n"
+
+msgid "What can be set: a value of an `effect` line (`grit.drive`), `grit.on` (0 or 1), the amount of a send (`send.hall`), or a number of the bus itself (`eqHigh`, `compThreshold`)."
+msgstr "바꿀 수 있는 것: `effect` 줄의 값(`grit.drive`), `grit.on`(0이나 1), 보내기의 양(`send.hall`), 버스 자체의 숫자(`eqHigh`, `compThreshold`)."
+
+msgid "`priority`: where a snapshot with a higher number sets the same thing, the lower one is not heard. With equal numbers volumes multiply, and the later one in the file sets the value."
+msgstr "`priority`: 숫자가 더 큰 스냅샷이 같은 것을 정하면 작은 쪽은 들리지 않는다. 숫자가 같으면 볼륨은 곱해지고, 값은 파일에서 나중에 나온 쪽을 쓴다."
+
+msgid "`ctx.audio.setSnapshotIntensity(\"underwater\", 0.5f)` lets half of it be heard, for example by how deep the player is."
+msgstr "`ctx.audio.setSnapshotIntensity(\"underwater\", 0.5f)`는 스냅샷을 절반만 들려준다. 예를 들어 플레이어가 얼마나 깊이 있는지에 맞춘다."
+
+msgid "`ctx.audio.setEffect(\"weapons\", \"grit\", \"drive\", 12.0f)` changes one value from code, until the file is read again."
+msgstr "`ctx.audio.setEffect(\"weapons\", \"grit\", \"drive\", 12.0f)`는 코드에서 값 하나를 바꾸며, 파일을 다시 읽을 때까지 유지된다."
+
+msgid "Output presets"
+msgstr "출력 프리셋"
+
+msgid "A snapshot with `output true` is an **output preset**: how the player listens, not what happens in the game. One is on at a time, on top of all other snapshots."
+msgstr "`output true`가 있는 스냅샷은 **출력 프리셋**이다. 게임에서 일어나는 일이 아니라 플레이어가 무엇으로 듣는지를 나타낸다. 한 번에 하나만 켜지고, 다른 모든 스냅샷 위에 적용된다."
+
+msgid ""
+"mixbus master\n"
+"limiter true\n"
+"effect night compressor\n"
+"night.on false\n"
+"night.threshold -30\n"
+"night.makeup 8\n"
+"\n"
+"snapshot night\n"
+"output true\n"
+"set master night.on 1\n"
+msgstr ""
+"mixbus master\n"
+"limiter true\n"
+"effect night compressor\n"
+"night.on false\n"
+"night.threshold -30\n"
+"night.makeup 8\n"
+"\n"
+"snapshot night\n"
+"output true\n"
+"set master night.on 1\n"
+
+msgid "In the **Mix** panel, MkAudio adds ready-made ones for headphones, a TV and the night. The effect stands on `master` and is off, so it costs nothing until the player chooses the preset. An options menu offers the names in `ctx.audio.outputs()` and calls `ctx.audio.setOutput(\"night\")`, or `setOutput(\"\")` for none. The choice stays when a match ends. The standard settings screen has no row for it yet, so a game adds its own and saves the name."
+msgstr "**Mix** 패널에서 MkAudio가 헤드폰, TV, 밤용으로 준비된 프리셋을 더해 준다. 효과는 `master`에 꺼진 채로 있으므로, 플레이어가 프리셋을 고르기 전에는 비용이 없다. 옵션 메뉴는 `ctx.audio.outputs()`의 이름을 보여 주고 `ctx.audio.setOutput(\"night\")`을 부른다. 끄려면 `setOutput(\"\")`을 부른다. 매치가 끝나도 선택은 남는다. 표준 설정 화면에는 아직 이 항목이 없으므로, 게임이 직접 만들고 이름을 저장한다."
+
 msgid "Walls and rooms"
 msgstr "벽과 방"
 
@@ -780,8 +840,8 @@ msgstr "엔진은 한 번에 최대 `audioVoices`개(프로젝트 설정, 기본
 msgid "Sounds panel"
 msgstr "[소리] 패널"
 
-msgid "Assets > Data > Sounds, and Window > More Diagnostics > Sound Monitor in the MealKit editor show the output buses with level meters and volume, the playing voices (mixed or virtual, audibility, distance), the dialogue lines that play and wait, the banks with their memory, the most recently culled plays and why (cooldown, voice limit, missing clip, chance ...), and a preview of the selected event with a slider or a list of states for each of its parameters. A parameter the engine measures can be given a value there too, and the clips that play in the event are listed with their times. Hold the mouse over a playing voice to see the same for a sound of the game. Events are edited in MkAudio."
-msgstr "MealKit 에디터의 에셋 > 데이터 > 소리와 창 > 진단 더 보기 > 사운드 모니터는 출력 버스의 레벨 미터와 볼륨, 재생 중인 목소리(섞는 중·가상, 들리는 크기, 거리), 재생 중이거나 기다리는 대사, 뱅크와 그 메모리, 최근에 끊긴 재생과 이유(쿨다운, 목소리 상한, 없는 클립, 확률 등), 고른 이벤트의 미리 듣기를 보여 준다. 미리 듣기에는 파라미터마다 슬라이더나 상태 목록이 있고, 엔진이 재는 파라미터에도 값을 줄 수 있다. 이벤트 안에서 재생되는 클립도 시각과 함께 나온다. 재생 중인 목소리에 마우스를 올리면 게임의 소리에서도 같은 것을 볼 수 있다. 이벤트는 MkAudio에서 고친다."
+msgid "Assets > Data > Sounds, and Window > More Diagnostics > Sound Monitor in the MealKit editor show the output buses with level meters and volume (their effects and sends when you hold the mouse over a slider), the output preset, the playing voices (mixed or virtual, audibility, distance), the dialogue lines that play and wait, the banks with their memory, the most recently culled plays and why (cooldown, voice limit, missing clip, chance ...), and a preview of the selected event with a slider or a list of states for each of its parameters. A parameter the engine measures can be given a value there too, and the clips that play in the event are listed with their times. Hold the mouse over a playing voice to see the same for a sound of the game. Events are edited in MkAudio."
+msgstr "MealKit 에디터의 에셋 > 데이터 > 소리와 창 > 진단 더 보기 > 사운드 모니터는 출력 버스의 레벨 미터와 볼륨(슬라이더에 마우스를 올리면 효과와 보내기), 출력 프리셋, 재생 중인 목소리(섞는 중·가상, 들리는 크기, 거리), 재생 중이거나 기다리는 대사, 뱅크와 그 메모리, 최근에 끊긴 재생과 이유(쿨다운, 목소리 상한, 없는 클립, 확률 등), 고른 이벤트의 미리 듣기를 보여 준다. 미리 듣기에는 파라미터마다 슬라이더나 상태 목록이 있고, 엔진이 재는 파라미터에도 값을 줄 수 있다. 이벤트 안에서 재생되는 클립도 시각과 함께 나온다. 재생 중인 목소리에 마우스를 올리면 게임의 소리에서도 같은 것을 볼 수 있다. 이벤트는 MkAudio에서 고친다."
 
 msgid "Sound size in exported games"
 msgstr "내보낸 게임의 소리 크기"
@@ -792,8 +852,8 @@ msgstr "게임을 내보낼 때 WAV 파일은 크기를 줄이려고 Ogg Vorbis�
 msgid "Bus effects"
 msgstr "버스 효과"
 
-msgid "A `mixbus` block can have these effects. They work on everything that plays on the bus and its children, and cost nothing while they are off:"
-msgstr "`mixbus` 블록에는 다음 효과를 둘 수 있다. 그 버스와 자식에서 나는 모든 소리에 적용되고, 꺼져 있으면 비용이 없다:"
+msgid "A `mixbus` block can have these fixed effects, always in the order of the table. They work on everything that plays on the bus and its children, and cost nothing while they are off:"
+msgstr "`mixbus` 블록에는 다음 고정 효과를 둘 수 있고, 순서는 항상 표와 같다. 그 버스와 자식에서 나는 모든 소리에 적용되고, 꺼져 있으면 비용이 없다:"
 
 msgid ""
 "mixbus master\n"
@@ -847,6 +907,240 @@ msgstr "`limiter`, `ceiling`"
 
 msgid "Never lets the bus go over the ceiling (dB, default -1). Usually on `master`, so many sounds at once do not distort. The bus sounds 5 ms later"
 msgstr "버스가 상한(dB, 기본 -1)을 넘지 않게 한다. 보통 `master`에 켜서 많은 소리가 한꺼번에 나도 찌그러지지 않게 한다. 그 버스는 5 ms 늦게 들린다"
+
+msgid "Effects in any order"
+msgstr "원하는 순서의 효과"
+
+msgid "An `effect` line adds an effect to a bus or to one event. The effects work in the order of their lines, on a bus after the fixed ones above and before its `limiter`:"
+msgstr "`effect` 줄은 버스나 이벤트 하나에 효과를 더한다. 효과는 줄 순서대로 적용되며, 버스에서는 위의 고정 효과 다음, `limiter` 앞이다:"
+
+msgid ""
+"mixbus weapons\n"
+"parent sfx\n"
+"effect grit distortion\n"
+"grit.drive 6\n"
+"effect glue compressor\n"
+"glue.threshold -20\n"
+"\n"
+"event radio_call\n"
+"clips sounds/call.wav\n"
+"effect phone radio\n"
+"phone.mix 0.9\n"
+msgstr ""
+"mixbus weapons\n"
+"parent sfx\n"
+"effect grit distortion\n"
+"grit.drive 6\n"
+"effect glue compressor\n"
+"glue.threshold -20\n"
+"\n"
+"event radio_call\n"
+"clips sounds/call.wav\n"
+"effect phone radio\n"
+"phone.mix 0.9\n"
+
+msgid "The first word is a name you choose, the second the kind. `<name>.<key>` sets a value, and `<name>.on false` switches the effect off; an effect that is off costs nothing."
+msgstr "첫 단어는 직접 정하는 이름이고, 둘째 단어는 종류다. `<이름>.<키>`로 값을 정하고 `<이름>.on false`로 효과를 끈다. 꺼진 효과는 비용이 없다."
+
+msgid "`eq`"
+msgstr "`eq`"
+
+msgid "Turns tones up or down"
+msgstr "높낮이별로 소리를 키우거나 줄인다"
+
+msgid "`highpass`, `eqLow`, `eqMid`, `eqHigh` and their `Hz` keys, as on a bus"
+msgstr "`highpass`, `eqLow`, `eqMid`, `eqHigh`와 그 `Hz` 키. 버스와 같다"
+
+msgid "`compressor`"
+msgstr "`compressor`"
+
+msgid "Turns loud parts down"
+msgstr "큰 부분을 줄인다"
+
+msgid "`threshold`, `ratio`, `attack`, `release`, `makeup`, `sidechain`"
+msgstr "`threshold`, `ratio`, `attack`, `release`, `makeup`, `sidechain`"
+
+msgid "`limiter`"
+msgstr "`limiter`"
+
+msgid "Never lets the sound over the ceiling"
+msgstr "소리가 상한을 넘지 못하게 한다"
+
+msgid "`ceiling`"
+msgstr "`ceiling`"
+
+msgid "`echo`"
+msgstr "`echo`"
+
+msgid "Repeats"
+msgstr "소리를 되풀이한다"
+
+msgid "`time`, `feedback`, `mix`"
+msgstr "`time`, `feedback`, `mix`"
+
+msgid "`reverb`"
+msgstr "`reverb`"
+
+msgid "A room, with its own values and not those of a reverb zone"
+msgstr "방의 울림. 잔향 영역의 값이 아니라 자기 값을 쓴다"
+
+msgid "`room`, `damp`, `width`, `wet`, `dry`"
+msgstr "`room`, `damp`, `width`, `wet`, `dry`"
+
+msgid "`convolution`"
+msgstr "`convolution`"
+
+msgid "The sound of a real place, from a recording of it (an impulse response)"
+msgstr "실제 장소의 울림. 그곳을 녹음한 파일(임펄스 응답)로 만든다"
+
+msgid "`ir` (the file), `wet`, `dry`, `gain`"
+msgstr "`ir`(파일), `wet`, `dry`, `gain`"
+
+msgid "`distortion`"
+msgstr "`distortion`"
+
+msgid "Makes it rough"
+msgstr "거칠게 만든다"
+
+msgid "`drive` (dB), `tone` (Hz, cuts the harsh top), `mix`"
+msgstr "`drive`(dB), `tone`(Hz, 거슬리는 높은 소리를 깎는다), `mix`"
+
+msgid "`radio`"
+msgstr "`radio`"
+
+msgid "A phone or walkie-talkie"
+msgstr "전화나 무전기"
+
+msgid "`low`, `high` (Hz), `drive`, `noise`, `mix`"
+msgstr "`low`, `high`(Hz), `drive`, `noise`, `mix`"
+
+msgid "`chorus`, `flanger`"
+msgstr "`chorus`, `flanger`"
+
+msgid "Makes it wider and moving"
+msgstr "넓게 퍼지고 일렁이게 한다"
+
+msgid "`rate`, `depth`, `mix`; the flanger also `feedback`"
+msgstr "`rate`, `depth`, `mix`. flanger에는 `feedback`도 있다"
+
+msgid "`tremolo`"
+msgstr "`tremolo`"
+
+msgid "Volume goes up and down"
+msgstr "볼륨이 오르내린다"
+
+msgid "`rate`, `depth`"
+msgstr "`rate`, `depth`"
+
+msgid "`pitch`"
+msgstr "`pitch`"
+
+msgid "Higher or lower at the same speed. For voices and creatures, not for music; about 25 ms late"
+msgstr "빠르기는 그대로 두고 음을 높이거나 낮춘다. 목소리와 괴물용이며 음악에는 맞지 않는다. 약 25 ms 늦다"
+
+msgid "`semitones`, `mix`"
+msgstr "`semitones`, `mix`"
+
+msgid "`stereo`"
+msgstr "`stereo`"
+
+msgid "Narrower or wider; `cross` lets each ear hear some of the other side, which is easier on headphones"
+msgstr "좁게 하거나 넓힌다. `cross`는 양쪽 귀에 반대쪽 소리를 조금 들려줘서 헤드폰으로 듣기 편하다"
+
+msgid "`width`, `cross`"
+msgstr "`width`, `cross`"
+
+msgid "A bus has at most 8 effects and an event 4. Every sound of an event has its own copy, so put costly ones on a bus, above all `convolution`."
+msgstr "효과는 버스에 8개, 이벤트에 4개까지다. 이벤트의 효과는 소리마다 따로 계산하므로, 무거운 효과, 특히 `convolution`은 버스에 둔다."
+
+msgid "The effect of an event rings on after the sound has ended, up to 10 seconds. `playing` is already false then."
+msgstr "이벤트의 효과는 소리가 끝난 뒤에도 최대 10초까지 울린다. 이때 `playing`은 이미 false다."
+
+msgid "A curve can move a value of an event's effect: `curve far phone.noise 0:0 50:0.2`."
+msgstr "곡선으로 이벤트 효과의 값을 움직일 수 있다: `curve far phone.noise 0:0 50:0.2`."
+
+msgid "Sends and returns"
+msgstr "보내기와 리턴"
+
+msgid "A `send` gives a copy of a bus or an event to another bus. That way many sounds share one reverb, each with its own amount:"
+msgstr "`send`는 버스나 이벤트의 소리를 복사해 다른 버스에 보낸다. 이렇게 하면 여러 소리가 잔향 하나를 같이 쓰면서 양은 각자 정한다:"
+
+msgid ""
+"mixbus hall\n"
+"effect room reverb\n"
+"room.wet 1\n"
+"room.dry 0\n"
+"\n"
+"mixbus weapons\n"
+"parent sfx\n"
+"send hall 0.25\n"
+"\n"
+"event shout\n"
+"clips sounds/shout.wav\n"
+"send hall 0.6\n"
+msgstr ""
+"mixbus hall\n"
+"effect room reverb\n"
+"room.wet 1\n"
+"room.dry 0\n"
+"\n"
+"mixbus weapons\n"
+"parent sfx\n"
+"send hall 0.25\n"
+"\n"
+"event shout\n"
+"clips sounds/shout.wav\n"
+"send hall 0.6\n"
+
+msgid "The bus that gets the copies is called a return. It is a bus like any other: give it `wet 1` and `dry 0`, so it plays only the reverb and not the dry sound a second time."
+msgstr "복사본을 받는 버스를 리턴이라고 한다. 다른 버스와 똑같다. `wet 1`과 `dry 0`을 주면 원래 소리를 한 번 더 내지 않고 잔향만 낸다."
+
+msgid "The copy is taken after the effects and the volume: turning `weapons` down turns its reverb down as well."
+msgstr "복사는 효과와 볼륨 다음에 한다. `weapons`를 줄이면 그 잔향도 줄어든다."
+
+msgid "A curve can move the amount, as a factor: `curve far send.hall 0:0.2 40:1`."
+msgstr "곡선으로 양을 움직일 수 있고, 곡선 값은 양에 곱해진다: `curve far send.hall 0:0.2 40:1`."
+
+msgid "A send that would lead back to its own bus is left out, and MkAudio says so in **Problems**. `master` has no sends."
+msgstr "자기 버스로 되돌아오는 보내기는 빼고, MkAudio가 **Problems**에서 알려 준다. `master`에는 보내기가 없다."
+
+msgid "HDR: loud sounds push quiet ones down"
+msgstr "HDR: 큰 소리가 작은 소리를 밀어낸다"
+
+msgid "With `hdrWindow` a bus makes room for its loudest sound, like eyes that get used to the light. Each event says with `loudness` how loud it is in the world, in dB:"
+msgstr "`hdrWindow`가 있는 버스는 가장 큰 소리에 자리를 내준다. 눈이 밝은 빛에 적응하는 것과 비슷하다. 이벤트는 `loudness`로 게임 세계에서 얼마나 큰 소리인지를 dB로 정한다:"
+
+msgid ""
+"mixbus sfx\n"
+"hdrWindow 30\n"
+"\n"
+"event explosion\n"
+"clips sounds/explosion.wav\n"
+"loudness 20\n"
+"\n"
+"event step\n"
+"clips sounds/step.wav\n"
+"loudness -20\n"
+msgstr ""
+"mixbus sfx\n"
+"hdrWindow 30\n"
+"\n"
+"event explosion\n"
+"clips sounds/explosion.wav\n"
+"loudness 20\n"
+"\n"
+"event step\n"
+"clips sounds/step.wav\n"
+"loudness -20\n"
+
+msgid "Alone, the step plays 20 dB down. While an explosion is near it isn't heard at all, because it is more than 30 dB under it, and it comes back within `hdrRelease` seconds (default 0.5)."
+msgstr "발소리만 있으면 20 dB 작게 난다. 가까이에서 폭발이 나는 동안에는 30 dB 넘게 작으므로 아예 들리지 않고, 끝나면 `hdrRelease`초(기본 0.5)에 걸쳐 돌아온다."
+
+msgid "`loudness` is how loud the thing really is, not how loud it should play. Distance counts too: a far explosion pushes less."
+msgstr "`loudness`는 재생할 크기가 아니라 그 소리가 실제로 얼마나 큰지다. 거리도 계산에 들어가서, 먼 폭발은 덜 밀어낸다."
+
+msgid "Sounds with `loudness 0` and nothing louder on the bus play as without HDR. Music takes no part; use `duckBy` for it."
+msgstr "`loudness 0`인 소리는 버스에 더 큰 소리가 없으면 HDR이 없을 때와 똑같이 난다. 음악은 HDR에 들어가지 않으니 `duckBy`를 쓴다."
 
 msgid "Dialogue lines"
 msgstr "대사"

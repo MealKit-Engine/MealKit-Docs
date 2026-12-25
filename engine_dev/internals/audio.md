@@ -35,6 +35,7 @@ When there is no output device, `init` returns `false`, every later call does no
 | `POST audio/say` | The same body, up to 16 parameters: plays the event as a dialogue line |
 | `POST audio/reload` | Reads the events file again now, which ends a preview. With `clips` (names, one per line) it reads only those clips again |
 | `POST audio/preview` | Plays the events file in the body instead of the one on disk (below) |
+| `POST audio/snapshot`, `POST audio/output` | Turns a snapshot on or off or sets its intensity; chooses the output preset. 404 for a name the file does not have |
 | `GET audio/state` | The file, the number of events, voice counts and clip memory, the playing voices, the buses with their levels, music, snapshots, dialogue lines, banks, and the sounds that were dropped with the reason |
 
 `audio/state?since=<number>` returns only the drops after that number, oldest first. `dropSeq` is the newest number: a tool sends it as `since` the next time, so it sees every drop once, as long as no more than 256 came in between. When `dropSeq` is smaller than the number the tool remembers, the audio was started again; when the first drop is not `since + 1`, more than the last 256 were dropped in between.
@@ -159,7 +160,32 @@ Each bus has one custom node after its group instead of a plain meter: bus group
 - the peak meter.
 
 The main thread writes the node's settings as atomics every update; the buffers are allocated on the main thread before an effect is switched on. An effect that is off has no buffer and does no work per sample.
+Before the limiter comes the chain of the bus's `effect` lines, when it has any (below).
 Bus volume is the player volume × mix volume × ducking × snapshot volume. Ducking follows the trigger bus: a bus counts as sounding when a mixed voice or a music track plays on it or on one of its children.
+
+### Chains
+
+An `effect` line is one step of a chain. {engine}`third_party/mkaudio/src/EffectDefs.cpp` has one table of all kinds with their keys, ranges and defaults; the file reader, the checks, the mixer, snapshots, curves and MkAudio's editor all go by it.
+The main thread builds a chain with all its buffers and then swaps one atomic pointer. The old chain is freed once the audio thread is past the swap. When only values change, the main thread writes atomics and the audio thread eases toward them, so nothing clicks. The audio thread never allocates, locks or frees.
+`on` is eased too, so a snapshot can switch an effect on without a click. A chain step that is off is skipped, and a bus without `effect` lines has no chain: one pointer is tested.
+
+An event with effects or sends gets a node of its own between its clips and the bus, per playing voice. Its chain works on the finished mix of the event, so the volume from distance and curves is applied after it: a far sound is as distorted as a near one, only quieter. When the sound ends, the node rings on by itself until it is silent.
+
+`convolution` splits the recording into blocks of 512 samples and multiplies their spectra, which costs about the same for every block and makes the wet sound 512 samples (about 11 ms) late. The recording is decoded and transformed on the main thread.
+
+### Sends
+
+A send is a second output of a node, connected to another bus group: FX node → tap → parent group, and tap → return. miniaudio would follow a loop without end, so the main thread knows all edges (bus to parent, bus to send) and leaves out a send that would close one. Without sends no tap exists.
+Each group adds one sample frame of delay, so a copy that takes a longer way arrives a frame or two later than the dry sound.
+
+### HDR
+
+`manageVoices` works out HDR on the main thread, before the voices are ranked. For each bus with `hdrWindow`, the top is the loudest voice: `loudness` plus the audibility in dB, never below 0. It rises in about 20 ms and falls with `hdrRelease`. Each voice then plays as far under full level as it is under the top. Below the window it is inaudible and becomes virtual like any quiet sound, so HDR also saves voices.
+
+### Snapshots with values
+
+Volumes and low-pass cutoffs of snapshots multiply as before. A `set` value starts at the file's value (or that of `setEffect`) and goes through the snapshots that are on, in rising priority, each blending by its weight times its intensity. The output preset comes last.
+`Engine::resetMatch` turns snapshots off, sets their intensity back to 1 and drops the values of `setEffect`. It leaves the output preset, which belongs to the player.
 
 ## Music
 
@@ -204,6 +230,9 @@ Randomness here (volume, pitch, clip choice) uses the runtime's own small PCG32 
 | Freeverb | `Freeverb`, `fxProcess` | Parallel lowpass-feedback combs and series allpasses, stereo spread by a 23-sample offset. |
 | Sample-exact scheduling | `playMusic`, `boundary` | Music switches and stingers are given absolute engine frames on the beat grid instead of starting on the next update. |
 | Ducking and snapshots | `updateMix` | Bus gains move linearly toward targets each update; snapshot cutoffs interpolate in octaves. |
+| Swapped effect chains | `effect` lines of a bus or event | Chains are built on the main thread and handed over with one atomic pointer, so the audio thread never waits or allocates. |
+| Partitioned convolution | `convolution` | Long recordings are applied block by block in the frequency domain. |
+| HDR window | `manageVoices` | The loudest sound sets the top, and the others are placed under it. |
 | Occlusion rays in turn | `Engine::Impl::occlusion` | A fixed number of rays per frame, rotated over the playing 3D voices, with eased results. |
 | Decode once, copy to play | `decode`, `ma_sound_init_copy` | Effects are decoded when the table loads; each play shares the decoded data. |
 | Streaming | `MA_SOUND_FLAG_STREAM` | Long music is read from disk while it plays instead of being decoded into memory. |
