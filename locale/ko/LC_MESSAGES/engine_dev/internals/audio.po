@@ -204,6 +204,12 @@ msgstr "결과는 이벤트와 재생되는 부분마다의 볼륨, 피치, 차�
 msgid "An event with a track, a start or end part, a `length`, or a part that starts later in a layer runs on a **timeline**. The voice remembers the engine frame its timeline began at. Each update opens the clips that start within the next 0.2 seconds and gives miniaudio their exact start frame, so the times hold no matter when the update came. Trims, loops and the fades of a clip are done by a small data source around the decoded clip (`Slice`), on the audio thread and to the frame. A clip with a loop region (`loopFrom`, `loopTo`) plays up to `loopTo` and then repeats the region, in the same data source. A timeline that becomes virtual only keeps counting; when it is heard again, the clips in progress open at their place. `stop` fades the running clips and starts the end part, and the voice is released when that is over."
 msgstr "트랙, 시작·끝 부분, `length`가 있거나 레이어 안에서 늦게 시작하는 부분이 있는 이벤트는 **타임라인**으로 돈다. 목소리는 타임라인이 시작한 엔진 프레임을 기억한다. 업데이트마다 앞으로 0.2초 안에 시작할 클립을 열고 miniaudio에 정확한 시작 프레임을 준다. 그래서 업데이트가 언제 오든 시각이 맞는다. 클립의 자르기, 반복, 페이드는 풀어 둔 클립을 감싼 작은 데이터 소스(`Slice`)가 오디오 스레드에서 프레임 단위로 한다. 반복 구간(`loopFrom`, `loopTo`)이 있는 클립은 같은 데이터 소스에서 `loopTo`까지 재생한 다음 그 구간을 반복한다. 가상이 된 타임라인은 시간만 세고, 다시 들리게 되면 진행 중인 클립을 제자리에서 연다. `stop`은 재생 중인 클립을 줄이고 끝 부분을 시작하며, 그것이 끝나면 목소리를 놓아준다."
 
+msgid "Sounds without files"
+msgstr "파일 없는 소리"
+
+msgid "A `synth` node is one more source where a clip would be, so delays, containers, 3D and effects work without code of their own. It computes on the audio thread in steps of 64 frames counted from the start of the sound, without allocating, and its random numbers come from its seed. The glue has nothing to find for it: only clip names go through `findClip`, and the cook step, the banks and the memory numbers don't know these sounds. `audio/state` shows them as `synth:<id>`. A virtual `wind` or `engine` starts anew when it comes back, because nobody can hear that it is not the same wind."
+msgstr "`synth` 노드는 클립이 있을 자리에 오는 또 하나의 소스다. 그래서 지연, 컨테이너, 3D, 효과가 따로 코드 없이 동작한다. 오디오 스레드에서 소리의 시작부터 센 64프레임 단위로, 메모리를 잡지 않고 계산하며, 난수는 자기 시드에서 나온다. 글루가 찾을 파일은 없다. `findClip`에는 클립 이름만 들어가고, 쿡 단계와 뱅크, 메모리 숫자는 이 소리를 모른다. `audio/state`에는 `synth:<id>`로 나온다. 가상이 된 `wind`와 `engine`은 돌아올 때 새로 시작하는데, 같은 바람이 아니라는 것은 아무도 들을 수 없기 때문이다."
+
 msgid "Mute, solo and clips read again"
 msgstr "음소거, 솔로, 클립 다시 읽기"
 

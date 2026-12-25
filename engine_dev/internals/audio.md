@@ -85,6 +85,10 @@ Trims, loops and the fades of a clip are done by a small data source around the 
 A timeline that becomes virtual only keeps counting; when it is heard again, the clips in progress open at their place.
 `stop` fades the running clips and starts the end part, and the voice is released when that is over.
 
+### Sounds without files
+
+A `synth` node is one more source where a clip would be, so delays, containers, 3D and effects work without code of their own. It computes on the audio thread in steps of 64 frames counted from the start of the sound, without allocating, and its random numbers come from its seed. The glue has nothing to find for it: only clip names go through `findClip`, and the cook step, the banks and the memory numbers don't know these sounds. `audio/state` shows them as `synth:<id>`. A virtual `wind` or `engine` starts anew when it comes back, because nobody can hear that it is not the same wind.
+
 ### Mute, solo and clips read again
 
 `Mixer::setAudition` silences events and buses while a tool listens. It isn't part of the events file. Mute wins over solo, with any solo everything else is silent, and silenced sounds go on, so they come back where they would be. In a game it only works during a preview (`Engine::setAudition`).

@@ -564,6 +564,81 @@ msgstr "`.bus`, `.min`과 `.max`(0과 1로 보는 dB), `.attack`, `.release`(초
 msgid "An event made from a preset also takes its parameters, curves, modulators and parts. `none curves` (or `parameters`, `modulators`, `structure`) leaves them out, and a line such as `rpm.max 9000` changes one in place. A file that uses any of this is format 3; MkAudio writes format 2 as long as nothing in the file needs more, so older engines can read it."
 msgstr "프리셋으로 만든 이벤트는 프리셋의 파라미터, 곡선, 모듈레이터, 부분도 받는다. `none curves`(또는 `parameters`, `modulators`, `structure`)는 그것을 빼고, `rpm.max 9000` 같은 줄은 그 자리에서 하나만 바꾼다. 이 가운데 하나라도 쓴 파일은 형식 3이다. 파일에 필요한 것이 없으면 MkAudio가 형식 2로 써서 옛 엔진도 읽을 수 있다."
 
+msgid "Sounds without files"
+msgstr "파일 없는 소리"
+
+msgid "Wind, motors and the clicks of a menu can be made while the game runs, without a WAV file. A `synth` line stands where a `clip` line would, with a kind behind the name:"
+msgstr "바람, 엔진, 메뉴의 딸깍 소리는 WAV 파일 없이 게임이 실행되는 동안 만들 수 있다. `clip` 줄이 있을 자리에 `synth` 줄을 쓰고 이름 뒤에 종류를 적는다:"
+
+msgid ""
+"event car\n"
+"loop true\n"
+"parameter rpm\n"
+"rpm.max 7000\n"
+"parameter gas\n"
+"synth motor engine\n"
+"motor.cylinders 6\n"
+"motor.idle 800\n"
+"curve rpm motor.rpm 0:0 7000:7000\n"
+"curve gas motor.load 0:0 1:1\n"
+msgstr ""
+"event car\n"
+"loop true\n"
+"parameter rpm\n"
+"rpm.max 7000\n"
+"parameter gas\n"
+"synth motor engine\n"
+"motor.cylinders 6\n"
+"motor.idle 800\n"
+"curve rpm motor.rpm 0:0 7000:7000\n"
+"curve gas motor.load 0:0 1:1\n"
+
+msgid ""
+"m_motor = ctx.audio.play(\"car\", position);\n"
+"// every frame\n"
+"ctx.audio.setParam(m_motor, \"rpm\", rpm);\n"
+"ctx.audio.setParam(m_motor, \"gas\", pedal);\n"
+"ctx.audio.setPosition(m_motor, position);\n"
+msgstr ""
+"m_motor = ctx.audio.play(\"car\", position);\n"
+"// every frame\n"
+"ctx.audio.setParam(m_motor, \"rpm\", rpm);\n"
+"ctx.audio.setParam(m_motor, \"gas\", pedal);\n"
+"ctx.audio.setPosition(m_motor, position);\n"
+
+msgid "Keys (default, range)"
+msgstr "키 (기본값, 범위)"
+
+msgid "`wind`"
+msgstr "`wind`"
+
+msgid "`strength` (0.5, 0 to 1), `tone` (500 Hz, 50 to 5000), `width` (0.5; 0 whistles, 1 is noise), `gust` (0.3, 0 to 1), `gustRate` (0.2 per second, 0.01 to 5), `howl` (0, 0 to 1)"
+msgstr "`strength`(0.5, 0~1), `tone`(500 Hz, 50~5000), `width`(0.5, 0이면 휘파람, 1이면 소음), `gust`(돌풍 0.3, 0~1), `gustRate`(1초에 0.2, 0.01~5), `howl`(울부짖음 0, 0~1)"
+
+msgid "`engine`"
+msgstr "`engine`"
+
+msgid "`rpm` (1000, 0 to 20000), `idle` (800), `cylinders` (4, 1 to 16), `load` (0.5, 0 to 1), `rough` (0.2, 0 to 1), `noise` (0.2, 0 to 1), `body` (180 Hz, 40 to 1000)"
+msgstr "`rpm`(회전수 1000, 0~20000), `idle`(공회전 800), `cylinders`(4, 1~16), `load`(부하 0.5, 0~1), `rough`(거칠기 0.2, 0~1), `noise`(0.2, 0~1), `body`(180 Hz, 40~1000)"
+
+msgid "`ui`"
+msgstr "`ui`"
+
+msgid "`shape` (`sine`, `triangle`, `square`, `noise`), `freq` (880 Hz, 20 to 16000), `to` (0; the frequency at the end), `length` (0.1 s, 0.005 to 5), `attack` (0.002 s), `decay` (0.08 s), `click` (0, 0 to 1), `bright` (0.5, 0 to 1)"
+msgstr "`shape`(`sine`, `triangle`, `square`, `noise`), `freq`(880 Hz, 20~16000), `to`(끝날 때의 주파수 0), `length`(0.1초, 0.005~5), `attack`(0.002초), `decay`(0.08초), `click`(0, 0~1), `bright`(밝기 0.5, 0~1)"
+
+msgid "A `synth` takes the same keys as a clip (`.volume`, `.pitch`, `.at`, `.in` a group, `.when`), and both can be in one group. A curve can move every key of the table except `cylinders`, `length` and `shape`; it writes the value itself, in the unit of the key."
+msgstr "`synth`에는 클립과 같은 키(`.volume`, `.pitch`, `.at`, 그룹에 넣는 `.in`, `.when`)를 쓸 수 있고, 한 그룹에 클립과 함께 넣을 수 있다. 커브는 표의 키 가운데 `cylinders`, `length`, `shape`를 빼고 모두 움직일 수 있으며, 그 키의 단위로 값을 직접 정한다."
+
+msgid "`wind` and `engine` go on forever, so give the event `loop true`. Without it they end after `length` seconds (2 if you don't say)."
+msgstr "`wind`와 `engine`은 끝나지 않으므로 이벤트에 `loop true`를 적는다. 없으면 `length`초(적지 않으면 2초) 뒤에 끝난다."
+
+msgid "Each play is a little different. `.seed 1` (or any number above 0) makes it the same every time."
+msgstr "재생할 때마다 조금씩 다르다. `.seed 1`(또는 0보다 큰 아무 수)을 적으면 언제나 같다."
+
+msgid "In MkAudio, **Add > Sound without a file** makes one, with a slider for each key and a gas pedal to try a motor. An older engine warns and leaves the part silent. The co-op sample has a quiet wind made this way."
+msgstr "MkAudio에서는 **추가 > 파일 없는 소리**로 만들고, 키마다 슬라이더가 있으며, 엔진은 가속 페달로 시험할 수 있다. 오래된 엔진은 경고를 남기고 그 부분을 소리 없이 둔다. 협동 샘플에는 이렇게 만든 조용한 바람이 있다."
+
 msgid "MkAudio"
 msgstr "MkAudio"
 

@@ -226,6 +226,43 @@ curve swell volume 0:0 1:1
 An event made from a preset also takes its parameters, curves, modulators and parts. `none curves` (or `parameters`, `modulators`, `structure`) leaves them out, and a line such as `rpm.max 9000` changes one in place.
 A file that uses any of this is format 3; MkAudio writes format 2 as long as nothing in the file needs more, so older engines can read it.
 
+### Sounds without files
+
+Wind, motors and the clicks of a menu can be made while the game runs, without a WAV file. A `synth` line stands where a `clip` line would, with a kind behind the name:
+
+```text
+event car
+loop true
+parameter rpm
+rpm.max 7000
+parameter gas
+synth motor engine
+motor.cylinders 6
+motor.idle 800
+curve rpm motor.rpm 0:0 7000:7000
+curve gas motor.load 0:0 1:1
+```
+
+```cpp
+m_motor = ctx.audio.play("car", position);
+// every frame
+ctx.audio.setParam(m_motor, "rpm", rpm);
+ctx.audio.setParam(m_motor, "gas", pedal);
+ctx.audio.setPosition(m_motor, position);
+```
+
+| Kind | Keys (default, range) |
+|---|---|
+| `wind` | `strength` (0.5, 0 to 1), `tone` (500 Hz, 50 to 5000), `width` (0.5; 0 whistles, 1 is noise), `gust` (0.3, 0 to 1), `gustRate` (0.2 per second, 0.01 to 5), `howl` (0, 0 to 1) |
+| `engine` | `rpm` (1000, 0 to 20000), `idle` (800), `cylinders` (4, 1 to 16), `load` (0.5, 0 to 1), `rough` (0.2, 0 to 1), `noise` (0.2, 0 to 1), `body` (180 Hz, 40 to 1000) |
+| `ui` | `shape` (`sine`, `triangle`, `square`, `noise`), `freq` (880 Hz, 20 to 16000), `to` (0; the frequency at the end), `length` (0.1 s, 0.005 to 5), `attack` (0.002 s), `decay` (0.08 s), `click` (0, 0 to 1), `bright` (0.5, 0 to 1) |
+
+- A `synth` takes the same keys as a clip (`.volume`, `.pitch`, `.at`, `.in` a group, `.when`), and both can be in one group. A curve can move every key of the table except `cylinders`, `length` and `shape`; it writes the value itself, in the unit of the key.
+- `wind` and `engine` go on forever, so give the event `loop true`. Without it they end after `length` seconds (2 if you don't say).
+- Each play is a little different. `.seed 1` (or any number above 0) makes it the same every time.
+
+In MkAudio, **Add > Sound without a file** makes one, with a slider for each key and a gas pedal to try a motor. An older engine warns and leaves the part silent. The co-op sample has a quiet wind made this way.
+
 ### MkAudio
 
 MkAudio is a separate program for sound designers ([MkAudio](https://github.com/MealKit-Engine/MkAudio), free, MIT). Open it from the editor's **Tools** menu once it is installed ({doc}`tools`), or start it with `MkAudio --project <project folder>`.
