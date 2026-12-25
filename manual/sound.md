@@ -542,7 +542,7 @@ A sound in the next room comes through the open door, not straight through the w
 - A portal is a **Sound portal** object (`sound_portal`): a flat box in the doorway, as large as the opening. Its thinnest side is the way through, and there must be a different room 30 cm in front of it and behind it.
 - The field `open` is how far it is open at the start (0 to 1). Game code follows the door it draws with `ctx.audio.setPortalOpen("cellar_door", amount)`, where the name is the object's.
 
-The sound then seems to come from the door, quieter and duller the further the way bends. Through a closed door you hear what the wall lets through. Rooms and portals are view only, like reverb zones, and need module-scene 0.3.23. Without rooms nothing is computed.
+The sound then seems to come from the door, quieter and duller the further the way bends. Through a closed door you hear what the wall lets through. Rooms and portals are view only, like reverb zones, and need module-scene 0.3.23. An older one doesn't know sound portals: the sound works, but the object is drawn as a box and counts in the content hash. Without rooms nothing is computed.
 
 ### Size, direction and distance
 
@@ -569,7 +569,7 @@ curve far flat 1:1 4:0
 
 The standard settings screen (settings module 0.2.3) has two more rows under **Audio**, both off at first:
 
-- **Surround speakers** (`audio.surround`) plays 5.1 or 7.1 when the device has it, and stereo otherwise. Changing it opens the sound device again: sounds that play end, and the music goes on at its place. `sub 0.3` in a `mixbus` block sends the lowest tones of that bus to the subwoofer.
+- **Surround speakers** (`audio.surround`) plays 5.1 or 7.1 when the device has it, and stereo otherwise. Changing it opens the sound device again: sounds that play end, and the music goes on at its place (a playlist starts with its first track). A loop doesn't come back by itself: listen for its `Ended` and start it again. `sub 0.3` in a `mixbus` block sends the lowest tones of that bus to the subwoofer.
 - **3D sound for headphones** (`audio.headphones`) lets the player hear above, below and behind (HRTF). The row is only there when the game has it.
 
 Headphone sound is an extra library, so other games don't grow. It is made from the source of Steam Audio (Apache-2.0), which is **not part of the engine yet**; until it is, the lines below do nothing. In the game's `CMakeLists.txt`, after `mealkit_add_game`:

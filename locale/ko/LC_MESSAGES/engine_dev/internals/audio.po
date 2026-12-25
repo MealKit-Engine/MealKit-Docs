@@ -430,8 +430,8 @@ msgstr "`setReverbZones(scene)`은 방(`room` 필드가 있는 영역)과 `sound
 msgid "Opening the device again"
 msgstr "장치 다시 열기"
 
-msgid "`setSurround` and the first use of a spatializer call `restart`: the mixer is shut down and started with other values, and the glue puts back the bus volumes, snapshots, output preset, effect values, banks, rooms, audition, listeners, streams and the music at its place. Subscriptions and streams therefore have ids of the glue's own, not the mixer's. Playing sounds are lost without a notice. If the device doesn't open with more speakers, it opens in stereo."
-msgstr "`setSurround`와 스페이셜라이저의 첫 사용은 `restart`를 부른다. 믹서를 닫고 다른 값으로 다시 연 다음, 글루가 버스 볼륨, 스냅샷, 출력 프리셋, 효과 값, 뱅크, 방, 음소거·솔로, 리스너, 스트림, 하던 자리의 음악을 되돌린다. 그래서 구독과 스트림의 번호는 믹서 것이 아니라 글루 자신의 것이다. 재생 중인 소리는 알림 없이 사라진다. 스피커를 늘려 열지 못하면 스테레오로 연다."
+msgid "`setSurround` and the first use of a spatializer call `restart`: the mixer is shut down and started with other values, and the glue puts back the bus volumes, snapshots, output preset, effect values, banks, rooms, audition, listeners, streams and the music: a track at its place, a playlist from its first track. It is the music the game asked for last, not what `music()` says, because a stopped track still fades out. Subscriptions and streams therefore have ids of the glue's own, not the mixer's. Playing sounds are lost, and who listens to one by its handle gets `Ended` with the reason `Stopped`. If no device opens at all, the values are kept and the next change tries again. If the device doesn't open with more speakers, it opens in stereo."
+msgstr "`setSurround`와 스페이셜라이저의 첫 사용은 `restart`를 부른다. 믹서를 닫고 다른 값으로 다시 연 다음, 글루가 버스 볼륨, 스냅샷, 출력 프리셋, 효과 값, 뱅크, 방, 음소거·솔로, 리스너, 스트림, 음악을 되돌린다. 트랙은 하던 자리에서, 재생 목록은 첫 트랙부터 다시 나온다. `music()`이 말하는 것이 아니라 게임이 마지막으로 요청한 음악이다. 멈춘 트랙도 잦아드는 동안은 `music()`에 남아 있기 때문이다. 그래서 구독과 스트림의 번호는 믹서 것이 아니라 글루 자신의 것이다. 재생 중인 소리는 사라지며, 핸들로 듣고 있던 쪽은 이유가 `Stopped`인 `Ended`를 받는다. 장치가 전혀 열리지 않으면 값을 간직했다가 다음 변경 때 다시 시도한다. 스피커를 늘려 열지 못하면 스테레오로 연다."
 
 msgid "Headphones (HRTF)"
 msgstr "헤드폰(HRTF)"

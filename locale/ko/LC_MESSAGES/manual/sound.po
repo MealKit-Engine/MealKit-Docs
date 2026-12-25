@@ -1144,8 +1144,8 @@ msgstr "포털은 **소리 문** 오브젝트(`sound_portal`)다. 문틀에 두�
 msgid "The field `open` is how far it is open at the start (0 to 1). Game code follows the door it draws with `ctx.audio.setPortalOpen(\"cellar_door\", amount)`, where the name is the object's."
 msgstr "`open` 필드는 처음에 열린 정도(0~1)다. 게임 코드는 화면에 그리는 문에 맞춰 `ctx.audio.setPortalOpen(\"cellar_door\", amount)`를 부른다. 이름은 오브젝트의 이름이다."
 
-msgid "The sound then seems to come from the door, quieter and duller the further the way bends. Through a closed door you hear what the wall lets through. Rooms and portals are view only, like reverb zones, and need module-scene 0.3.23. Without rooms nothing is computed."
-msgstr "그러면 소리는 문 쪽에서 들리고, 길이 많이 꺾일수록 작고 둔해진다. 문이 닫히면 벽을 통과한 만큼만 들린다. 방과 포털은 잔향 영역처럼 보기 전용이고 module-scene 0.3.23이 필요하다. 방이 없으면 아무것도 계산하지 않는다."
+msgid "The sound then seems to come from the door, quieter and duller the further the way bends. Through a closed door you hear what the wall lets through. Rooms and portals are view only, like reverb zones, and need module-scene 0.3.23. An older one doesn't know sound portals: the sound works, but the object is drawn as a box and counts in the content hash. Without rooms nothing is computed."
+msgstr "그러면 소리는 문 쪽에서 들리고, 길이 많이 꺾일수록 작고 둔해진다. 문이 닫히면 벽을 통과한 만큼만 들린다. 방과 포털은 잔향 영역처럼 보기 전용이고 module-scene 0.3.23이 필요하다. 그보다 오래된 모듈은 소리 포털을 모른다. 소리는 제대로 나지만 오브젝트가 상자로 그려지고 콘텐츠 해시에 들어간다. 방이 없으면 아무것도 계산하지 않는다."
 
 msgid "Size, direction and distance"
 msgstr "크기, 방향, 거리"
@@ -1192,8 +1192,8 @@ msgstr "서라운드 스피커와 헤드폰"
 msgid "The standard settings screen (settings module 0.2.3) has two more rows under **Audio**, both off at first:"
 msgstr "표준 설정 화면(settings 모듈 0.2.3)의 **소리** 탭에는 줄이 두 개 더 있고, 처음에는 둘 다 꺼져 있다:"
 
-msgid "**Surround speakers** (`audio.surround`) plays 5.1 or 7.1 when the device has it, and stereo otherwise. Changing it opens the sound device again: sounds that play end, and the music goes on at its place. `sub 0.3` in a `mixbus` block sends the lowest tones of that bus to the subwoofer."
-msgstr "**서라운드 스피커**(`audio.surround`)는 장치가 5.1이나 7.1이면 그대로, 아니면 스테레오로 재생한다. 바꾸면 소리 장치를 다시 연다. 재생 중인 소리는 끝나고 음악은 하던 자리에서 이어진다. `mixbus` 블록의 `sub 0.3`은 그 버스의 가장 낮은 소리를 서브우퍼로 보낸다."
+msgid "**Surround speakers** (`audio.surround`) plays 5.1 or 7.1 when the device has it, and stereo otherwise. Changing it opens the sound device again: sounds that play end, and the music goes on at its place (a playlist starts with its first track). A loop doesn't come back by itself: listen for its `Ended` and start it again. `sub 0.3` in a `mixbus` block sends the lowest tones of that bus to the subwoofer."
+msgstr "**서라운드 스피커**(`audio.surround`)는 장치가 5.1이나 7.1이면 그대로, 아니면 스테레오로 재생한다. 바꾸면 소리 장치를 다시 연다. 재생 중인 소리는 끝나고 음악은 하던 자리에서 이어진다(재생 목록은 첫 트랙부터). 반복 소리는 저절로 돌아오지 않으므로 `Ended`를 듣고 다시 시작한다. `mixbus` 블록의 `sub 0.3`은 그 버스의 가장 낮은 소리를 서브우퍼로 보낸다."
 
 msgid "**3D sound for headphones** (`audio.headphones`) lets the player hear above, below and behind (HRTF). The row is only there when the game has it."
 msgstr "**헤드폰 입체 음향**(`audio.headphones`)을 켜면 위, 아래, 뒤에서 나는 소리도 구별된다(HRTF). 이 기능이 있는 게임에서만 줄이 보인다."

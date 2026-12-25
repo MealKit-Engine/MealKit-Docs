@@ -242,7 +242,7 @@ With 5 rays (`EngineDesc::occlusionRays`), with `material` lines or with several
 
 ### Opening the device again
 
-`setSurround` and the first use of a spatializer call `restart`: the mixer is shut down and started with other values, and the glue puts back the bus volumes, snapshots, output preset, effect values, banks, rooms, audition, listeners, streams and the music at its place. Subscriptions and streams therefore have ids of the glue's own, not the mixer's. Playing sounds are lost without a notice. If the device doesn't open with more speakers, it opens in stereo.
+`setSurround` and the first use of a spatializer call `restart`: the mixer is shut down and started with other values, and the glue puts back the bus volumes, snapshots, output preset, effect values, banks, rooms, audition, listeners, streams and the music: a track at its place, a playlist from its first track. It is the music the game asked for last, not what `music()` says, because a stopped track still fades out. Subscriptions and streams therefore have ids of the glue's own, not the mixer's. Playing sounds are lost, and who listens to one by its handle gets `Ended` with the reason `Stopped`. If no device opens at all, the values are kept and the next change tries again. If the device doesn't open with more speakers, it opens in stereo.
 
 ### Headphones (HRTF)
 
