@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 02:24+0900\n"
+"POT-Creation-Date: 2026-12-26 20:54+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -110,7 +110,9 @@ msgid ""
 "version 0.1.0\n"
 "engine 0.9\n"
 "title Cooldowns\n"
-"summary Tick-based cooldowns for skills and actions, with a fill bar .ui component\n"
+"summary Cooldowns for skills and actions, with a fill bar\n"
+"category combat\n"
+"features Counts in ticks | Fill bar for the HUD | Length set in the tuning\n"
 "tags gameplay timer ui\n"
 "requires\n"
 msgstr ""
@@ -119,7 +121,9 @@ msgstr ""
 "version 0.1.0\n"
 "engine 0.9\n"
 "title Cooldowns\n"
-"summary Tick-based cooldowns for skills and actions, with a fill bar .ui component\n"
+"summary Cooldowns for skills and actions, with a fill bar\n"
+"category combat\n"
+"features Counts in ticks | Fill bar for the HUD | Length set in the tuning\n"
 "tags gameplay timer ui\n"
 "requires\n"
 
@@ -153,11 +157,41 @@ msgstr "`requires`"
 msgid "Required modules as `name minimum-version`, separated by spaces"
 msgstr "필요한 모듈을 `이름 최소버전`으로, 공백으로 구분"
 
-msgid "`title`, `summary`, `tags`"
-msgstr "`title`, `summary`, `tags`"
+msgid "`title`, `tags`"
+msgstr "`title`, `tags`"
 
 msgid "Shown in lists and search"
 msgstr "목록과 검색에 보입니다"
+
+msgid "`summary`"
+msgstr "`summary`"
+
+msgid "What a game gets, in at most 80 characters"
+msgstr "게임이 얻는 것. 80자까지"
+
+msgid "`category`"
+msgstr "`category`"
+
+msgid "`combat`, `characters`, `world`, `interface` or `match`"
+msgstr "`combat`, `characters`, `world`, `interface`, `match` 중 하나"
+
+msgid "`features`"
+msgstr "`features`"
+
+msgid "3 to 5 short points with a vertical bar between them, at most 40 characters each"
+msgstr "짧은 특징 3~5개. 사이에 세로줄을 넣고, 하나에 40자까지"
+
+msgid "`summary.ko`, `features.ko`"
+msgstr "`summary.ko`, `features.ko`"
+
+msgid "Optional Korean text with the same limits"
+msgstr "선택 사항. 한국어 글이며 길이 제한은 같습니다"
+
+msgid "`with`"
+msgstr "`with`"
+
+msgid "Optional: modules that go well with this one"
+msgstr "선택 사항. 함께 쓰기 좋은 모듈"
 
 msgid "Code rules"
 msgstr "코드 규칙"
@@ -240,17 +274,35 @@ msgstr "`tests/`에는 엔진 코어에 링크하는 자기 `CMakeLists.txt`와 
 msgid "cmake -S tests -B build/tests -G Ninja -DMEALKIT_ROOT=<engine folder> -DMEALKIT_HEADLESS_ONLY=ON\n"
 msgstr "cmake -S tests -B build/tests -G Ninja -DMEALKIT_ROOT=<engine folder> -DMEALKIT_HEADLESS_ONLY=ON\n"
 
-msgid "The template's workflow is one line that calls the registry's shared workflow (`MealKit-Engine/MealKit-Modules/.github/workflows/module.yml@v1`). On Windows and Linux it gets the newest engine tag for `engine`, checks `module.txt`, `LICENSE` and `docs/index.md`, builds and runs `tests/`, and runs SimCheck on the module. Run the same check locally from a compiler prompt:"
-msgstr "템플릿의 워크플로는 레지스트리 공용 워크플로(`MealKit-Engine/MealKit-Modules/.github/workflows/module.yml@v1`)를 부르는 한 줄입니다. Windows와 Linux에서 `engine`에 맞는 가장 새 엔진 태그를 받아 `module.txt`, `LICENSE`, `docs/index.md`를 확인하고, `tests/`를 빌드해 돌리고, 모듈에 SimCheck를 돌립니다. 로컬에서는 컴파일러 프롬프트에서 같은 검사를 돌립니다:"
+msgid "The template's workflow is one line that calls the registry's shared workflow (`MealKit-Engine/MealKit-Modules/.github/workflows/module.yml@v2`). On Windows and Linux it gets the newest engine tag for `engine`, checks `module.txt`, `LICENSE` and `docs/index.md`, builds and runs `tests/`, and runs SimCheck on the module. Run the same check locally from a compiler prompt:"
+msgstr "템플릿의 워크플로는 레지스트리 공용 워크플로(`MealKit-Engine/MealKit-Modules/.github/workflows/module.yml@v2`)를 부르는 한 줄입니다. Windows와 Linux에서 `engine`에 맞는 가장 새 엔진 태그를 받아 `module.txt`, `LICENSE`, `docs/index.md`를 확인하고, `tests/`를 빌드해 돌리고, 모듈에 SimCheck를 돌립니다. 로컬에서는 컴파일러 프롬프트에서 같은 검사를 돌립니다:"
 
 msgid "powershell -File tools/check_module.ps1 -Module <module folder> -Engine <MealKit folder>\n"
 msgstr "powershell -File tools/check_module.ps1 -Module <module folder> -Engine <MealKit folder>\n"
+
+msgid "The workflow also compiles `view/`, `app/` and `editor/` against that engine, which `tests/` never does. On Linux with clang, `python3 tools/check_code.py --engine <MealKit folder> <module folder>` does the same."
+msgstr "워크플로는 그 엔진에 맞춰 `view/`, `app/`, `editor/`도 컴파일합니다. `tests/`에는 이 코드가 들어가지 않습니다. clang이 있는 Linux에서는 `python3 tools/check_code.py --engine <MealKit 폴더> <모듈 폴더>`로 같은 검사를 돌립니다."
 
 msgid "Documentation"
 msgstr "문서"
 
 msgid "`docs/index.md` is one page with these sections: overview, In the editor (a picture of the demo), Adding (the code to paste), Usage, How it works (algorithm and determinism notes), Version history. The registry site draws it for every version, and games get the matching copy with the module. Relative links point into your repository."
 msgstr "`docs/index.md`는 이런 절로 된 한 페이지입니다: 개요, In the editor(데모 그림), Adding(붙일 코드), Usage(사용법), How it works(알고리즘과 결정론 주의점), Version history(버전 기록). 레지스트리 사이트가 버전마다 그리고, 게임은 모듈과 같이 그 버전의 문서를 받습니다. 상대 링크는 모듈 저장소를 가리킵니다."
+
+msgid "The page on the registry site"
+msgstr "레지스트리 사이트의 페이지"
+
+msgid "The site draws the page from `module.txt` and `docs/index.md`. See it before you publish, with a list of what it still lacks:"
+msgstr "사이트는 `module.txt`와 `docs/index.md`로 페이지를 그립니다. 올리기 전에 페이지와 아직 없는 것의 목록을 볼 수 있습니다:"
+
+msgid "python tools/preview_module.py <module folder>\n"
+msgstr "python tools/preview_module.py <모듈 폴더>\n"
+
+msgid "Pictures are not your work: the registry records a clip and a cover from the module's demo. To choose what the clip shows, write its mouse steps in `media/demo.clip` and record it with `tools/record_clip.py` (Linux). `media/` is not copied into games."
+msgstr "그림은 직접 만들지 않아도 됩니다. 레지스트리가 모듈의 데모로 클립과 표지를 만듭니다. 클립에 보여 줄 것을 고르려면 마우스 동작을 `media/demo.clip`에 적고 `tools/record_clip.py`로 녹화합니다(Linux). `media/`는 게임에 복사되지 않습니다."
+
+msgid "After the shared workflow passes on a version, its page says which engine it was tested with."
+msgstr "어떤 버전이 공용 워크플로를 통과하면, 그 페이지에 테스트한 엔진 버전이 나옵니다."
 
 msgid "Publishing and registering"
 msgstr "올리기와 등록"

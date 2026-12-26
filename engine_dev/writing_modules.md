@@ -37,7 +37,9 @@ name cooldown
 version 0.1.0
 engine 0.9
 title Cooldowns
-summary Tick-based cooldowns for skills and actions, with a fill bar .ui component
+summary Cooldowns for skills and actions, with a fill bar
+category combat
+features Counts in ticks | Fill bar for the HUD | Length set in the tuning
 tags gameplay timer ui
 requires
 ```
@@ -48,7 +50,12 @@ requires
 | `version` | Semantic version. Must match the repository tag `v<version>` |
 | `engine` | Engine `MAJOR.MINOR` the module is made for. The minor version is the API boundary; the build warns when it differs |
 | `requires` | Required modules as `name minimum-version`, separated by spaces |
-| `title`, `summary`, `tags` | Shown in lists and search |
+| `title`, `tags` | Shown in lists and search |
+| `summary` | What a game gets, in at most 80 characters |
+| `category` | `combat`, `characters`, `world`, `interface` or `match` |
+| `features` | 3 to 5 short points with a vertical bar between them, at most 40 characters each |
+| `summary.ko`, `features.ko` | Optional Korean text with the same limits |
+| `with` | Optional: modules that go well with this one |
 
 ## Code rules
 
@@ -94,15 +101,29 @@ Files of a format only your module knows go in the project's `assets/<module>/`.
 cmake -S tests -B build/tests -G Ninja -DMEALKIT_ROOT=<engine folder> -DMEALKIT_HEADLESS_ONLY=ON
 ```
 
-The template's workflow is one line that calls the registry's shared workflow (`MealKit-Engine/MealKit-Modules/.github/workflows/module.yml@v1`). On Windows and Linux it gets the newest engine tag for `engine`, checks `module.txt`, `LICENSE` and `docs/index.md`, builds and runs `tests/`, and runs SimCheck on the module. Run the same check locally from a compiler prompt:
+The template's workflow is one line that calls the registry's shared workflow (`MealKit-Engine/MealKit-Modules/.github/workflows/module.yml@v2`). On Windows and Linux it gets the newest engine tag for `engine`, checks `module.txt`, `LICENSE` and `docs/index.md`, builds and runs `tests/`, and runs SimCheck on the module. Run the same check locally from a compiler prompt:
 
 ```bat
 powershell -File tools/check_module.ps1 -Module <module folder> -Engine <MealKit folder>
 ```
 
+The workflow also compiles `view/`, `app/` and `editor/` against that engine, which `tests/` never does. On Linux with clang, `python3 tools/check_code.py --engine <MealKit folder> <module folder>` does the same.
+
 ## Documentation
 
 `docs/index.md` is one page with these sections: overview, In the editor (a picture of the demo), Adding (the code to paste), Usage, How it works (algorithm and determinism notes), Version history. The registry site draws it for every version, and games get the matching copy with the module. Relative links point into your repository.
+
+## The page on the registry site
+
+The site draws the page from `module.txt` and `docs/index.md`. See it before you publish, with a list of what it still lacks:
+
+```bat
+python tools/preview_module.py <module folder>
+```
+
+Pictures are not your work: the registry records a clip and a cover from the module's demo. To choose what the clip shows, write its mouse steps in `media/demo.clip` and record it with `tools/record_clip.py` (Linux). `media/` is not copied into games.
+
+After the shared workflow passes on a version, its page says which engine it was tested with.
 
 ## Publishing and registering
 
