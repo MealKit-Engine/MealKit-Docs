@@ -83,11 +83,11 @@ The example game is called `sandbox`. In a game project, the executables carry t
 
 Window options (`--bot`, `--vsync`, `--fps`, `--size`, `--debug`, `--mute`, `--debug-ui`, `--settings`, `--lang`) are accepted and ignored.
 
-## Editor (`MealKitEditor.exe`)
+## Editor (`MkEditor.exe`)
 
 | Option | Meaning |
 |---|---|
-| (none) | Start MealKit Manager (it lists, creates and opens projects) |
+| (none) | The start screen: recent projects and Open folder |
 | `--project <folder>` | Open a project |
 | `[scene file]` | Open this scene |
 | `--lang <ko\|en>` | Editor language for this run only (the saved setting is not changed; used for documentation screenshots) |
@@ -118,7 +118,7 @@ Window options (`--bot`, `--vsync`, `--fps`, `--size`, `--debug`, `--mute`, `--d
 | `--coedit-host <port>`, `--coedit-join <addr:port>` | Start a table co-edit session at launch (automated runs) |
 | `--player-window --project <folder> [--player-index <n>] [--view-tuning <file>]` | The extra player window of multiplayer play (started by the editor itself; takes the game's options such as `--join`) |
 
-For example: `MealKitEditor.exe --project . --frames 60 --capture out.png`. The scene editor's options are in {doc}`../manual/scene_editor`.
+For example: `MkEditor.exe --project . --frames 60 --capture out.png`. The scene editor's options are in {doc}`../manual/scene_editor`.
 
 ## Engine tools (`tools\`)
 

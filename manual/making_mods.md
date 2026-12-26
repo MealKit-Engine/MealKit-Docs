@@ -85,7 +85,7 @@ This writes `my-mod.pak` and `my-mod.pak.info` next to where you ran it. `--mod-
 
 ## 3. Install it
 
-In MealKit Manager, open the project's menu, choose **Mods...** and then **Install Mod...**, and pick the `.pak` file. The `.pak.info` beside it comes along. The same window turns a mod off or on, deletes it, and shows the mods each one needs, with a warning when one of them is switched off or too old. If you have the engine's development build, **Prepare Models...** runs `mealkit_modcook` for a mod folder.
+In MkManager, open the project's menu, choose **Mods...** and then **Install Mod...**, and pick the `.pak` file. The `.pak.info` beside it comes along. The same window turns a mod off or on, deletes it, and shows the mods each one needs, with a warning when one of them is switched off or too old. If you have the engine's development build, **Prepare Models...** runs `mealkit_modcook` for a mod folder.
 
 By hand, copy both files into the game's `mods` folder:
 

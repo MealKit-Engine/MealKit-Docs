@@ -28,7 +28,7 @@ powershell -ExecutionPolicy Bypass -File tools\mp_test.ps1 -Clients 3 -Ticks 900
 
 ## Test multiplayer in the editor
 
-Play mode can run several players at once. From the command line: `MealKitEditor.exe --project <folder> --play --players 3 --bot`.
+Play mode can run several players at once. From the command line: `MkEditor.exe --project <folder> --play --players 3 --bot`.
 
 ## Check a scene without opening a window
 

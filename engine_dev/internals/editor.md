@@ -9,7 +9,7 @@ The Editor build (`build.bat Editor`) makes the engine and the editor, and each 
 
 ```text
 build\windows\Editor\bin\mealkit.dll         the whole engine (renderer, physics, network, sound, Dear ImGui)
-build\windows\Editor\bin\MealKitEditor.exe   the general-purpose editor (scene editing, play mode, builds)
+build\windows\Editor\bin\MkEditor.exe   the general-purpose editor (scene editing, play mode, builds)
 <project>\build\windows\Editor\bin\<name>_game.dll   the project's game code (sim/, view/, app/)
 ```
 
@@ -109,7 +109,7 @@ Tuning changes from the Tuning panel apply to the running game at once.
 
 ### Several players
 
-With 2 to 4 players, the editor becomes the host on port 27215 and starts the same `MealKitEditor.exe` again in player window mode (`--player-window --join 127.0.0.1:27215`), one process per extra player. This is like Unity's Multiplayer Play Mode. A player window takes the same game options as the shipped exe and runs the same loop, `game::runGame`; only the window title, a muted start, no player files and no Steam login differ (`game::GameRunOptions`).
+With 2 to 4 players, the editor becomes the host on port 27215 and starts the same `MkEditor.exe` again in player window mode (`--player-window --join 127.0.0.1:27215`), one process per extra player. This is like Unity's Multiplayer Play Mode. A player window takes the same game options as the shipped exe and runs the same loop, `game::runGame`; only the window title, a muted start, no player files and no Steam login differ (`game::GameRunOptions`).
 
 - The scene being edited is saved to `build\windows\Editor\play\play.scene`, and the player windows load that copy, so unsaved edits are included.
 - Every player builds the same content hash from the scene, models, tuning, project settings and tables. A peer with different data is refused, as in a real match.

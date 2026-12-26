@@ -76,8 +76,8 @@ msgstr "Blender → glTF(.glb)로 `assets/models/`에 내보내기"
 msgid "**After changing game code**: VS Code `Ctrl+Shift+B` (build game code) or `Ctrl+R` in the editor. The editor swaps in the new code without closing. Compiler errors (MSVC, clang-cl, clang, gcc) appear in VS Code's Problems list; in the editor's build log and [Log] window, a `file:line` opens in your code editor."
 msgstr "**게임 코드를 고친 뒤**: VS Code `Ctrl+Shift+B`(게임 코드 빌드) 또는 에디터 `Ctrl+R`. 에디터를 닫지 않고 새 코드로 바꿔 끼운다. 컴파일러 오류(MSVC, clang-cl, clang, gcc)는 VS Code의 문제(Problems) 목록에 나오고, 에디터의 빌드 로그와 [Log] 창에서는 `파일:줄`을 누르면 코드 편집기에서 열린다."
 
-msgid "**Debugging**: VS Code `F5` → `Editor (debug game code)` (game code inside the editor) or `Game (Debug)` (the shipped exe). To debug an editor that is already open, use `Attach to Editor or Game` and pick `MealKitEditor` (the game code is loaded into it)."
-msgstr "**디버깅**: VS Code `F5` → `Editor (debug game code)`(에디터 안의 게임 코드) 또는 `Game (Debug)`(출시 exe). 이미 열려 있는 에디터를 디버깅하려면 `Attach to Editor or Game`을 고르고 `MealKitEditor`를 선택한다(게임 코드가 그 안에 올라가 있다)."
+msgid "**Debugging**: VS Code `F5` → `Editor (debug game code)` (game code inside the editor) or `Game (Debug)` (the shipped exe). To debug an editor that is already open, use `Attach to Editor or Game` and pick `MkEditor` (the game code is loaded into it)."
+msgstr "**디버깅**: VS Code `F5` → `Editor (debug game code)`(에디터 안의 게임 코드) 또는 `Game (Debug)`(출시 exe). 이미 열려 있는 에디터를 디버깅하려면 `Attach to Editor or Game`을 고르고 `MkEditor`를 선택한다(게임 코드가 그 안에 올라가 있다)."
 
 #, python-brace-format
 msgid "**Check multiplayer**: run the engine's `tools\\mp_test.ps1 -Exe <project>\\build\\<os>\\Release\\bin\\<name> -Clients 3 -Ticks 900` (it must print PASS; {doc}`first_gameplay`). The engine repository's own `.vscode` also has a `Multiplayer Determinism Test` task, but the `.vscode` that `tools/ide.ps1` writes for a project has only the build tasks (`Build Game Code`, `Build Release`, `Build Debug`, `Build Profile (Tracy)`, `Export Game`) and the launch configurations."

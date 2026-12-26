@@ -1039,11 +1039,11 @@ msgid "Checking that the game matches Penpot"
 msgstr "게임이 Penpot과 같은지 확인하기"
 
 #, python-brace-format, python-format
-msgid "`MealKitEditor.exe --project <folder> --ui-check [--lang <code>]` lays out every exported screen at its board size and compares each node's box with the box Penpot computed. Boxes may differ by 0.5 logical pixels, text by 2 pixels or 4 % of its width (font shaping differs a little). Text is compared only when the game draws the same characters as Penpot (pick the language of the Penpot text with `--lang`); text with `{fields}`, list items and nodes hidden by a binding are skipped."
-msgstr "`MealKitEditor.exe --project <폴더> --ui-check [--lang <코드>]`는 내보낸 화면마다 보드 크기로 배치하고, 노드 상자를 Penpot이 계산한 상자와 비교한다. 상자는 0.5 논리 픽셀, 글자는 2픽셀 또는 너비의 4%까지 다를 수 있다(글꼴 셰이핑이 조금 다르다). 글자는 게임이 Penpot과 같은 글자를 그릴 때만 비교한다(`--lang`으로 Penpot 글자의 언어를 고른다). `{필드}`가 있는 글자, 목록 항목, 바인딩으로 숨은 노드는 건너뛴다."
+msgid "`MkEditor.exe --project <folder> --ui-check [--lang <code>]` lays out every exported screen at its board size and compares each node's box with the box Penpot computed. Boxes may differ by 0.5 logical pixels, text by 2 pixels or 4 % of its width (font shaping differs a little). Text is compared only when the game draws the same characters as Penpot (pick the language of the Penpot text with `--lang`); text with `{fields}`, list items and nodes hidden by a binding are skipped."
+msgstr "`MkEditor.exe --project <폴더> --ui-check [--lang <코드>]`는 내보낸 화면마다 보드 크기로 배치하고, 노드 상자를 Penpot이 계산한 상자와 비교한다. 상자는 0.5 논리 픽셀, 글자는 2픽셀 또는 너비의 4%까지 다를 수 있다(글꼴 셰이핑이 조금 다르다). 글자는 게임이 Penpot과 같은 글자를 그릴 때만 비교한다(`--lang`으로 Penpot 글자의 언어를 고른다). `{필드}`가 있는 글자, 목록 항목, 바인딩으로 숨은 노드는 건너뛴다."
 
-msgid "`MealKitEditor.exe --project <folder> --ui-render ui/<screen>.ui out.png` draws one screen at half its board size, the size of the preview the plugin exports, for a loose pixel comparison."
-msgstr "`MealKitEditor.exe --project <폴더> --ui-render ui/<화면>.ui out.png`는 화면 하나를 보드의 반 크기(플러그인이 내보내는 미리보기 크기)로 그려, 느슨한 픽셀 비교에 쓴다."
+msgid "`MkEditor.exe --project <folder> --ui-render ui/<screen>.ui out.png` draws one screen at half its board size, the size of the preview the plugin exports, for a loose pixel comparison."
+msgstr "`MkEditor.exe --project <폴더> --ui-render ui/<화면>.ui out.png`는 화면 하나를 보드의 반 크기(플러그인이 내보내는 미리보기 크기)로 그려, 느슨한 픽셀 비교에 쓴다."
 
 msgid "The engine's own `tools\\check.ps1` runs both on the sample screen `assets/ui/penpot_example.ui`."
 msgstr "엔진의 `tools\\check.ps1`이 예제 화면 `assets/ui/penpot_example.ui`로 두 가지를 모두 돌린다."

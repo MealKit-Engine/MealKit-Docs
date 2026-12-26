@@ -114,8 +114,8 @@ msgstr "`GameInstance`·`GameContext`(게임 코드 경계), `Simulation<World>`
 msgid "Editor"
 msgstr "Editor"
 
-msgid "The general-purpose editor `MealKitEditor` (Dear ImGui, Korean and English): game DLL hot reload, docking windows (Assets, Inspector, Modules, Console, Profiler, Simulation State), read-only scene view, tuning, tables, feedback, effects and project settings, play mode (several players, pause, rewind), game code builds and build profiles. Projects are listed and created by MealKit Manager"
-msgstr "범용 에디터 `MealKitEditor` (Dear ImGui, 한국어와 영어): 게임 DLL 핫 리로드, 도킹 창(에셋, 인스펙터, 모듈, 콘솔, 프로파일러, 시뮬레이션 상태), 읽기 전용 씬 보기, 튜닝·표·연출·효과·프로젝트 설정, 플레이 모드(여러 명, 일시정지, 되감기), 게임 코드 빌드와 빌드 프로필. 프로젝트 목록 보기와 만들기는 MealKit Manager가 한다"
+msgid "The general-purpose editor `MkEditor` (Dear ImGui, Korean and English): game DLL hot reload, docking windows (Assets, Inspector, Modules, Console, Profiler, Simulation State), read-only scene view, tuning, tables, feedback, effects and project settings, play mode (several players, pause, rewind), game code builds and build profiles. Projects are listed and created by MkManager"
+msgstr "범용 에디터 `MkEditor` (Dear ImGui, 한국어와 영어): 게임 DLL 핫 리로드, 도킹 창(에셋, 인스펙터, 모듈, 콘솔, 프로파일러, 시뮬레이션 상태), 읽기 전용 씬 보기, 튜닝·표·연출·효과·프로젝트 설정, 플레이 모드(여러 명, 일시정지, 되감기), 게임 코드 빌드와 빌드 프로필. 프로젝트 목록 보기와 만들기는 MkManager가 한다"
 
 msgid "Scene editor"
 msgstr "씬 편집기"

@@ -16,7 +16,7 @@ modules/<name>/                engine modules, each a vendored copy of its own r
   editor/mealkit/editor/       the module's editor panels (Editor builds only)
                                sim modules: physics, sim, data, scene, asset, session (the session interface and LocalSession), net (lockstep)
                                view modules: rhi, render, input, audio, ui, loc, settings, feedback, camera, script, voice, online (+ online-steam, online-eos), game
-                               tool modules: debug, live, editor (MealKitEditor)
+                               tool modules: debug, live, editor (MkEditor)
 samples/sandbox/               reference sample (physics party versus) = template for new projects (source/ in a project); its own mealkit.project, assets/. Samples are pinned in samples.lock and fetched by tools\sample.ps1 (until they have moved to their own repos the folders are still in the engine repository)
   sim/                         deterministic simulation: World (state, step order, hash), Systems.h, Pawns (slots, controllers, pawns, AI), Props, Objects, Tuning
   view/                        Camera, LocalInput (controls → GameInput), Draw, Effects (tick events → screen effects); only reads sim/ state

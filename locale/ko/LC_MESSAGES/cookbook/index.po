@@ -47,8 +47,8 @@ msgstr "powershell -ExecutionPolicy Bypass -File tools\\mp_test.ps1 -Clients 3 -
 msgid "Test multiplayer in the editor"
 msgstr "에디터에서 멀티플레이 시험하기"
 
-msgid "Play mode can run several players at once. From the command line: `MealKitEditor.exe --project <folder> --play --players 3 --bot`."
-msgstr "플레이 모드는 여러 명을 같이 돌릴 수 있다. 명령줄로는 `MealKitEditor.exe --project <폴더> --play --players 3 --bot`."
+msgid "Play mode can run several players at once. From the command line: `MkEditor.exe --project <folder> --play --players 3 --bot`."
+msgstr "플레이 모드는 여러 명을 같이 돌릴 수 있다. 명령줄로는 `MkEditor.exe --project <폴더> --play --players 3 --bot`."
 
 msgid "Check a scene without opening a window"
 msgstr "창 없이 씬 확인하기"

@@ -1,6 +1,6 @@
 # Editor
 
-The general-purpose editor `MealKitEditor` runs the game in play mode, edits tuning, tables and other data, and builds game code and releases. Scenes are edited in MkRender ({doc}`scene_editor`); the editor shows the open scene read-only and plays it. The first steps are in {doc}`../getting_started/editor_quick_start`.
+The general-purpose editor `MkEditor` runs the game in play mode, edits tuning, tables and other data, and builds game code and releases. Scenes are edited in MkRender ({doc}`scene_editor`); the editor shows the open scene read-only and plays it. The first steps are in {doc}`../getting_started/editor_quick_start`.
 
 ## Controls
 

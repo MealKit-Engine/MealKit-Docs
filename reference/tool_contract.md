@@ -125,13 +125,13 @@ opens .table .wav
 | `protocol` | The live connection version the tool was made for (required) |
 | `opens` | File extensions the tool edits (used for "open with" in the editor's asset browser) |
 | `summary` | One line of what the tool does |
-| `icon` | An icon keyword for the tool in the editor and MealKit Manager |
+| `icon` | An icon keyword for the tool in the editor and MkManager |
 
 The editor looks in folders given with `--tool-path`, then `%LOCALAPPDATA%\MealKit\tools\`, then `toolPath` lines of its settings file, and starts a tool as `"<exe>" --project "<project folder>"` with the manifest folder as the working folder.
 
 ## Shared code
 
-The contract has one implementation, the C++ library `mkcontract` in [MealKit Contract](https://github.com/MealKit-Engine/MealKit-Contract) (MIT, no engine headers). The engine editor, MealKit Manager and MkAudio all use it, and a C++ tool can too: it reads and writes format lines, the per-user `MealKit` folder (recent and favorite projects, editor settings), tool manifests, live connection info files, and has a small live connection client.
+The contract has one implementation, the C++ library `mkcontract` in [MealKit Contract](https://github.com/MealKit-Engine/MealKit-Contract) (MIT, no engine headers). The engine editor, MkManager and MkAudio all use it, and a C++ tool can too: it reads and writes format lines, the per-user `MealKit` folder (recent and favorite projects, editor settings), tool manifests, live connection info files, and has a small live connection client.
 Its `docs/CONTRACT.md` is the full spec, including the parts this page leaves out (the per-user folder, the module list that `tools\module.ps1 search -Tsv` prints). A tool in another language follows that spec.
 
 ## Runtime parts

@@ -3,7 +3,7 @@
 Run these from the engine folder (the engine repository):
 
 ```bat
-build.bat Editor     :: general-purpose editor: build\windows\Editor\bin\MealKitEditor.exe + mealkit.dll + sandbox_game.dll
+build.bat Editor     :: general-purpose editor: build\windows\Editor\bin\MkEditor.exe + mealkit.dll + sandbox_game.dll
 build.bat            :: Release: build\windows\Release\bin\sandbox.exe (shipped game, engine linked statically) + sandbox_headless.exe (simulation without a window)
 build.bat Debug      :: Debug (the D3D12 debug layer is turned on automatically)
 build.bat Profile    :: Release + Tracy profiling

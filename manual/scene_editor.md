@@ -1,10 +1,10 @@
 # Scene editor (MkRender)
 
-Scenes are edited in **MkRender**, a separate program built on the engine's renderer, the way screens are edited in the MkUI Designer and sound events in MkAudio. It opens a project's `.scene` files with a hierarchy, a viewport and an inspector, and saves them for the engine. The MealKit editor plays them ({doc}`editor`).
+Scenes are edited in **MkRender**, a separate program built on the engine's renderer, the way screens are edited in the MkUI Designer and sound events in MkAudio. It opens a project's `.scene` files with a hierarchy, a viewport and an inspector, and saves them for the engine. MkEditor plays them ({doc}`editor`).
 
 ## Opening a scene
 
-- In the MealKit editor: **Tools > MkRender** opens the project. **Scene > Open in MkRender**, or double-clicking a scene in **Assets** (or right-click > **Open With > MkRender**), opens that scene. Install MkRender like other tools ({doc}`tools`); without it, the editor opens the scene itself in the viewport to look at and play.
+- In MkEditor: **Tools > MkRender** opens the project. **Scene > Open in MkRender**, or double-clicking a scene in **Assets** (or right-click > **Open With > MkRender**), opens that scene. Install MkRender like other tools ({doc}`tools`); without it, the editor opens the scene itself in the viewport to look at and play.
 - In MkRender: **File > Open project...** or **File > Project scenes**. A `.gltf`/`.glb` file opens in a new scene as one decoration, to look at a model.
 - MkRender reads the project's object kinds from `build/editor/kinds.txt`, which the editor writes when it loads the game code (or `<game>_headless --write-kinds`). Field names, typed fields and the **Add** menu come from it; without it, game kinds' fields are edited as text.
 
@@ -24,8 +24,8 @@ Scenes are edited in **MkRender**, a separate program built on the engine's rend
 | `G` | Floor grid |
 | `B` | Brush of the selected terrain or scatter layer |
 | `End` | Drop the selection to the floor |
-| `Ctrl+1` to `Ctrl+9` / `1` to `9` | Save / go to a camera bookmark (shared with the MealKit editor) |
-| `F5` / `Shift+F5` | Play in the MealKit editor / play from here (below) |
+| `Ctrl+1` to `Ctrl+9` / `1` to `9` | Save / go to a camera bookmark (shared with MkEditor) |
+| `F5` / `Shift+F5` | Play in MkEditor / play from here (below) |
 
 ## Objects
 
@@ -105,7 +105,7 @@ A joint links two solid objects with a physics constraint. It is invisible in th
 ## Hierarchy marks and handles
 
 - **Kind icons**: each row in the hierarchy starts with an icon for its kind (box, model, spawn point, area, light, camera, probe, sprite, other game kinds) drawn in the object's color.
-- **Problems**: a `!` after a name marks something MkRender can see is wrong: a model or image file that doesn't load, a sprite without an image, a kind the project doesn't have, a reflection probe that isn't baked. Red is an error, orange a warning; hover over the row for the reason. Field values (missing rows, required fields) are checked by the MealKit editor, which knows the game's types, and reported in its **Console**.
+- **Problems**: a `!` after a name marks something MkRender can see is wrong: a model or image file that doesn't load, a sprite without an image, a kind the project doesn't have, a reflection probe that isn't baked. Red is an error, orange a warning; hover over the row for the reason. Field values (missing rows, required fields) are checked by MkEditor, which knows the game's types, and reported in its **Console**.
 - **Search words**: besides a name, the search field takes `t:<kind>` (for example `t:spawn`), `is:hidden`, `is:locked` and `has:problem`, alone or together. Enter selects everything found.
 - **Selecting**: **Edit > Select all of this kind** selects every object of the selected object's kind that isn't hidden or locked. `Alt+Left` and `Alt+Right` go back and forward through what you selected before.
 - **Radius handles**: fields the game marks with `gizmo=radius` (for example a point light's **Range**) show as rings around the selected object with a round handle. Drag the handle to change the value (`Ctrl` snaps to the move step).
@@ -130,7 +130,7 @@ The **Assets** window lists models, prefabs, images and scenes, with pictures of
 
 ## Playing
 
-MkRender finds the project's running MealKit editor and uses its play view: **Editor > Play in editor** (`F5`) saves the scene and plays it there, **Play from here** (`Shift+F5`) starts a solo game from MkRender's camera (or at the selected spawn point), and **Stop** (`F5`) ends it. **Look through selected camera** shows a virtual camera's view in the editor, and **Preview** plays a cutscene there.
+MkRender finds the project's running MkEditor and uses its play view: **Editor > Play in editor** (`F5`) saves the scene and plays it there, **Play from here** (`Shift+F5`) starts a solo game from MkRender's camera (or at the selected spawn point), and **Stop** (`F5`) ends it. **Look through selected camera** shows a virtual camera's view in the editor, and **Preview** plays a cutscene there.
 
 ## Command line
 

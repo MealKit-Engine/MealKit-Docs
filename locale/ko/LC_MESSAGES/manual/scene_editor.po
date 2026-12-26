@@ -23,15 +23,15 @@ msgid "Scene editor (MkRender)"
 msgstr "씬 편집기 (MkRender)"
 
 #, python-brace-format
-msgid "Scenes are edited in **MkRender**, a separate program built on the engine's renderer, the way screens are edited in the MkUI Designer and sound events in MkAudio. It opens a project's `.scene` files with a hierarchy, a viewport and an inspector, and saves them for the engine. The MealKit editor plays them ({doc}`editor`)."
-msgstr "씬은 **MkRender**에서 편집한다. 엔진 렌더러 위에 만든 별도 프로그램으로, 화면을 MkUI Designer에서, 소리 이벤트를 MkAudio에서 편집하는 것과 같다. 프로젝트의 `.scene` 파일을 계층, 뷰포트, 인스펙터로 열고 엔진이 읽는 형식으로 저장한다. 플레이는 MealKit 에디터가 한다({doc}`editor`)."
+msgid "Scenes are edited in **MkRender**, a separate program built on the engine's renderer, the way screens are edited in the MkUI Designer and sound events in MkAudio. It opens a project's `.scene` files with a hierarchy, a viewport and an inspector, and saves them for the engine. MkEditor plays them ({doc}`editor`)."
+msgstr "씬은 **MkRender**에서 편집한다. 엔진 렌더러 위에 만든 별도 프로그램으로, 화면을 MkUI Designer에서, 소리 이벤트를 MkAudio에서 편집하는 것과 같다. 프로젝트의 `.scene` 파일을 계층, 뷰포트, 인스펙터로 열고 엔진이 읽는 형식으로 저장한다. 플레이는 MkEditor가 한다({doc}`editor`)."
 
 msgid "Opening a scene"
 msgstr "씬 열기"
 
 #, python-brace-format
-msgid "In the MealKit editor: **Tools > MkRender** opens the project. **Scene > Open in MkRender**, or double-clicking a scene in **Assets** (or right-click > **Open With > MkRender**), opens that scene. Install MkRender like other tools ({doc}`tools`); without it, the editor opens the scene itself in the viewport to look at and play."
-msgstr "MealKit 에디터에서: **도구 > MkRender**가 프로젝트를 연다. **씬 > MkRender에서 열기**, 또는 **에셋**에서 씬을 더블클릭하면(또는 오른쪽 클릭 > **연결 프로그램 > MkRender**) 그 씬이 열린다. MkRender는 다른 도구처럼 설치한다({doc}`tools`). 없으면 에디터가 씬을 직접 뷰포트에 열어 보고 플레이할 수 있게 한다."
+msgid "In MkEditor: **Tools > MkRender** opens the project. **Scene > Open in MkRender**, or double-clicking a scene in **Assets** (or right-click > **Open With > MkRender**), opens that scene. Install MkRender like other tools ({doc}`tools`); without it, the editor opens the scene itself in the viewport to look at and play."
+msgstr "MkEditor에서: **도구 > MkRender**가 프로젝트를 연다. **씬 > MkRender에서 열기**, 또는 **에셋**에서 씬을 더블클릭하면(또는 오른쪽 클릭 > **연결 프로그램 > MkRender**) 그 씬이 열린다. MkRender는 다른 도구처럼 설치한다({doc}`tools`). 없으면 에디터가 씬을 직접 뷰포트에 열어 보고 플레이할 수 있게 한다."
 
 msgid "In MkRender: **File > Open project...** or **File > Project scenes**. A `.gltf`/`.glb` file opens in a new scene as one decoration, to look at a model."
 msgstr "MkRender에서: **File > Open project...** 또는 **File > Project scenes**. `.gltf`/`.glb` 파일은 모델을 보도록 새 씬에 장식 하나로 열린다."
@@ -123,14 +123,14 @@ msgstr "선택한 것을 바닥에 내려놓기"
 msgid "`Ctrl+1` to `Ctrl+9` / `1` to `9`"
 msgstr "`Ctrl+1` ~ `Ctrl+9` / `1` ~ `9`"
 
-msgid "Save / go to a camera bookmark (shared with the MealKit editor)"
-msgstr "카메라 북마크 저장 / 이동(MealKit 에디터와 같이 씀)"
+msgid "Save / go to a camera bookmark (shared with MkEditor)"
+msgstr "카메라 북마크 저장 / 이동(MkEditor와 같이 씀)"
 
 msgid "`F5` / `Shift+F5`"
 msgstr "`F5` / `Shift+F5`"
 
-msgid "Play in the MealKit editor / play from here (below)"
-msgstr "MealKit 에디터에서 플레이 / 여기서 플레이(아래)"
+msgid "Play in MkEditor / play from here (below)"
+msgstr "MkEditor에서 플레이 / 여기서 플레이(아래)"
 
 msgid "Objects"
 msgstr "물체"
@@ -293,8 +293,8 @@ msgstr "계층 표시와 핸들"
 msgid "**Kind icons**: each row in the hierarchy starts with an icon for its kind (box, model, spawn point, area, light, camera, probe, sprite, other game kinds) drawn in the object's color."
 msgstr "**종류 아이콘**: 계층의 각 줄은 오브젝트 색으로 그린 종류 아이콘(박스, 모델, 스폰 지점, 영역, 라이트, 카메라, 프로브, 스프라이트, 그 밖의 게임 종류)으로 시작한다."
 
-msgid "**Problems**: a `!` after a name marks something MkRender can see is wrong: a model or image file that doesn't load, a sprite without an image, a kind the project doesn't have, a reflection probe that isn't baked. Red is an error, orange a warning; hover over the row for the reason. Field values (missing rows, required fields) are checked by the MealKit editor, which knows the game's types, and reported in its **Console**."
-msgstr "**문제**: 이름 뒤의 `!`는 MkRender가 알아볼 수 있는 문제를 뜻한다: 불러오지 못하는 모델이나 이미지 파일, 이미지가 없는 스프라이트, 프로젝트에 없는 종류, 굽지 않은 반사 프로브. 빨강은 오류, 주황은 경고이고, 줄에 마우스를 올리면 이유가 보인다. 필드 값(없는 행, 필수 필드)은 게임의 타입을 아는 MealKit 에디터가 검사해 **콘솔**에 알린다."
+msgid "**Problems**: a `!` after a name marks something MkRender can see is wrong: a model or image file that doesn't load, a sprite without an image, a kind the project doesn't have, a reflection probe that isn't baked. Red is an error, orange a warning; hover over the row for the reason. Field values (missing rows, required fields) are checked by MkEditor, which knows the game's types, and reported in its **Console**."
+msgstr "**문제**: 이름 뒤의 `!`는 MkRender가 알아볼 수 있는 문제를 뜻한다: 불러오지 못하는 모델이나 이미지 파일, 이미지가 없는 스프라이트, 프로젝트에 없는 종류, 굽지 않은 반사 프로브. 빨강은 오류, 주황은 경고이고, 줄에 마우스를 올리면 이유가 보인다. 필드 값(없는 행, 필수 필드)은 게임의 타입을 아는 MkEditor가 검사해 **콘솔**에 알린다."
 
 msgid "**Search words**: besides a name, the search field takes `t:<kind>` (for example `t:spawn`), `is:hidden`, `is:locked` and `has:problem`, alone or together. Enter selects everything found."
 msgstr "**검색어**: 검색란에는 이름 말고도 `t:<kind>`(예: `t:spawn`), `is:hidden`(숨김), `is:locked`(잠금), `has:problem`(문제 있음)을 따로 또는 함께 쓸 수 있다. Enter를 누르면 찾은 것을 모두 선택한다."
@@ -339,8 +339,8 @@ msgstr "**Assets** 창은 모델, 프리팹, 그림, 씬을 보여 주고, 모�
 msgid "Playing"
 msgstr "플레이"
 
-msgid "MkRender finds the project's running MealKit editor and uses its play view: **Editor > Play in editor** (`F5`) saves the scene and plays it there, **Play from here** (`Shift+F5`) starts a solo game from MkRender's camera (or at the selected spawn point), and **Stop** (`F5`) ends it. **Look through selected camera** shows a virtual camera's view in the editor, and **Preview** plays a cutscene there."
-msgstr "MkRender는 프로젝트의 실행 중인 MealKit 에디터를 찾아 그 플레이 화면을 쓴다: **Editor > Play in editor**(`F5`)는 씬을 저장하고 거기서 플레이하고, **Play from here**(`Shift+F5`)는 MkRender 카메라에서(또는 선택한 스폰 지점에서) 혼자 게임을 시작하고, **Stop**(`F5`)은 끝낸다. **Look through selected camera**는 가상 카메라 시점을 에디터에 보여 주고, **Preview**는 거기서 컷신을 재생한다."
+msgid "MkRender finds the project's running MkEditor and uses its play view: **Editor > Play in editor** (`F5`) saves the scene and plays it there, **Play from here** (`Shift+F5`) starts a solo game from MkRender's camera (or at the selected spawn point), and **Stop** (`F5`) ends it. **Look through selected camera** shows a virtual camera's view in the editor, and **Preview** plays a cutscene there."
+msgstr "MkRender는 프로젝트의 실행 중인 MkEditor를 찾아 그 플레이 화면을 쓴다: **Editor > Play in editor**(`F5`)는 씬을 저장하고 거기서 플레이하고, **Play from here**(`Shift+F5`)는 MkRender 카메라에서(또는 선택한 스폰 지점에서) 혼자 게임을 시작하고, **Stop**(`F5`)은 끝낸다. **Look through selected camera**는 가상 카메라 시점을 에디터에 보여 주고, **Preview**는 거기서 컷신을 재생한다."
 
 msgid "Command line"
 msgstr "명령줄"

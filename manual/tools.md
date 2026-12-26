@@ -11,11 +11,11 @@ A grayed-out tool cannot be opened; hover over it to see why:
 - **Needs tool protocol N**: the tool was made for a different version of the editor connection. Update the tool or the engine.
 - **Program not found**: the tool's manifest names a program that is not there.
 
-**Project > Settings > Tools** lists the same tools with an **Open** button each; the page looks for new ones each time you open it, and **Open Tools Folder** opens the default install folder. Tools that are not installed are listed in the **Tools** menu too and open MealKit Manager to install them ({doc}`projects`).
+**Project > Settings > Tools** lists the same tools with an **Open** button each; the page looks for new ones each time you open it, and **Open Tools Folder** opens the default install folder. Tools that are not installed are listed in the **Tools** menu too and open MkManager to install them ({doc}`projects`).
 
 ## Installing a tool
 
-The tools made so far are **MkAudio** (sound events, {doc}`sound`), **MkUI** (game screens, {doc}`ui`), **MkRender** (scenes, look dev and lighting, {doc}`scene_editor`), **MkFx** (particle effects, `assets/effects/*.fx`) and **MkQA** (bug reports, crash reports and replays of a game, and its scenario and multiplayer tests). Each opens the project's files with `--project <folder>`; MealKit Manager installs and updates them ({doc}`projects`). Building the MkAudio repository puts `MkAudio` and its `mealkit-tool.txt` in `build/windows/bin/` (`build/linux/bin/` on Linux); copy that folder as described below.
+The tools made so far are **MkAudio** (sound events, {doc}`sound`), **MkUI** (game screens, {doc}`ui`), **MkRender** (scenes, look dev and lighting, {doc}`scene_editor`), **MkFx** (particle effects, `assets/effects/*.fx`) and **MkQA** (bug reports, crash reports and replays of a game, and its scenario and multiplayer tests). Each opens the project's files with `--project <folder>`; MkManager installs and updates them ({doc}`projects`). Building the MkAudio repository puts `MkAudio` and its `mealkit-tool.txt` in `build/windows/bin/` (`build/linux/bin/` on Linux); copy that folder as described below.
 
 A tool is a folder with a manifest file `mealkit-tool.txt` next to its program. Put the folder in `%LOCALAPPDATA%\MealKit\tools\` (for example `%LOCALAPPDATA%\MealKit\tools\audio\`), then open **Project > Settings > Tools**: it shows up there.
 
@@ -26,7 +26,7 @@ language ko
 toolPath D:\MealKitTools
 ```
 
-A `toolPath` folder can be a tool folder itself or a folder of tool folders. `MealKitEditor.exe --list-tools` prints what the editor finds, and `--tool-path <folder>` adds a folder for one run (useful while building a tool).
+A `toolPath` folder can be a tool folder itself or a folder of tool folders. `MkEditor.exe --list-tools` prints what the editor finds, and `--tool-path <folder>` adds a folder for one run (useful while building a tool).
 
 ## Live connection
 

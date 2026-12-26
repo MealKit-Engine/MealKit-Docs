@@ -20,8 +20,8 @@ msgid "Editor"
 msgstr "에디터"
 
 #, python-brace-format
-msgid "The general-purpose editor `MealKitEditor` runs the game in play mode, edits tuning, tables and other data, and builds game code and releases. Scenes are edited in MkRender ({doc}`scene_editor`); the editor shows the open scene read-only and plays it. The first steps are in {doc}`../getting_started/editor_quick_start`."
-msgstr "범용 에디터 `MealKitEditor`는 플레이 모드로 게임을 돌리고, 튜닝·표 같은 데이터를 고치고, 게임 코드와 출시본을 빌드한다. 씬은 MkRender에서 편집하고({doc}`scene_editor`), 에디터는 열린 씬을 읽기 전용으로 보여 주고 플레이한다. 처음 쓰는 방법은 {doc}`../getting_started/editor_quick_start`에 있다."
+msgid "The general-purpose editor `MkEditor` runs the game in play mode, edits tuning, tables and other data, and builds game code and releases. Scenes are edited in MkRender ({doc}`scene_editor`); the editor shows the open scene read-only and plays it. The first steps are in {doc}`../getting_started/editor_quick_start`."
+msgstr "범용 에디터 `MkEditor`는 플레이 모드로 게임을 돌리고, 튜닝·표 같은 데이터를 고치고, 게임 코드와 출시본을 빌드한다. 씬은 MkRender에서 편집하고({doc}`scene_editor`), 에디터는 열린 씬을 읽기 전용으로 보여 주고 플레이한다. 처음 쓰는 방법은 {doc}`../getting_started/editor_quick_start`에 있다."
 
 msgid "Controls"
 msgstr "조작"

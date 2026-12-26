@@ -37,8 +37,8 @@ msgstr "`build.bat Editor`"
 msgid "`build\\windows\\Editor`"
 msgstr "`build\\windows\\Editor`"
 
-msgid "The editor: engine `mealkit.dll` (dynamic CRT) + `MealKitEditor.exe`, and in a project only the game DLL `<game>_game.dll`"
-msgstr "에디터: 엔진 `mealkit.dll`(동적 CRT) + `MealKitEditor.exe`, 프로젝트에서는 게임 DLL `<게임>_game.dll`만"
+msgid "The editor: engine `mealkit.dll` (dynamic CRT) + `MkEditor.exe`, and in a project only the game DLL `<game>_game.dll`"
+msgstr "에디터: 엔진 `mealkit.dll`(동적 CRT) + `MkEditor.exe`, 프로젝트에서는 게임 DLL `<게임>_game.dll`만"
 
 msgid "`build.bat`"
 msgstr "`build.bat`"

@@ -4,14 +4,14 @@ Like Godot, **one general-purpose editor** opens many **game project folders**. 
 
 | Folder | What | What you do there |
 |---|---|---|
-| The engine folder (the engine repository, for example `D:\MealKit`) | The engine core (`engine/`) and the engine modules (`modules/`, one folder per module, the editor among them), the general-purpose editor `MealKitEditor.exe`, third-party libraries, shared build settings (`cmake/`), tools, the reference samples `samples/sandbox` and `samples/coop` | Engine and editor development, determinism tests |
+| The engine folder (the engine repository, for example `D:\MealKit`) | The engine core (`engine/`) and the engine modules (`modules/`, one folder per module, the editor among them), the general-purpose editor `MkEditor.exe`, third-party libraries, shared build settings (`cmake/`), tools, the reference samples `samples/sandbox` and `samples/coop` | Engine and editor development, determinism tests |
 | A game project folder (for example `D:\GameEngine\MealKit\<game>`) | `mealkit.project`, game code (`source/`), assets (`assets/`), builds (`build/`), **the release (`export/<os>/<game>/`)** | Making the game |
 
 There are two kinds of builds:
 
 | Build | Result | Used for |
 |---|---|---|
-| `build.bat Editor` | Engine: `mealkit.dll` + `MealKitEditor.exe` / project: `<game>_game.dll` (game code only, a few seconds) | The editor. Dynamic CRT, optimized with debug info |
+| `build.bat Editor` | Engine: `mealkit.dll` + `MkEditor.exe` / project: `<game>_game.dll` (game code only, a few seconds) | The editor. Dynamic CRT, optimized with debug info |
 | `build.bat` (Release) | One `<game>.exe` (engine linked statically, static CRT) | Release, determinism tests |
 
 - The editor loads a **copy** of the game DLL, so you can rebuild game code while the editor is open. When a new DLL appears, the editor **swaps it in automatically in edit mode (hot reload)**.
@@ -21,21 +21,21 @@ There are two kinds of builds:
 
 The engine repository's reference samples are game projects in `samples/<name>/`, fetched from their own repos (`sample-sandbox`, `sample-coop`) at the version the engine pins in `samples.lock` (`tools\sample.ps1 status`, `sync`; the first build of the engine repository fetches them), each with its own `mealkit.project`, code (`sim/`, `view/`, `app/`) and `assets/`: `samples/sandbox` (physics party versus, the template for new projects) and `samples/coop` (co-op third person). The engine build compiles both, and they are the targets of the engine determinism test (`tools\mp_test.ps1`).
 
-## MealKit Manager
+## MkManager
 
-MealKit Manager is a separate hub app (repository MealKit-Manager) that lists your projects, the engines they use and the installed MealKit tools. It does not contain an engine, so one Manager works with every engine version.
+MkManager is a separate hub app (repository MkManager) that lists your projects, the engines they use and the installed MealKit tools. It does not contain an engine, so one Manager works with every engine version. Before Manager 0.8 and engine 0.9.63 the programs were called MealKitManager and MealKitEditor; MkManager opens older engines too.
 
-The top bar holds the logo and the name **MealKit Manager** (click it to open the MealKit Engine page on GitHub), the **Projects** and **Tools** tabs, and the settings gear (its tooltip shows the shortcut, `Ctrl+,`).
+The top bar holds the logo and the name **MkManager** (click it to open the MealKit Engine page on GitHub), the **Projects** and **Tools** tabs, and the settings gear (its tooltip shows the shortcut, `Ctrl+,`).
 
 - **Projects**: the recent and favorite list the editor keeps. Click the star to mark a favorite (a filled star). Each row shows when the project was last modified (the full date and time in its tooltip), and the list sorts by recent use, name, modified time or creation time. Double-click a project (or press Enter) to open it in its engine's editor; the Manager then closes, unless a job of its own is still running. On the selected project, click its name to rename it (the exe name changes too), its icon to pick a PNG, or its folder to move it; a project whose folder is gone gets **Find...**, one whose engine is not found gets **Find Engine...** (pick the engine folder), and the tools button opens it in a tool. **New Project** runs the chosen engine's `tools\new_project.ps1` and lists the registry's source modules to add at once (more can be added later in the editor), **Import...** adds a folder, and a project made with an older engine shows **Upgrade**. The project's **More** menu groups its actions: opening it, its folder on disk, its name and place, its icon, and removing it from the list.
-- **Tools**: every MealKit tool the Manager can install (MkAudio, MkUI, MkRender, ...) and the installed ones, each with one button: install, update, or open with the project picked above the cards. A project's **More > Open with Tool** opens it in a tool, installing the tool first when needed. The editor's [Tools] menu lists the tools you haven't installed and opens the Manager for them.
+- **Tools**: MkEditor, every MealKit tool the Manager can install (MkAudio, MkUI, MkRender, ...) and the installed ones, each with one button: install, update, or open with the project picked above the cards. MkEditor comes with an engine, so its card opens the project with the engine that project uses, or installs that engine. A project's **More > Open with Tool** opens it in a tool, installing the tool first when needed. The editor's [Tools] menu lists the tools you haven't installed and opens the Manager for them.
 - **Settings** (the gear): the language (shared with the editor and the tools), the default folder for new projects, the Manager's version and update, and the engines: the ones your projects point to (the `engine` line of `mealkit.project`), folders you add, and engines to install, with the tools for them.
 
 After creation, a project's modules are managed in the editor's **Modules** window.
 
-Install the Manager from its download, or with `build.bat install` in the MealKit-Manager folder (to `%LOCALAPPDATA%\MealKit\manager`). Starting the editor without a project (`editor.bat`) opens the Manager; when it isn't installed, the editor says so and you can still open a project with `MealKitEditor --project <folder>`.
+Install the Manager from its download, or with `build.bat install` in the MkManager folder (to `%LOCALAPPDATA%\MealKit\manager`). The editor also starts without it: `editor.bat` shows your recent projects, and `MkEditor --project <folder>` opens one directly.
 
-**Switching projects.** In MkAudio, MkUI, MkRender, MkFx and MkQA, a window without a project starts on your recent projects and **Open folder...**. With a project open, its name at the right end of the menu bar is a menu: it switches to another recent project, opens a folder, and **Open in** opens this project in the editor or another tool. Unsaved work is asked about first. The editor has the same menu (also Project > Open Another Project...), but it opens the other project in a new window, with the editor of that project's own engine.
+**Switching projects.** In MkEditor, MkAudio, MkUI, MkRender, MkFx and MkQA, a window without a project starts on your recent projects and **Open folder...**. With a project open, its name at the right end of the menu bar is a menu: it switches to another recent project, opens a folder, and **Open in** opens this project in the editor or another tool. Unsaved work is asked about first. The editor has the same menu (also Project > Open Another Project...), but it opens the other project in a new window, with the editor of that project's own engine.
 
 ## Project settings
 
@@ -44,7 +44,7 @@ Install the Manager from its download, or with `build.bat install` in the MealKi
 `version` is the game version players see (title screen, lobby, window title). It is part of the simulation version, so players with different versions cannot join each other; raise it when you ship a change. `exportVersionFolder` puts it in the release folder name.
 
 `tickRate` is the number of simulation ticks per second: 30 (default) or 60. 60 makes controls and collisions finer but doubles the simulation CPU and the input packets, so it suits games with few moving objects. Time values in tuning, tables and scenes are written in seconds, so changing it needs no data changes; every player must use the same value (it is part of the content hash). The editor applies a new value from the next play.
-To rename a project (the name is also the exe name), use MealKit Manager or `tools\rename_project.ps1 -Project <folder> -Name <new name>`. The game code's C++ namespace is the project name in lower case (`MyGame` → `mygame`, with `_game` added if that is a C++ keyword); new projects get it and renaming changes it too.
+To rename a project (the name is also the exe name), use MkManager or `tools\rename_project.ps1 -Project <folder> -Name <new name>`. The game code's C++ namespace is the project name in lower case (`MyGame` → `mygame`, with `_game` added if that is a C++ keyword); new projects get it and renaming changes it too.
 
 ## Folder layout
 

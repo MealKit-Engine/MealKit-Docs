@@ -4,7 +4,7 @@
 
 | Command | Folder | What it is for |
 |---|---|---|
-| `build.bat Editor` | `build\windows\Editor` | The editor: engine `mealkit.dll` (dynamic CRT) + `MealKitEditor.exe`, and in a project only the game DLL `<game>_game.dll` |
+| `build.bat Editor` | `build\windows\Editor` | The editor: engine `mealkit.dll` (dynamic CRT) + `MkEditor.exe`, and in a project only the game DLL `<game>_game.dll` |
 | `build.bat` | `build\windows\Release` | The development game: one static `<game>.exe` (static CRT) with the debug UI, plus `<game>_headless.exe` |
 | `build.bat Debug` | `build\windows\Debug` | Debugging, with the D3D12 debug layer |
 | `build.bat Profile` | `build\windows\Profile` | Release with Tracy markers (see {doc}`performance`) |

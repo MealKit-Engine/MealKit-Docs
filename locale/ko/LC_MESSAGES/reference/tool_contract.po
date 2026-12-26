@@ -356,8 +356,8 @@ msgstr "도구가 하는 일을 한 줄로"
 msgid "`icon`"
 msgstr "`icon`"
 
-msgid "An icon keyword for the tool in the editor and MealKit Manager"
-msgstr "에디터와 MealKit Manager에서 도구에 쓰는 아이콘 키워드"
+msgid "An icon keyword for the tool in the editor and MkManager"
+msgstr "에디터와 MkManager에서 도구에 쓰는 아이콘 키워드"
 
 msgid "The editor looks in folders given with `--tool-path`, then `%LOCALAPPDATA%\\MealKit\\tools\\`, then `toolPath` lines of its settings file, and starts a tool as `\"<exe>\" --project \"<project folder>\"` with the manifest folder as the working folder."
 msgstr "에디터는 `--tool-path`로 준 폴더, `%LOCALAPPDATA%\\MealKit\\tools\\`, 설정 파일의 `toolPath` 줄 순으로 찾고, 매니페스트 폴더를 작업 폴더로 `\"<exe>\" --project \"<프로젝트 폴더>\"`를 실행한다."
@@ -365,8 +365,8 @@ msgstr "에디터는 `--tool-path`로 준 폴더, `%LOCALAPPDATA%\\MealKit\\tool
 msgid "Shared code"
 msgstr "공유 코드"
 
-msgid "The contract has one implementation, the C++ library `mkcontract` in [MealKit Contract](https://github.com/MealKit-Engine/MealKit-Contract) (MIT, no engine headers). The engine editor, MealKit Manager and MkAudio all use it, and a C++ tool can too: it reads and writes format lines, the per-user `MealKit` folder (recent and favorite projects, editor settings), tool manifests, live connection info files, and has a small live connection client. Its `docs/CONTRACT.md` is the full spec, including the parts this page leaves out (the per-user folder, the module list that `tools\\module.ps1 search -Tsv` prints). A tool in another language follows that spec."
-msgstr "이 약속의 구현은 하나뿐이다. [MealKit Contract](https://github.com/MealKit-Engine/MealKit-Contract)의 C++ 라이브러리 `mkcontract`(MIT, 엔진 헤더 없음)다. 엔진 에디터, MealKit Manager, MkAudio가 모두 이것을 쓰고, C++ 도구도 쓸 수 있다: 형식 줄, 사용자별 `MealKit` 폴더(최근·즐겨찾기 프로젝트, 에디터 설정), 도구 매니페스트, 라이브 연결 정보 파일을 읽고 쓰며, 작은 라이브 연결 클라이언트가 있다. 전체 명세는 그 저장소의 `docs/CONTRACT.md`이고, 이 페이지가 빼놓은 부분(사용자별 폴더, `tools\\module.ps1 search -Tsv`가 출력하는 모듈 목록)도 담고 있다. 다른 언어로 만든 도구는 그 명세를 따른다."
+msgid "The contract has one implementation, the C++ library `mkcontract` in [MealKit Contract](https://github.com/MealKit-Engine/MealKit-Contract) (MIT, no engine headers). The engine editor, MkManager and MkAudio all use it, and a C++ tool can too: it reads and writes format lines, the per-user `MealKit` folder (recent and favorite projects, editor settings), tool manifests, live connection info files, and has a small live connection client. Its `docs/CONTRACT.md` is the full spec, including the parts this page leaves out (the per-user folder, the module list that `tools\\module.ps1 search -Tsv` prints). A tool in another language follows that spec."
+msgstr "이 약속의 구현은 하나뿐이다. [MealKit Contract](https://github.com/MealKit-Engine/MealKit-Contract)의 C++ 라이브러리 `mkcontract`(MIT, 엔진 헤더 없음)다. 엔진 에디터, MkManager, MkAudio가 모두 이것을 쓰고, C++ 도구도 쓸 수 있다: 형식 줄, 사용자별 `MealKit` 폴더(최근·즐겨찾기 프로젝트, 에디터 설정), 도구 매니페스트, 라이브 연결 정보 파일을 읽고 쓰며, 작은 라이브 연결 클라이언트가 있다. 전체 명세는 그 저장소의 `docs/CONTRACT.md`이고, 이 페이지가 빼놓은 부분(사용자별 폴더, `tools\\module.ps1 search -Tsv`가 출력하는 모듈 목록)도 담고 있다. 다른 언어로 만든 도구는 그 명세를 따른다."
 
 msgid "Runtime parts"
 msgstr "런타임 조각"

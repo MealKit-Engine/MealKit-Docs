@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-21 20:26+0900\n"
+"POT-Creation-Date: 2026-12-26 21:44+0900\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -23,15 +23,15 @@ msgstr "첫 프로젝트"
 msgid "Like Godot, MealKit has **one general-purpose editor** that opens many **game project folders**. See {doc}`../manual/projects` for what a project folder contains."
 msgstr "고도처럼 MealKit은 **범용 에디터 하나**가 여러 **게임 프로젝트 폴더**를 연다. 프로젝트 폴더에 무엇이 있는지는 {doc}`../manual/projects`에 있다."
 
-msgid "Opening the project manager"
-msgstr "프로젝트 관리자 열기"
+msgid "Opening a project"
+msgstr "프로젝트 열기"
 
 #, python-brace-format
-msgid "The project manager is **MealKit Manager**, a separate program ({doc}`../manual/projects`); the editor has no project list of its own."
-msgstr "프로젝트 관리자는 별도 프로그램인 **MealKit Manager**다({doc}`../manual/projects`). 에디터에는 자체 프로젝트 목록이 없다."
+msgid "**MkEditor** starts on your recent projects and **Open folder...**. New projects are made in **MkManager**, a separate program that also installs engines and tools ({doc}`../manual/projects`); the editor's **File > New project...** opens it."
+msgstr "**MkEditor**는 최근 프로젝트와 **폴더 열기...**가 있는 시작 화면으로 시작한다. 새 프로젝트는 엔진과 도구도 설치하는 별도 프로그램 **MkManager**에서 만든다({doc}`../manual/projects`). 에디터의 **파일 > 새 프로젝트...**가 이 프로그램을 연다."
 
-msgid "Run `editor.bat` in the engine folder (Linux: `./editor.sh`; it builds the editor first if needed), or run `build\\windows\\Editor\\bin\\MealKitEditor.exe` (`build/linux/Editor/bin/MealKitEditor`) directly. Started without `--project`, the editor opens the installed Manager; when it is not installed, the editor says so (and `./editor.sh` offers a simple project list on Linux)."
-msgstr "엔진 폴더의 `editor.bat`(Linux: `./editor.sh`, 필요하면 먼저 에디터를 빌드한다)을 실행하거나 `build\\windows\\Editor\\bin\\MealKitEditor.exe`(`build/linux/Editor/bin/MealKitEditor`)를 직접 실행한다. `--project` 없이 시작하면 에디터는 설치된 Manager를 연다. 설치돼 있지 않으면 에디터가 그렇게 알려 준다(Linux에서는 `./editor.sh`가 간단한 프로젝트 목록을 보여 준다)."
+msgid "Run `editor.bat` in the engine folder (Linux: `./editor.sh`; it builds the editor first if needed), or run `build\\windows\\Editor\\bin\\MkEditor.exe` (`build/linux/Editor/bin/MkEditor`) directly. Started without `--project`, the editor shows the start screen."
+msgstr "엔진 폴더의 `editor.bat`(Linux: `./editor.sh`, 필요하면 먼저 에디터를 빌드한다)을 실행하거나 `build\\windows\\Editor\\bin\\MkEditor.exe`(`build/linux/Editor/bin/MkEditor`)를 직접 실행한다. `--project` 없이 시작하면 시작 화면이 나온다."
 
 msgid "The Manager offers New Project, Import, search and the language (Korean/English). New Project shows the templates with a picture and, for the example games, their version, takes the git address or folder of another sample repo (see below) and lists source modules to add. In the list you can star a project (favorites), click the icon, the name (= the exe name, `tools\\rename_project.ps1`) or the folder path (moves the folder) to change it, and double-click to open the project."
 msgstr "Manager에는 새 프로젝트, 가져오기, 검색, 언어(한국어/English)가 있다. 새 프로젝트는 템플릿을 그림과 함께 보여 주고 예제 게임에는 버전도 보여 주며, 다른 예제 저장소의 git 주소나 폴더를 받고(아래 참고), 추가할 소스 모듈을 나열한다. 목록에서 프로젝트에 별을 달고(즐겨찾기), 아이콘·이름(= exe 이름, `tools\\rename_project.ps1`)·폴더 경로(폴더를 옮긴다)를 눌러 고치고, 더블클릭으로 프로젝트를 연다."
@@ -39,8 +39,8 @@ msgstr "Manager에는 새 프로젝트, 가져오기, 검색, 언어(한국어/E
 msgid "The icon you pick (`icon.png`, project setting `icon`) becomes the game exe icon in release builds. Without one, the MealKit icon is used."
 msgstr "고른 아이콘(`icon.png`, 프로젝트 설정 `icon`)은 출시 빌드 때 게임 exe 아이콘이 된다. 없으면 밀키트 아이콘을 쓴다."
 
-msgid "A project folder's `editor.bat` runs `MealKitEditor.exe --project <that folder>`. The engine repository's reference sample `samples/sandbox` opens with `editor.bat sample [scene]` (`./editor.sh sample [scene]` on Linux; open `samples/coop` the same way with `--project`)."
-msgstr "프로젝트 폴더의 `editor.bat`은 `MealKitEditor.exe --project <that folder>`를 실행한다. 엔진 저장소의 참조 샘플 `samples/sandbox`는 `editor.bat sample [scene]`으로 연다(Linux에서는 `./editor.sh sample [scene]`, `samples/coop`도 `--project`로 같은 방식으로 연다)."
+msgid "A project folder's `editor.bat` runs `MkEditor.exe --project <that folder>`. The engine repository's reference sample `samples/sandbox` opens with `editor.bat sample [scene]` (`./editor.sh sample [scene]` on Linux; open `samples/coop` the same way with `--project`)."
+msgstr "프로젝트 폴더의 `editor.bat`은 `MkEditor.exe --project <that folder>`를 실행한다. 엔진 저장소의 참조 샘플 `samples/sandbox`는 `editor.bat sample [scene]`으로 연다(Linux에서는 `./editor.sh sample [scene]`, `samples/coop`도 `--project`로 같은 방식으로 연다)."
 
 msgid "Creating a project from the command line"
 msgstr "명령줄로 새 프로젝트 만들기"

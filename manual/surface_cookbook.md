@@ -116,13 +116,13 @@ The same list has the surface shaders you wrote by hand. Choose one to see its c
 
 To move vertices from the graph, connect three numbers to `offset` on the Surface node and set **max m** beside it. View direction, Material, Fresnel and the textures cannot feed it, as they are only known per pixel. **World normal** gives the direction to push outward.
 
-**Save** writes `assets/shaders/<name>.matgraph` and, from it, `<name>.surface.hlsl`. Put that name on a material as you would any surface shader. A running MealKit editor reloads it, shows its errors and counts its cost. Edit the graph, not the generated file. A surface shader you wrote by hand is never overwritten.
+**Save** writes `assets/shaders/<name>.matgraph` and, from it, `<name>.surface.hlsl`. Put that name on a material as you would any surface shader. A running MkEditor reloads it, shows its errors and counts its cost. Edit the graph, not the generated file. A surface shader you wrote by hand is never overwritten.
 
 ## VS Code
 
-Install the extension **Shader validator** (`antaalt.shader-validator`) and open the project folder in VS Code, not a single file. When the project has surface shaders, the MealKit editor writes:
+Install the extension **Shader validator** (`antaalt.shader-validator`) and open the project folder in VS Code, not a single file. When the project has surface shaders, MkEditor writes:
 
 - `.vscode/settings.json`: where the engine's shader includes are, and the preamble below.
 - `build/editor/surface_preamble.hlsl`: what the engine puts before a surface shader, so `Surface`, `SurfaceInput` and your parameters are known.
 
-Both hold paths on your PC, and git ignores them. A settings file you already had is left alone: delete it to let the editor write one. Open the MealKit editor again after adding a parameter. The preamble has the parameters of every shader together, so VS Code does not report a parameter that only another shader declares; the MealKit editor does.
+Both hold paths on your PC, and git ignores them. A settings file you already had is left alone: delete it to let the editor write one. Open MkEditor again after adding a parameter. The preamble has the parameters of every shader together, so VS Code does not report a parameter that only another shader declares; MkEditor does.

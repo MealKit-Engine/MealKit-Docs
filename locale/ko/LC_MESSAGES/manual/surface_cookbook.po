@@ -254,14 +254,14 @@ msgstr "같은 목록에 직접 작성한 표면 셰이더도 있습니다. 고�
 msgid "To move vertices from the graph, connect three numbers to `offset` on the Surface node and set **max m** beside it. View direction, Material, Fresnel and the textures cannot feed it, as they are only known per pixel. **World normal** gives the direction to push outward."
 msgstr "그래프에서 정점을 움직이려면 Surface 노드의 `offset`에 숫자 세 개를 연결하고 옆의 **최대 m**을 설정합니다. 시선 방향, 머티리얼, 프레넬, 텍스처는 픽셀마다만 알 수 있어 연결할 수 없습니다. 바깥으로 밀어내는 방향은 **월드 노멀**이 줍니다."
 
-msgid "**Save** writes `assets/shaders/<name>.matgraph` and, from it, `<name>.surface.hlsl`. Put that name on a material as you would any surface shader. A running MealKit editor reloads it, shows its errors and counts its cost. Edit the graph, not the generated file. A surface shader you wrote by hand is never overwritten."
-msgstr "**저장**하면 `assets/shaders/<name>.matgraph`와 거기서 만든 `<name>.surface.hlsl`이 써집니다. 그 이름을 다른 표면 셰이더처럼 머티리얼에 붙입니다. 실행 중인 MealKit 에디터가 다시 읽고 오류를 보여 주며 비용을 셉니다. 생성된 파일이 아니라 그래프를 고치세요. 직접 작성한 표면 셰이더는 덮어쓰지 않습니다."
+msgid "**Save** writes `assets/shaders/<name>.matgraph` and, from it, `<name>.surface.hlsl`. Put that name on a material as you would any surface shader. A running MkEditor reloads it, shows its errors and counts its cost. Edit the graph, not the generated file. A surface shader you wrote by hand is never overwritten."
+msgstr "**저장**하면 `assets/shaders/<name>.matgraph`와 거기서 만든 `<name>.surface.hlsl`이 써집니다. 그 이름을 다른 표면 셰이더처럼 머티리얼에 붙입니다. 실행 중인 MkEditor가 다시 읽고 오류를 보여 주며 비용을 셉니다. 생성된 파일이 아니라 그래프를 고치세요. 직접 작성한 표면 셰이더는 덮어쓰지 않습니다."
 
 msgid "VS Code"
 msgstr "VS Code"
 
-msgid "Install the extension **Shader validator** (`antaalt.shader-validator`) and open the project folder in VS Code, not a single file. When the project has surface shaders, the MealKit editor writes:"
-msgstr "확장 **Shader validator**(`antaalt.shader-validator`)를 설치하고, VS Code에서 파일 하나가 아니라 프로젝트 폴더를 엽니다. 프로젝트에 표면 셰이더가 있으면 MealKit 에디터가 다음을 만듭니다."
+msgid "Install the extension **Shader validator** (`antaalt.shader-validator`) and open the project folder in VS Code, not a single file. When the project has surface shaders, MkEditor writes:"
+msgstr "확장 **Shader validator**(`antaalt.shader-validator`)를 설치하고, VS Code에서 파일 하나가 아니라 프로젝트 폴더를 엽니다. 프로젝트에 표면 셰이더가 있으면 MkEditor가 다음을 만듭니다."
 
 msgid "`.vscode/settings.json`: where the engine's shader includes are, and the preamble below."
 msgstr "`.vscode/settings.json`: 엔진 셰이더 include 위치와 아래 프리앰블 경로."
@@ -269,6 +269,6 @@ msgstr "`.vscode/settings.json`: 엔진 셰이더 include 위치와 아래 프�
 msgid "`build/editor/surface_preamble.hlsl`: what the engine puts before a surface shader, so `Surface`, `SurfaceInput` and your parameters are known."
 msgstr "`build/editor/surface_preamble.hlsl`: 엔진이 표면 셰이더 앞에 붙이는 내용이라, `Surface`, `SurfaceInput`, 직접 선언한 매개변수를 인식합니다."
 
-msgid "Both hold paths on your PC, and git ignores them. A settings file you already had is left alone: delete it to let the editor write one. Open the MealKit editor again after adding a parameter. The preamble has the parameters of every shader together, so VS Code does not report a parameter that only another shader declares; the MealKit editor does."
-msgstr "둘 다 이 PC의 경로가 들어 있고 git에서 제외됩니다. 원래 있던 설정 파일은 건드리지 않으니, 에디터가 새로 쓰게 하려면 지우세요. 매개변수를 추가한 뒤에는 MealKit 에디터를 다시 여세요. 프리앰블에는 모든 셰이더의 매개변수가 함께 들어 있어서, 다른 셰이더에만 선언된 매개변수를 써도 VS Code는 알리지 않고 MealKit 에디터가 알립니다."
+msgid "Both hold paths on your PC, and git ignores them. A settings file you already had is left alone: delete it to let the editor write one. Open MkEditor again after adding a parameter. The preamble has the parameters of every shader together, so VS Code does not report a parameter that only another shader declares; MkEditor does."
+msgstr "둘 다 이 PC의 경로가 들어 있고 git에서 제외됩니다. 원래 있던 설정 파일은 건드리지 않으니, 에디터가 새로 쓰게 하려면 지우세요. 매개변수를 추가한 뒤에는 MkEditor를 다시 여세요. 프리앰블에는 모든 셰이더의 매개변수가 함께 들어 있어서, 다른 셰이더에만 선언된 매개변수를 써도 VS Code는 알리지 않고 MkEditor가 알립니다."
 

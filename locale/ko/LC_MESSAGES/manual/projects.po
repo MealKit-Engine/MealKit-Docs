@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-21 20:26+0900\n"
+"POT-Creation-Date: 2026-12-26 21:44+0900\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -34,8 +34,8 @@ msgstr "여기서 하는 일"
 msgid "The engine folder (the engine repository, for example `D:\\MealKit`)"
 msgstr "엔진 폴더 (엔진 저장소, 예: `D:\\MealKit`)"
 
-msgid "The engine core (`engine/`) and the engine modules (`modules/`, one folder per module, the editor among them), the general-purpose editor `MealKitEditor.exe`, third-party libraries, shared build settings (`cmake/`), tools, the reference samples `samples/sandbox` and `samples/coop`"
-msgstr "엔진 코어(`engine/`)와 엔진 모듈(`modules/`, 모듈마다 폴더 하나, 에디터도 그중 하나), 범용 에디터 `MealKitEditor.exe`, 서드파티 라이브러리, 빌드 공통 설정(`cmake/`), 도구, 참조 샘플 `samples/sandbox`, `samples/coop`"
+msgid "The engine core (`engine/`) and the engine modules (`modules/`, one folder per module, the editor among them), the general-purpose editor `MkEditor.exe`, third-party libraries, shared build settings (`cmake/`), tools, the reference samples `samples/sandbox` and `samples/coop`"
+msgstr "엔진 코어(`engine/`)와 엔진 모듈(`modules/`, 모듈마다 폴더 하나, 에디터도 그중 하나), 범용 에디터 `MkEditor.exe`, 서드파티 라이브러리, 빌드 공통 설정(`cmake/`), 도구, 참조 샘플 `samples/sandbox`, `samples/coop`"
 
 msgid "Engine and editor development, determinism tests"
 msgstr "엔진·에디터 개발, 결정론 테스트"
@@ -64,8 +64,8 @@ msgstr "쓰는 곳"
 msgid "`build.bat Editor`"
 msgstr "`build.bat Editor`"
 
-msgid "Engine: `mealkit.dll` + `MealKitEditor.exe` / project: `<game>_game.dll` (game code only, a few seconds)"
-msgstr "엔진: `mealkit.dll` + `MealKitEditor.exe` / 프로젝트: `<게임>_game.dll`(게임 코드만, 수 초)"
+msgid "Engine: `mealkit.dll` + `MkEditor.exe` / project: `<game>_game.dll` (game code only, a few seconds)"
+msgstr "엔진: `mealkit.dll` + `MkEditor.exe` / 프로젝트: `<게임>_game.dll`(게임 코드만, 수 초)"
 
 msgid "The editor. Dynamic CRT, optimized with debug info"
 msgstr "에디터. 동적 CRT, 최적화 + 디버그 정보"
@@ -94,20 +94,20 @@ msgstr "출시 exe는 게임 클래스를 직접 쓰므로 DLL 경계 비용이 
 msgid "The engine repository's reference samples are game projects in `samples/<name>/`, fetched from their own repos (`sample-sandbox`, `sample-coop`) at the version the engine pins in `samples.lock` (`tools\\sample.ps1 status`, `sync`; the first build of the engine repository fetches them), each with its own `mealkit.project`, code (`sim/`, `view/`, `app/`) and `assets/`: `samples/sandbox` (physics party versus, the template for new projects) and `samples/coop` (co-op third person). The engine build compiles both, and they are the targets of the engine determinism test (`tools\\mp_test.ps1`)."
 msgstr "엔진 저장소의 참조 샘플은 `samples/<이름>/`에 있는 게임 프로젝트로, 각자의 저장소(`sample-sandbox`, `sample-coop`)에서 엔진이 `samples.lock`에 고정한 버전으로 가져온다(`tools\\sample.ps1 status`, `sync`. 엔진 저장소의 첫 빌드가 가져온다). 각자 `mealkit.project`, 코드(`sim/`, `view/`, `app/`), `assets/`를 가진다: `samples/sandbox`(물리 파티 대전, 새 프로젝트의 템플릿)와 `samples/coop`(3인칭 협동). 엔진 빌드가 둘 다 빌드하고, 둘 다 엔진 결정론 테스트(`tools\\mp_test.ps1`)의 대상이다."
 
-msgid "MealKit Manager"
-msgstr "MealKit Manager"
+msgid "MkManager"
+msgstr "MkManager"
 
-msgid "MealKit Manager is a separate hub app (repository MealKit-Manager) that lists your projects, the engines they use and the installed MealKit tools. It does not contain an engine, so one Manager works with every engine version."
-msgstr "MealKit Manager는 프로젝트, 프로젝트가 쓰는 엔진, 설치한 MealKit 도구를 보여 주는 별도 허브 앱이다(저장소 MealKit-Manager). 엔진을 담고 있지 않아 Manager 하나가 모든 엔진 버전과 같이 쓰인다."
+msgid "MkManager is a separate hub app (repository MkManager) that lists your projects, the engines they use and the installed MealKit tools. It does not contain an engine, so one Manager works with every engine version. Before Manager 0.8 and engine 0.9.63 the programs were called MealKitManager and MealKitEditor; MkManager opens older engines too."
+msgstr "MkManager는 프로젝트, 프로젝트가 쓰는 엔진, 설치한 MealKit 도구를 보여 주는 별도 허브 앱이다(저장소 MkManager). 엔진을 담고 있지 않아 Manager 하나가 모든 엔진 버전과 같이 쓰인다. Manager 0.8과 엔진 0.9.63 이전에는 프로그램 이름이 MealKitManager와 MealKitEditor였다. MkManager는 이전 엔진도 연다."
 
-msgid "The top bar holds the logo and the name **MealKit Manager** (click it to open the MealKit Engine page on GitHub), the **Projects** and **Tools** tabs, and the settings gear (its tooltip shows the shortcut, `Ctrl+,`)."
-msgstr "위쪽 막대에는 로고와 **MealKit Manager** 이름(누르면 GitHub의 MealKit Engine 페이지가 열린다), **프로젝트**·**도구** 탭, 설정 톱니바퀴(도움말에 단축키 `Ctrl+,`가 나온다)가 있다."
+msgid "The top bar holds the logo and the name **MkManager** (click it to open the MealKit Engine page on GitHub), the **Projects** and **Tools** tabs, and the settings gear (its tooltip shows the shortcut, `Ctrl+,`)."
+msgstr "위쪽 막대에는 로고와 **MkManager** 이름(누르면 GitHub의 MealKit Engine 페이지가 열린다), **프로젝트**·**도구** 탭, 설정 톱니바퀴(도움말에 단축키 `Ctrl+,`가 나온다)가 있다."
 
 msgid "**Projects**: the recent and favorite list the editor keeps. Click the star to mark a favorite (a filled star). Each row shows when the project was last modified (the full date and time in its tooltip), and the list sorts by recent use, name, modified time or creation time. Double-click a project (or press Enter) to open it in its engine's editor; the Manager then closes, unless a job of its own is still running. On the selected project, click its name to rename it (the exe name changes too), its icon to pick a PNG, or its folder to move it; a project whose folder is gone gets **Find...**, one whose engine is not found gets **Find Engine...** (pick the engine folder), and the tools button opens it in a tool. **New Project** runs the chosen engine's `tools\\new_project.ps1` and lists the registry's source modules to add at once (more can be added later in the editor), **Import...** adds a folder, and a project made with an older engine shows **Upgrade**. The project's **More** menu groups its actions: opening it, its folder on disk, its name and place, its icon, and removing it from the list."
 msgstr "**프로젝트**: 에디터가 관리하는 최근·즐겨찾기 목록이다. 별을 누르면 즐겨찾기가 된다(채워진 별). 줄마다 프로젝트를 마지막으로 수정한 때가 나오고(도움말에 날짜와 시각 전체), 목록은 최근 사용, 이름, 수정한 시각, 만든 시각으로 정렬된다. 프로젝트를 더블클릭하면(또는 Enter를 누르면) 그 엔진의 에디터에서 열리고, Manager는 자기 작업이 아직 돌고 있지 않으면 닫힌다. 선택한 프로젝트의 이름을 누르면 이름을 바꾸고(exe 이름도 바뀐다), 아이콘을 누르면 PNG를 고르고, 폴더를 누르면 옮긴다. 폴더가 없어진 프로젝트에는 **찾기...**가, 엔진이 없는 프로젝트에는 **엔진 찾기...**(엔진 폴더를 고른다)가 생기고, 도구 버튼은 프로젝트를 도구에서 연다. **새 프로젝트**는 고른 엔진의 `tools\\new_project.ps1`을 실행하고 한 번에 추가할 레지스트리의 소스 모듈을 나열하며(나중에 에디터에서 더 추가할 수 있다), **가져오기...**는 폴더를 목록에 더하고, 예전 엔진으로 만든 프로젝트에는 **업그레이드**가 보인다. 프로젝트의 **더 보기** 메뉴는 동작을 묶어 보여 준다: 열기, 디스크의 폴더, 이름과 위치, 아이콘, 목록에서 빼기."
 
-msgid "**Tools**: every MealKit tool the Manager can install (MkAudio, MkUI, MkRender, ...) and the installed ones, each with one button: install, update, or open with the project picked above the cards. A project's **More > Open with Tool** opens it in a tool, installing the tool first when needed. The editor's [Tools] menu lists the tools you haven't installed and opens the Manager for them."
-msgstr "**도구**: Manager가 설치할 수 있는 MealKit 도구(MkAudio, MkUI, MkRender 등)와 설치한 도구가 한 목록에 있고, 각각 버튼 하나(설치, 업데이트, 카드 위에서 고른 프로젝트로 열기)를 가진다. 프로젝트의 **더 보기 > 도구로 열기**는 그 프로젝트를 도구에서 열고, 필요하면 도구를 먼저 설치한다. 에디터의 [도구] 메뉴는 설치하지 않은 도구를 보여 주고 Manager를 연다."
+msgid "**Tools**: MkEditor, every MealKit tool the Manager can install (MkAudio, MkUI, MkRender, ...) and the installed ones, each with one button: install, update, or open with the project picked above the cards. MkEditor comes with an engine, so its card opens the project with the engine that project uses, or installs that engine. A project's **More > Open with Tool** opens it in a tool, installing the tool first when needed. The editor's [Tools] menu lists the tools you haven't installed and opens the Manager for them."
+msgstr "**도구**: MkEditor, Manager가 설치할 수 있는 MealKit 도구(MkAudio, MkUI, MkRender 등)와 설치한 도구가 한 목록에 있고, 각각 버튼 하나(설치, 업데이트, 카드 위에서 고른 프로젝트로 열기)를 가진다. MkEditor는 엔진에 들어 있으므로, 이 카드는 프로젝트가 쓰는 엔진의 에디터로 프로젝트를 열거나 그 엔진을 설치한다. 프로젝트의 **더 보기 > 도구로 열기**는 그 프로젝트를 도구에서 열고, 필요하면 도구를 먼저 설치한다. 에디터의 [도구] 메뉴는 설치하지 않은 도구를 보여 주고 Manager를 연다."
 
 msgid "**Settings** (the gear): the language (shared with the editor and the tools), the default folder for new projects, the Manager's version and update, and the engines: the ones your projects point to (the `engine` line of `mealkit.project`), folders you add, and engines to install, with the tools for them."
 msgstr "**설정**(톱니바퀴): 언어(에디터·도구와 같이 쓴다), 새 프로젝트 기본 폴더, Manager 버전과 업데이트, 그리고 엔진이 있다. 엔진은 프로젝트가 가리키는 엔진(`mealkit.project`의 `engine` 줄), 직접 더한 폴더, 설치할 수 있는 엔진(그 엔진용 도구와 함께)이다."
@@ -115,11 +115,11 @@ msgstr "**설정**(톱니바퀴): 언어(에디터·도구와 같이 쓴다), �
 msgid "After creation, a project's modules are managed in the editor's **Modules** window."
 msgstr "만든 뒤에는 프로젝트의 모듈을 에디터의 **모듈** 창에서 관리한다."
 
-msgid "Install the Manager from its download, or with `build.bat install` in the MealKit-Manager folder (to `%LOCALAPPDATA%\\MealKit\\manager`). Starting the editor without a project (`editor.bat`) opens the Manager; when it isn't installed, the editor says so and you can still open a project with `MealKitEditor --project <folder>`."
-msgstr "내려받은 Manager로 설치하거나, MealKit-Manager 폴더에서 `build.bat install`로 설치한다(`%LOCALAPPDATA%\\MealKit\\manager`). 에디터를 프로젝트 없이 열면(`editor.bat`) Manager가 열린다. 설치되어 있지 않으면 에디터가 그렇게 알려 주고, `MealKitEditor --project <폴더>`로 프로젝트를 바로 열 수 있다."
+msgid "Install the Manager from its download, or with `build.bat install` in the MkManager folder (to `%LOCALAPPDATA%\\MealKit\\manager`). The editor also starts without it: `editor.bat` shows your recent projects, and `MkEditor --project <folder>` opens one directly."
+msgstr "내려받은 Manager로 설치하거나, MkManager 폴더에서 `build.bat install`로 설치한다(`%LOCALAPPDATA%\\MealKit\\manager`). 에디터는 Manager 없이도 시작된다. `editor.bat`은 최근 프로젝트를 보여 주고, `MkEditor --project <폴더>`는 프로젝트를 바로 연다."
 
-msgid "**Switching projects.** In MkAudio, MkUI, MkRender, MkFx and MkQA, a window without a project starts on your recent projects and **Open folder...**. With a project open, its name at the right end of the menu bar is a menu: it switches to another recent project, opens a folder, and **Open in** opens this project in the editor or another tool. Unsaved work is asked about first. The editor has the same menu (also Project > Open Another Project...), but it opens the other project in a new window, with the editor of that project's own engine."
-msgstr "**프로젝트 바꾸기.** MkAudio, MkUI, MkRender, MkFx, MkQA를 프로젝트 없이 열면 최근 프로젝트와 **폴더 열기...**가 있는 시작 화면이 나온다. 프로젝트가 열려 있으면 메뉴 줄 오른쪽 끝의 프로젝트 이름이 메뉴다. 여기서 다른 최근 프로젝트로 바꾸거나 폴더를 열고, **다른 앱에서 열기**로 이 프로젝트를 에디터나 다른 도구에서 연다. 저장하지 않은 작업이 있으면 먼저 묻는다. 에디터에도 같은 메뉴가 있지만([프로젝트] > [다른 프로젝트 열기...]도 같다), 다른 프로젝트를 그 프로젝트 엔진의 에디터로 새 창에서 연다."
+msgid "**Switching projects.** In MkEditor, MkAudio, MkUI, MkRender, MkFx and MkQA, a window without a project starts on your recent projects and **Open folder...**. With a project open, its name at the right end of the menu bar is a menu: it switches to another recent project, opens a folder, and **Open in** opens this project in the editor or another tool. Unsaved work is asked about first. The editor has the same menu (also Project > Open Another Project...), but it opens the other project in a new window, with the editor of that project's own engine."
+msgstr "**프로젝트 바꾸기.** MkEditor, MkAudio, MkUI, MkRender, MkFx, MkQA를 프로젝트 없이 열면 최근 프로젝트와 **폴더 열기...**가 있는 시작 화면이 나온다. 프로젝트가 열려 있으면 메뉴 줄 오른쪽 끝의 프로젝트 이름이 메뉴다. 여기서 다른 최근 프로젝트로 바꾸거나 폴더를 열고, **다른 앱에서 열기**로 이 프로젝트를 에디터나 다른 도구에서 연다. 저장하지 않은 작업이 있으면 먼저 묻는다. 에디터에도 같은 메뉴가 있지만([프로젝트] > [다른 프로젝트 열기...]도 같다), 다른 프로젝트를 그 프로젝트 엔진의 에디터로 새 창에서 연다."
 
 msgid "Project settings"
 msgstr "프로젝트 설정"
@@ -131,8 +131,8 @@ msgstr "`mealkit.project`는 프로젝트 설정을 담는다: `name`, `engine`,
 msgid "`version` is the game version players see (title screen, lobby, window title). It is part of the simulation version, so players with different versions cannot join each other; raise it when you ship a change. `exportVersionFolder` puts it in the release folder name."
 msgstr "`version`은 플레이어에게 보이는 게임 버전이다(타이틀 화면, 로비, 창 제목). 시뮬레이션 버전에 들어가므로 버전이 다른 플레이어끼리는 참가할 수 없다. 바뀐 것을 내놓을 때 올린다. `exportVersionFolder`는 출시 폴더 이름에 버전을 넣는다."
 
-msgid "`tickRate` is the number of simulation ticks per second: 30 (default) or 60. 60 makes controls and collisions finer but doubles the simulation CPU and the input packets, so it suits games with few moving objects. Time values in tuning, tables and scenes are written in seconds, so changing it needs no data changes; every player must use the same value (it is part of the content hash). The editor applies a new value from the next play. To rename a project (the name is also the exe name), use MealKit Manager or `tools\\rename_project.ps1 -Project <folder> -Name <new name>`. The game code's C++ namespace is the project name in lower case (`MyGame` → `mygame`, with `_game` added if that is a C++ keyword); new projects get it and renaming changes it too."
-msgstr "`tickRate`는 초당 시뮬레이션 틱 수다: 30(기본) 또는 60. 60은 조작과 충돌이 더 정밀하지만 시뮬레이션 CPU와 입력 패킷이 2배라, 움직이는 물체가 적은 게임에 맞다. 튜닝·표·씬의 시간 값은 초로 적혀 있어 바꿔도 데이터를 고칠 필요가 없고, 모든 플레이어가 같은 값을 써야 한다(콘텐츠 해시에 들어간다). 에디터는 새 값을 다음 플레이부터 쓴다. 프로젝트 이름(exe 이름이기도 하다)을 바꾸려면 MealKit Manager나 `tools\\rename_project.ps1 -Project <folder> -Name <new name>`을 쓴다. 게임 코드의 C++ 네임스페이스는 프로젝트 이름을 소문자로 바꾼 것이다(`MyGame` → `mygame`, C++ 키워드면 `_game`을 붙인다). 새 프로젝트가 이 이름으로 만들어지고, 이름을 바꾸면 네임스페이스도 바뀐다."
+msgid "`tickRate` is the number of simulation ticks per second: 30 (default) or 60. 60 makes controls and collisions finer but doubles the simulation CPU and the input packets, so it suits games with few moving objects. Time values in tuning, tables and scenes are written in seconds, so changing it needs no data changes; every player must use the same value (it is part of the content hash). The editor applies a new value from the next play. To rename a project (the name is also the exe name), use MkManager or `tools\\rename_project.ps1 -Project <folder> -Name <new name>`. The game code's C++ namespace is the project name in lower case (`MyGame` → `mygame`, with `_game` added if that is a C++ keyword); new projects get it and renaming changes it too."
+msgstr "`tickRate`는 초당 시뮬레이션 틱 수다: 30(기본) 또는 60. 60은 조작과 충돌이 더 정밀하지만 시뮬레이션 CPU와 입력 패킷이 2배라, 움직이는 물체가 적은 게임에 맞다. 튜닝·표·씬의 시간 값은 초로 적혀 있어 바꿔도 데이터를 고칠 필요가 없고, 모든 플레이어가 같은 값을 써야 한다(콘텐츠 해시에 들어간다). 에디터는 새 값을 다음 플레이부터 쓴다. 프로젝트 이름(exe 이름이기도 하다)을 바꾸려면 MkManager나 `tools\\rename_project.ps1 -Project <folder> -Name <new name>`을 쓴다. 게임 코드의 C++ 네임스페이스는 프로젝트 이름을 소문자로 바꾼 것이다(`MyGame` → `mygame`, C++ 키워드면 `_game`을 붙인다). 새 프로젝트가 이 이름으로 만들어지고, 이름을 바꾸면 네임스페이스도 바뀐다."
 
 msgid "Folder layout"
 msgstr "폴더 구조"
