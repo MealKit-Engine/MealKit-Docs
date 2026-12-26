@@ -58,8 +58,8 @@ msgstr "VS Code → 프로젝트의 `source/view/` (한 판 진행은 `source/ap
 msgid "Add engine or editor features"
 msgstr "엔진·에디터 기능 추가"
 
-msgid "VS Code → `engine/` (core) or `modules/<name>/` (engine modules, such as `modules/editor/`) in the engine folder → `build.bat Editor` (close the editor first)"
-msgstr "VS Code → 엔진 폴더의 `engine/`(코어) 또는 `modules/<name>/`(`modules/editor/` 같은 엔진 모듈) → `build.bat Editor` (먼저 에디터를 닫고)"
+msgid "VS Code → `engine/` (core), `editor/` (MkEditor) or `modules/<name>/` (engine modules) in the engine folder → `build.bat Editor` (close the editor first)"
+msgstr "VS Code → 엔진 폴더의 `engine/`(코어), `editor/`(MkEditor) 또는 `modules/<name>/`(엔진 모듈) → `build.bat Editor` (먼저 에디터를 닫고)"
 
 msgid "Make the game for release"
 msgstr "출시용 게임 만들기"

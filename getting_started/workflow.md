@@ -11,7 +11,7 @@ Work in the **game project folder** when making a game, and in the engine folder
 | Lay out the map (boxes, models, spawn points, lighting and fog) | Editor → `Ctrl+S` saves `assets/scenes/*.scene` |
 | Game rules (movement, jumping, pushing, physics) | VS Code → the project's `source/sim/` (in the engine example, `samples/sandbox/sim/`). One file per system, run order in `World::step()` |
 | Camera, controls, what is drawn on screen | VS Code → the project's `source/view/` (one match is run by `source/app/GameSession.cpp`) |
-| Add engine or editor features | VS Code → `engine/` (core) or `modules/<name>/` (engine modules, such as `modules/editor/`) in the engine folder → `build.bat Editor` (close the editor first) |
+| Add engine or editor features | VS Code → `engine/` (core), `editor/` (MkEditor) or `modules/<name>/` (engine modules) in the engine folder → `build.bat Editor` (close the editor first) |
 | Make the game for release | Editor → Build → Release Build (`Ctrl+B`) → `export/<os>/<game>/` |
 | Make 3D models | Blender → export glTF (.glb) into `assets/models/` |
 

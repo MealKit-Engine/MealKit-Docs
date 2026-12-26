@@ -1,7 +1,7 @@
 # Editor
 
 This page explains how the editor works inside: which files it loads, how game code is swapped while it runs, and what happens when you press Play.
-How to use the editor is in {doc}`../../manual/editor`; scenes are edited in MkRender ({doc}`../../manual/scene_editor`). The editor code is in {engine}`modules/editor`.
+How to use the editor is in {doc}`../../manual/editor`; scenes are edited in MkRender ({doc}`../../manual/scene_editor`). The editor code is in {engine}`editor`.
 
 ## Three files
 
@@ -43,7 +43,7 @@ A game DLL exports one function, `mealkitGetGameModule`, written by the macro `M
 | `eventType` | The Feedback panel shows the tick event kinds and fields. |
 | `viewModels` | View model types of the game (`MEALKIT_VIEWMODEL`); the editor itself doesn't use them now. |
 
-The editor never sees game structs as C++ types. It reads their field declarations (`reflect::TypeInfo`) and draws them with one widget set, `editor::drawFields` ({engine}`modules/editor/include/mealkit/editor/FieldEditor.h`).
+The editor never sees game structs as C++ types. It reads their field declarations (`reflect::TypeInfo`) and draws them with one widget set, `editor::drawFields` ({engine}`editor/include/mealkit/editor/FieldEditor.h`).
 The inspector, the Tuning panel, the Tables panel and the State panel all use it, so a new `MEALKIT_FIELD` appears in every panel without editor code.
 
 A field label can carry display hints after the name: `"Push radius|Description|group=Pushing|range=0..30|step=0.1|unit=m|pick=effects:.fx"`. `group` starts a collapsible section, `range` gives a slider (in a table, a number outside it is framed red and warned about on load, never changed), `unit` follows the number, and `pick` gives a searchable list (`sound` for sound events, or `<folder>:<extension>` for files under `assets`). Labels stay out of the content hash, but editing a label in `sim/` still changes the simulation version, which hashes those source files.
@@ -52,7 +52,7 @@ The engine side of the game code boundary (`GameInstance`, `GameContext`) is des
 
 ## Hot reload
 
-`editor::GameModuleHost` ({engine}`modules/editor/src/mealkit/editor/play/GameModuleHost.cpp`) never loads the built DLL itself. It copies it to `hot/<name>.<process id>.<number>.dll` (`.so` or `.dylib` on Linux and macOS) in a `hot` folder next to the built library (for example `build/windows/Editor/bin/hot/` on Windows) and loads the copy.
+`editor::GameModuleHost` ({engine}`editor/src/mealkit/editor/play/GameModuleHost.cpp`) never loads the built DLL itself. It copies it to `hot/<name>.<process id>.<number>.dll` (`.so` or `.dylib` on Linux and macOS) in a `hot` folder next to the built library (for example `build/windows/Editor/bin/hot/` on Windows) and loads the copy.
 Windows locks a loaded DLL, so loading the original would stop the linker from writing a new one while the editor is open.
 The process id is in the name because player windows of multiplayer play are separate processes that load their own copies.
 
@@ -74,7 +74,7 @@ Old copies are deleted on the next load: all of this process's copies, and other
 
 ## One frame
 
-The editor runs one loop ({engine}`modules/editor/src/mealkit/editor/app/EditorMain.cpp`). Each frame:
+The editor runs one loop ({engine}`editor/src/mealkit/editor/app/EditorMain.cpp`). Each frame:
 
 1. Collect window messages and input.
 2. `Editor::update`: build the editor UI with Dear ImGui and handle input (viewport camera, shortcuts).
@@ -94,7 +94,7 @@ Editing scenes happens in MkRender ({doc}`../../manual/scene_editor`), which rea
 
 ## Play mode
 
-`editor::PlaySession` ({engine}`modules/editor/src/mealkit/editor/play/PlaySession.cpp`) is one match in the editor. Play mode uses the same `LockstepSession`, `GameInstance` and `game::Frontend` as the shipped exe, so a match in the editor runs the same code as the real game.
+`editor::PlaySession` ({engine}`editor/src/mealkit/editor/play/PlaySession.cpp`) is one match in the editor. Play mode uses the same `LockstepSession`, `GameInstance` and `game::Frontend` as the shipped exe, so a match in the editor runs the same code as the real game.
 
 When you press Play:
 
@@ -150,7 +150,7 @@ When a project opens, the editor also runs the folder layout check (`tools\check
 ## Editor UI
 
 The editor UI is Dear ImGui with docking, drawn after the 3D scene by the same renderer. ImGui lives in `mealkit.dll`, so the game DLL draws its own debug windows (`GameInstance::debugUi`) into the same frame.
-UI text is written in English in the code with `tr()`, `trl()` and `trf()`, and translations are in `engine/res/strings/<language>.txt` ({engine}`modules/editor/include/mealkit/editor/Strings.h`). `trl()` keeps the English text as the window ID, so the docking layout stays the same when the language changes.
+UI text is written in English in the code with `tr()`, `trl()` and `trf()`, and translations are in `engine/res/strings/<language>.txt` ({engine}`editor/include/mealkit/editor/Strings.h`). `trl()` keeps the English text as the window ID, so the docking layout stays the same when the language changes.
 
 ## Techniques used
 
@@ -201,5 +201,5 @@ The algorithms and patterns behind the parts above, with where to find them in t
 
 | Technique | Where | What it does |
 |---|---|---|
-| Source-string localization | `tr()` in {engine}`modules/editor/include/mealkit/editor/Strings.h` | The English text is the key and a missing translation shows the English text, like gettext. `trl()` adds `###` with the English text so ImGui window IDs do not change with the language. |
+| Source-string localization | `tr()` in {engine}`editor/include/mealkit/editor/Strings.h` | The English text is the key and a missing translation shows the English text, like gettext. `trl()` adds `###` with the English text so ImGui window IDs do not change with the language. |
 | Background child processes | `ChildProcess` | Builds and checks run in hidden child processes whose output is read without blocking the editor frame. |
