@@ -57,6 +57,18 @@ With `-Headless`, every peer runs without a window (`--headless`). It runs as fa
 
 Inside one process: `sandbox.exe --bot --exit-tick 900 --shadow --rewind-test --vsync 0` must print `SHADOW ok` and `REWIND ok`.
 
+## Build times
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\build_times.ps1
+```
+
+This adds a line to one file at a time (a game `.cpp`, a game header, an engine module, a core header), times the Editor build, and puts the file back. Close the editor first and leave the PC alone while it runs. Use it before and after a change to headers or build settings.
+
+- On Linux and macOS the build uses ccache when it is installed.
+- On Windows, install [sccache](https://github.com/mozilla/sccache) and set `MEALKIT_SCCACHE=1` before the build tree is made. It helps with full rebuilds and branch switches, not with the build after one edited file. It is off by default because it has not been measured on Windows yet.
+- The `Build times` workflow on GitHub (Actions > Build times > Run workflow) runs the same script on Windows with and without sccache.
+
 ## CI (GitHub Actions)
 
 `.github/workflows/ci.yml` runs on every push and pull request. The result table appears in the summary of each Actions run.
