@@ -35,7 +35,7 @@ After creation, a project's modules are managed in the editor's **Modules** wind
 
 Install the Manager from its download, or with `build.bat install` in the MkManager folder (to `%LOCALAPPDATA%\MealKit\manager`). The editor also starts without it: `editor.bat` shows your recent projects, and `MkEditor --project <folder>` opens one directly.
 
-**Switching projects.** In MkEditor, MkAudio, MkUI, MkRender, MkFx and MkQA, a window without a project starts on your recent projects and **Open folder...**. With a project open, its name at the right end of the menu bar is a menu: it switches to another recent project, opens a folder, and **Open in** opens this project in the editor or another tool. Unsaved work is asked about first. The editor has the same menu (also Project > Open Another Project...), but it opens the other project in a new window, with the editor of that project's own engine.
+**Switching projects.** In MkEditor, MkAudio, MkUI, MkRender, MkFx and MkQA, a window without a project starts on your recent projects and **Open folder...**. With a project open, its name at the right end of the menu bar is a menu: it switches to another recent project, opens a folder, and **Open in** opens this project in the editor or another tool. Unsaved work is asked about first. MkAudio, MkUI and MkFx also keep unsaved work in your user folder every 10 seconds; after a crash, the next start with that project offers to recover it. The editor has the same menu (also Project > Open Another Project...), but it opens the other project in a new window, with the editor of that project's own engine.
 
 ## Project settings
 
