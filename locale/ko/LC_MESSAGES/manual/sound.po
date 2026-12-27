@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:11+0900\n"
+"POT-Creation-Date: 2026-12-27 06:40+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -1991,8 +1991,11 @@ msgstr "파티클 효과는 파일 하나다: `assets/effects/<name>.fx`. 안에
 msgid "Edit effects in the **MkFx** tool ({doc}`tools`). It plays them with the same particle code as the game and starts a new effect from a preset such as sparks, smoke or an explosion. The `...` button of a value makes it change over the particle's life (a curve or a color ramp), lets each particle take its own value between two, or multiplies it by a **parameter**, a named number or color of the effect. Renaming an effect in MkFx also changes the reactions that use it. Its status bar shows how much one play draws: above 2 screens, use fewer or smaller particles."
 msgstr "효과는 **MkFx** 도구({doc}`tools`)에서 편집한다. 게임과 같은 파티클 코드로 재생하고, 새 효과를 불꽃, 연기, 폭발 같은 프리셋에서 시작한다. 값 옆의 `...` 버튼으로 그 값을 파티클의 수명에 따라 바뀌게 하거나(곡선 또는 색 띠), 파티클마다 두 값 사이에서 고르게 하거나, 효과에 이름을 붙여 둔 숫자나 색인 **매개변수**를 곱할 수 있다. MkFx에서 효과 이름을 바꾸면 그 효과를 쓰는 반응도 함께 바뀐다. 상태 표시줄에는 한 번 재생할 때 그리는 양이 나온다. 화면 2장을 넘으면 파티클을 줄이거나 작게 한다."
 
-msgid "**Assets > Data > Effects** in the editor (or the **Effects** command) shows the fields of an effect's emitters, with curves as text, and saves edits automatically. **Preview Effect** plays the effect at the camera focus. Put the effect name in a reaction's `effect` field to play it on that event. View code can also play one directly with `ctx.feedback.playEffect(name, position)`. Particles are view side only and freeze during hit stop."
-msgstr "에디터의 **에셋 > 데이터 > 효과**(또는 **효과** 명령)는 효과의 이미터별 값을 보여 주고(곡선은 글자로), 고친 값을 자동으로 저장한다. **효과 미리보기**를 누르면 카메라 초점에 띄운다. 반응의 `effect` 필드에 효과 이름을 넣으면 그 이벤트에 띄운다. 화면 코드에서 바로 띄우려면 `ctx.feedback.playEffect(name, position)`을 쓴다. 파티클은 화면 쪽에만 있고 히트 스톱 중에는 멈춘다."
+msgid "MkFx draws the effect with the game's renderer, so fog, tone mapping and light look as in the game. The `...` button of the preview puts a floor, a model or a scene of the project behind it, and **Overdraw** colors how often each pixel is drawn. While a game or the editor runs with the same project, it shows your edits before you save them (**Preview > Show edits in the game**). **File > Import pictures** packs the frames of an animation into one flipbook."
+msgstr "MkFx는 효과를 게임의 렌더러로 그리므로 안개, 톤 매핑, 조명이 게임에서와 같다. 미리보기의 `...` 버튼으로 바닥, 모델, 프로젝트의 씬을 효과 뒤에 둘 수 있고, **겹쳐 그리기**는 픽셀마다 몇 번 그리는지를 색으로 보여 준다. 같은 프로젝트로 게임이나 에디터가 켜져 있으면 저장하기 전의 편집이 거기에 바로 보인다(**미리보기 > 게임에서 편집 보기**). **파일 > 그림 가져오기**는 애니메이션의 프레임들을 플립북 하나로 묶는다."
+
+msgid "**Assets > Data > Effects** in the editor (or the **Effects** command) shows the fields of an effect's emitters, with curves as text, and saves edits automatically. **Preview Effect** plays the effect at the camera focus. Put the effect name in a reaction's `effect` field to play it on that event. View code can also play one directly with `ctx.feedback.playEffect(name, position)`; an effect that loops then plays one round. Particles are view side only and freeze during hit stop."
+msgstr "에디터의 **에셋 > 데이터 > 효과**(또는 **효과** 명령)는 효과의 이미터별 값을 보여 주고(곡선은 글자로), 고친 값을 자동으로 저장한다. **효과 미리보기**를 누르면 카메라 초점에 띄운다. 반응의 `effect` 필드에 효과 이름을 넣으면 그 이벤트에 띄운다. 화면 코드에서 바로 띄우려면 `ctx.feedback.playEffect(name, position)`을 쓴다. 이때 반복하는 효과는 한 바퀴만 재생한다. 파티클은 화면 쪽에만 있고 히트 스톱 중에는 멈춘다."
 
 msgid "The file is text, and only values that differ from the defaults are in it:"
 msgstr "파일은 텍스트이고, 기본값과 다른 값만 들어 있다."
@@ -2023,6 +2026,159 @@ msgstr ""
 "  count 40 * power\n"
 "  gravity 4 | 9\n"
 "  size 0 0.1, 0.3 0.4 smooth, 1 0\n"
+
+msgid "An emitter starts from these fields. Their tooltips in MkFx say the rest."
+msgstr "이미터에서 먼저 볼 필드는 다음과 같다. 나머지는 MkFx의 툴팁에 나온다."
+
+msgid "What they do"
+msgstr "하는 일"
+
+msgid "`count`, `delay`, `rate`, `bursts`, `distance`"
+msgstr "`count`, `delay`, `rate`, `bursts`, `distance`"
+
+msgid "How many particles, and when: at the start, per second, at given moments, or per meter the effect moves"
+msgstr "파티클이 언제 몇 개 나오는지: 시작할 때, 1초마다, 정한 순간에, 효과가 1미터 움직일 때마다"
+
+msgid "`duration`, `loop`, `prewarm`"
+msgstr "`duration`, `loop`, `prewarm`"
+
+msgid "How long `rate` and `bursts` run, whether they start again, and how many seconds the effect seems to have run at its start"
+msgstr "`rate`와 `bursts`가 이어지는 시간, 끝나면 다시 시작하는지, 시작할 때 이미 몇 초 지난 것처럼 보일지"
+
+msgid "`shape`, `radius`, `shapeSize`, `shapeMesh`"
+msgstr "`shape`, `radius`, `shapeSize`, `shapeMesh`"
+
+msgid "Where particles start: `sphere`, `cone`, `box`, `ring`, `edge`, or on the surface of a model (`mesh`)"
+msgstr "파티클이 나오는 곳: `sphere`(구), `cone`(원뿔), `box`(상자), `ring`(고리), `edge`(선분), 또는 모델의 표면(`mesh`)"
+
+msgid "`from`, `when`"
+msgstr "`from`, `when`"
+
+msgid "Plays the emitter at the `birth`, `death` or `collision` of each particle of another emitter, like sparks where a shard lands"
+msgstr "다른 이미터의 파티클이 태어날 때(`birth`), 사라질 때(`death`), 부딪힐 때(`collision`)마다 이 이미터를 재생한다. 예: 파편이 떨어진 자리에서 튀는 불꽃"
+
+msgid "`space`, `inherit`"
+msgstr "`space`, `inherit`"
+
+msgid "Whether particles move along with the effect (`local`), and the share of its speed they start with"
+msgstr "파티클이 효과를 따라 움직이는지(`local`), 효과의 속도를 얼마나 물려받아 시작하는지"
+
+msgid "`gravity`, `drag`, `wind`, `vortex`, `attract`, `noise`"
+msgstr "`gravity`, `drag`, `wind`, `vortex`, `attract`, `noise`"
+
+msgid "What moves them. Wind works through `drag`"
+msgstr "파티클을 움직이는 힘. 바람은 `drag`를 통해 작용한다"
+
+msgid "`collide`, `bounce`, `friction`, `hitLoss`"
+msgstr "`collide`, `bounce`, `friction`, `hitLoss`"
+
+msgid "Bouncing off a `floor` under the effect or the `world`, the game's physics"
+msgstr "효과 아래의 바닥(`floor`)이나 게임의 물리 세계(`world`)에 부딪혀 튄다"
+
+msgid "`draw`"
+msgstr "`draw`"
+
+msgid "`sprite`, `stretched` along the way, a `ribbon` through the particles, a `beam` to a point, a `mesh`, or a `distortion` of the picture behind"
+msgstr "`sprite`(기본), 움직이는 방향으로 늘인 `stretched`, 파티클을 잇는 띠 `ribbon`, 한 점까지의 빛줄기 `beam`, 모델 `mesh`, 뒤의 화면을 휘는 `distortion`"
+
+msgid "`texture`, `columns`, `rows`, `fps`, `frameBlend`"
+msgstr "`texture`, `columns`, `rows`, `fps`, `frameBlend`"
+
+msgid "A PNG under `assets/`, or a flipbook of that many cells"
+msgstr "`assets/` 아래의 PNG, 또는 그만큼의 칸으로 나뉜 플립북"
+
+msgid "`blend`, `lit`, `light`, `sort`"
+msgstr "`blend`, `lit`, `light`, `sort`"
+
+msgid "Glowing (`add`), covering (`alpha`) or darkening (`multiply`), lit by the scene, giving light themselves, and what is in front"
+msgstr "빛나게(`add`), 덮게(`alpha`), 어둡게(`multiply`) 섞기, 씬의 빛 받기, 스스로 주변 비추기, 무엇이 앞에 올지"
+
+msgid "`shader`"
+msgstr "`shader`"
+
+msgid "A particle shader of the project (below)"
+msgstr "프로젝트의 파티클 셰이더(아래)"
+
+msgid "`gpu`"
+msgstr "`gpu`"
+
+msgid "`yes`: moved by the graphics card, for thousands of particles"
+msgstr "`yes`: 그래픽 카드가 움직인다. 파티클이 수천 개일 때 쓴다"
+
+msgid "An effect can also start from another one: `base fire` has all of `fire`, and the file keeps only what is different."
+msgstr "효과는 다른 효과에서 시작할 수도 있다. `base fire`라고 쓰면 `fire`의 모든 것을 가지고, 파일에는 다른 점만 남는다."
+
+msgid "Effects that stay"
+msgstr "계속 남아 있는 효과"
+
+msgid "For a torch, an engine's smoke or a charging beam, hold on to the effect with `startEffect` and move it every frame:"
+msgstr "횃불, 엔진 연기, 모으는 빛줄기처럼 계속 있는 효과는 `startEffect`로 잡아 두고 매 프레임 움직인다."
+
+msgid ""
+"m_torch = ctx.feedback.startEffect(\"torch\", hand);      // when it is lit (feedback::EffectHandle)\n"
+"ctx.feedback.moveEffect(m_torch, hand);                 // every frame\n"
+"ctx.feedback.setEffectParam(m_torch, \"power\", 0.5f);    // a `param` line of the effect, for this one only\n"
+"ctx.feedback.stopEffect(m_torch);                       // no new particles, the ones there fade out\n"
+msgstr ""
+"m_torch = ctx.feedback.startEffect(\"torch\", hand);      // 불을 붙일 때 (feedback::EffectHandle)\n"
+"ctx.feedback.moveEffect(m_torch, hand);                 // 매 프레임\n"
+"ctx.feedback.setEffectParam(m_torch, \"power\", 0.5f);    // 효과의 `param` 줄, 이 효과에만\n"
+"ctx.feedback.stopEffect(m_torch);                       // 새 파티클은 없고, 있던 것은 사라져 간다\n"
+
+msgid "`placeEffect` jumps to a place without a trail of particles, `aimEffect` sets where beams end, `setEffectStrength` changes the strength and `removeEffect` takes the effect away at once. The calls do nothing once the effect is over."
+msgstr "`placeEffect`는 지나간 자리에 파티클을 남기지 않고 바로 옮기고, `aimEffect`는 빛줄기가 끝나는 곳을 정한다. `setEffectStrength`는 세기를 바꾸고, `removeEffect`는 효과를 바로 없앤다. 효과가 끝난 뒤에는 불러도 아무 일도 하지 않는다."
+
+msgid "Many particles"
+msgstr "많은 파티클"
+
+#, python-format
+msgid "`reach 20 40` in an effect keeps all particles up to 20 m from the camera and none beyond 40 m. The Low and Medium graphics presets leave 40% and 70% of the particles."
+msgstr "효과에 `reach 20 40`이라고 쓰면 카메라에서 20m까지는 파티클이 모두 나오고 40m부터는 나오지 않는다. 그래픽 프리셋이 낮음이면 40%, 중간이면 70%만 나온다."
+
+msgid "A frame draws at most 16,384 particles that the processor moves. When there are more, effects with a lower `priority` lose theirs first, and the log says so. `cap 500` limits one effect, all its plays together."
+msgstr "프로세서가 움직이는 파티클은 한 프레임에 16,384개까지 그린다. 그보다 많으면 `priority`가 낮은 효과부터 파티클을 잃고, 로그에 그 사실이 나온다. `cap 500`은 효과 하나의 파티클 수를 재생 중인 것을 모두 합쳐 제한한다."
+
+msgid "An emitter with `gpu yes` may have up to 262,144. With `collide world` they bounce off what the camera sees, not off the physics, and they can't play other emitters."
+msgstr "`gpu yes`인 이미터는 262,144개까지 낼 수 있다. `collide world`를 쓰면 물리 세계가 아니라 카메라에 보이는 것에 튕기고, 다른 이미터를 재생하지는 못한다."
+
+msgid "Particle shaders"
+msgstr "파티클 셰이더"
+
+msgid "`shader rings` uses `assets/shaders/rings.particle.hlsl`. The file has one function that changes the color and opacity of each pixel; a running game picks up edits."
+msgstr "`shader rings`는 `assets/shaders/rings.particle.hlsl`을 쓴다. 이 파일에는 픽셀마다 색과 불투명도를 바꾸는 함수가 하나 있다. 고치면 실행 중인 게임에 바로 반영된다."
+
+#, python-brace-format
+msgid ""
+"// Rings that open over the particle's life\n"
+"void surfParticle(inout ParticleSurface s)\n"
+"{\n"
+"    float d = length(s.uv - 0.5) * 2.0;\n"
+"    s.alpha *= step(abs(d - 0.2 - s.life * 0.6), 0.1);\n"
+"    s.color *= 1.0 + s.random;\n"
+"}\n"
+msgstr ""
+"// 파티클의 수명에 따라 벌어지는 고리\n"
+"void surfParticle(inout ParticleSurface s)\n"
+"{\n"
+"    float d = length(s.uv - 0.5) * 2.0;\n"
+"    s.alpha *= step(abs(d - 0.2 - s.life * 0.6), 0.1);\n"
+"    s.color *= 1.0 + s.random;\n"
+"}\n"
+
+msgid "It can read `uv`, `worldPos` (meters), `life` (0 at birth, 1 at the end), `random` (each particle has its own) and `time` (seconds). A color above 1 blooms."
+msgstr "읽을 수 있는 값은 `uv`, `worldPos`(미터), `life`(태어날 때 0, 끝날 때 1), `random`(파티클마다 다른 값), `time`(초)이다. 색이 1보다 크면 번져 빛난다."
+
+msgid "Checking effects"
+msgstr "효과 검사"
+
+msgid "`MkFx --check <file.fx>` lists problems and values the game would change."
+msgstr "`MkFx --check <file.fx>`는 문제와 게임이 바꿔 쓸 값을 알려 준다."
+
+msgid "`MkFx --golden --project <folder>` draws every effect and compares it with the pictures in the project's `tests/effects/`. Add `--update` to record them. A picture that looks different goes to `build/effects/` with the difference in red."
+msgstr "`MkFx --golden --project <folder>`는 모든 효과를 그려서 프로젝트의 `tests/effects/`에 있는 그림과 비교한다. 그림을 새로 기록하려면 `--update`를 붙인다. 다르게 보이는 그림은 다른 곳을 빨갛게 표시해 `build/effects/`에 남긴다."
+
+msgid "Older files"
+msgstr "예전 파일"
 
 msgid "Files from before engine 0.9.64 (`@format effect 1`) still work and look the same. MkFx and the editor write the new format when they save one, and `upgrade_project.ps1` converts all of them."
 msgstr "엔진 0.9.64 이전의 파일(`@format effect 1`)도 그대로 쓸 수 있고 모습도 같다. MkFx와 에디터는 저장할 때 새 형식으로 쓰고, `upgrade_project.ps1`은 모든 파일을 한 번에 바꾼다."
