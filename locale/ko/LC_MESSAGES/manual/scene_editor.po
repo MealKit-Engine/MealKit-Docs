@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 14:01+0900\n"
+"POT-Creation-Date: 2026-12-27 11:56+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -341,6 +341,30 @@ msgstr "플레이"
 
 msgid "MkRender finds the project's running MkEditor and uses its play view: **Editor > Play in editor** (`F5`) saves the scene and plays it there, **Play from here** (`Shift+F5`) starts a solo game from MkRender's camera (or at the selected spawn point), and **Stop** (`F5`) ends it. **Look through selected camera** shows a virtual camera's view in the editor, and **Preview** plays a cutscene there."
 msgstr "MkRender는 프로젝트의 실행 중인 MkEditor를 찾아 그 플레이 화면을 쓴다: **Editor > Play in editor**(`F5`)는 씬을 저장하고 거기서 플레이하고, **Play from here**(`Shift+F5`)는 MkRender 카메라에서(또는 선택한 스폰 지점에서) 혼자 게임을 시작하고, **Stop**(`F5`)은 끝낸다. **Look through selected camera**는 가상 카메라 시점을 에디터에 보여 주고, **Preview**는 거기서 컷신을 재생한다."
+
+msgid "Working together"
+msgstr "함께 편집하기"
+
+msgid "Several MkRender windows can edit one scene at the same time. One window hosts with **File > Host co-edit...**, for this computer only or for the local network, and gives the others the address and the room token; they use **File > Join co-edit...**. All windows need the same MkRender version."
+msgstr "여러 MkRender 창이 씬 하나를 동시에 편집할 수 있다. 창 하나가 **File > Host co-edit...**로 세션을 열고(이 컴퓨터에서만, 또는 로컬 네트워크까지) 다른 사람에게 주소와 방 토큰을 알려 주면, 다른 창은 **File > Join co-edit...**로 참가한다. 모든 창의 MkRender 버전이 같아야 한다."
+
+msgid "**Joining late**: you get the scene and the painted terrain, splat maps and scatter layers as they are now, however long the session has been running."
+msgstr "**늦게 참가하기**: 세션이 얼마나 오래 이어졌든, 씬과 칠한 지형, 스플랫 맵, 스캐터 레이어를 지금 상태 그대로 받는다."
+
+msgid "**Wrong token**: after five wrong tokens from one computer the session refuses that computer for a minute."
+msgstr "**잘못된 토큰**: 한 컴퓨터에서 토큰을 다섯 번 틀리면 세션이 그 컴퓨터를 1분 동안 받지 않는다."
+
+msgid "**Saving**: the host saves the project's scene. A window that joined saves its copy under a name of its own."
+msgstr "**저장**: 프로젝트의 씬은 세션을 연 쪽이 저장한다. 참가한 창은 자기가 정한 이름으로 사본을 저장한다."
+
+msgid "`mkcoedit_server` (built by the MealKit-Contract repository) runs a session without a window, so nobody's MkRender has to stay open:"
+msgstr "`mkcoedit_server`(MealKit-Contract 저장소를 빌드하면 나온다)는 창 없이 세션을 운영하므로, 누군가의 MkRender를 계속 켜 둘 필요가 없다:"
+
+msgid "mkcoedit_server assets/scenes/arena.scene --lan --token <text>\n"
+msgstr "mkcoedit_server assets/scenes/arena.scene --lan --token <text>\n"
+
+msgid "It saves the scene, the painted files and the changed tables into the project every few seconds and when you stop it with `Ctrl+C`. `--port <n>` sets the port, `--save <file>` saves the scene somewhere else, `--save-every <seconds>` sets how often, and `--assets <folder>` names the assets folder when the scene is not in one."
+msgstr "서버는 씬, 칠한 파일, 바뀐 테이블을 몇 초마다, 그리고 `Ctrl+C`로 멈출 때 프로젝트에 저장한다. `--port <n>`은 포트를, `--save <file>`은 씬을 저장할 다른 위치를, `--save-every <seconds>`는 저장 간격을 정하고, `--assets <folder>`는 씬이 assets 폴더 안에 없을 때 그 폴더를 알려 준다."
 
 msgid "Command line"
 msgstr "명령줄"
