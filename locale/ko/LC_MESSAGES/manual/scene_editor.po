@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 11:56+0000\n"
+"POT-Creation-Date: 2026-12-27 15:45+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -158,9 +158,13 @@ msgstr "**물 영역**: 윗면이 수면인 상자. **부력**이 1보다 크면
 msgid "Objects can carry a **model** (glTF): drag one from **Assets** into the viewport, or set the **Model** field. See {doc}`assets`. A skinned model plays the clip chosen in the inspector's **Clip** box (the object's `anim` field) in a loop; **View > Play animations** stops them."
 msgstr "물체는 **모델**(glTF)을 가질 수 있다: **Assets**에서 뷰포트로 끌어 놓거나 **Model** 필드를 정한다. {doc}`assets` 참고. 스킨 모델은 인스펙터 **Clip** 상자에서 고른 클립(물체의 `anim` 필드)을 반복 재생한다. **View > Play animations**로 멈춘다."
 
+msgid "**Several objects at once.** Select them with `Ctrl` or `Shift` + click, or with a rectangle. The inspector then shows what they share: name, folder, transform, color and the fields all of them have. A dash means the values differ. A new value goes to all of them and is one undo step. The arrow at the end of a row puts the default back."
+msgstr "**여러 오브젝트 한꺼번에 바꾸기.** `Ctrl`이나 `Shift`를 누른 채 클릭하거나 사각형으로 끌어 고른다. 그러면 인스펙터에 공통된 값, 곧 이름, 폴더, 트랜스폼, 색과 모두가 가진 필드가 나온다. 줄표는 값이 서로 다르다는 뜻이다. 새 값은 모두에 들어가고 실행 취소 한 번으로 되돌아간다. 줄 끝의 화살표는 기본값으로 되돌린다."
+
 msgid "Scenes are saved as human-readable `.scene` text: each object is its kind name plus field text. Values of child objects are relative to their parent. Drag an object onto another in the hierarchy to make it a child, and give objects a folder to group them."
 msgstr "씬은 사람이 읽을 수 있는 `.scene` 텍스트로 저장된다: 물체마다 종류 이름과 필드 텍스트. 자식 물체의 값은 부모 기준이다. 계층에서 물체를 다른 물체 위로 끌면 자식이 되고, 폴더를 정해 물체를 묶는다."
 
+#, python-brace-format
 msgid "After a crash, the next start with the project asks whether to recover the unsaved work ({doc}`projects`): the scene, and painted terrain, splat maps and scatter layers. It comes back unsaved. `Ctrl+Z` then returns the scene to the saved file, but not the painted files."
 msgstr "프로그램이 갑자기 끝났다면, 그 프로젝트로 다음에 시작할 때 저장하지 않은 작업을 복구할지 묻는다({doc}`projects`). 씬과 칠한 지형, 스플랫 맵, 스캐터 레이어가 저장 전 상태로 돌아온다. 그다음 `Ctrl+Z`를 누르면 씬은 저장된 파일 내용으로 돌아가지만 칠한 파일은 돌아가지 않는다."
 

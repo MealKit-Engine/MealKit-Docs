@@ -39,6 +39,10 @@ Install the Manager from its download, or with `build.bat install` in the MkMana
 
 **Switching projects.** In MkEditor, MkAudio, MkUI, MkRender, MkFx and MkQA, a window without a project starts on your recent projects and **Open folder...**. With a project open, its name at the right end of the menu bar is a menu: it switches to another recent project, opens a folder, and **Open in** opens this project in the editor or another tool. Unsaved work is asked about first. MkAudio, MkUI, MkFx and MkRender also keep unsaved work in your user folder every 10 seconds; after a crash, the next start with that project offers to recover it. The editor has the same menu (also Project > Open Another Project...), but it opens the other project in a new window, with the editor of that project's own engine.
 
+**Going back several steps.** MkFx, MkUI, MkAudio and MkRender have a **History** tab beside their first panel (also **View > History**). It lists each change by name, and a click goes back or forward to it.
+
+**When a tool crashes.** MkFx, MkUI, MkAudio, MkRender and MkQA write a report on your computer, in the tool's own user folder under `crash/`. The next start says so, and a click opens the report in MkQA (without MkQA: its folder). Nothing is sent anywhere; attach the zip when you report the problem.
+
 ## Project settings
 
 `mealkit.project` holds the project settings: `name`, `engine`, `engineVersion`, `scene`, `tickRate`, the input delay range, the art style (`lightingModel`, `toonRamp`, {doc}`assets`), and game entries (`game.*`). Edit them in the editor under Project > Settings.

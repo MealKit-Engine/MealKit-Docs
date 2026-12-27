@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 17:28+0900\n"
+"POT-Creation-Date: 2026-12-27 15:45+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -1224,6 +1224,9 @@ msgstr "**Preview**: 고른 해상도와 언어로 게임과 똑같이 화면을
 
 msgid "**Properties**: **Styles** picks the node's styles, and the rows show the value the node ends up with; editing a row writes the node's own line (a screen's own style blocks are edited in **Source**, theme styles in **Theme**). With several nodes selected a new value goes to all of them, and the buttons at the top align them or make their gaps equal. There are rows for position, width and height (Fixed, Fit content or Fill), the anchor (the edge or center a node outside a layout keeps its distance to, with stretch and scale), how a frame places its children (free, row, column or grid, with wrap, justify, align, gap and padding), fill and text color, corner radius, opacity, text content, size, font and alignment, the image file, and **Behaviour** (button, toggle, slider, list, scroll area or text input, with its action and field). Below them every line of the node as text."
 msgstr "**Properties**: **Styles**에서 노드의 스타일을 고른다. 각 줄은 노드에 결국 적용되는 값을 보여 주고, 고치면 노드 자신의 줄이 쓰인다(화면 자신의 스타일 블록은 **Source**에서, 테마 스타일은 **Theme**에서 고친다). 노드를 여러 개 고르면 새 값이 모두에 들어가고, 맨 위 버튼으로 줄을 맞추거나 간격을 같게 한다. 위치, 너비와 높이(Fixed, Fit content, Fill), 앵커(레이아웃 밖 노드가 거리를 유지할 가장자리나 가운데, 늘림과 스케일 포함), 프레임이 자식을 놓는 방식(자유, row, column, grid와 wrap, justify, align, gap, padding), 채우기와 글자색, 모서리 둥글기, 불투명도, 텍스트 내용·크기·폰트·정렬, 이미지 파일, **Behaviour**(버튼, 토글, 슬라이더, 리스트, 스크롤 영역, 텍스트 입력과 그 액션·필드) 줄이 있다. 그 아래에 노드의 모든 줄이 텍스트로 나온다."
+
+msgid "**Gradient fills** have a bar with their colors in **Properties**. Double-click the bar to add a color, drag a mark to move it, right-click a mark to remove it."
+msgstr "**그라디언트 채우기**는 **속성**에 색이 놓인 막대가 있다. 막대를 더블클릭하면 색이 추가되고, 표시를 끌면 옮겨지고, 오른쪽 클릭하면 지워진다."
 
 msgid "**Timeline** (beside **Problems**): the animations of the screen, with a row for each property. Drag a key to move it, double-click a row to add one, press `Delete` to remove it; its time, value and easing are in the row above. Drag the time line to see that moment on the selected node, or press play. Rename an animation in **Source**."
 msgstr "**Timeline**(**Problems** 옆): 화면의 애니메이션을 속성마다 한 줄로 보여 준다. 키를 끌면 옮겨지고, 줄을 더블클릭하면 키가 추가되고, `Delete`를 누르면 지워진다. 시간, 값, 이징은 위 줄에 있다. 시간선을 끌면 선택한 노드에서 그 순간을 볼 수 있고, 재생 버튼으로 재생한다. 애니메이션 이름은 **Source**에서 바꾼다."
