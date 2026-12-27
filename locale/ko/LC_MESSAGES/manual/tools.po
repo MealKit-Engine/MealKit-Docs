@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 20:26+0900\n"
+"POT-Creation-Date: 2026-12-27 11:56+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -51,6 +51,12 @@ msgstr "지금까지 만든 도구는 **MkAudio**(사운드 이벤트, {doc}`sou
 
 msgid "A tool is a folder with a manifest file `mealkit-tool.txt` next to its program. Put the folder in `%LOCALAPPDATA%\\MealKit\\tools\\` (for example `%LOCALAPPDATA%\\MealKit\\tools\\audio\\`), then open **Project > Settings > Tools**: it shows up there."
 msgstr "도구는 프로그램 옆에 매니페스트 파일 `mealkit-tool.txt`가 있는 폴더다. 그 폴더를 `%LOCALAPPDATA%\\MealKit\\tools\\`에 넣고(예: `%LOCALAPPDATA%\\MealKit\\tools\\audio\\`) **프로젝트 > 설정 > 도구**를 열면 목록에 나온다."
+
+msgid "MealKit-MCP"
+msgstr "MealKit-MCP"
+
+msgid "**MealKit-MCP** lets an AI assistant that speaks MCP, such as Claude Code, look at a project and run the engine's checks and tests. It has no window, so it is not in the **Tools** menu, and it needs [Node.js](https://nodejs.org/). Install it on MkManager's **Tools** page, pick your project above the cards, and press **Copy Command** on its card. Paste the command into a terminal: it adds the server to Claude Code for that project."
+msgstr "**MealKit-MCP**는 Claude Code처럼 MCP를 쓰는 AI 어시스턴트가 프로젝트를 살펴보고 엔진의 검사와 테스트를 실행하게 해 준다. 창이 없어서 **도구** 메뉴에는 나오지 않으며, [Node.js](https://nodejs.org/)가 필요하다. MkManager의 **도구** 페이지에서 설치하고, 카드 위쪽에서 프로젝트를 고른 다음 카드의 **명령 복사**를 누른다. 복사한 명령을 터미널에 붙여 넣으면 그 프로젝트용으로 Claude Code에 서버가 추가된다."
 
 msgid "To keep tools somewhere else, add a `toolPath` line to the editor settings file `%LOCALAPPDATA%\\MealKit\\editor_settings.txt`, one line per folder:"
 msgstr "도구를 다른 곳에 두려면 에디터 설정 파일 `%LOCALAPPDATA%\\MealKit\\editor_settings.txt`에 폴더마다 `toolPath` 줄을 하나씩 더한다:"

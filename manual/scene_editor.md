@@ -132,6 +132,22 @@ The **Assets** window lists models, prefabs, images and scenes, with pictures of
 
 MkRender finds the project's running MkEditor and uses its play view: **Editor > Play in editor** (`F5`) saves the scene and plays it there, **Play from here** (`Shift+F5`) starts a solo game from MkRender's camera (or at the selected spawn point), and **Stop** (`F5`) ends it. **Look through selected camera** shows a virtual camera's view in the editor, and **Preview** plays a cutscene there.
 
+## Working together
+
+Several MkRender windows can edit one scene at the same time. One window hosts with **File > Host co-edit...**, for this computer only or for the local network, and gives the others the address and the room token; they use **File > Join co-edit...**. All windows need the same MkRender version.
+
+- **Joining late**: you get the scene and the painted terrain, splat maps and scatter layers as they are now, however long the session has been running.
+- **Wrong token**: after five wrong tokens from one computer the session refuses that computer for a minute.
+- **Saving**: the host saves the project's scene. A window that joined saves its copy under a name of its own.
+
+`mkcoedit_server` (built by the MealKit-Contract repository) runs a session without a window, so nobody's MkRender has to stay open:
+
+```text
+mkcoedit_server assets/scenes/arena.scene --lan --token <text>
+```
+
+It saves the scene, the painted files and the changed tables into the project every few seconds and when you stop it with `Ctrl+C`. `--port <n>` sets the port, `--save <file>` saves the scene somewhere else, `--save-every <seconds>` sets how often, and `--assets <folder>` names the assets folder when the scene is not in one.
+
 ## Command line
 
 | Option | Meaning |
