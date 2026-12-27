@@ -14,7 +14,7 @@ Scenes are edited in **MkRender**, a separate program built on the engine's rend
 |---|---|
 | Right drag / middle drag / wheel | Orbit / pan / zoom |
 | Right drag + `WASD` / `Q` `E` | Fly the view (`Shift` for faster) |
-| Left click | Select (Shift or Ctrl adds or removes; drag on empty space for a box) |
+| Left click | Select what is drawn under the mouse, also through gaps in a model (Shift or Ctrl adds or removes; drag on empty space for a box) |
 | `W` `E` `R` | Move / rotate / scale gizmo (hold `Ctrl` to snap) |
 | `F` | Frame the selection |
 | `Ctrl+D` / `Delete` | Duplicate / delete |
@@ -40,6 +40,8 @@ The object kinds come from the game (`MEALKIT_OBJECT` declarations) and appear i
 Objects can carry a **model** (glTF): drag one from **Assets** into the viewport, or set the **Model** field. See {doc}`assets`. A skinned model plays the clip chosen in the inspector's **Clip** box (the object's `anim` field) in a loop; **View > Play animations** stops them.
 
 Scenes are saved as human-readable `.scene` text: each object is its kind name plus field text. Values of child objects are relative to their parent. Drag an object onto another in the hierarchy to make it a child, and give objects a folder to group them.
+
+After a crash, the next start with the project asks whether to recover the unsaved work ({doc}`projects`): the scene, and painted terrain, splat maps and scatter layers. It comes back unsaved. `Ctrl+Z` then returns the scene to the saved file, but not the painted files.
 
 **Edit > Arrange** lines up several selected objects (minimum, center or maximum on an axis) or spaces them evenly. Hidden and locked objects and camera bookmarks are kept per project in `build/editor`, not in the scene file.
 
