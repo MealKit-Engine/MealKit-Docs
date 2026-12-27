@@ -948,7 +948,27 @@ Assets > Data > Feedback lists the game's event kinds and their reactions. Edits
 
 ### Particle effects
 
-A particle effect is a burst of glowing or soft particles, one file per effect: `assets/effects/<name>.fx`.
-Open **Assets > Data > Effects** (or the **Effects** command) to choose an effect or make a new one, or edit the `.fx` files in the **MkFx** tool ({doc}`tools`), change its values (count, lifetime, direction and spread, speed, gravity, drag, size and color from start to end, softness, spin, additive) and press **Preview Effect** to play it at the camera focus. Size and color can also go through points in between (`sizeKeys` and `colorKeys`): MkFx draws them as a curve and a ramp, and starts a new effect from a preset such as sparks, smoke or an explosion. Renaming an effect there also changes the reactions that use it. Its status bar shows how much one burst draws: above 2 screens, use fewer or smaller particles.
-The values are saved automatically. Put the effect name in a reaction's `effect` field to play it on that event. View code can also play one directly with `ctx.feedback.playEffect(name, position)`.
-Particles are view side only and freeze during hit stop.
+A particle effect is one file, `assets/effects/<name>.fx`, with one or more **emitters**: an explosion can be smoke, fire and sparks, each with its own start time, movement and look.
+
+Edit effects in the **MkFx** tool ({doc}`tools`). It plays them with the same particle code as the game and starts a new effect from a preset such as sparks, smoke or an explosion. The `...` button of a value makes it change over the particle's life (a curve or a color ramp), lets each particle take its own value between two, or multiplies it by a **parameter**, a named number or color of the effect. Renaming an effect in MkFx also changes the reactions that use it. Its status bar shows how much one play draws: above 2 screens, use fewer or smaller particles.
+
+**Assets > Data > Effects** in the editor (or the **Effects** command) shows the fields of an effect's emitters, with curves as text, and saves edits automatically. **Preview Effect** plays the effect at the camera focus. Put the effect name in a reaction's `effect` field to play it on that event. View code can also play one directly with `ctx.feedback.playEffect(name, position)`. Particles are view side only and freeze during hit stop.
+
+The file is text, and only values that differ from the defaults are in it:
+
+```text
+@format effect 2
+param power 1 0 3
+
+emitter smoke
+  count 14
+  delay 0.1
+  blend alpha
+
+emitter sparks
+  count 40 * power
+  gravity 4 | 9
+  size 0 0.1, 0.3 0.4 smooth, 1 0
+```
+
+Files from before engine 0.9.64 (`@format effect 1`) still work and look the same. MkFx and the editor write the new format when they save one, and `upgrade_project.ps1` converts all of them.
