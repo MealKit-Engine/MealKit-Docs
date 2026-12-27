@@ -63,8 +63,8 @@ msgstr "화면 날기(`Shift`로 빠르게)"
 msgid "Left click"
 msgstr "왼쪽 클릭"
 
-msgid "Select (Shift or Ctrl adds or removes; drag on empty space for a box)"
-msgstr "선택(Shift나 Ctrl은 더하거나 빼기, 빈 곳을 끌면 상자 선택)"
+msgid "Select what is drawn under the mouse, also through gaps in a model (Shift or Ctrl adds or removes; drag on empty space for a box)"
+msgstr "마우스 아래에 그려진 것을 선택. 모델의 빈틈 너머도 선택된다(Shift나 Ctrl은 더하거나 빼기, 빈 곳을 끌면 상자 선택)"
 
 msgid "`W` `E` `R`"
 msgstr "`W` `E` `R`"
@@ -160,6 +160,9 @@ msgstr "물체는 **모델**(glTF)을 가질 수 있다: **Assets**에서 뷰포
 
 msgid "Scenes are saved as human-readable `.scene` text: each object is its kind name plus field text. Values of child objects are relative to their parent. Drag an object onto another in the hierarchy to make it a child, and give objects a folder to group them."
 msgstr "씬은 사람이 읽을 수 있는 `.scene` 텍스트로 저장된다: 물체마다 종류 이름과 필드 텍스트. 자식 물체의 값은 부모 기준이다. 계층에서 물체를 다른 물체 위로 끌면 자식이 되고, 폴더를 정해 물체를 묶는다."
+
+msgid "After a crash, the next start with the project asks whether to recover the unsaved work ({doc}`projects`): the scene, and painted terrain, splat maps and scatter layers. It comes back unsaved. `Ctrl+Z` then returns the scene to the saved file, but not the painted files."
+msgstr "프로그램이 갑자기 끝났다면, 그 프로젝트로 다음에 시작할 때 저장하지 않은 작업을 복구할지 묻는다({doc}`projects`). 씬과 칠한 지형, 스플랫 맵, 스캐터 레이어가 저장 전 상태로 돌아온다. 그다음 `Ctrl+Z`를 누르면 씬은 저장된 파일 내용으로 돌아가지만 칠한 파일은 돌아가지 않는다."
 
 msgid "**Edit > Arrange** lines up several selected objects (minimum, center or maximum on an axis) or spaces them evenly. Hidden and locked objects and camera bookmarks are kept per project in `build/editor`, not in the scene file."
 msgstr "**Edit > Arrange**는 고른 물체 여러 개를 한 축의 최소·가운데·최대에 맞추거나 같은 간격으로 놓는다. 숨긴 물체, 잠근 물체, 카메라 북마크는 씬 파일이 아니라 프로젝트의 `build/editor`에 둔다."
