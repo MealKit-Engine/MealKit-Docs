@@ -71,13 +71,15 @@ This adds a line to one file at a time (a game `.cpp`, a game header, an engine 
 
 ## CI (GitHub Actions)
 
-`.github/workflows/ci.yml` runs on every push and pull request. The result table appears in the summary of each Actions run.
+`.github/workflows/ci.yml` runs on every pull request and on `main`, unless only text changed (`*.md`, `docs/`). The result table appears in the summary of each Actions run. macOS runs apart in `macos.yml`, after the Linux job passes: a pull request doesn't wait for it, a release does.
 
 | Build | Runner | What it builds |
 |---|---|---|
-| `windows-msvc` (reference) | windows-2022 | `build.bat` (Release) + `check_strings`, `check_platform`, `check_modules`, `check_layout` and `gen_notices -Check`, then `build.bat Export` |
+| `checks` | ubuntu-24.04 | `check_strings`, `check_platform`, `check_modules` and `gen_notices -Check` |
+| `windows-msvc` (reference) | windows-2022 | `build.bat` (Release) + `check_layout`; without link-time optimization in pull requests (`MEALKIT_LTO=0`) |
 | `windows-clang-cl` | windows-2022 | `build.bat ClangCL` |
 | `windows-msvc-editor` | windows-2022 | `build.bat Editor` (unit tests only) |
+| `windows-export` | windows-2022 | `build.bat Export`, always with link-time optimization |
 | `presets` | windows-2022 | `tools\build.ps1 -Config Presets`: `sandbox_solo`, `sandbox_noaudio` |
 | `linux-x64-clang` | ubuntu-24.04 | headless: `sandbox_headless`, `coop_headless`, `mealkit_tests` |
 | `macos-arm64-clang` | macos-15 (Apple Silicon) | headless: `sandbox_headless`, `coop_headless`, `mealkit_tests` |
@@ -85,9 +87,10 @@ This adds a line to one file at a time (a game `.cpp`, a game header, an engine 
 | `macos-frontend` | macos-15 | the Cocoa + MoltenVK game exe, and a menu screenshot run |
 | `compare` | ubuntu-24.04 | `tools/ci_compare.ps1` across the builds |
 
-- Every build except `presets` runs `tools/ci_test.ps1`: unit tests (`detmath-bits`), a replay of the fixed input recordings `samples/*/replays/*.rec` with `--replay-inputs --hash-log` (`REPLAY ok`), and a headless `mp_test` (1+3, 900 ticks).
-- The final `compare` job runs `tools/ci_compare.ps1`, which compares `detmath-bits` and the per-tick hash logs of every build with `windows-msvc`. When they differ, it shows the first tick that differs and fails.
-- `windows-msvc` and the Linux front end job also build `Export` for both samples (the sample repos are fetched at the commits in `samples.lock`). `tools/size_report.ps1` prints the size per library and module in the run summary and the artifact (`size-report.txt`).
+- **Before every push**, `pwsh -NoProfile -File tools/prepush.ps1` on Linux runs the static checks, the headless build and its tests in about three minutes (`-Repo <folder>` for a suite repository, `-Windows` also builds with clang-cl and runs the tests under Wine). `bash tools/prepush_setup.sh` installs what it needs.
+- Every build except `presets` and `windows-export` runs `tools/ci_test.ps1`: unit tests (`detmath-bits`), a replay of the fixed input recordings `samples/*/replays/*.rec` with `--replay-inputs --hash-log` (`REPLAY ok`), and a headless `mp_test` (1+3, 900 ticks).
+- The final `compare` job runs `tools/ci_compare.ps1`, which compares `detmath-bits` and the per-tick hash logs of every build with `windows-msvc` (the macOS builds with `linux-x64-clang`). When they differ, it shows the first tick that differs and fails.
+- The `windows-export` and Linux front end jobs also build `Export` for both samples (the sample repos are fetched at the commits in `samples.lock`). `tools/size_report.ps1` prints the size per library and module in the run summary and the artifact (`size-report.txt`).
 - To run the same locally: `powershell -ExecutionPolicy Bypass -File tools\ci_test.ps1 -Bin build\windows\Release\bin -Name windows-msvc`, then `tools\ci_compare.ps1 -Dir build\ci`.
   The Linux and macOS headless build is `./build.ps1 Headless -Target sandbox_headless, coop_headless, mealkit_tests` (the same build script as Windows).
 - **When you change the simulation result on purpose** (physics, game rules, tuning, scenes, bot input), the recordings no longer match and CI and the "Committed replays" step of `check.ps1` fail.

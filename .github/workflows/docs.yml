@@ -2,6 +2,7 @@
 name: docs
 on:
   push:
+    branches: [main] # a pull request's commits run once, through pull_request
   pull_request:
   workflow_dispatch:
 
