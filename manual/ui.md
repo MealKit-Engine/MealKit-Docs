@@ -587,6 +587,20 @@ Mouse input over a widget or a filled panel does not reach the game. On screens 
 
 **World UI**: a screen opened with `ctx.ui.openWorld("ui/nametag.ui")` is a template. In `buildFrame` the game calls `ctx.ui.drawAt(template, worldPosition, viewModel)` for each name tag; the engine places it on the screen with the frame's camera and hides it behind the camera.
 
+### Pictures that load while the game runs
+
+In the game, PNG pictures of a screen are read and decoded in the background, so opening a screen with many of them doesn't stop the game. Opening a screen asks for all the pictures its file names, also those on parts that are hidden for now. Until a picture is there its place stays empty, with the right size, so nothing jumps when it appears. An image with `src {field}` keeps the picture before it until the new one is ready (not in list rows and world tags).
+
+When a screen must be complete the moment it opens, ask for its pictures earlier and wait on your loading screen:
+
+```cpp
+ctx.ui.preload("ui/shop.ui");                    // every picture the file names
+ctx.ui.preloadImage("textures/portraits/a.png"); // one that only the code knows
+if (ctx.ui.imagesLoading() == 0) openShop();     // checked every frame
+```
+
+The project setting `uiImageStreaming` turns this off: the first frame that shows a picture then waits for it, as in the editor. `modelStreamBudgetMs` is the time per frame for pictures that are ready. SVG pictures and letters are still made at the moment they are first drawn.
+
 ## Editing screens in MkUI
 
 Screens are edited in the **MkUI Designer**, a separate tool from the MkUI repository (like the audio tool). Install it in `%LOCALAPPDATA%\MealKit\tools\ui\` or add its folder with a `toolPath` line ({doc}`tools`); it then appears in the **Tools** menu. In the editor, double-click a screen in **Assets** (or right-click it > **Open With > MkUI**) to open it, and the **Open MkUI** command opens the tool with the project. Saved screens reload in a running game at once.

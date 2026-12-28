@@ -11,7 +11,8 @@ Event kinds are a `MEALKIT_ENUM`, so the editor's [Feedback] panel can list them
 
 % from: samples/sandbox/sim/World.h
 ```cpp
-MEALKIT_ENUM(EventKind, u8, Push, Bounce, Spawn, Fall, Jump, Impact, Countdown, MatchStart, MatchEnd, RoundEnd);
+MEALKIT_ENUM(EventKind, u8, Push, Bounce, Spawn, Fall, Jump, Impact, Countdown, MatchStart, MatchEnd, RoundEnd,
+             CarEnter, CarLeave, CarLand, QuestStep, QuestDone);
 ```
 
 ## 2. Push the event in the simulation

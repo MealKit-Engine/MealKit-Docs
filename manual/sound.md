@@ -910,6 +910,12 @@ m_bar = ctx.audio.bankProgress("forest"); // every frame; 1 is done
 
 Sounds of the bank can play before it is ready; they are read from disk. `setBanks` or `loadBank` with the same bank waits for the rest. A file that is missing gives a warning in the log and doesn't stop the bar.
 
+### Sounds without a bank, streams and music
+
+Clips without a `bank` are decoded in the background too, from the start of the game, and the files of music and streamed sounds are read there. A sound that is asked for before its file is read starts a moment later instead of stopping the game. A loading screen can wait for them: `ctx.audio.bankLoaded("")` is true when all clips without a bank are ready, and `bankProgress("")` moves a bar.
+
+The project setting `soundStreaming` turns this off. In the editor clips load at once.
+
 ## Feedback file
 
 `assets/game.feedback` maps **tick events** to reactions. Game code passes every tick event to `ctx.feedback.trigger(event, localPlayer)` and does nothing else.
