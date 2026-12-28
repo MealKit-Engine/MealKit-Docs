@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 04:32+0000\n"
+"POT-Creation-Date: 2026-12-28 18:57+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -143,6 +143,10 @@ msgstr "`clip`은 클립 하나를 재생한다. `blend <파라미터>` 아래�
 
 msgid "**Blend spaces, IK and root motion**: `blend <x> <y>` with two parameters makes a 2D blend space: the indented lines are `clip x y` (`idle 0 0`, `walk 0 1`, `left -1 1`) and the clips are mixed by how close the two parameters are to each point. `rootMotion <joint>` names a root joint (`hips`) in a state: the clip's horizontal travel is taken out of the pose, so the character stays where the game put it, and `asset::animRootDelta` gives the travel of the last update. Add it to an `asset::RootOffset` (it eases back to zero) and draw the model displaced by it; the game's own movement never reads it. `asset::MotionWarp::make(clipTravel, wantedTravel)` turns and stretches that travel so a melee swing lands on its target. **Two-bone IK** (feet on terrain, hands on objects, aiming) is set up in `assets/tables/ik.table`: row id `<set>.<chain>` and the joint names **Root**, **Mid**, **Tip** (thigh, knee, ankle), an optional **Pole** direction the knee bends towards, a default **Weight** and the **Ankle** height above the sole. Game view code finds the chain with `asset::IkChains::find`, picks a target (`asset::groundTarget` for a foot, with the terrain height under it) and calls `asset::solveTwoBone` on the pose before drawing. All three are view side only and never change the game's rules."
 msgstr "**블렌드 공간, IK, 루트 모션**: 파라미터 둘로 `blend <x> <y>`를 쓰면 2D 블렌드 공간이다. 들여 쓴 줄은 `클립 x y`(`idle 0 0`, `walk 0 1`, `left -1 1`)이고, 두 파라미터가 각 점에 가까운 정도로 클립을 섞는다. 상태에 `rootMotion <관절>`로 루트 관절(`hips`)을 적으면 클립의 수평 이동이 포즈에서 빠져서 캐릭터는 게임이 놓은 자리에 머물고, `asset::animRootDelta`가 마지막 갱신의 이동량을 준다. 이 값을 `asset::RootOffset`에 더하고(0으로 서서히 돌아온다) 모델을 그만큼 옮겨 그린다. 게임의 실제 이동은 이 값을 읽지 않는다. `asset::MotionWarp::make(클립이동, 원하는이동)`은 그 이동을 돌리고 늘려서 근접 공격이 목표에 닿게 한다. **투 본 IK**(지형 위의 발, 물건 위의 손, 조준)는 `assets/tables/ik.table`에서 정한다: 행 id는 `<세트>.<체인>`, 관절 이름 **Root**, **Mid**, **Tip**(허벅지, 무릎, 발목), 무릎이 굽는 쪽 **Pole** 방향(선택), 기본 **Weight**, 발바닥 위 **Ankle** 높이. 게임 뷰 코드가 `asset::IkChains::find`로 체인을 찾고, 목표를 정하고(발은 그 아래 지형 높이로 `asset::groundTarget`), 그리기 전에 포즈에 `asset::solveTwoBone`을 부른다. 셋 다 뷰 쪽에서만 쓰이고 게임 규칙은 바꾸지 않는다."
+
+#, python-brace-format
+msgid "When the game itself should move the character as far as the clip does, write `rootMotion <joint> sim`. The travel is taken out of the pose and nothing is added when drawing, because the simulation plays the same clip's movement from `assets/tables/motion.table` ({doc}`game_code`). `rootMotion <joint> sim y` takes the up and down travel out too, for rows with **Vertical**."
+msgstr "게임이 클립이 가는 만큼 캐릭터를 정말로 옮겨야 하면 `rootMotion <관절> sim`이라고 쓴다. 이동은 자세에서 빠지고 그릴 때 더해지는 것도 없다. 시뮬레이션이 같은 클립의 이동을 `assets/tables/motion.table`에서 재생하기 때문이다({doc}`game_code`). `rootMotion <관절> sim y`는 위아래 이동도 빼며, **Vertical**을 켠 행에 쓴다."
 
 #, python-brace-format
 msgid "**Material features** are set per material in Blender's MealKit material panel ({doc}`blender`): outline, wind sway, rim light and dissolve. A model can mix materials with and without features. **View > View Mode > Material Features** in the editor shows which material uses which feature."
@@ -390,3 +394,4 @@ msgstr "콘텐츠 해시"
 
 msgid "When the scene's collision data, model files, tuning values, simulation tables or dialogue scripts (`assets/dialogue/`) change, the content hash changes. Peers using different data are refused when they connect. View tuning and display-only tables are not included."
 msgstr "씬 충돌 데이터, 모델 파일, 튜닝 값, 시뮬레이션 표, 대화 대본(`assets/dialogue/`)이 바뀌면 콘텐츠 해시가 바뀐다. 다른 데이터를 쓰는 피어는 접속이 거부된다. 화면용 튜닝과 화면 전용 표는 들어가지 않는다."
+

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 12:37+0000\n"
+"POT-Creation-Date: 2026-12-28 18:57+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -366,6 +366,107 @@ msgstr "매 틱 `controlPawns`가 입력이나 AI를 `MoveIntent`(방향, 점프
 
 msgid "All modes are hashed, snapshotted and sent to late joiners, so switching modes needs no multiplayer work."
 msgstr "모든 방식이 해시, 스냅샷, 늦은 참가자에게 보내는 데이터에 들어가므로 방식을 바꿔도 멀티플레이 작업은 필요 없다."
+
+msgid "Movement that comes from an animation"
+msgstr "애니메이션이 만드는 이동"
+
+msgid "A lunge, a dodge or a climb looks right when the character moves exactly as far as its clip does. A row of `assets/tables/motion.table` turns a clip into a movement the simulation can play:"
+msgstr "덮치기, 구르기, 기어오르기는 캐릭터가 클립이 가는 만큼 정확히 움직일 때 자연스럽다. `assets/tables/motion.table`의 행 하나가 클립을 시뮬레이션이 재생할 수 있는 이동으로 만든다."
+
+msgid ""
+"@format table 1\n"
+"\n"
+"row chaser.lunge\n"
+"model models/characters/rig_figure.glb\n"
+"clip lunge\n"
+"joint hips\n"
+msgstr ""
+"@format table 1\n"
+"\n"
+"row chaser.lunge\n"
+"model models/characters/rig_figure.glb\n"
+"clip lunge\n"
+"joint hips\n"
+
+msgid "`joint` is the bone whose travel moves the character. `speed` and `scale` change how fast and how far, and `vertical true` moves it up and down too, instead of gravity. When a match starts, the engine turns every row into whole millimeters per tick, so all players get the same numbers."
+msgstr "`joint`는 그 이동이 캐릭터를 옮기는 뼈다. `speed`와 `scale`은 얼마나 빨리, 얼마나 멀리 가는지를 바꾸고, `vertical true`는 중력 대신 위아래로도 옮긴다. 매치가 시작될 때 엔진이 모든 행을 틱마다 정수 밀리미터로 바꾸므로 모든 플레이어가 같은 숫자를 쓴다."
+
+msgid "Declare the table in `sim/Tables.h`: `MEALKIT_TABLE(RootMotionRow, \"tables/motion.table\", 0);` with `using mealkit::asset::RootMotionRow;`."
+msgstr "`sim/Tables.h`에 표를 선언한다: `using mealkit::asset::RootMotionRow;`와 함께 `MEALKIT_TABLE(RootMotionRow, \"tables/motion.table\", 0);`."
+
+msgid "Keep an `asset::RootMotions motions` in the `World` and call `motions.load(models)` in `World::reset`."
+msgstr "`World`에 `asset::RootMotions motions`를 두고 `World::reset`에서 `motions.load(models)`를 부른다."
+
+msgid "Keep the tick of the movement and its direction in the pawn (they are state), and give each tick's velocity to the mover:"
+msgstr "이동의 틱과 방향을 Pawn에 두고(상태다) 틱마다 속도를 mover에 준다."
+
+#, python-brace-format
+msgid ""
+"const mealkit::asset::RootMotion* motion = world.motions.find(\"chaser.lunge\");\n"
+"if (motion && pawn.lunging) {\n"
+"    intent.driven = true;\n"
+"    intent.drive = motion->velocity(pawn.lungeTick, pawn.lungeDirection);\n"
+"    if (++pawn.lungeTick >= motion->ticks()) pawn.lunging = false;\n"
+"}\n"
+msgstr ""
+"const mealkit::asset::RootMotion* motion = world.motions.find(\"chaser.lunge\");\n"
+"if (motion && pawn.lunging) {\n"
+"    intent.driven = true;\n"
+"    intent.drive = motion->velocity(pawn.lungeTick, pawn.lungeDirection);\n"
+"    if (++pawn.lungeTick >= motion->ticks()) pawn.lunging = false;\n"
+"}\n"
+
+#, python-brace-format
+msgid "`driven` replaces the steering of `wish` for that tick. Walls, steps and slopes still work, so a lunge into a wall stops there. In the `.anim` state that shows the clip, write `rootMotion hips sim`: the travel is taken out of the picture, because the simulation already moves the character ({doc}`assets`). The co-op sample's chasers lunge this way (`samples/coop/sim/Pawns.cpp`)."
+msgstr "`driven`은 그 틱 동안 `wish`로 방향을 잡는 대신 쓰인다. 벽, 계단, 경사는 그대로 작동하므로 벽으로 덮치면 거기서 멈춘다. 그 클립을 보여 주는 `.anim` 상태에는 `rootMotion hips sim`이라고 쓴다. 캐릭터는 이미 시뮬레이션이 옮기므로 그림에서는 이동을 뺀다({doc}`assets`). 협동 샘플의 추격자가 이렇게 덮친다(`samples/coop/sim/Pawns.cpp`)."
+
+msgid "Finding a way: AI paths"
+msgstr "길 찾기: AI 경로"
+
+msgid "An AI character needs to know where it can walk. There are two kinds of map, and both give the same paths on every PC:"
+msgstr "AI 캐릭터는 어디를 걸을 수 있는지 알아야 한다. 지도는 두 종류이고 둘 다 모든 PC에서 같은 경로를 준다."
+
+msgid "Map"
+msgstr "지도"
+
+msgid "Made"
+msgstr "만드는 때"
+
+msgid "**Navigation mesh** (`sim::NavMesh`)"
+msgstr "**내비게이션 메시**(`sim::NavMesh`)"
+
+msgid "Baked in the editor into `assets/navmesh/<scene>.navmesh`, read when the match starts"
+msgstr "에디터에서 `assets/navmesh/<씬>.navmesh`로 구워 두고 매치가 시작될 때 읽는다"
+
+msgid "Hills, large scenes, several floors"
+msgstr "언덕, 넓은 씬, 여러 층"
+
+msgid "**Grid** (`sim::NavGrid`)"
+msgstr "**그리드**(`sim::NavGrid`)"
+
+msgid "Made by `sim::bakeNavGrid` every time a match starts, with nothing to bake or store"
+msgstr "매치가 시작될 때마다 `sim::bakeNavGrid`가 만든다. 굽거나 저장할 것이 없다"
+
+msgid "Small flat arenas, scenes you change often"
+msgstr "작고 평평한 경기장, 자주 바꾸는 씬"
+
+msgid "To use a navigation mesh:"
+msgstr "내비게이션 메시를 쓰려면:"
+
+msgid "Open the scene in the editor and choose **Scene > Bake Navigation Mesh**. The editor starts a match in the background, takes the scene's static collision from it and writes the file. The figures button in the viewport toolbar shows the result: yellow lines are the edges of the walkable floor."
+msgstr "에디터에서 씬을 열고 **씬 > 내비게이션 메시 굽기**를 고른다. 에디터가 뒤에서 매치를 하나 시작해 씬의 고정 충돌을 가져오고 파일을 쓴다. 뷰포트 툴바의 사람 모양 버튼으로 결과를 본다. 노란 선이 걸을 수 있는 바닥의 가장자리다."
+
+msgid "Load it in `World::reset`, after the scene's static bodies are made: `asset::loadSceneNavMesh(scene, physics, navMesh)` returns false when the scene has no file, and the game can fall back to a grid."
+msgstr "씬의 고정 바디를 만든 뒤 `World::reset`에서 읽는다. `asset::loadSceneNavMesh(scene, physics, navMesh)`는 씬에 파일이 없으면 false를 돌려주므로, 그때는 그리드를 쓰면 된다."
+
+msgid "Ask for a path with `sim::findNavPath(navMesh, search, fromFeet, toFeet, points, maxPoints, count)`. The `ai` module's `ai::follow` accepts both kinds of map."
+msgstr "`sim::findNavPath(navMesh, search, fromFeet, toFeet, points, maxPoints, count)`로 경로를 구한다. `ai` 모듈의 `ai::follow`는 두 지도를 모두 받는다."
+
+msgid "Bake again after you change the scene's solid objects or terrain, and after you rename the scene file. A development build compares the file with the scene when a match starts and warns in the console when they differ. The file is part of the game's content, so players need the same one, and it ships with the scene."
+msgstr "씬의 단단한 물체나 지형을 바꾼 뒤, 그리고 씬 파일 이름을 바꾼 뒤에는 다시 굽는다. 개발 빌드는 매치가 시작될 때 파일과 씬을 비교해 다르면 콘솔에 알린다. 이 파일은 게임 콘텐츠에 들어가므로 플레이어마다 같은 것이 있어야 하고, 씬과 함께 출시된다."
+
+msgid "The size of your characters and other settings are `navmesh.*` in the project settings: **agentRadius** is how far paths stay from walls, **agentHeight** the headroom, **stepHeight** the highest step and **maxSlope** the steepest floor. **maxHeightError** is how closely the mesh follows hills."
+msgstr "캐릭터 크기와 다른 설정은 프로젝트 설정의 `navmesh.*`다. **agentRadius**는 경로가 벽에서 떨어지는 거리, **agentHeight**는 머리 위 공간, **stepHeight**는 가장 높은 계단, **maxSlope**는 가장 가파른 바닥이다. **maxHeightError**는 메시가 언덕을 얼마나 가깝게 따라가는지다."
 
 msgid "Water"
 msgstr "물"
