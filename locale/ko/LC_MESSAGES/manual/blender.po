@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 20:26+0900\n"
+"POT-Creation-Date: 2026-12-28 04:32+0000\n"
 "PO-Revision-Date: 2026-10-21 18:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -130,8 +130,8 @@ msgstr "Blender (x, y, z)는 엔진 (x, z, y)가 됩니다. glTF 내보내기와
 msgid "**Terrain:** rays are cast down onto the mesh in world space, so a rotated terrain is sampled as seen from above. `mealkit_resolution` sets the samples per side (default 129). The result is the 16-bit PNG `assets/terrain/<scene>_<object>.png`; the box is the mesh bounds, so the height range is the mesh's own. Scatter writes `assets/terrain/<scene>_<object>.scatter`."
 msgstr "**지형:** 광선을 월드 공간에서 메시 위로 아래 방향으로 쏘므로, 회전된 지형도 위에서 본 대로 샘플링됩니다. `mealkit_resolution`이 한 변의 샘플 수입니다(기본 129). 결과는 16비트 PNG `assets/terrain/<scene>_<object>.png`이고, 박스는 메시 경계라서 높이 범위는 메시 자체의 것입니다. 흩뿌리기는 `assets/terrain/<scene>_<object>.scatter`를 씁니다."
 
-msgid "**Lights and cameras in `obj_*`:** a Blender point light becomes `point_light` (color converted to sRGB, watts divided by **Watts per intensity** in the panel, default 200, gives the intensity; a custom distance is the range). Sun, spot and area lights are skipped with a warning. A camera becomes `virtual_camera` (body Fixed, vertical field of view from the render aspect, rotation rebuilt from the view and up directions because engine cameras look along +Z)."
-msgstr "**`obj_*` 안의 조명과 카메라:** Blender 점광원은 `point_light`가 됩니다(색은 sRGB로 변환, 와트를 패널의 **Watts per intensity**(기본 200)로 나눈 값이 밝기, 커스텀 거리가 범위). 태양·스폿·영역 조명은 경고와 함께 건너뜁니다. 카메라는 `virtual_camera`가 됩니다(본체 Fixed, 세로 시야각은 렌더 종횡비에서, 엔진 카메라가 +Z를 바라보므로 회전은 시선과 위쪽 방향에서 다시 만듭니다)."
+msgid "**Lights and cameras in `obj_*`:** a Blender point light becomes `point_light` (color converted to sRGB, watts divided by **Watts per intensity** in the panel, default 200, gives the intensity; a custom distance is the range). A spot light becomes a `point_light` with a cone: half the spot size, the blend as softness, **Shadow** and the radius. A custom property `cookie` names the picture it shines through. Sun and area lights are skipped with a warning. A camera becomes `virtual_camera` (body Fixed, vertical field of view from the render aspect, rotation rebuilt from the view and up directions because engine cameras look along +Z)."
+msgstr "**`obj_*` 안의 조명과 카메라:** Blender 점광원은 `point_light`가 됩니다(색은 sRGB로 변환, 와트를 패널의 **Watts per intensity**(기본 200)로 나눈 값이 밝기, 커스텀 거리가 범위). 스폿 조명은 원뿔이 있는 `point_light`가 됩니다(스폿 크기의 절반, 블렌드가 부드러움, **Shadow**와 반지름). 커스텀 속성 `cookie`에 빛이 통과할 그림을 적습니다. 태양·영역 조명은 경고와 함께 건너뜁니다. 카메라는 `virtual_camera`가 됩니다(본체 Fixed, 세로 시야각은 렌더 종횡비에서, 엔진 카메라가 +Z를 바라보므로 회전은 시선과 위쪽 방향에서 다시 만듭니다)."
 
 msgid "**Parents:** a Blender parent that is exported too becomes the entity `parent`, with a transform relative to it. A rotated child under a non-uniformly scaled parent can't be stored: the export warns and drops the shear."
 msgstr "**부모:** 함께 내보내지는 Blender 부모는 엔티티의 `parent`가 되고, 변환은 부모 기준 상대값입니다. 비균등 스케일 부모 아래의 회전된 자식은 저장할 수 없습니다. 내보내기가 경고하고 전단(shear)을 버립니다."
@@ -269,4 +269,3 @@ msgstr "[비용] 창에는 모든 표면 셰이더가 추가 명령 수, 텍스�
 
 msgid "The color of a feature appears after its main value is added. Colors are linear; values above 1 make the glow brighter. The engine warns when it finds a `mealkit_` property it does not know."
 msgstr "기능의 색은 큰 값을 더한 뒤에 보인다. 색은 선형이고 1보다 크면 더 밝게 빛난다. 엔진은 모르는 `mealkit_` 속성을 보면 경고한다."
-
