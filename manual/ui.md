@@ -234,7 +234,19 @@ end
 - Besides the properties above, `x`, `y` (moves the node, in logical units), `scale` (about its center), `rotation` (degrees) and `sweep` can be animated, with keys or with a from and to line. `x`, `y` and `scale` take the children along; `rotation` turns only the node's own shape or picture.
 - A node with `play pop` and `loop once` plays it each time it appears. With `on hide play <name>` it stays until that animation has ended.
 
-The **Timeline** in the MkUI Designer edits the keys with the mouse.
+More lines in `animate`, and on the node that plays it:
+
+| Line | Meaning |
+|---|---|
+| `delay <seconds>` in `animate` | it stands at its start that long, wherever it is played |
+| `event <seconds> <action>` in `animate` | the action is sent when the animation gets there: a sound, the next step |
+| `onEnd <action>` in `animate` | the action is sent when it is over; one that goes on forever never sends it |
+| `path <x0> <y0> <x1> <y1> ... [turn]` in `animate` | moves the node along a smooth line through these points, counted from where the layout puts it; `turn` also turns it the way it goes |
+| `playDelay <seconds> [<more>]` on a node | this node waits that long; `<more>` is added for each row or sibling before it |
+
+An animation in `assets/ui/theme.ui` is shared: every screen can play it, and changing it there changes it everywhere.
+
+The **Timeline** in the MkUI Designer edits all of this with the mouse.
 
 ## Components with parameters, slots and parts
 
@@ -307,7 +319,8 @@ use settings ui/components/card.ui
 end
 ```
 
-- A component has one slot. The children are added after what the slot node already holds. A component without a slot keeps the older behaviour: the children go at the end of the component's root.
+- A component with more than one place for children gives them names: `slot header` and `slot buttons` in the component, and `into header` or `into buttons` on a child in the `use` block. A child without `into` goes to the slot without a name. A name the component doesn't have is an error.
+- The children are added after what the slot node already holds. A component without a slot keeps the older behaviour: the children go at the end of the component's root.
 - A component that uses another component cannot pass its own slot on; give the inner component's `use` block the children instead.
 
 ### Slider and scroll bar thumbs
@@ -345,9 +358,14 @@ It is drawn as a small keycap. A `prompt` line in `theme.ui` replaces it with a 
 |---|---|
 | `safeArea` | The children stay out of what a notch, system bars or the edge of a TV cover. The node itself still fills the screen, so a background on it has no gap. Also works on the board |
 | `bleed` | On a child of a `safeArea` node: goes to the edges all the same |
+| `at width <op> <n> ...`, `at height <op> <n> ...` | By how large the screen is in the hand: pixels at 96 dots an inch, so 1080 pixels at 480 dpi count as 216 |
+| `at dpi <op> <n> ...`, `at device <name> ...` | By how fine the screen is, and by what it is: `desktop`, `phone`, `tablet`, `handheld`, `tv` or `headset` |
+| `aspectRatio <w> [<h>]` | Keeps a frame or picture in that shape. The height follows the width; with `size hug <h>` the width follows the height, and with `size fill fill` it is the largest that fits |
 | `at portrait <property line>` | The line applies only on a screen of that shape: `portrait`, `landscape`, `ultrawide` (from 2.3 to 1) or a comparison such as `at aspect < 1.5 ...` (width divided by height) |
 
 `at portrait layout column` stacks a row on a phone held upright, and `at portrait size 1080 1920` on the board changes the reference size. The game tells the engine what is covered, in pixels, with `ctx.ui.setSafeArea(top, right, bottom, left)`, and `ctx.ui.setSafeMargin(0.05f)` keeps 5% free on every side for a TV. The engine does not read the notch from the device yet.
+
+Several conditions in a row must all hold: `at device phone at portrait gap 8`. The window tells the dpi and the device: phone, tablet or television on Android, phone or tablet in a browser with a touch screen, `handheld` on a Steam Deck, `desktop` otherwise. A browser reports the scale of the page instead of a real dpi. A game that knows better, for example in a headset, says so with `ctx.ui.setDisplay(dpi, mkui::DeviceClass::Headset)`.
 
 ### Rings and masks
 
@@ -358,11 +376,72 @@ It is drawn as a small keycap. A `prompt` line in `theme.ui` replaces it with a 
 | `sweepFrom <degrees> [back]` | Where it starts, clockwise from the top; `back` runs counterclockwise |
 | `clip round` | Cuts the children to the node's rounded corners: round portraits |
 | `mask <picture>` | Shows the node and its children only where the picture is opaque |
+| `backdropBlur <radius>` | Blurs what lies behind the node, the game included: glass panels. Give the node a fill that lets it through |
+| `blur <radius>` | Blurs the node with everything in it. It works in `on <state>` and `when` lines, `transition` and `animate`, so a menu can go out of focus behind a dialog |
 | `blend invert` | The node's own shape, picture or text turns what is behind it to its negative: white all of it, black nothing, by its opacity. A white frame over the whole screen with an `opacityField` is a flash |
+
+A blur costs some passes over its box each frame, so use few and keep them small. At 0 it costs nothing.
 
 ### Long lists
 
-`virtual` on a `list` inside a `scroll` area makes only the rows in view, so a list of a thousand rows costs as much as one of twenty. All rows need the same fixed size in the scroll direction. Focus, clicks and `listIndex` work as in any list.
+`virtual` on a `list` inside a `scroll` area makes only the rows in view, so a list of a thousand rows costs as much as one of twenty. In a column the rows may have different heights, for example a chat with messages of one or five lines: a row is measured when it first comes into view, and what is on the screen stays where it is. Focus, clicks and `listIndex` work as in any list.
+
+### Trees and tables
+
+```text
+frame tree
+  size 420 hug
+  layout column
+  list nodes
+  foldBy depth
+  rowKey id
+  frame treeRow
+    size fill 40
+    layout row
+    indent depth 24
+    frame arrow
+      size 24 24
+      shape path 24 24 M4 8L20 8L12 18Z
+      fill $text
+      folds
+      visible {row.parent}
+      when {row.folded} turn -90
+    end
+    text treeName
+      content {name}
+    end
+  end
+end
+```
+
+- A tree is a flat list whose rows have their depth in a number field. `foldBy <field> [closed]` lets a row fold away the deeper ones behind it, and `folds` marks the node of the row that does it when pressed. `closed` starts with all of them folded.
+- `{row.folded}` and `{row.parent}` tell whether a row is folded and whether it has rows below it. With `rowKey` a row stays folded when the game changes the array.
+- `sameWidth <group>` makes the cells of a column as wide as the widest. `resizes <group> [<min> <max> [<field>]]` on a node beside a heading is the line the player drags to set that width; left and right move it with the focus on it, a double click goes back. The field, a number of the view model, keeps the width.
+
+### Minimaps
+
+```text
+frame minimap
+  size 240 240
+  clip round
+  radius 120
+  layout map playerX playerY 0.5 turn playerYaw
+  list markers
+  frame marker
+    size 12 12
+    fill $accent
+    mapAt x y edgeCircle
+  end
+end
+```
+
+`layout map <x> <y> <units> [turn <degrees>] [yUp]` puts the world point x, y in the middle and makes one unit of the world that many units large. Each value is a field or a number; `yUp` is for worlds whose y goes up. `mapAt <x> <y>` says where a child lies in the world. `edge` or `edgeCircle` behind it holds the child at the border while it is out of view. `mapSize <w> <h>` gives its size in the world and turns it with the map, for the picture of the ground.
+
+### Focus groups and several fingers
+
+`focusGroup` on a frame keeps the directions of the keyboard and gamepad among the widgets in it while there is one that way. Coming back to the group goes to the widget that had the focus last, and Tab passes the group as one stop.
+
+On a touch screen each finger presses a button or drags a slider of its own. `ctx.ui.wantsFinger(id)` tells the game which fingers of `Input::fingers()` are on a widget.
 
 ### Tooltips
 
@@ -517,8 +596,11 @@ Screens are edited in the **MkUI Designer**, a separate tool from the MkUI repos
 - **Properties**: **Styles** picks the node's styles, and the rows show the value the node ends up with; editing a row writes the node's own line (a screen's own style blocks are edited in **Source**, theme styles in **Theme**). With several nodes selected a new value goes to all of them, and the buttons at the top align them or make their gaps equal. There are rows for position, width and height (Fixed, Fit content or Fill), the anchor (the edge or center a node outside a layout keeps its distance to, with stretch and scale), how a frame places its children (free, row, column or grid, with wrap, justify, align, gap and padding), fill and text color, corner radius, opacity, text content, size, font and alignment, the image file, and **Behaviour** (button, toggle, slider, list, scroll area or text input, with its action and field). Below them every line of the node as text.
 - **Gradient fills** have a bar with their colors in **Properties**. Double-click the bar to add a color, drag a mark to move it, right-click a mark to remove it.
 - **Timeline** (beside **Problems**): the animations of the screen, with a row for each property. Drag a key to move it, double-click a row to add one, press `Delete` to remove it; its time, value and easing are in the row above. Drag the time line to see that moment on the selected node, or press play. Rename an animation in **Source**.
-- **Screen shapes**: the resolution list has an ultrawide screen and phones with a notch; **View > Show covered edges** tints what they cover. Moving or resizing a node changes the `at` line that is active on the chosen screen. **View > Gamepad prompts** shows `<action:name>` as on a gamepad.
-- **Library**: Panel, Text, Image, Button, Toggle, Slider, Progress bar, Text input, List, Scroll area, Cooldown ring, Round picture, Item slots, Tooltip, Key prompt and the project's components. Click one to add it to the selection, or drag it onto the preview. **Make component** moves a selected frame to `ui/components/<name>.ui` and leaves a `use` in its place.
+  - Under the settings are how long it waits, the action at its end and its path; the points of the path can be dragged in the preview, and a double click on the line adds one. Actions on the way have a row of their own.
+  - **Whole screen** (the first button) puts every node that plays something when the screen opens under the other, on one time line. Drag a bar to let that node wait, or click it to see its keys below it.
+  - **Move to the theme** shares an animation with every screen; **Copy into this screen** makes one of the theme changeable here alone.
+- **Screen shapes**: the resolution list has an ultrawide screen, a tablet, a television and phones with a notch, each with its dpi and device; **View > Show covered edges** tints what they cover. Moving or resizing a node changes the `at` line that is active on the chosen screen. **View > Gamepad prompts** shows `<action:name>` as on a gamepad.
+- **Library**: Panel, Text, Image, Button, Toggle, Slider, Progress bar, Text input, List, Scroll area, Cooldown ring, Round picture, Item slots, Tooltip, Key prompt, Minimap, Tree, Table and the project's components. Click one to add it to the selection, or drag it onto the preview. **Make component** moves a selected frame to `ui/components/<name>.ui` and leaves a `use` in its place.
 - **Edit menu**: cut, copy, paste and duplicate (`Ctrl+X`, `C`, `V`, `D`) work in the tree and the preview, also from one screen to another; **Wrap in frame** (`Ctrl+G`) puts the selection in a new frame. Drag nodes in the tree to change their order or parent.
 - **Theme**: the colors, numbers, shadows, styles, gradients, fonts and pictures of `ui/theme.ui`; the screen follows while you change them. The number at the end of a row shows how often it is used. Click it to see and open those places, to rename the entry in the theme and every screen, or to remove one nothing uses. Undoing a rename takes the old name back in all those files, until you open another screen. `Ctrl+S` saves the screen and the theme.
 - **Values**: fake view model values so lists and bound texts show (`art/ui/samples/<screen>.values`, not shipped). Pictures without a value show a placeholder box. A **value set** keeps the screen in one situation, such as a HUD during a chase: **+** saves the values on screen under a name (`<screen>.<set>.values`), and the list above the preview switches between them. **Everything on** shows every part of the screen at once. **From a running game** lists the games and editors playing this project; **Take values** copies the view model that game has bound to the screen, with the lists inside its rows, and **Follow** keeps doing it while the game runs. Names the game translates itself can differ per language: while the preview shows another language than the project's, **Own values in <language>** in that list keeps what you change for that language alone (`<screen>.<set>@<language>.values`). **Take picture** puts the running game, without its UI, behind the screen in the preview (`<screen>.png` beside the values); **View > Show the game behind it** hides it.
