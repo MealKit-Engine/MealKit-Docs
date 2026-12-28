@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 18:09+0000\n"
+"POT-Creation-Date: 2026-12-28 18:57+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -145,8 +145,8 @@ msgid "**Preferences**: **Project > Settings, Preferences page** sets the camera
 msgstr "**환경설정**: **프로젝트 > 설정의 환경설정 페이지**에서 카메라 속도, 글자 크기, 자동 저장 간격, 코드 편집기, 파일 형식마다 열 프로그램을 정한다. 창 배치는 프로젝트마다 `build\\editor\\layout.ini`에 따로 저장된다. F1을 누르면 단축키 목록이 나온다."
 
 #, python-brace-format
-msgid "**Viewport toolbar**: the row along the top of the viewport switches the floor grid and perspective or orthographic, and **Open in MkRender** opens the scene there. View modes, the pixel inspector and the camera speed are MkRender's (see {doc}`tools`). While playing, the left of the row shows the play status. Click the axis cube at the top right of the picture to look from that side."
-msgstr "**뷰포트 툴바**: 뷰포트 맨 위 한 줄에서 바닥 그리드와 원근·정사영을 바꾸고, **MkRender에서 열기**로 씬을 MkRender에서 연다. 보기 모드, 픽셀 검사기, 카메라 속도는 MkRender에 있다({doc}`tools` 참고). 플레이 중에는 이 줄 왼쪽에 플레이 상태가 나온다. 화면 오른쪽 위 축 상자를 누르면 그쪽에서 보게 된다."
+msgid "**Viewport toolbar**: the row along the top of the viewport switches the floor grid and perspective or orthographic, and **Open in MkRender** opens the scene there. The figures button shows the scene's navigation mesh, the floor AI characters can walk on. View modes, the pixel inspector and the camera speed are MkRender's (see {doc}`tools`). While playing, the left of the row shows the play status. Click the axis cube at the top right of the picture to look from that side."
+msgstr "**뷰포트 툴바**: 뷰포트 맨 위 한 줄에서 바닥 그리드와 원근·정사영을 바꾸고, **MkRender에서 열기**로 씬을 MkRender에서 연다. 사람 모양 버튼은 씬의 내비게이션 메시, 곧 AI 캐릭터가 걸을 수 있는 바닥을 보여 준다. 보기 모드, 픽셀 검사기, 카메라 속도는 MkRender에 있다({doc}`tools` 참고). 플레이 중에는 이 줄 왼쪽에 플레이 상태가 나온다. 화면 오른쪽 위 축 상자를 누르면 그쪽에서 보게 된다."
 
 msgid "**Camera**: the wheel moves toward the point under the mouse, and the toolbar switches between perspective and orthographic. Ctrl+1 to Ctrl+9 save camera bookmarks for the scene; 1 to 9 go back to them."
 msgstr "**카메라**: 휠은 마우스가 가리키는 곳 쪽으로 움직이고, 툴바에서 원근과 정사영을 바꾼다. Ctrl+1~9는 씬의 카메라 북마크를 저장하고 1~9로 돌아간다."
@@ -157,8 +157,9 @@ msgstr "**프로파일러**: **창 > 프로파일러**(또는 상태 표시줄�
 msgid "**Jump to code**: click a blue `file(line)` line in the build output or the console to open it in the code editor set in Preferences (VS Code by default)."
 msgstr "**코드로 이동**: 빌드 출력이나 콘솔의 파란 `파일(줄)` 줄을 누르면 환경설정의 코드 편집기(기본 VS Code)로 열린다."
 
-msgid "**Scenes**: **Scene > Open...** (`Ctrl+O`) opens a scene to look at and play, and **Scene > Recent Scenes** reopens the scenes you used last in this project. **Scene > Open in MkRender** edits the open scene; right-click a scene in **Assets** and choose **Set as Start Scene** to make the game start with it (`scene` in `mealkit.project`)."
-msgstr "**씬**: **씬 > 열기...**(`Ctrl+O`)는 보고 플레이할 씬을 열고, **씬 > 최근 씬**은 이 프로젝트에서 최근에 쓴 씬을 다시 연다. **씬 > MkRender에서 열기**로 열린 씬을 편집한다. **에셋**에서 씬을 오른쪽 클릭하고 **시작 씬으로**를 고르면 게임이 그 씬으로 시작한다(`mealkit.project`의 `scene`)."
+#, python-brace-format
+msgid "**Scenes**: **Scene > Open...** (`Ctrl+O`) opens a scene to look at and play, and **Scene > Recent Scenes** reopens the scenes you used last in this project. **Scene > Open in MkRender** edits the open scene; right-click a scene in **Assets** and choose **Set as Start Scene** to make the game start with it (`scene` in `mealkit.project`). **Scene > Bake Navigation Mesh** works out where AI characters can walk in the open scene ({doc}`game_code`)."
+msgstr "**씬**: **씬 > 열기...**(`Ctrl+O`)는 보고 플레이할 씬을 열고, **씬 > 최근 씬**은 이 프로젝트에서 최근에 쓴 씬을 다시 연다. **씬 > MkRender에서 열기**로 열린 씬을 편집한다. **에셋**에서 씬을 오른쪽 클릭하고 **시작 씬으로**를 고르면 게임이 그 씬으로 시작한다(`mealkit.project`의 `scene`). **씬 > 내비게이션 메시 굽기**는 열린 씬에서 AI 캐릭터가 걸을 수 있는 곳을 계산한다({doc}`game_code`)."
 
 #, python-brace-format
 msgid "**Play from here**: Shift+F5 (the list by the play button) starts a solo game with the player under the editor camera. MkRender asks for the same from its own camera ({doc}`scene_editor`). The scene file does not change."

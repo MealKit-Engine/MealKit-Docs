@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 15:45+0000\n"
+"POT-Creation-Date: 2026-12-28 18:57+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -174,8 +174,8 @@ msgstr "게임 코드 (`sim/`, `view/`, `app/`)"
 msgid "`assets/`"
 msgstr "`assets/`"
 
-msgid "Only what ships with the game. Directly inside it: the kind folders `scenes/ prefabs/ models/ textures/ sounds/ voices/ effects/ ui/ fonts/ tables/ strings/ lut/ probes/ terrain/ animation/ cutscenes/ dialogue/` and the fixed files `game.tuning`, `view.tuning`, `input.bindings`, `game.feedback`, `sounds.events`. Subfolders inside a kind folder are free"
-msgstr "출시에 들어가는 것만. 바로 밑에는 종류 폴더 `scenes/ prefabs/ models/ textures/ sounds/ voices/ effects/ ui/ fonts/ tables/ strings/ lut/ probes/ terrain/ animation/ cutscenes/ dialogue/`와 정해진 파일 `game.tuning`, `view.tuning`, `input.bindings`, `game.feedback`, `sounds.events`. 종류 폴더 안의 하위 폴더는 자유"
+msgid "Only what ships with the game. Directly inside it: the kind folders `scenes/ prefabs/ models/ textures/ sounds/ voices/ effects/ ui/ fonts/ tables/ strings/ lut/ probes/ terrain/ animation/ cutscenes/ dialogue/ navmesh/` and the fixed files `game.tuning`, `view.tuning`, `input.bindings`, `game.feedback`, `sounds.events`. Subfolders inside a kind folder are free"
+msgstr "출시에 들어가는 것만. 바로 밑에는 종류 폴더 `scenes/ prefabs/ models/ textures/ sounds/ voices/ effects/ ui/ fonts/ tables/ strings/ lut/ probes/ terrain/ animation/ cutscenes/ dialogue/ navmesh/`와 정해진 파일 `game.tuning`, `view.tuning`, `input.bindings`, `game.feedback`, `sounds.events`. 종류 폴더 안의 하위 폴더는 자유"
 
 msgid "`art/`"
 msgstr "`art/`"
@@ -250,3 +250,4 @@ msgstr "`GameSession`(`GameInstance` 구현), `main.cpp`(`MEALKIT_GAME_MAIN`), `
 #, python-brace-format
 msgid "The rules for `sim/` are in the engine's {engine}`coding model <docs/CODING_MODEL.md>` (\"Determinism rules\"). See also {doc}`multiplayer`."
 msgstr "`sim/` 규칙은 엔진의 {engine}`코딩 방식 <docs/CODING_MODEL.md>`(\"결정론 규칙\")에 있다. {doc}`multiplayer`도 본다."
+

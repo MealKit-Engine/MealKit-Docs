@@ -81,6 +81,7 @@ The example game is called `sandbox`. In a game project, the executables carry t
 | `--test <file>` [`--update-expected`] | Run a scenario test (`tests/*.scenario`) and check state values |
 | `--project <folder>` | Read `assets/` and `modules/` from this project folder instead of the one the program was built from |
 | `--bots <n>` | A match with n scripted players in one process, without a session (balance runs) |
+| `--bake-navmesh`, `--check-navmesh` | Bake the navigation mesh of the start scene (or `--scene <file>`) into `assets/navmesh/<scene>.navmesh` and exit; or only check that the file is what a bake would write now (exit 2 when it isn't) |
 | `--write-kinds`, `--final-state`, `--query` [`--query-path <path>`], `--gym` | Write `kinds.txt`/`systems.txt` for MkRender; print the final state numbers, and a `ROUND <n> ticks <t> winner <side>` line per finished round if the game reports rounds; print one JSON `QUERY` line (needs `--exit-tick`); learning-agent environment over stdin/stdout |
 
 Window options (`--bot`, `--vsync`, `--fps`, `--size`, `--debug`, `--mute`, `--debug-ui`, `--settings`, `--lang`) are accepted and ignored.

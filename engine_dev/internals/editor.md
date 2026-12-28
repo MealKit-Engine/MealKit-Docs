@@ -111,7 +111,7 @@ Tuning changes from the Tuning panel apply to the running game at once.
 
 With 2 to 4 players, the editor becomes the host on port 27215 and starts the same `MkEditor.exe` again in player window mode (`--player-window --join 127.0.0.1:27215`), one process per extra player. This is like Unity's Multiplayer Play Mode. A player window takes the same game options as the shipped exe and runs the same loop, `game::runGame`; only the window title, a muted start, no player files and no Steam login differ (`game::GameRunOptions`).
 
-- The scene being edited is saved to `build\windows\Editor\play\play.scene`, and the player windows load that copy, so unsaved edits are included.
+- The scene being edited is saved to `build\windows\Editor\play\scene\<scene name>.scene`, and the player windows load that copy, so unsaved edits are included.
 - Every player builds the same content hash from the scene, models, tuning, project settings and tables. A peer with different data is refused, as in a real match.
 - Game tuning changes are **not** applied during multiplayer play, because peers would then simulate with different values and desync. Display tuning (`view.tuning`) is only seen, so the editor rewrites a copy that player windows read again (at most every 0.2 seconds).
 - If the player windows do not connect within 30 seconds, play stops. Their logs are `build\windows\Editor\play\player<n>.log`.

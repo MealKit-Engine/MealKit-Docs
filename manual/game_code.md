@@ -143,6 +143,55 @@ Pawns don't move their physics bodies themselves: each one has a `mealkit::sim::
 - Each tick, `controlPawns` turns input or AI into a `MoveIntent` (direction and jump) and calls `move()`; after the physics step `sensePawns` calls `senseMover()` to read position, velocity and `mover.grounded`. Use `moverVelocity`/`setMoverVelocity` to launch a pawn (jump pads) in any mode.
 - All modes are hashed, snapshotted and sent to late joiners, so switching modes needs no multiplayer work.
 
+### Movement that comes from an animation
+
+A lunge, a dodge or a climb looks right when the character moves exactly as far as its clip does. A row of `assets/tables/motion.table` turns a clip into a movement the simulation can play:
+
+```text
+@format table 1
+
+row chaser.lunge
+model models/characters/rig_figure.glb
+clip lunge
+joint hips
+```
+
+`joint` is the bone whose travel moves the character. `speed` and `scale` change how fast and how far, and `vertical true` moves it up and down too, instead of gravity. When a match starts, the engine turns every row into whole millimeters per tick, so all players get the same numbers.
+
+1. Declare the table in `sim/Tables.h`: `MEALKIT_TABLE(RootMotionRow, "tables/motion.table", 0);` with `using mealkit::asset::RootMotionRow;`.
+2. Keep an `asset::RootMotions motions` in the `World` and call `motions.load(models)` in `World::reset`.
+3. Keep the tick of the movement and its direction in the pawn (they are state), and give each tick's velocity to the mover:
+
+```cpp
+const mealkit::asset::RootMotion* motion = world.motions.find("chaser.lunge");
+if (motion && pawn.lunging) {
+    intent.driven = true;
+    intent.drive = motion->velocity(pawn.lungeTick, pawn.lungeDirection);
+    if (++pawn.lungeTick >= motion->ticks()) pawn.lunging = false;
+}
+```
+
+`driven` replaces the steering of `wish` for that tick. Walls, steps and slopes still work, so a lunge into a wall stops there. In the `.anim` state that shows the clip, write `rootMotion hips sim`: the travel is taken out of the picture, because the simulation already moves the character ({doc}`assets`). The co-op sample's chasers lunge this way (`samples/coop/sim/Pawns.cpp`).
+
+## Finding a way: AI paths
+
+An AI character needs to know where it can walk. There are two kinds of map, and both give the same paths on every PC:
+
+| Map | Made | Good for |
+|---|---|---|
+| **Navigation mesh** (`sim::NavMesh`) | Baked in the editor into `assets/navmesh/<scene>.navmesh`, read when the match starts | Hills, large scenes, several floors |
+| **Grid** (`sim::NavGrid`) | Made by `sim::bakeNavGrid` every time a match starts, with nothing to bake or store | Small flat arenas, scenes you change often |
+
+To use a navigation mesh:
+
+1. Open the scene in the editor and choose **Scene > Bake Navigation Mesh**. The editor starts a match in the background, takes the scene's static collision from it and writes the file. The figures button in the viewport toolbar shows the result: yellow lines are the edges of the walkable floor.
+2. Load it in `World::reset`, after the scene's static bodies are made: `asset::loadSceneNavMesh(scene, physics, navMesh)` returns false when the scene has no file, and the game can fall back to a grid.
+3. Ask for a path with `sim::findNavPath(navMesh, search, fromFeet, toFeet, points, maxPoints, count)`. The `ai` module's `ai::follow` accepts both kinds of map.
+
+Bake again after you change the scene's solid objects or terrain, and after you rename the scene file. A development build compares the file with the scene when a match starts and warns in the console when they differ. The file is part of the game's content, so players need the same one, and it ships with the scene.
+
+The size of your characters and other settings are `navmesh.*` in the project settings: **agentRadius** is how far paths stay from walls, **agentHeight** the headroom, **stepHeight** the highest step and **maxSlope** the steepest floor. **maxHeightError** is how closely the mesh follows hills.
+
 ## Water
 
 `water` objects in the scene are boxes with a flat surface on top (`mealkit/sim/Water.h`). The visible waves don't move the surface in the simulation.
