@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 11:56+0000\n"
+"POT-Creation-Date: 2026-12-28 08:07+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -52,12 +52,6 @@ msgstr "지금까지 만든 도구는 **MkAudio**(사운드 이벤트, {doc}`sou
 msgid "A tool is a folder with a manifest file `mealkit-tool.txt` next to its program. Put the folder in `%LOCALAPPDATA%\\MealKit\\tools\\` (for example `%LOCALAPPDATA%\\MealKit\\tools\\audio\\`), then open **Project > Settings > Tools**: it shows up there."
 msgstr "도구는 프로그램 옆에 매니페스트 파일 `mealkit-tool.txt`가 있는 폴더다. 그 폴더를 `%LOCALAPPDATA%\\MealKit\\tools\\`에 넣고(예: `%LOCALAPPDATA%\\MealKit\\tools\\audio\\`) **프로젝트 > 설정 > 도구**를 열면 목록에 나온다."
 
-msgid "MealKit-MCP"
-msgstr "MealKit-MCP"
-
-msgid "**MealKit-MCP** lets an AI assistant that speaks MCP, such as Claude Code, look at a project and run the engine's checks and tests. It has no window, so it is not in the **Tools** menu, and it needs [Node.js](https://nodejs.org/). Install it on MkManager's **Tools** page, pick your project above the cards, and press **Copy Command** on its card. Paste the command into a terminal: it adds the server to Claude Code for that project."
-msgstr "**MealKit-MCP**는 Claude Code처럼 MCP를 쓰는 AI 어시스턴트가 프로젝트를 살펴보고 엔진의 검사와 테스트를 실행하게 해 준다. 창이 없어서 **도구** 메뉴에는 나오지 않으며, [Node.js](https://nodejs.org/)가 필요하다. MkManager의 **도구** 페이지에서 설치하고, 카드 위쪽에서 프로젝트를 고른 다음 카드의 **명령 복사**를 누른다. 복사한 명령을 터미널에 붙여 넣으면 그 프로젝트용으로 Claude Code에 서버가 추가된다."
-
 msgid "To keep tools somewhere else, add a `toolPath` line to the editor settings file `%LOCALAPPDATA%\\MealKit\\editor_settings.txt`, one line per folder:"
 msgstr "도구를 다른 곳에 두려면 에디터 설정 파일 `%LOCALAPPDATA%\\MealKit\\editor_settings.txt`에 폴더마다 `toolPath` 줄을 하나씩 더한다:"
 
@@ -70,6 +64,31 @@ msgstr ""
 
 msgid "A `toolPath` folder can be a tool folder itself or a folder of tool folders. `MkEditor.exe --list-tools` prints what the editor finds, and `--tool-path <folder>` adds a folder for one run (useful while building a tool)."
 msgstr "`toolPath` 폴더는 도구 폴더 자체이거나 도구 폴더들을 담은 폴더다. `MkEditor.exe --list-tools`는 에디터가 찾은 것을 출력하고, `--tool-path <폴더>`는 이번 실행에만 폴더를 더한다(도구를 만드는 중에 쓴다)."
+
+msgid "MealKit-MCP"
+msgstr "MealKit-MCP"
+
+msgid "**MealKit-MCP** lets an AI assistant that speaks MCP, such as Claude Code, look at a project and run the engine's checks and tests. It has no window, so it is not in the **Tools** menu, and it needs [Node.js](https://nodejs.org/). Install it on MkManager's **Tools** page, pick your project above the cards, and press **Copy Command** on its card. Paste the command into a terminal: it adds the server to Claude Code for that project."
+msgstr "**MealKit-MCP**는 Claude Code처럼 MCP를 쓰는 AI 어시스턴트가 프로젝트를 살펴보고 엔진의 검사와 테스트를 실행하게 해 준다. 창이 없어서 **도구** 메뉴에는 나오지 않으며, [Node.js](https://nodejs.org/)가 필요하다. MkManager의 **도구** 페이지에서 설치하고, 카드 위쪽에서 프로젝트를 고른 다음 카드의 **명령 복사**를 누른다. 복사한 명령을 터미널에 붙여 넣으면 그 프로젝트용으로 Claude Code에 서버가 추가된다."
+
+msgid "Changes to files"
+msgstr "파일 바꾸기"
+
+msgid "With it the assistant can also change the project's files: scenes and prefabs, screens, effects, tables and sound events. It never writes them itself. The tool each file belongs to checks the new text and writes it, so MkRender, MkUI, MkFx and MkAudio have to be installed for their files. For tables, the engine's editor does it. Build your game code for the editor first: the fields of a table are declared there, and without it they can't be checked."
+msgstr "어시스턴트는 프로젝트의 파일도 바꿀 수 있다. 씬과 프리팹, 화면, 이펙트, 테이블, 사운드 이벤트가 그 대상이다. 어시스턴트가 파일을 직접 쓰지는 않는다. 파일마다 담당 도구가 새 내용을 검사하고 저장하므로, MkRender, MkUI, MkFx, MkAudio의 파일을 바꾸려면 그 도구가 설치되어 있어야 한다. 테이블은 엔진의 에디터가 맡는다. 테이블의 필드는 게임 코드에 선언되어 있으므로 먼저 게임 코드를 에디터용으로 빌드해 두어야 하며, 빌드하지 않으면 필드를 검사하지 못한다."
+
+msgid "The assistant first gets a preview with the differences and the warnings, and nothing is written until it asks for that. A change that brings a mistake into the file is refused. Ask the assistant to undo to take the last change back: the last 20 of each file are kept in the project's `build/undo-write/` folder. A file you changed yourself since then is left alone."
+msgstr "어시스턴트는 먼저 달라지는 부분과 경고를 미리 보기로 받고, 저장하라고 따로 요청하기 전에는 아무것도 저장되지 않는다. 파일에 새로운 오류를 만드는 변경은 거부된다. 마지막 변경을 되돌리려면 어시스턴트에게 실행 취소를 부탁하면 된다. 파일마다 최근 20개의 변경이 프로젝트의 `build/undo-write/` 폴더에 남는다. 그 뒤에 직접 고친 파일은 되돌리지 않고 그대로 둔다."
+
+msgid "You can do the same in a terminal, here with a dry run that only shows the difference:"
+msgstr "터미널에서도 똑같이 할 수 있다. 다음은 달라지는 부분만 보여 주는 시험 실행의 예다:"
+
+msgid ""
+"MkRender.exe --write scenes/arena.scene --from new.scene --project D:\\Games\\MyGame --dry-run\n"
+"MkRender.exe --undo-write scenes/arena.scene --project D:\\Games\\MyGame\n"
+msgstr ""
+"MkRender.exe --write scenes/arena.scene --from new.scene --project D:\\Games\\MyGame --dry-run\n"
+"MkRender.exe --undo-write scenes/arena.scene --project D:\\Games\\MyGame\n"
 
 msgid "Live connection"
 msgstr "라이브 연결"

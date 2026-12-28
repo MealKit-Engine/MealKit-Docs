@@ -19,11 +19,6 @@ The tools made so far are **MkAudio** (sound events, {doc}`sound`), **MkUI** (ga
 
 A tool is a folder with a manifest file `mealkit-tool.txt` next to its program. Put the folder in `%LOCALAPPDATA%\MealKit\tools\` (for example `%LOCALAPPDATA%\MealKit\tools\audio\`), then open **Project > Settings > Tools**: it shows up there.
 
-### MealKit-MCP
-
-**MealKit-MCP** lets an AI assistant that speaks MCP, such as Claude Code, look at a project and run the engine's checks and tests. It has no window, so it is not in the **Tools** menu, and it needs [Node.js](https://nodejs.org/).
-Install it on MkManager's **Tools** page, pick your project above the cards, and press **Copy Command** on its card. Paste the command into a terminal: it adds the server to Claude Code for that project.
-
 To keep tools somewhere else, add a `toolPath` line to the editor settings file `%LOCALAPPDATA%\MealKit\editor_settings.txt`, one line per folder:
 
 ```text
@@ -32,6 +27,24 @@ toolPath D:\MealKitTools
 ```
 
 A `toolPath` folder can be a tool folder itself or a folder of tool folders. `MkEditor.exe --list-tools` prints what the editor finds, and `--tool-path <folder>` adds a folder for one run (useful while building a tool).
+
+### MealKit-MCP
+
+**MealKit-MCP** lets an AI assistant that speaks MCP, such as Claude Code, look at a project and run the engine's checks and tests. It has no window, so it is not in the **Tools** menu, and it needs [Node.js](https://nodejs.org/).
+Install it on MkManager's **Tools** page, pick your project above the cards, and press **Copy Command** on its card. Paste the command into a terminal: it adds the server to Claude Code for that project.
+
+#### Changes to files
+
+With it the assistant can also change the project's files: scenes and prefabs, screens, effects, tables and sound events. It never writes them itself. The tool each file belongs to checks the new text and writes it, so MkRender, MkUI, MkFx and MkAudio have to be installed for their files. For tables, the engine's editor does it. Build your game code for the editor first: the fields of a table are declared there, and without it they can't be checked.
+
+The assistant first gets a preview with the differences and the warnings, and nothing is written until it asks for that. A change that brings a mistake into the file is refused. Ask the assistant to undo to take the last change back: the last 20 of each file are kept in the project's `build/undo-write/` folder. A file you changed yourself since then is left alone.
+
+You can do the same in a terminal, here with a dry run that only shows the difference:
+
+```bat
+MkRender.exe --write scenes/arena.scene --from new.scene --project D:\Games\MyGame --dry-run
+MkRender.exe --undo-write scenes/arena.scene --project D:\Games\MyGame
+```
 
 ## Live connection
 
