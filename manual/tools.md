@@ -53,6 +53,12 @@ MkRender.exe --undo-rename --project D:\Games\MyGame
 **MealKit-MCP** lets an AI assistant that speaks MCP, such as Claude Code, look at a project and run the engine's checks and tests. It has no window, so it is not in the **Tools** menu, and it needs [Node.js](https://nodejs.org/).
 Install it on MkManager's **Tools** page, pick your project above the cards, and press **Copy Command** on its card. Paste the command into a terminal: it adds the server to Claude Code for that project.
 
+What the assistant sees and knows:
+
+- **Pictures**: a rendered scene, an effect, the editor or the running game, and the screenshot of a bug report come back as a picture it can look at.
+- **This manual** and the list of the engine's functions: it searches them instead of guessing names.
+- **What each action does**: every one is marked as only reading or as changing something, so that your AI program can ask you before a change. While a long test or build runs, the program shows how far it is, and stopping it there also stops the test or build.
+
 #### Changes to files
 
 With it the assistant can also change the project's files: scenes and prefabs, screens, effects, tables and sound events. It never writes them itself. The tool each file belongs to checks the new text and writes it, so MkRender, MkUI, MkFx and MkAudio have to be installed for their files. For tables, the engine's editor does it. Build your game code for the editor first: the fields of a table are declared there, and without it they can't be checked.
@@ -65,6 +71,10 @@ You can do the same in a terminal, here with a dry run that only shows the diffe
 MkRender.exe --write scenes/arena.scene --from new.scene --project D:\Games\MyGame --dry-run
 MkRender.exe --undo-write scenes/arena.scene --project D:\Games\MyGame
 ```
+
+#### Tests and bug reports
+
+With MkQA installed, the assistant can read a bug report or crash report of your game with its screenshot, open it in the editor at the tick it was made, and turn it into a test. It can also write [scenario tests](game_code.md) of its own, run them, and run the multiplayer test over a bad network. Try a sentence like "write a test that a pushed player respawns after 3 seconds". Running tests needs the Release build of your game, so build it again after you change code.
 
 ## Language
 

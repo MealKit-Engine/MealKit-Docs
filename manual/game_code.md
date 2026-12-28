@@ -277,4 +277,12 @@ MkQA uses this: in its report list, **Save as Scenario** turns a bug report's, c
 
 Without a window: `MkQA --run-tests --project <folder>`, with `--suite quick`, `--retry 1`, `--random 50` or `--mp-test --clients 1,3 --lag 0,80`. `--junit <file.xml>` writes the results for a CI service, `--html <file>` a page to read. A nightly run is this line in a scheduled job of your CI.
 
+More for a terminal, all with `--project <folder>`:
+
+| Command | What it does |
+|---|---|
+| `MkQA --fields --file tests/push.scenario --tick 180` | the state's fields with their values after that tick (`3s` works too) |
+| `MkQA --write tests/push.scenario --from new.txt` | checks a scenario and saves it; `--dry-run` only shows the difference, `--undo-write tests/push.scenario` takes the last one back |
+| `MkQA --open <report>` | opens a bug report or replay in the editor at its tick |
+
 **Results per build.** MkQA keeps the results of every build as text and says what broke since the build before, what was fixed and what got slower (**Build History**, or `MkQA --history`). They stay on your computer unless `results <folder>` in `qa/settings.txt` names another folder. **Checklists** are for what a person has to look at: text files in `qa/checklists/` with one `- item` per line, and MkQA notes who found what in which build.

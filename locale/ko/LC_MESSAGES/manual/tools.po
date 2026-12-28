@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 09:28+0000\n"
+"POT-Creation-Date: 2026-12-28 12:37+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -104,6 +104,18 @@ msgstr "MealKit-MCP"
 msgid "**MealKit-MCP** lets an AI assistant that speaks MCP, such as Claude Code, look at a project and run the engine's checks and tests. It has no window, so it is not in the **Tools** menu, and it needs [Node.js](https://nodejs.org/). Install it on MkManager's **Tools** page, pick your project above the cards, and press **Copy Command** on its card. Paste the command into a terminal: it adds the server to Claude Code for that project."
 msgstr "**MealKit-MCP**는 Claude Code처럼 MCP를 쓰는 AI 어시스턴트가 프로젝트를 살펴보고 엔진의 검사와 테스트를 실행하게 해 준다. 창이 없어서 **도구** 메뉴에는 나오지 않으며, [Node.js](https://nodejs.org/)가 필요하다. MkManager의 **도구** 페이지에서 설치하고, 카드 위쪽에서 프로젝트를 고른 다음 카드의 **명령 복사**를 누른다. 복사한 명령을 터미널에 붙여 넣으면 그 프로젝트용으로 Claude Code에 서버가 추가된다."
 
+msgid "What the assistant sees and knows:"
+msgstr "어시스턴트가 볼 수 있는 것과 아는 것:"
+
+msgid "**Pictures**: a rendered scene, an effect, the editor or the running game, and the screenshot of a bug report come back as a picture it can look at."
+msgstr "**그림**: 렌더링한 씬, 이펙트, 에디터나 실행 중인 게임, 버그 리포트의 스크린샷을 그림으로 받아 직접 본다."
+
+msgid "**This manual** and the list of the engine's functions: it searches them instead of guessing names."
+msgstr "**이 매뉴얼**과 엔진 함수 목록: 이름을 짐작하지 않고 찾아본다."
+
+msgid "**What each action does**: every one is marked as only reading or as changing something, so that your AI program can ask you before a change. While a long test or build runs, the program shows how far it is, and stopping it there also stops the test or build."
+msgstr "**동작마다 하는 일**: 읽기만 하는지 무언가를 바꾸는지가 모든 동작에 표시되어 있어, AI 프로그램이 바꾸기 전에 물어볼 수 있다. 오래 걸리는 테스트나 빌드는 진행 정도가 보이고, 거기서 중지하면 테스트나 빌드도 함께 멈춘다."
+
 msgid "Changes to files"
 msgstr "파일 바꾸기"
 
@@ -122,6 +134,12 @@ msgid ""
 msgstr ""
 "MkRender.exe --write scenes/arena.scene --from new.scene --project D:\\Games\\MyGame --dry-run\n"
 "MkRender.exe --undo-write scenes/arena.scene --project D:\\Games\\MyGame\n"
+
+msgid "Tests and bug reports"
+msgstr "테스트와 버그 리포트"
+
+msgid "With MkQA installed, the assistant can read a bug report or crash report of your game with its screenshot, open it in the editor at the tick it was made, and turn it into a test. It can also write [scenario tests](game_code.md) of its own, run them, and run the multiplayer test over a bad network. Try a sentence like \"write a test that a pushed player respawns after 3 seconds\". Running tests needs the Release build of your game, so build it again after you change code."
+msgstr "MkQA가 설치되어 있으면 어시스턴트가 게임의 버그 리포트나 크래시 리포트를 스크린샷과 함께 읽고, 리포트가 만들어진 틱으로 에디터에서 열고, 테스트로 만들 수 있다. [시나리오 테스트](game_code.md)를 직접 써서 실행하고, 나쁜 네트워크 조건에서 멀티플레이 테스트도 실행한다. \"밀려난 플레이어가 3초 뒤에 부활하는지 테스트를 써 줘\"처럼 말해 보자. 테스트 실행에는 게임의 Release 빌드가 필요하므로, 코드를 바꾼 뒤에는 다시 빌드한다."
 
 msgid "Language"
 msgstr "언어"
