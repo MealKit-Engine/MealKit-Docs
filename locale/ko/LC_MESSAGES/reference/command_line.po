@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 21:44+0900\n"
+"POT-Creation-Date: 2026-12-28 09:28+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -473,9 +473,6 @@ msgstr "`[scene file]`"
 
 msgid "Open this scene"
 msgstr "이 씬 열기"
-
-msgid "`--lang <ko|en>`"
-msgstr "`--lang <ko|en>`"
 
 msgid "Editor language for this run only (the saved setting is not changed; used for documentation screenshots)"
 msgstr "이번 실행만 에디터 언어 지정 (저장된 설정은 바꾸지 않는다. 문서 스크린샷용)"

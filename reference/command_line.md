@@ -90,7 +90,7 @@ Window options (`--bot`, `--vsync`, `--fps`, `--size`, `--debug`, `--mute`, `--d
 | (none) | The start screen: recent projects and Open folder |
 | `--project <folder>` | Open a project |
 | `[scene file]` | Open this scene |
-| `--lang <ko\|en>` | Editor language for this run only (the saved setting is not changed; used for documentation screenshots) |
+| `--lang <code>` | Editor language for this run only (the saved setting is not changed; used for documentation screenshots) |
 | `--frames <n>` | Exit after n frames |
 | `--capture <png>` | Save a screenshot before exiting |
 | `--view-mode <n>` | Start in a view mode: 1 wireframe, 2 normals, 3 LOD level, 4 overdraw, 5 material features, and more numbers for the lighting debug views of MkRender ({doc}`../manual/editor`) |
