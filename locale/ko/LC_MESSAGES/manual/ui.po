@@ -565,8 +565,44 @@ msgstr "위의 속성 말고도 `x`, `y`(노드를 논리 단위로 옮김), `sc
 msgid "A node with `play pop` and `loop once` plays it each time it appears. With `on hide play <name>` it stays until that animation has ended."
 msgstr "`play pop`과 `loop once`를 쓴 노드는 나타날 때마다 한 번 재생한다. `on hide play <이름>`을 쓰면 그 애니메이션이 끝날 때까지 남아 있다."
 
-msgid "The **Timeline** in the MkUI Designer edits the keys with the mouse."
-msgstr "MkUI Designer의 **Timeline**에서 마우스로 키를 편집한다."
+msgid "More lines in `animate`, and on the node that plays it:"
+msgstr "`animate`와, 그 애니메이션을 재생하는 노드에 쓰는 줄이 더 있다:"
+
+msgid "`delay <seconds>` in `animate`"
+msgstr "`animate` 안의 `delay <초>`"
+
+msgid "it stands at its start that long, wherever it is played"
+msgstr "어디서 재생하든 그만큼 처음 모습으로 기다린다"
+
+msgid "`event <seconds> <action>` in `animate`"
+msgstr "`animate` 안의 `event <초> <액션>`"
+
+msgid "the action is sent when the animation gets there: a sound, the next step"
+msgstr "애니메이션이 그 시점에 닿으면 액션을 보낸다. 소리나 다음 단계에 쓴다"
+
+msgid "`onEnd <action>` in `animate`"
+msgstr "`animate` 안의 `onEnd <액션>`"
+
+msgid "the action is sent when it is over; one that goes on forever never sends it"
+msgstr "끝나면 액션을 보낸다. 끝없이 반복하는 애니메이션은 보내지 않는다"
+
+msgid "`path <x0> <y0> <x1> <y1> ... [turn]` in `animate`"
+msgstr "`animate` 안의 `path <x0> <y0> <x1> <y1> ... [turn]`"
+
+msgid "moves the node along a smooth line through these points, counted from where the layout puts it; `turn` also turns it the way it goes"
+msgstr "이 점들을 지나는 부드러운 선을 따라 노드를 움직인다. 점은 레이아웃이 노드를 놓은 자리에서부터 센다. `turn`을 붙이면 가는 방향으로 돌기도 한다"
+
+msgid "`playDelay <seconds> [<more>]` on a node"
+msgstr "노드의 `playDelay <초> [<더할 초>]`"
+
+msgid "this node waits that long; `<more>` is added for each row or sibling before it"
+msgstr "이 노드가 그만큼 기다린다. `<더할 초>`는 앞에 있는 행이나 형제 노드마다 더해진다"
+
+msgid "An animation in `assets/ui/theme.ui` is shared: every screen can play it, and changing it there changes it everywhere."
+msgstr "`assets/ui/theme.ui`에 있는 애니메이션은 함께 쓴다. 모든 화면이 재생할 수 있고, 거기서 바꾸면 모든 곳에서 바뀐다."
+
+msgid "The **Timeline** in the MkUI Designer edits all of this with the mouse."
+msgstr "MkUI Designer의 **Timeline**에서 이 모두를 마우스로 편집한다."
 
 msgid "Components with parameters, slots and parts"
 msgstr "매개변수, 자리, 부품이 있는 컴포넌트"
@@ -692,8 +728,11 @@ msgstr ""
 "  end\n"
 "end\n"
 
-msgid "A component has one slot. The children are added after what the slot node already holds. A component without a slot keeps the older behaviour: the children go at the end of the component's root."
-msgstr "컴포넌트에는 자리가 하나 있다. 자식은 자리 노드가 이미 가진 것 뒤에 더해진다. 자리가 없는 컴포넌트는 예전 동작을 지킨다: 자식이 컴포넌트 루트의 끝에 붙는다."
+msgid "A component with more than one place for children gives them names: `slot header` and `slot buttons` in the component, and `into header` or `into buttons` on a child in the `use` block. A child without `into` goes to the slot without a name. A name the component doesn't have is an error."
+msgstr "자식을 넣을 자리가 여럿인 컴포넌트는 자리에 이름을 붙인다. 컴포넌트에 `slot header`, `slot buttons`라고 쓰고, `use` 블록 안의 자식에 `into header`나 `into buttons`를 쓴다. `into`가 없는 자식은 이름 없는 자리로 간다. 컴포넌트에 없는 이름은 오류다."
+
+msgid "The children are added after what the slot node already holds. A component without a slot keeps the older behaviour: the children go at the end of the component's root."
+msgstr "자식은 자리 노드가 이미 가진 것 뒤에 더해진다. 자리가 없는 컴포넌트는 예전 동작을 지킨다: 자식이 컴포넌트 루트의 끝에 붙는다."
 
 msgid "A component that uses another component cannot pass its own slot on; give the inner component's `use` block the children instead."
 msgstr "다른 컴포넌트를 쓰는 컴포넌트는 자기 자리를 넘겨줄 수 없다. 안쪽 컴포넌트의 `use` 블록에 자식을 직접 써 준다."
@@ -761,6 +800,24 @@ msgstr "`bleed`"
 msgid "On a child of a `safeArea` node: goes to the edges all the same"
 msgstr "`safeArea` 노드의 자식에 쓴다. 그래도 화면 끝까지 간다"
 
+msgid "`at width <op> <n> ...`, `at height <op> <n> ...`"
+msgstr "`at width <비교> <수> ...`, `at height <비교> <수> ...`"
+
+msgid "By how large the screen is in the hand: pixels at 96 dots an inch, so 1080 pixels at 480 dpi count as 216"
+msgstr "손에 든 화면이 실제로 얼마나 큰지로 정한다. 1인치에 96점일 때의 픽셀로 세므로, 480dpi의 1080픽셀은 216이다"
+
+msgid "`at dpi <op> <n> ...`, `at device <name> ...`"
+msgstr "`at dpi <비교> <수> ...`, `at device <이름> ...`"
+
+msgid "By how fine the screen is, and by what it is: `desktop`, `phone`, `tablet`, `handheld`, `tv` or `headset`"
+msgstr "화면이 얼마나 촘촘한지와 어떤 기기인지로 정한다. 기기는 `desktop`, `phone`, `tablet`, `handheld`, `tv`, `headset`이다"
+
+msgid "`aspectRatio <w> [<h>]`"
+msgstr "`aspectRatio <가로> [<세로>]`"
+
+msgid "Keeps a frame or picture in that shape. The height follows the width; with `size hug <h>` the width follows the height, and with `size fill fill` it is the largest that fits"
+msgstr "프레임이나 그림의 비율을 지킨다. 높이가 너비를 따른다. `size hug <h>`이면 너비가 높이를 따르고, `size fill fill`이면 들어가는 가장 큰 크기가 된다"
+
 msgid "`at portrait <property line>`"
 msgstr "`at portrait <속성 줄>`"
 
@@ -770,6 +827,9 @@ msgstr "그 모양의 화면에서만 적용되는 줄. `portrait`(세로), `lan
 #, python-format
 msgid "`at portrait layout column` stacks a row on a phone held upright, and `at portrait size 1080 1920` on the board changes the reference size. The game tells the engine what is covered, in pixels, with `ctx.ui.setSafeArea(top, right, bottom, left)`, and `ctx.ui.setSafeMargin(0.05f)` keeps 5% free on every side for a TV. The engine does not read the notch from the device yet."
 msgstr "`at portrait layout column`은 세로로 든 휴대폰에서 가로줄을 세로로 쌓고, board의 `at portrait size 1080 1920`은 기준 크기를 바꾼다. 가려지는 크기는 게임이 `ctx.ui.setSafeArea(top, right, bottom, left)`로 픽셀 단위로 알려 준다. `ctx.ui.setSafeMargin(0.05f)`는 TV용으로 네 변에 5%씩 비워 둔다. 엔진이 기기에서 노치 크기를 읽는 기능은 아직 없다."
+
+msgid "Several conditions in a row must all hold: `at device phone at portrait gap 8`. The window tells the dpi and the device: phone, tablet or television on Android, phone or tablet in a browser with a touch screen, `handheld` on a Steam Deck, `desktop` otherwise. A browser reports the scale of the page instead of a real dpi. A game that knows better, for example in a headset, says so with `ctx.ui.setDisplay(dpi, mkui::DeviceClass::Headset)`."
+msgstr "조건을 여러 개 이어 쓰면 모두 맞아야 한다: `at device phone at portrait gap 8`. dpi와 기기는 창이 알려 준다. Android에서는 휴대폰, 태블릿, TV 중 하나이고, 터치 화면이 있는 브라우저에서는 휴대폰이나 태블릿, Steam Deck에서는 `handheld`, 나머지는 `desktop`이다. 브라우저는 실제 dpi 대신 페이지의 배율을 알려 준다. 헤드셋처럼 게임이 더 잘 아는 경우에는 `ctx.ui.setDisplay(dpi, mkui::DeviceClass::Headset)`로 알려 준다."
 
 msgid "`sweep <0 to 1>`"
 msgstr "`sweep <0~1>`"
@@ -801,17 +861,137 @@ msgstr "`mask <그림>`"
 msgid "Shows the node and its children only where the picture is opaque"
 msgstr "그림이 불투명한 곳에서만 노드와 자식을 보여 준다"
 
+msgid "`backdropBlur <radius>`"
+msgstr "`backdropBlur <반지름>`"
+
+msgid "Blurs what lies behind the node, the game included: glass panels. Give the node a fill that lets it through"
+msgstr "노드 뒤에 있는 것을 게임 화면까지 흐리게 한다. 유리판에 쓴다. 비치는 색으로 채워야 보인다"
+
+msgid "`blur <radius>`"
+msgstr "`blur <반지름>`"
+
+msgid "Blurs the node with everything in it. It works in `on <state>` and `when` lines, `transition` and `animate`, so a menu can go out of focus behind a dialog"
+msgstr "노드를 안에 든 것까지 통째로 흐리게 한다. `on <state>`와 `when` 줄, `transition`, `animate`에서도 쓸 수 있어서, 대화 상자 뒤의 메뉴를 흐리게 만들 수 있다"
+
 msgid "`blend invert`"
 msgstr "`blend invert`"
 
 msgid "The node's own shape, picture or text turns what is behind it to its negative: white all of it, black nothing, by its opacity. A white frame over the whole screen with an `opacityField` is a flash"
 msgstr "노드 자신의 도형, 그림, 글이 뒤에 있는 것의 색을 반전한다. 흰색이면 전부, 검은색이면 그대로이고 불투명도만큼 섞인다. 화면 전체를 덮는 흰 프레임에 `opacityField`를 쓰면 번쩍임이 된다"
 
+msgid "A blur costs some passes over its box each frame, so use few and keep them small. At 0 it costs nothing."
+msgstr "흐림 효과는 프레임마다 그 상자를 몇 번 더 그리므로, 적게 쓰고 작게 둔다. 0이면 비용이 없다."
+
 msgid "Long lists"
 msgstr "긴 목록"
 
-msgid "`virtual` on a `list` inside a `scroll` area makes only the rows in view, so a list of a thousand rows costs as much as one of twenty. All rows need the same fixed size in the scroll direction. Focus, clicks and `listIndex` work as in any list."
-msgstr "`scroll` 영역 안의 `list`에 `virtual`을 쓰면 보이는 행만 만들어서, 천 행짜리 목록도 스무 행짜리와 비용이 같다. 모든 행은 스크롤 방향으로 크기가 같고 고정되어 있어야 한다. 포커스, 클릭, `listIndex`는 다른 목록과 똑같이 동작한다."
+msgid "`virtual` on a `list` inside a `scroll` area makes only the rows in view, so a list of a thousand rows costs as much as one of twenty. In a column the rows may have different heights, for example a chat with messages of one or five lines: a row is measured when it first comes into view, and what is on the screen stays where it is. Focus, clicks and `listIndex` work as in any list."
+msgstr "`scroll` 영역 안의 `list`에 `virtual`을 쓰면 보이는 행만 만들어서, 천 행짜리 목록도 스무 행짜리와 비용이 같다. 세로 목록에서는 행마다 높이가 달라도 된다. 한 줄짜리와 다섯 줄짜리 메시지가 섞인 채팅이 그렇다. 행은 처음 보일 때 크기를 재고, 화면에 보이는 것은 제자리에 있다. 포커스, 클릭, `listIndex`는 다른 목록과 똑같이 동작한다."
+
+msgid "Trees and tables"
+msgstr "트리와 표"
+
+#, python-brace-format
+msgid ""
+"frame tree\n"
+"  size 420 hug\n"
+"  layout column\n"
+"  list nodes\n"
+"  foldBy depth\n"
+"  rowKey id\n"
+"  frame treeRow\n"
+"    size fill 40\n"
+"    layout row\n"
+"    indent depth 24\n"
+"    frame arrow\n"
+"      size 24 24\n"
+"      shape path 24 24 M4 8L20 8L12 18Z\n"
+"      fill $text\n"
+"      folds\n"
+"      visible {row.parent}\n"
+"      when {row.folded} turn -90\n"
+"    end\n"
+"    text treeName\n"
+"      content {name}\n"
+"    end\n"
+"  end\n"
+"end\n"
+msgstr ""
+"frame tree\n"
+"  size 420 hug\n"
+"  layout column\n"
+"  list nodes\n"
+"  foldBy depth\n"
+"  rowKey id\n"
+"  frame treeRow\n"
+"    size fill 40\n"
+"    layout row\n"
+"    indent depth 24\n"
+"    frame arrow\n"
+"      size 24 24\n"
+"      shape path 24 24 M4 8L20 8L12 18Z\n"
+"      fill $text\n"
+"      folds\n"
+"      visible {row.parent}\n"
+"      when {row.folded} turn -90\n"
+"    end\n"
+"    text treeName\n"
+"      content {name}\n"
+"    end\n"
+"  end\n"
+"end\n"
+
+msgid "A tree is a flat list whose rows have their depth in a number field. `foldBy <field> [closed]` lets a row fold away the deeper ones behind it, and `folds` marks the node of the row that does it when pressed. `closed` starts with all of them folded."
+msgstr "트리는 행마다 깊이를 숫자 필드로 가진 평평한 목록이다. `foldBy <필드> [closed]`를 쓰면 행이 자기 뒤의 더 깊은 행들을 접을 수 있고, `folds`는 눌렀을 때 접는 노드를 정한다. `closed`를 붙이면 모두 접힌 채로 시작한다."
+
+#, python-brace-format
+msgid "`{row.folded}` and `{row.parent}` tell whether a row is folded and whether it has rows below it. With `rowKey` a row stays folded when the game changes the array."
+msgstr "`{row.folded}`와 `{row.parent}`는 행이 접혀 있는지, 아래에 행이 있는지 알려 준다. `rowKey`가 있으면 게임이 배열을 바꿔도 접힌 행은 접힌 채로 있다."
+
+msgid "`sameWidth <group>` makes the cells of a column as wide as the widest. `resizes <group> [<min> <max> [<field>]]` on a node beside a heading is the line the player drags to set that width; left and right move it with the focus on it, a double click goes back. The field, a number of the view model, keeps the width."
+msgstr "`sameWidth <그룹>`은 열의 칸들을 가장 넓은 칸에 맞춘다. 제목 옆 노드의 `resizes <그룹> [<최소> <최대> [<필드>]]`는 플레이어가 끌어서 그 너비를 정하는 선이다. 포커스가 있으면 왼쪽과 오른쪽으로 움직이고, 두 번 누르면 원래대로 돌아간다. 필드는 뷰 모델의 숫자이고 너비를 담아 둔다."
+
+msgid "Minimaps"
+msgstr "미니맵"
+
+msgid ""
+"frame minimap\n"
+"  size 240 240\n"
+"  clip round\n"
+"  radius 120\n"
+"  layout map playerX playerY 0.5 turn playerYaw\n"
+"  list markers\n"
+"  frame marker\n"
+"    size 12 12\n"
+"    fill $accent\n"
+"    mapAt x y edgeCircle\n"
+"  end\n"
+"end\n"
+msgstr ""
+"frame minimap\n"
+"  size 240 240\n"
+"  clip round\n"
+"  radius 120\n"
+"  layout map playerX playerY 0.5 turn playerYaw\n"
+"  list markers\n"
+"  frame marker\n"
+"    size 12 12\n"
+"    fill $accent\n"
+"    mapAt x y edgeCircle\n"
+"  end\n"
+"end\n"
+
+msgid "`layout map <x> <y> <units> [turn <degrees>] [yUp]` puts the world point x, y in the middle and makes one unit of the world that many units large. Each value is a field or a number; `yUp` is for worlds whose y goes up. `mapAt <x> <y>` says where a child lies in the world. `edge` or `edgeCircle` behind it holds the child at the border while it is out of view. `mapSize <w> <h>` gives its size in the world and turns it with the map, for the picture of the ground."
+msgstr "`layout map <x> <y> <단위> [turn <각도>] [yUp]`은 월드의 점 x, y를 가운데에 놓고, 월드의 1을 그 단위만큼 크게 보여 준다. 값은 필드나 숫자이고, `yUp`은 y가 위로 커지는 월드에 쓴다. `mapAt <x> <y>`는 자식이 월드의 어디에 있는지 정한다. 뒤에 `edge`나 `edgeCircle`을 붙이면 보이지 않는 곳에 있을 때 가장자리에 붙어 있다. `mapSize <w> <h>`는 월드에서의 크기를 정하고 지도와 함께 돌린다. 바닥 그림에 쓴다."
+
+msgid "Focus groups and several fingers"
+msgstr "포커스 그룹과 여러 손가락"
+
+msgid "`focusGroup` on a frame keeps the directions of the keyboard and gamepad among the widgets in it while there is one that way. Coming back to the group goes to the widget that had the focus last, and Tab passes the group as one stop."
+msgstr "프레임에 `focusGroup`을 쓰면, 그 방향에 위젯이 있는 동안 키보드와 게임패드의 이동이 그 안에 머문다. 그룹으로 돌아오면 마지막으로 포커스가 있던 위젯으로 가고, Tab은 그룹을 한 칸으로 지나간다."
+
+msgid "On a touch screen each finger presses a button or drags a slider of its own. `ctx.ui.wantsFinger(id)` tells the game which fingers of `Input::fingers()` are on a widget."
+msgstr "터치 화면에서는 손가락마다 따로 버튼을 누르고 슬라이더를 끈다. `ctx.ui.wantsFinger(id)`는 `Input::fingers()` 중에서 위젯 위에 있는 손가락을 알려 준다."
 
 msgid "Tooltips"
 msgstr "툴팁"
@@ -1253,11 +1433,20 @@ msgstr "**그라디언트 채우기**는 **속성**에 색이 놓인 막대가 �
 msgid "**Timeline** (beside **Problems**): the animations of the screen, with a row for each property. Drag a key to move it, double-click a row to add one, press `Delete` to remove it; its time, value and easing are in the row above. Drag the time line to see that moment on the selected node, or press play. Rename an animation in **Source**."
 msgstr "**Timeline**(**Problems** 옆): 화면의 애니메이션을 속성마다 한 줄로 보여 준다. 키를 끌면 옮겨지고, 줄을 더블클릭하면 키가 추가되고, `Delete`를 누르면 지워진다. 시간, 값, 이징은 위 줄에 있다. 시간선을 끌면 선택한 노드에서 그 순간을 볼 수 있고, 재생 버튼으로 재생한다. 애니메이션 이름은 **Source**에서 바꾼다."
 
-msgid "**Screen shapes**: the resolution list has an ultrawide screen and phones with a notch; **View > Show covered edges** tints what they cover. Moving or resizing a node changes the `at` line that is active on the chosen screen. **View > Gamepad prompts** shows `<action:name>` as on a gamepad."
-msgstr "**화면 모양**: 해상도 목록에 울트라와이드 화면과 노치가 있는 휴대폰이 있고, **View > Show covered edges**가 가려지는 곳에 색을 입힌다. 노드를 옮기거나 크기를 바꾸면 고른 화면에서 적용 중인 `at` 줄이 바뀐다. **View > Gamepad prompts**는 `<action:이름>`을 게임패드 기준으로 보여 준다."
+msgid "Under the settings are how long it waits, the action at its end and its path; the points of the path can be dragged in the preview, and a double click on the line adds one. Actions on the way have a row of their own."
+msgstr "설정 아래에는 기다리는 시간, 끝날 때 보낼 액션, 경로가 있다. 경로의 점은 미리보기에서 끌 수 있고, 선을 두 번 누르면 점이 생긴다. 도중에 보내는 액션은 따로 한 줄을 차지한다."
 
-msgid "**Library**: Panel, Text, Image, Button, Toggle, Slider, Progress bar, Text input, List, Scroll area, Cooldown ring, Round picture, Item slots, Tooltip, Key prompt and the project's components. Click one to add it to the selection, or drag it onto the preview. **Make component** moves a selected frame to `ui/components/<name>.ui` and leaves a `use` in its place."
-msgstr "**Library**: Panel, Text, Image, Button, Toggle, Slider, Progress bar, Text input, List, Scroll area, Cooldown ring, Round picture, Item slots, Tooltip, Key prompt와 프로젝트의 컴포넌트. 클릭하면 선택한 곳에 추가하고, 미리보기로 끌어다 놓을 수도 있다. **Make component**는 선택한 프레임을 `ui/components/<name>.ui`로 옮기고 그 자리에 `use`를 남긴다."
+msgid "**Whole screen** (the first button) puts every node that plays something when the screen opens under the other, on one time line. Drag a bar to let that node wait, or click it to see its keys below it."
+msgstr "**Whole screen**(첫 번째 버튼)은 화면이 열릴 때 움직이는 노드를 모두 한 시간선 위에 아래로 늘어놓는다. 막대를 끌면 그 노드가 기다렸다 시작하고, 누르면 아래에 키가 보인다."
+
+msgid "**Move to the theme** shares an animation with every screen; **Copy into this screen** makes one of the theme changeable here alone."
+msgstr "**Move to the theme**는 애니메이션을 모든 화면이 함께 쓰게 하고, **Copy into this screen**은 테마의 애니메이션을 이 화면에서만 바꿀 수 있게 복사한다."
+
+msgid "**Screen shapes**: the resolution list has an ultrawide screen, a tablet, a television and phones with a notch, each with its dpi and device; **View > Show covered edges** tints what they cover. Moving or resizing a node changes the `at` line that is active on the chosen screen. **View > Gamepad prompts** shows `<action:name>` as on a gamepad."
+msgstr "**화면 모양**: 해상도 목록에 울트라와이드 화면, 태블릿, TV, 노치가 있는 휴대폰이 있고 저마다 dpi와 기기가 정해져 있다. **View > Show covered edges**가 가려지는 곳에 색을 입힌다. 노드를 옮기거나 크기를 바꾸면 고른 화면에서 적용 중인 `at` 줄이 바뀐다. **View > Gamepad prompts**는 `<action:이름>`을 게임패드 기준으로 보여 준다."
+
+msgid "**Library**: Panel, Text, Image, Button, Toggle, Slider, Progress bar, Text input, List, Scroll area, Cooldown ring, Round picture, Item slots, Tooltip, Key prompt, Minimap, Tree, Table and the project's components. Click one to add it to the selection, or drag it onto the preview. **Make component** moves a selected frame to `ui/components/<name>.ui` and leaves a `use` in its place."
+msgstr "**Library**: Panel, Text, Image, Button, Toggle, Slider, Progress bar, Text input, List, Scroll area, Cooldown ring, Round picture, Item slots, Tooltip, Key prompt, Minimap, Tree, Table과 프로젝트의 컴포넌트. 클릭하면 선택한 곳에 추가하고, 미리보기로 끌어다 놓을 수도 있다. **Make component**는 선택한 프레임을 `ui/components/<name>.ui`로 옮기고 그 자리에 `use`를 남긴다."
 
 msgid "**Edit menu**: cut, copy, paste and duplicate (`Ctrl+X`, `C`, `V`, `D`) work in the tree and the preview, also from one screen to another; **Wrap in frame** (`Ctrl+G`) puts the selection in a new frame. Drag nodes in the tree to change their order or parent."
 msgstr "**편집 메뉴**: 잘라내기, 복사, 붙여넣기, 복제(`Ctrl+X`, `C`, `V`, `D`)는 트리와 미리보기에서 되고 다른 화면으로도 옮길 수 있다. **프레임으로 감싸기**(`Ctrl+G`)는 고른 노드를 새 프레임에 넣는다. 트리에서 노드를 끌면 순서나 부모가 바뀐다."

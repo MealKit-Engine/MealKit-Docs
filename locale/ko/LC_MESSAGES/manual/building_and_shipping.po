@@ -101,14 +101,33 @@ msgstr "결과: `export\\windows\\<game>\\`(`mealkit.project`의 `exportVersionF
 msgid "`build.txt` records the engine version, the project's git commit (with `+` when files were modified) and the content hash of the pack. `<game>.exe --help` prints it, and bug reports include it."
 msgstr "`build.txt`에는 엔진 버전, 프로젝트의 git 커밋(수정된 파일이 있으면 끝에 `+`), 팩의 콘텐츠 해시가 기록된다. `<game>.exe --help`가 이것을 보여 주고, 버그 리포트에도 들어간다."
 
+msgid "Exporting from MkManager"
+msgstr "MkManager에서 내보내기"
+
+#, python-brace-format
+msgid "A project's **More > Build & Export...** in MkManager ({doc}`projects`) runs the same configurations as the build script: this system, a web browser, Android, and on Linux also Windows. It checks first whether the tools for a target are there. The result is in the project's `export` folder."
+msgstr "MkManager({doc}`projects`)에서 프로젝트의 **더 보기 > 빌드 및 내보내기...**는 빌드 스크립트와 같은 구성을 실행한다. 대상은 이 시스템, 웹 브라우저, Android이고 Linux에서는 Windows도 있다. 대상에 필요한 도구가 있는지 먼저 확인한다. 결과는 프로젝트의 `export` 폴더에 있다."
+
+msgid "Windows export on Linux"
+msgstr "Linux에서 Windows용 내보내기"
+
+msgid "`pwsh build.ps1 -Config WindowsExport` in the project folder compiles the Windows game on Linux. It needs two things:"
+msgstr "프로젝트 폴더에서 `pwsh build.ps1 -Config WindowsExport`를 실행하면 Linux에서 Windows용 게임을 컴파일한다. 두 가지가 필요하다."
+
+msgid "LLVM with `clang-cl`, `lld-link`, `llvm-rc` and `llvm-lib` (your distribution's clang, lld and llvm packages)."
+msgstr "`clang-cl`, `lld-link`, `llvm-rc`, `llvm-lib`가 든 LLVM(배포판의 clang, lld, llvm 패키지)."
+
+msgid "Microsoft's C++ libraries and the Windows SDK, unpacked by [xwin](https://github.com/Jake-Shadle/xwin): `xwin --accept-license splat --output ~/.local/share/MealKit/tools/xwin/sdk`. Read Microsoft's license first. For another folder, set `MEALKIT_XWIN` to it."
+msgstr "[xwin](https://github.com/Jake-Shadle/xwin)으로 푼 Microsoft의 C++ 라이브러리와 Windows SDK: `xwin --accept-license splat --output ~/.local/share/MealKit/tools/xwin/sdk`. Microsoft의 라이선스를 먼저 읽는다. 다른 폴더에 두려면 `MEALKIT_XWIN`에 그 폴더를 적는다."
+
 msgid "Android export"
 msgstr "Android 내보내기"
 
 msgid "Android builds are made on Linux with the Android NDK; the game runs as a full-screen landscape app on phones with Vulkan 1.1 (arm64)."
 msgstr "Android 빌드는 Linux에서 Android NDK로 만든다. 게임은 Vulkan 1.1을 지원하는 휴대폰(arm64)에서 가로 전체 화면 앱으로 실행된다."
 
-msgid "Tools: the NDK, Android SDK build-tools and a platform, and a JDK. Put them in `~/.local/share/MealKit/tools/android-sdk` and `~/.local/share/MealKit/tools/jdk`, or set `ANDROID_HOME` (or `ANDROID_NDK_HOME`) and `JAVA_HOME`."
-msgstr "도구: NDK, Android SDK build-tools와 platform, JDK. `~/.local/share/MealKit/tools/android-sdk`와 `~/.local/share/MealKit/tools/jdk`에 두거나, `ANDROID_HOME`(또는 `ANDROID_NDK_HOME`)과 `JAVA_HOME`을 설정한다."
+msgid "Tools: the NDK, Android SDK build-tools and a platform, and a JDK. Put them in `~/.local/share/MealKit/tools/android-sdk` and `~/.local/share/MealKit/tools/jdk`, or set `ANDROID_HOME` (or `ANDROID_NDK_HOME`) and `JAVA_HOME`. On Linux, MkManager installs them there for you: **Build & Export... > Android**."
+msgstr "도구: NDK, Android SDK build-tools와 platform, JDK. `~/.local/share/MealKit/tools/android-sdk`와 `~/.local/share/MealKit/tools/jdk`에 두거나, `ANDROID_HOME`(또는 `ANDROID_NDK_HOME`)과 `JAVA_HOME`을 설정한다. Linux에서는 MkManager의 **빌드 및 내보내기... > Android**가 그 자리에 설치해 준다."
 
 msgid "From the command line: `pwsh build.ps1 -Config AndroidExport` in the project folder. The Linux Release build cooks the pack first."
 msgstr "명령줄: 프로젝트 폴더에서 `pwsh build.ps1 -Config AndroidExport`. 먼저 Linux Release 빌드가 팩을 굽는다."
@@ -193,4 +212,3 @@ msgstr "실행 파일 크기에는 제한이 없고, 익스포트가 크기를 �
 
 msgid "To see what takes the space, run `tools\\size_report.ps1` of the engine after an export (`-Project <project folder>` for your game). It reads the linker map the export writes beside the executable and lists the size of each library and module (Windows and Linux)."
 msgstr "무엇이 용량을 차지하는지 보려면 익스포트한 뒤 엔진의 `tools\\size_report.ps1`을 실행한다(게임은 `-Project <프로젝트 폴더>`). 익스포트가 실행 파일 옆에 쓰는 링커 맵을 읽어 라이브러리와 모듈별 크기를 보여 준다(Windows와 Linux)."
-

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 11:56+0000\n"
+"POT-Creation-Date: 2026-12-28 12:37+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -52,12 +52,6 @@ msgstr "지금까지 만든 도구는 **MkAudio**(사운드 이벤트, {doc}`sou
 msgid "A tool is a folder with a manifest file `mealkit-tool.txt` next to its program. Put the folder in `%LOCALAPPDATA%\\MealKit\\tools\\` (for example `%LOCALAPPDATA%\\MealKit\\tools\\audio\\`), then open **Project > Settings > Tools**: it shows up there."
 msgstr "도구는 프로그램 옆에 매니페스트 파일 `mealkit-tool.txt`가 있는 폴더다. 그 폴더를 `%LOCALAPPDATA%\\MealKit\\tools\\`에 넣고(예: `%LOCALAPPDATA%\\MealKit\\tools\\audio\\`) **프로젝트 > 설정 > 도구**를 열면 목록에 나온다."
 
-msgid "MealKit-MCP"
-msgstr "MealKit-MCP"
-
-msgid "**MealKit-MCP** lets an AI assistant that speaks MCP, such as Claude Code, look at a project and run the engine's checks and tests. It has no window, so it is not in the **Tools** menu, and it needs [Node.js](https://nodejs.org/). Install it on MkManager's **Tools** page, pick your project above the cards, and press **Copy Command** on its card. Paste the command into a terminal: it adds the server to Claude Code for that project."
-msgstr "**MealKit-MCP**는 Claude Code처럼 MCP를 쓰는 AI 어시스턴트가 프로젝트를 살펴보고 엔진의 검사와 테스트를 실행하게 해 준다. 창이 없어서 **도구** 메뉴에는 나오지 않으며, [Node.js](https://nodejs.org/)가 필요하다. MkManager의 **도구** 페이지에서 설치하고, 카드 위쪽에서 프로젝트를 고른 다음 카드의 **명령 복사**를 누른다. 복사한 명령을 터미널에 붙여 넣으면 그 프로젝트용으로 Claude Code에 서버가 추가된다."
-
 msgid "To keep tools somewhere else, add a `toolPath` line to the editor settings file `%LOCALAPPDATA%\\MealKit\\editor_settings.txt`, one line per folder:"
 msgstr "도구를 다른 곳에 두려면 에디터 설정 파일 `%LOCALAPPDATA%\\MealKit\\editor_settings.txt`에 폴더마다 `toolPath` 줄을 하나씩 더한다:"
 
@@ -70,6 +64,111 @@ msgstr ""
 
 msgid "A `toolPath` folder can be a tool folder itself or a folder of tool folders. `MkEditor.exe --list-tools` prints what the editor finds, and `--tool-path <folder>` adds a folder for one run (useful while building a tool)."
 msgstr "`toolPath` 폴더는 도구 폴더 자체이거나 도구 폴더들을 담은 폴더다. `MkEditor.exe --list-tools`는 에디터가 찾은 것을 출력하고, `--tool-path <폴더>`는 이번 실행에만 폴더를 더한다(도구를 만드는 중에 쓴다)."
+
+msgid "Finding and renaming assets"
+msgstr "에셋 찾기와 이름 바꾸기"
+
+msgid "MkEditor, MkRender, MkUI, MkFx and MkAudio can list every place in the project that names an asset, and rename or move the asset together with all these places: scenes, prefabs, tables, screens, effects, sound events, cutscenes, feedback, the project settings and the game's code."
+msgstr "MkEditor, MkRender, MkUI, MkFx, MkAudio는 프로젝트에서 에셋을 쓰는 곳을 모두 보여 주고, 에셋의 이름이나 위치를 바꾸면서 그곳도 함께 고친다. 씬, 프리팹, 표, 화면, 이펙트, 사운드 이벤트, 컷신, 연출, 프로젝트 설정, 게임 코드가 대상이다."
+
+msgid "Right-click the asset where the tool lists it (**Assets** in the editor and MkRender, **Files** and **Screens** in MkUI, **Effects** in MkFx, a clip of an event in MkAudio) and choose **Where it is used** or **Rename or move**. Type the new path: the window lists the places first and changes nothing until you press **Rename**. Save your work before, because a rename changes files."
+msgstr "도구에서 에셋이 나오는 곳(에디터와 MkRender의 **에셋**, MkUI의 **파일**과 **화면**, MkFx의 **이펙트 목록**, MkAudio 이벤트의 클립)을 오른쪽 클릭하고 **사용하는 곳 보기**나 **이름 바꾸기 또는 이동**을 고른다. 새 경로를 입력하면 바뀔 곳이 먼저 나오고, **이름 바꾸기**를 누르기 전에는 아무것도 바뀌지 않는다. 이름을 바꾸면 파일이 바뀌므로 먼저 작업을 저장한다."
+
+msgid "Yellow lines can't be changed there: an exported model names its textures and shaders itself, and the files of a module belong to the module. Export or edit them yourself, and choose to leave them if you want to rename anyway."
+msgstr "노란색 줄은 거기서 바꿀 수 없는 곳이다. 내보낸 모델에는 텍스처와 셰이더 이름이 들어 있고, 모듈의 파일은 모듈의 것이다. 직접 다시 내보내거나 고친다. 그대로 두고 이름을 바꾸겠다고 고를 수도 있다."
+
+msgid "Gray lines with a question mark are the same word with perhaps another meaning, such as an effect named without its folder in game code. A rename leaves them: check them yourself."
+msgstr "물음표가 붙은 회색 줄은 같은 단어지만 다른 뜻일 수 있는 곳이다. 게임 코드에서 폴더 없이 적은 이펙트 이름이 그렇다. 이름을 바꿔도 그대로 두므로 직접 확인한다."
+
+msgid "**Undo asset rename** in the **Edit** menu takes the newest rename back, up to 20. They are kept in the project's `build/undo-rename/` folder. When one of the files was changed since, nothing happens and the message says which."
+msgstr "**편집** 메뉴의 **에셋 이름 바꾸기 되돌리기**는 가장 최근에 바꾼 이름을 되돌린다. 20번까지 되돌릴 수 있고, 기록은 프로젝트의 `build/undo-rename/` 폴더에 있다. 그 뒤에 바뀐 파일이 있으면 아무것도 하지 않고 어느 파일인지 알려 준다."
+
+msgid "Every tool does the same in a terminal, also for a folder of assets:"
+msgstr "터미널에서는 모든 도구가 같은 일을 하며, 에셋 폴더에도 쓸 수 있다:"
+
+msgid ""
+"MkRender.exe --uses models/tree.glb --project D:\\Games\\MyGame\n"
+"MkRender.exe --rename-asset models/tree.glb --to models/nature/oak.glb --project D:\\Games\\MyGame --dry-run\n"
+"MkRender.exe --undo-rename --project D:\\Games\\MyGame\n"
+msgstr ""
+"MkRender.exe --uses models/tree.glb --project D:\\Games\\MyGame\n"
+"MkRender.exe --rename-asset models/tree.glb --to models/nature/oak.glb --project D:\\Games\\MyGame --dry-run\n"
+"MkRender.exe --undo-rename --project D:\\Games\\MyGame\n"
+
+msgid "`--dry-run` only shows what would change, and `--anyway` renames although places stay that can't be changed. With MealKit-MCP, an AI assistant can do it too, with a preview first."
+msgstr "`--dry-run`은 바뀔 내용만 보여 주고, `--anyway`는 바꿀 수 없는 곳이 남아도 이름을 바꾼다. MealKit-MCP를 쓰면 AI 어시스턴트도 할 수 있으며, 먼저 미리 보기를 보여 준다."
+
+msgid "MealKit-MCP"
+msgstr "MealKit-MCP"
+
+msgid "**MealKit-MCP** lets an AI assistant that speaks MCP, such as Claude Code, look at a project and run the engine's checks and tests. It has no window, so it is not in the **Tools** menu, and it needs [Node.js](https://nodejs.org/). Install it on MkManager's **Tools** page, pick your project above the cards, and press **Copy Command** on its card. Paste the command into a terminal: it adds the server to Claude Code for that project."
+msgstr "**MealKit-MCP**는 Claude Code처럼 MCP를 쓰는 AI 어시스턴트가 프로젝트를 살펴보고 엔진의 검사와 테스트를 실행하게 해 준다. 창이 없어서 **도구** 메뉴에는 나오지 않으며, [Node.js](https://nodejs.org/)가 필요하다. MkManager의 **도구** 페이지에서 설치하고, 카드 위쪽에서 프로젝트를 고른 다음 카드의 **명령 복사**를 누른다. 복사한 명령을 터미널에 붙여 넣으면 그 프로젝트용으로 Claude Code에 서버가 추가된다."
+
+msgid "What the assistant sees and knows:"
+msgstr "어시스턴트가 볼 수 있는 것과 아는 것:"
+
+msgid "**Pictures**: a rendered scene, an effect, the editor or the running game, and the screenshot of a bug report come back as a picture it can look at."
+msgstr "**그림**: 렌더링한 씬, 이펙트, 에디터나 실행 중인 게임, 버그 리포트의 스크린샷을 그림으로 받아 직접 본다."
+
+msgid "**This manual** and the list of the engine's functions: it searches them instead of guessing names."
+msgstr "**이 매뉴얼**과 엔진 함수 목록: 이름을 짐작하지 않고 찾아본다."
+
+msgid "**What each action does**: every one is marked as only reading or as changing something, so that your AI program can ask you before a change. While a long test or build runs, the program shows how far it is, and stopping it there also stops the test or build."
+msgstr "**동작마다 하는 일**: 읽기만 하는지 무언가를 바꾸는지가 모든 동작에 표시되어 있어, AI 프로그램이 바꾸기 전에 물어볼 수 있다. 오래 걸리는 테스트나 빌드는 진행 정도가 보이고, 거기서 중지하면 테스트나 빌드도 함께 멈춘다."
+
+msgid "Changes to files"
+msgstr "파일 바꾸기"
+
+msgid "With it the assistant can also change the project's files: scenes and prefabs, screens, effects, tables and sound events. It never writes them itself. The tool each file belongs to checks the new text and writes it, so MkRender, MkUI, MkFx and MkAudio have to be installed for their files. For tables, the engine's editor does it. Build your game code for the editor first: the fields of a table are declared there, and without it they can't be checked."
+msgstr "어시스턴트는 프로젝트의 파일도 바꿀 수 있다. 씬과 프리팹, 화면, 이펙트, 테이블, 사운드 이벤트가 그 대상이다. 어시스턴트가 파일을 직접 쓰지는 않는다. 파일마다 담당 도구가 새 내용을 검사하고 저장하므로, MkRender, MkUI, MkFx, MkAudio의 파일을 바꾸려면 그 도구가 설치되어 있어야 한다. 테이블은 엔진의 에디터가 맡는다. 테이블의 필드는 게임 코드에 선언되어 있으므로 먼저 게임 코드를 에디터용으로 빌드해 두어야 하며, 빌드하지 않으면 필드를 검사하지 못한다."
+
+msgid "The assistant first gets a preview with the differences and the warnings, and nothing is written until it asks for that. A change that brings a mistake into the file is refused. Ask the assistant to undo to take the last change back: the last 20 of each file are kept in the project's `build/undo-write/` folder. A file you changed yourself since then is left alone."
+msgstr "어시스턴트는 먼저 달라지는 부분과 경고를 미리 보기로 받고, 저장하라고 따로 요청하기 전에는 아무것도 저장되지 않는다. 파일에 새로운 오류를 만드는 변경은 거부된다. 마지막 변경을 되돌리려면 어시스턴트에게 실행 취소를 부탁하면 된다. 파일마다 최근 20개의 변경이 프로젝트의 `build/undo-write/` 폴더에 남는다. 그 뒤에 직접 고친 파일은 되돌리지 않고 그대로 둔다."
+
+msgid "You can do the same in a terminal, here with a dry run that only shows the difference:"
+msgstr "터미널에서도 똑같이 할 수 있다. 다음은 달라지는 부분만 보여 주는 시험 실행의 예다:"
+
+msgid ""
+"MkRender.exe --write scenes/arena.scene --from new.scene --project D:\\Games\\MyGame --dry-run\n"
+"MkRender.exe --undo-write scenes/arena.scene --project D:\\Games\\MyGame\n"
+msgstr ""
+"MkRender.exe --write scenes/arena.scene --from new.scene --project D:\\Games\\MyGame --dry-run\n"
+"MkRender.exe --undo-write scenes/arena.scene --project D:\\Games\\MyGame\n"
+
+msgid "Tests and bug reports"
+msgstr "테스트와 버그 리포트"
+
+msgid "With MkQA installed, the assistant can read a bug report or crash report of your game with its screenshot, open it in the editor at the tick it was made, and turn it into a test. It can also write [scenario tests](game_code.md) of its own, run them, and run the multiplayer test over a bad network. Try a sentence like \"write a test that a pushed player respawns after 3 seconds\". Running tests needs the Release build of your game, so build it again after you change code."
+msgstr "MkQA가 설치되어 있으면 어시스턴트가 게임의 버그 리포트나 크래시 리포트를 스크린샷과 함께 읽고, 리포트가 만들어진 틱으로 에디터에서 열고, 테스트로 만들 수 있다. [시나리오 테스트](game_code.md)를 직접 써서 실행하고, 나쁜 네트워크 조건에서 멀티플레이 테스트도 실행한다. \"밀려난 플레이어가 3초 뒤에 부활하는지 테스트를 써 줘\"처럼 말해 보자. 테스트 실행에는 게임의 Release 빌드가 필요하므로, 코드를 바꾼 뒤에는 다시 빌드한다."
+
+msgid "Language"
+msgstr "언어"
+
+msgid "The editor, MkManager and the tools share one language. The first time, they take the language of your system, or English if they have no translation for it. To change it, use the language icon at the right end of a tool's menu bar or MkManager's **Settings > General**; programs that are open follow within a second."
+msgstr "에디터, MkManager, 도구는 언어를 함께 쓴다. 처음에는 시스템의 언어를 따르고, 그 언어의 번역이 없으면 영어를 쓴다. 바꾸려면 도구 메뉴 막대의 오른쪽 끝에 있는 언어 아이콘이나 MkManager의 **설정 > 일반**을 쓴다. 열려 있는 프로그램도 1초 안에 따라 바뀐다."
+
+msgid "Korean and English come with every tool. MkManager's **Settings > General** also lists **Language packs** when there are any: a pack adds its language to the editor and the tools, which show it from their next start. Text a pack doesn't translate stays in English."
+msgstr "한국어와 영어는 모든 도구에 들어 있다. 받을 수 있는 언어팩이 있으면 MkManager의 **설정 > 일반**에 **언어팩**도 나온다. 언어팩은 에디터와 도구에 그 언어를 더하며, 다음에 시작할 때부터 보인다. 언어팩에 번역이 없는 글은 영어로 남는다."
+
+msgid "Translating into another language"
+msgstr "다른 언어로 번역하기"
+
+msgid "A language pack is one text file, `%LOCALAPPDATA%\\MealKit\\languages\\<code>.txt`, for example `de.txt`. It starts with the language's own name, then has one line per text, with the English on the left:"
+msgstr "언어팩은 텍스트 파일 하나다. 예를 들어 독일어는 `%LOCALAPPDATA%\\MealKit\\languages\\<코드>.txt` 자리의 `de.txt`다. 맨 위에 그 언어로 쓴 언어 이름이 오고, 그다음부터 글마다 한 줄씩 왼쪽에 영어를 쓴다:"
+
+#, python-format
+msgid ""
+"#name = Deutsch\n"
+"Save = Speichern\n"
+"%d files = %d Dateien\n"
+msgstr ""
+"#name = Deutsch\n"
+"Save = Speichern\n"
+"%d files = %d Dateien\n"
+
+#, python-format
+msgid "Keep marks such as `%d` and `%s` as they are and in the same order; a line where they differ is ignored. To see all texts, open the `strings/ko.txt` next to a tool's program, and the engine's `engine/res/strings/ko.txt` for the editor."
+msgstr "`%d`, `%s` 같은 표시는 같은 순서로 그대로 둔다. 표시가 다른 줄은 쓰지 않는다. 모든 글을 보려면 도구 프로그램 옆의 `strings/ko.txt`를 연다. 에디터의 글은 엔진의 `engine/res/strings/ko.txt`에 있다."
 
 msgid "Live connection"
 msgstr "라이브 연결"

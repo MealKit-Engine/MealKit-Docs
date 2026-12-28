@@ -19,11 +19,6 @@ The tools made so far are **MkAudio** (sound events, {doc}`sound`), **MkUI** (ga
 
 A tool is a folder with a manifest file `mealkit-tool.txt` next to its program. Put the folder in `%LOCALAPPDATA%\MealKit\tools\` (for example `%LOCALAPPDATA%\MealKit\tools\audio\`), then open **Project > Settings > Tools**: it shows up there.
 
-### MealKit-MCP
-
-**MealKit-MCP** lets an AI assistant that speaks MCP, such as Claude Code, look at a project and run the engine's checks and tests. It has no window, so it is not in the **Tools** menu, and it needs [Node.js](https://nodejs.org/).
-Install it on MkManager's **Tools** page, pick your project above the cards, and press **Copy Command** on its card. Paste the command into a terminal: it adds the server to Claude Code for that project.
-
 To keep tools somewhere else, add a `toolPath` line to the editor settings file `%LOCALAPPDATA%\MealKit\editor_settings.txt`, one line per folder:
 
 ```text
@@ -32,6 +27,72 @@ toolPath D:\MealKitTools
 ```
 
 A `toolPath` folder can be a tool folder itself or a folder of tool folders. `MkEditor.exe --list-tools` prints what the editor finds, and `--tool-path <folder>` adds a folder for one run (useful while building a tool).
+
+### Finding and renaming assets
+
+MkEditor, MkRender, MkUI, MkFx and MkAudio can list every place in the project that names an asset, and rename or move the asset together with all these places: scenes, prefabs, tables, screens, effects, sound events, cutscenes, feedback, the project settings and the game's code.
+
+Right-click the asset where the tool lists it (**Assets** in the editor and MkRender, **Files** and **Screens** in MkUI, **Effects** in MkFx, a clip of an event in MkAudio) and choose **Where it is used** or **Rename or move**. Type the new path: the window lists the places first and changes nothing until you press **Rename**. Save your work before, because a rename changes files.
+
+- Yellow lines can't be changed there: an exported model names its textures and shaders itself, and the files of a module belong to the module. Export or edit them yourself, and choose to leave them if you want to rename anyway.
+- Gray lines with a question mark are the same word with perhaps another meaning, such as an effect named without its folder in game code. A rename leaves them: check them yourself.
+- **Undo asset rename** in the **Edit** menu takes the newest rename back, up to 20. They are kept in the project's `build/undo-rename/` folder. When one of the files was changed since, nothing happens and the message says which.
+
+Every tool does the same in a terminal, also for a folder of assets:
+
+```bat
+MkRender.exe --uses models/tree.glb --project D:\Games\MyGame
+MkRender.exe --rename-asset models/tree.glb --to models/nature/oak.glb --project D:\Games\MyGame --dry-run
+MkRender.exe --undo-rename --project D:\Games\MyGame
+```
+
+`--dry-run` only shows what would change, and `--anyway` renames although places stay that can't be changed. With MealKit-MCP, an AI assistant can do it too, with a preview first.
+
+### MealKit-MCP
+
+**MealKit-MCP** lets an AI assistant that speaks MCP, such as Claude Code, look at a project and run the engine's checks and tests. It has no window, so it is not in the **Tools** menu, and it needs [Node.js](https://nodejs.org/).
+Install it on MkManager's **Tools** page, pick your project above the cards, and press **Copy Command** on its card. Paste the command into a terminal: it adds the server to Claude Code for that project.
+
+What the assistant sees and knows:
+
+- **Pictures**: a rendered scene, an effect, the editor or the running game, and the screenshot of a bug report come back as a picture it can look at.
+- **This manual** and the list of the engine's functions: it searches them instead of guessing names.
+- **What each action does**: every one is marked as only reading or as changing something, so that your AI program can ask you before a change. While a long test or build runs, the program shows how far it is, and stopping it there also stops the test or build.
+
+#### Changes to files
+
+With it the assistant can also change the project's files: scenes and prefabs, screens, effects, tables and sound events. It never writes them itself. The tool each file belongs to checks the new text and writes it, so MkRender, MkUI, MkFx and MkAudio have to be installed for their files. For tables, the engine's editor does it. Build your game code for the editor first: the fields of a table are declared there, and without it they can't be checked.
+
+The assistant first gets a preview with the differences and the warnings, and nothing is written until it asks for that. A change that brings a mistake into the file is refused. Ask the assistant to undo to take the last change back: the last 20 of each file are kept in the project's `build/undo-write/` folder. A file you changed yourself since then is left alone.
+
+You can do the same in a terminal, here with a dry run that only shows the difference:
+
+```bat
+MkRender.exe --write scenes/arena.scene --from new.scene --project D:\Games\MyGame --dry-run
+MkRender.exe --undo-write scenes/arena.scene --project D:\Games\MyGame
+```
+
+#### Tests and bug reports
+
+With MkQA installed, the assistant can read a bug report or crash report of your game with its screenshot, open it in the editor at the tick it was made, and turn it into a test. It can also write [scenario tests](game_code.md) of its own, run them, and run the multiplayer test over a bad network. Try a sentence like "write a test that a pushed player respawns after 3 seconds". Running tests needs the Release build of your game, so build it again after you change code.
+
+## Language
+
+The editor, MkManager and the tools share one language. The first time, they take the language of your system, or English if they have no translation for it. To change it, use the language icon at the right end of a tool's menu bar or MkManager's **Settings > General**; programs that are open follow within a second.
+
+Korean and English come with every tool. MkManager's **Settings > General** also lists **Language packs** when there are any: a pack adds its language to the editor and the tools, which show it from their next start. Text a pack doesn't translate stays in English.
+
+### Translating into another language
+
+A language pack is one text file, `%LOCALAPPDATA%\MealKit\languages\<code>.txt`, for example `de.txt`. It starts with the language's own name, then has one line per text, with the English on the left:
+
+```text
+#name = Deutsch
+Save = Speichern
+%d files = %d Dateien
+```
+
+Keep marks such as `%d` and `%s` as they are and in the same order; a line where they differ is ignored. To see all texts, open the `strings/ko.txt` next to a tool's program, and the engine's `engine/res/strings/ko.txt` for the editor.
 
 ## Live connection
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 15:45+0000\n"
+"POT-Creation-Date: 2026-12-28 04:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -83,6 +83,36 @@ msgstr "`Ctrl+D` / `Delete`"
 
 msgid "Duplicate / delete"
 msgstr "복제 / 삭제"
+
+msgid "`Ctrl+C` / `Ctrl+X` / `Ctrl+V`"
+msgstr "`Ctrl+C` / `Ctrl+X` / `Ctrl+V`"
+
+msgid "Copy / cut / paste, also into another scene or window"
+msgstr "복사 / 잘라내기 / 붙여넣기, 다른 씬이나 창으로도 된다"
+
+msgid "Hold `V` and drag"
+msgstr "`V`를 누른 채 드래그"
+
+msgid "Put a corner of the object on a corner of another one"
+msgstr "물체의 꼭짓점을 다른 물체의 꼭짓점에 붙인다"
+
+msgid "Hold `N` and drag"
+msgstr "`N`을 누른 채 드래그"
+
+msgid "Put the object on the surface under the mouse"
+msgstr "마우스 아래의 면 위에 물체를 놓는다"
+
+msgid "`Insert`"
+msgstr "`Insert`"
+
+msgid "Move the pivot, the point that objects turn and scale about"
+msgstr "물체가 돌고 커지는 기준점(피벗)을 옮긴다"
+
+msgid "`M`"
+msgstr "`M`"
+
+msgid "Measure between two points"
+msgstr "두 점 사이의 거리를 잰다"
 
 msgid "`Ctrl+Z` / `Ctrl+Y`"
 msgstr "`Ctrl+Z` / `Ctrl+Y`"
@@ -171,6 +201,33 @@ msgstr "프로그램이 갑자기 끝났다면, 그 프로젝트로 다음에 �
 msgid "**Edit > Arrange** lines up several selected objects (minimum, center or maximum on an axis) or spaces them evenly. Hidden and locked objects and camera bookmarks are kept per project in `build/editor`, not in the scene file."
 msgstr "**Edit > Arrange**는 고른 물체 여러 개를 한 축의 최소·가운데·최대에 맞추거나 같은 간격으로 놓는다. 숨긴 물체, 잠근 물체, 카메라 북마크는 씬 파일이 아니라 프로젝트의 `build/editor`에 둔다."
 
+msgid "**Snapping.** While you hold `N` and drag, the object lies on the surface under the mouse. With **View > Align to surface normal** its up axis also turns to that surface."
+msgstr "**붙이기.** `N`을 누른 채 드래그하면 물체가 마우스 아래의 면에 놓인다. **View > Align to surface normal**을 켜면 물체의 위쪽 축도 그 면에 맞춰 돈다."
+
+msgid "**Pivot.** `Insert` turns pivot moving on and off: the gizmo then moves the point that the selection turns and scales about, not the objects. Hold `V` to put it on a corner. Another selection has its own pivot."
+msgstr "**피벗.** `Insert`로 피벗 옮기기를 켜고 끈다. 켜면 기즈모가 물체 대신 선택한 물체들이 돌고 커지는 기준점을 옮긴다. `V`를 누르면 꼭짓점에 붙는다. 다른 것을 선택하면 피벗도 따로다."
+
+msgid "**Measuring.** Press `M` and click two points. The view shows the distance. Hold `V` to catch corners, and press `Esc` to stop."
+msgstr "**거리 재기.** `M`을 누르고 두 점을 클릭하면 뷰에 거리가 나온다. `V`를 누르면 꼭짓점을 잡고, `Esc`로 끝낸다."
+
+msgid "**Replacing.** Select objects, then right-click a model or prefab in **Assets** and choose **Replace the selection with this**. The new objects take their places."
+msgstr "**바꾸기.** 물체를 선택하고 **Assets**에서 모델이나 프리팹을 오른쪽 클릭해 **Replace the selection with this**를 고른다. 새 물체가 그 자리에 들어간다."
+
+msgid "Layers"
+msgstr "레이어"
+
+msgid "The **Layers** panel puts objects into named layers, such as \"Props\" or \"Collision\". One click hides a layer or locks it, so its objects can't be picked in the view. An object is in one layer at most. The layer's name is saved in the scene. What is hidden or locked is your own and not saved with it."
+msgstr "**Layers** 패널은 물체를 \"소품\"이나 \"충돌\" 같은 이름의 레이어로 나눈다. 클릭 한 번으로 레이어를 숨기거나, 뷰에서 집히지 않게 잠근다. 물체 하나는 레이어 하나에만 들어간다. 레이어 이름은 씬에 저장된다. 무엇을 숨기고 잠갔는지는 각자의 것이라 씬에 저장되지 않는다."
+
+msgid "The view"
+msgstr "뷰"
+
+msgid "The view shows what the game shows: shadows, ambient occlusion, reflections, fog, outlines and draw distances come from the project settings, and models change their detail level with distance. **View > Game look** switches this off for a plain and faster view. **Depth of field and motion blur** has a switch of its own, because its focus is meant for the game's camera. Decals and playing particles are not drawn."
+msgstr "뷰는 게임과 같은 모습을 보여 준다. 그림자, 앰비언트 오클루전, 반사, 안개, 외곽선, 그리는 거리는 프로젝트 설정을 따르고, 모델은 거리에 따라 세밀함이 바뀐다. **View > Game look**을 끄면 단순하고 빠른 뷰가 된다. **Depth of field and motion blur**는 초점이 게임 카메라에 맞춰져 있어 따로 켜고 끈다. 데칼과 재생 중인 파티클은 그리지 않는다."
+
+msgid "**View > Panels > Side Views** shows the scene from the top, front and side beside the 3D view."
+msgstr "**View > Panels > Side Views**는 3D 뷰 옆에 씬을 위, 앞, 옆에서 본 모습을 보여 준다."
+
 msgid "Prefabs"
 msgstr "프리팹"
 
@@ -183,8 +240,26 @@ msgstr "**저장**: 물체를 고르고 **Edit > Save selection as prefab**을 �
 msgid "**Place**: drag a prefab from **Assets** into the viewport, or double-click it to place it at the view center."
 msgstr "**놓기**: **Assets**에서 프리팹을 뷰포트로 끌어 놓거나, 두 번 눌러 화면 가운데에 놓는다."
 
-msgid "Placing makes plain copies, like Duplicate. Changing the prefab file later does not change copies already in scenes, and the game never reads prefab files."
-msgstr "배치하면 복제처럼 독립된 복사본이 생긴다. 나중에 프리팹 파일을 고쳐도 씬에 이미 놓인 복사본은 바뀌지 않고, 게임은 프리팹 파일을 읽지 않는다."
+msgid "**Instances follow the prefab**: a placed prefab keeps a link to its file. When the file changes, its instances in the open scene change too."
+msgstr "**인스턴스는 프리팹을 따라간다**: 배치한 프리팹은 파일과의 연결을 가진다. 파일이 바뀌면 열린 씬의 인스턴스도 바뀐다."
+
+msgid "**Changed values stay**: a value you change on an instance is marked in the inspector and is kept when the prefab changes. **Apply to the prefab** gives it to every instance. **Revert to the prefab's value** takes it back. **Apply all** and **Revert all** do this for the whole instance. Applying writes the prefab file at once, and undo doesn't change the file back."
+msgstr "**바꾼 값은 남는다**: 인스턴스에서 바꾼 값은 인스펙터에 표시되고, 프리팹이 바뀌어도 그대로다. **Apply to the prefab**은 그 값을 모든 인스턴스에 준다. **Revert to the prefab's value**는 프리팹의 값으로 되돌린다. **Apply all**과 **Revert all**은 인스턴스 전체에 한다. 적용하면 프리팹 파일을 바로 쓰고, 실행 취소로 파일이 돌아오지는 않는다."
+
+msgid "**Prefabs in prefabs**: a prefab can hold instances of other prefabs. If you save one whole instance with your changes as a new prefab, you get a **variant**: it follows its base except where you changed it."
+msgstr "**프리팹 안의 프리팹**: 프리팹은 다른 프리팹의 인스턴스를 담을 수 있다. 값을 바꾼 인스턴스 하나를 통째로 새 프리팹으로 저장하면 **변형**이 된다. 바꾼 곳만 빼고 바탕 프리팹을 따라간다."
+
+msgid "**Unpack prefab** in the **Edit** menu ends the link. The objects stay as they are."
+msgstr "**Edit** 메뉴의 **Unpack prefab**은 연결을 끊는다. 물체는 그대로 남는다."
+
+msgid "The objects in the scene are always complete, so the game never reads prefab files. Scenes you haven't opened since a prefab changed are behind it. `MkRender --check-prefabs <project>` lists them, and `--update-prefabs` brings them up to date."
+msgstr "씬의 물체는 언제나 온전하므로 게임은 프리팹 파일을 읽지 않는다. 프리팹이 바뀐 뒤 열지 않은 씬은 뒤처져 있다. `MkRender --check-prefabs <project>`가 그런 씬을 알려 주고, `--update-prefabs`가 최신으로 맞춘다."
+
+msgid "In a co-edit session only the window that hosts changes prefabs."
+msgstr "공동 편집에서는 호스트 창만 프리팹을 바꾼다."
+
+msgid "Objects placed by MkRender versions before 0.26 are plain copies without a link."
+msgstr "0.26 이전의 MkRender로 배치한 물체는 연결이 없는 복사본이다."
 
 msgid "Terrain"
 msgstr "지형"
@@ -337,6 +412,40 @@ msgstr "**반사 프로브**: **Bake probes**(또는 프로브 인스펙터의 *
 msgid "**Color LUT** and **Grading capture**: the capture saves the view without the LUT to `art/grading/<scene>.png` with a neutral `neutral.cube`; grade both in an external tool and export a `.cube` into `assets/lut/`."
 msgstr "**Color LUT**와 **Grading capture**: 캡처가 화면을 LUT 없이 `art/grading/<씬>.png`로, 중립 `neutral.cube`와 함께 저장한다. 둘을 외부 도구에서 보정하고 `.cube`로 `assets/lut/`에 내보낸다."
 
+msgid "**Time of day**: choose the hour, the latitude and which way is north. MkRender sets the sun's direction, and with **Colors too** also the sun, sky, ground and fog colors. The scene keeps those values, not the hour."
+msgstr "**시간대**: 시각, 위도, 북쪽 방향을 고른다. MkRender가 해의 방향을 정하고, **Colors too**를 켜면 해, 하늘, 땅, 안개 색도 정한다. 씬에는 시각이 아니라 그 값들이 남는다."
+
+msgid "Lights"
+msgstr "조명"
+
+msgid "**Spot lights**: **Add > Spot light** places a lamp that shines along its blue axis. Drag the handle on the cone's edge to change the angle. **Cookie** is a picture the light shines through, such as window bars or leaves."
+msgstr "**스포트 조명**: **Add > Spot light**는 파란 축 방향으로 비추는 조명을 놓는다. 원뿔 가장자리의 손잡이를 끌면 각도가 바뀐다. **Cookie**는 창살이나 나뭇잎처럼 빛이 통과하는 그림이다."
+
+msgid "**Shadows**: tick **Shadow** on a light. The project setting `shadowLocalSlots` says how many shadow tiles there are. A spot light needs one, a point light six, and the nearest lights get them."
+msgstr "**그림자**: 조명의 **Shadow**를 켠다. 프로젝트 설정 `shadowLocalSlots`가 그림자 타일의 수다. 스포트 조명은 하나, 점광원은 여섯이 필요하고, 가까운 조명부터 받는다."
+
+msgid "**Lights panel**: every light of the scene in one list, with its color, intensity, range, cone, shadow and cookie. It says when there are more lights or shadows than the project draws."
+msgstr "**Lights 패널**: 씬의 모든 조명을 색, 세기, 거리, 원뿔, 그림자, 쿠키와 함께 한 목록으로 보여 준다. 프로젝트가 그리는 수보다 조명이나 그림자가 많으면 알려 준다."
+
+msgid "Post areas"
+msgstr "후처리 구역"
+
+msgid "A **Post area** is a box that changes the picture while the camera is inside it: a dark cave, fog in a valley, a bright desert. Tick the groups it sets (exposure, bloom, lens effects, fog, height fog); the others stay as in the **Environment** window."
+msgstr "**Post area**는 카메라가 안에 있는 동안 화면을 바꾸는 상자다. 어두운 동굴, 골짜기의 안개, 눈부신 사막에 쓴다. 정할 묶음(노출, 블룸, 렌즈 효과, 안개, 높이 안개)을 켠다. 나머지는 **Environment** 창의 값 그대로다."
+
+msgid "**Blend distance**: how many meters outside the box the change fades in."
+msgstr "**Blend distance**: 상자 밖 몇 미터에 걸쳐 서서히 바뀌는지 정한다."
+
+msgid "**Priority**: where areas overlap, the higher one wins. Among equal ones the smaller box wins."
+msgstr "**Priority**: 구역이 겹치면 높은 쪽이 이긴다. 같으면 작은 상자가 이긴다."
+
+msgid "A color LUT belongs to the whole scene. An area can't change it."
+msgstr "컬러 LUT는 씬 전체의 것이라 구역이 바꿀 수 없다."
+
+#, python-brace-format
+msgid "New projects from the **empty** and **empty2d** templates draw cookies and post areas. In an older project a programmer adds them to the view code ({doc}`game_code`): `render::addSceneLights(scene, lights, &sprites)` with a `render::SpriteTextures`, and `render::applyPostAreas(scene, frame)` after the environment is set."
+msgstr "**empty**와 **empty2d** 템플릿으로 만든 새 프로젝트는 쿠키와 후처리 구역을 그린다. 이전 프로젝트는 프로그래머가 화면 코드에 더한다({doc}`game_code`). `render::SpriteTextures`를 넘기는 `render::addSceneLights(scene, lights, &sprites)`와, 환경을 정한 뒤의 `render::applyPostAreas(scene, frame)`이다."
+
 msgid "Assets"
 msgstr "에셋"
 
@@ -412,6 +521,18 @@ msgstr "`--check-scene <file>`"
 msgid "Read and write a scene in memory and report whether it comes back the same"
 msgstr "씬을 메모리에서 읽고 써 보고 그대로 돌아오는지 알려 준다"
 
+msgid "`--check-prefabs <project>`"
+msgstr "`--check-prefabs <project>`"
+
+msgid "List broken prefab links, and scenes and prefabs that are behind. The exit code is 1 if there are any"
+msgstr "끊어진 프리팹 연결과 뒤처진 씬·프리팹을 알려 준다. 하나라도 있으면 종료 코드가 1이다"
+
+msgid "`--update-prefabs <project>`"
+msgstr "`--update-prefabs <project>`"
+
+msgid "Bring those scenes and prefabs up to date without a window"
+msgstr "그 씬과 프리팹을 창 없이 최신으로 맞춘다"
+
 msgid "`--check-terrain <png|scatter>`"
 msgstr "`--check-terrain <png|scatter>`"
 
@@ -461,4 +582,3 @@ msgstr "`--script <file>`, `--check-edits`, `--debug-layer`, `--version`"
 
 msgid "Test script (one line per frame), compare the scene with its recorded edit operations every frame, graphics debug layer, print the version"
 msgstr "시험 스크립트(프레임당 한 줄), 매 프레임 씬을 기록된 편집 작업과 비교, 그래픽 디버그 레이어, 버전 출력"
-

@@ -18,6 +18,11 @@ Scenes are edited in **MkRender**, a separate program built on the engine's rend
 | `W` `E` `R` | Move / rotate / scale gizmo (hold `Ctrl` to snap) |
 | `F` | Frame the selection |
 | `Ctrl+D` / `Delete` | Duplicate / delete |
+| `Ctrl+C` / `Ctrl+X` / `Ctrl+V` | Copy / cut / paste, also into another scene or window |
+| Hold `V` and drag | Put a corner of the object on a corner of another one |
+| Hold `N` and drag | Put the object on the surface under the mouse |
+| `Insert` | Move the pivot, the point that objects turn and scale about |
+| `M` | Measure between two points |
 | `Ctrl+Z` / `Ctrl+Y` | Undo / redo |
 | `Ctrl+S` / `Ctrl+O` / `Ctrl+N` | Save / open / new scene |
 | `H` / `Shift+H` | Hide the selection / show everything |
@@ -47,13 +52,40 @@ After a crash, the next start with the project asks whether to recover the unsav
 
 **Edit > Arrange** lines up several selected objects (minimum, center or maximum on an axis) or spaces them evenly. Hidden and locked objects and camera bookmarks are kept per project in `build/editor`, not in the scene file.
 
+**Snapping.** While you hold `N` and drag, the object lies on the surface under the mouse. With **View > Align to surface normal** its up axis also turns to that surface.
+
+**Pivot.** `Insert` turns pivot moving on and off: the gizmo then moves the point that the selection turns and scales about, not the objects. Hold `V` to put it on a corner. Another selection has its own pivot.
+
+**Measuring.** Press `M` and click two points. The view shows the distance. Hold `V` to catch corners, and press `Esc` to stop.
+
+**Replacing.** Select objects, then right-click a model or prefab in **Assets** and choose **Replace the selection with this**. The new objects take their places.
+
+## Layers
+
+The **Layers** panel puts objects into named layers, such as "Props" or "Collision". One click hides a layer or locks it, so its objects can't be picked in the view. An object is in one layer at most. The layer's name is saved in the scene. What is hidden or locked is your own and not saved with it.
+
+## The view
+
+The view shows what the game shows: shadows, ambient occlusion, reflections, fog, outlines and draw distances come from the project settings, and models change their detail level with distance. **View > Game look** switches this off for a plain and faster view. **Depth of field and motion blur** has a switch of its own, because its focus is meant for the game's camera. Decals and playing particles are not drawn.
+
+**View > Panels > Side Views** shows the scene from the top, front and side beside the 3D view.
+
 ## Prefabs
 
 A prefab is a group of objects saved to a file so you can place it many times, like a lamp post with its light or a furnished room.
 
 - **Save**: select the objects and choose **Edit > Save selection as prefab**. Their children are saved too. The file goes in `assets/prefabs/` as a `.prefab` text file.
 - **Place**: drag a prefab from **Assets** into the viewport, or double-click it to place it at the view center.
-- Placing makes plain copies, like Duplicate. Changing the prefab file later does not change copies already in scenes, and the game never reads prefab files.
+- **Instances follow the prefab**: a placed prefab keeps a link to its file. When the file changes, its instances in the open scene change too.
+- **Changed values stay**: a value you change on an instance is marked in the inspector and is kept when the prefab changes. **Apply to the prefab** gives it to every instance. **Revert to the prefab's value** takes it back. **Apply all** and **Revert all** do this for the whole instance. Applying writes the prefab file at once, and undo doesn't change the file back.
+- **Prefabs in prefabs**: a prefab can hold instances of other prefabs. If you save one whole instance with your changes as a new prefab, you get a **variant**: it follows its base except where you changed it.
+- **Unpack prefab** in the **Edit** menu ends the link. The objects stay as they are.
+
+The objects in the scene are always complete, so the game never reads prefab files. Scenes you haven't opened since a prefab changed are behind it. `MkRender --check-prefabs <project>` lists them, and `--update-prefabs` brings them up to date.
+
+In a co-edit session only the window that hosts changes prefabs.
+
+Objects placed by MkRender versions before 0.26 are plain copies without a link.
 
 ## Terrain
 
@@ -128,6 +160,24 @@ The **Environment** window edits the open scene's sun, sky, fog, sky HDRI and po
 - **Reflection probes**: **Bake probes** (or **Bake this probe** in a probe's inspector) draws the scene in six directions from each probe and writes `assets/probes/<scene>_<id>.mkprobe`.
 - **Color LUT** and **Grading capture**: the capture saves the view without the LUT to `art/grading/<scene>.png` with a neutral `neutral.cube`; grade both in an external tool and export a `.cube` into `assets/lut/`.
 
+- **Time of day**: choose the hour, the latitude and which way is north. MkRender sets the sun's direction, and with **Colors too** also the sun, sky, ground and fog colors. The scene keeps those values, not the hour.
+
+## Lights
+
+- **Spot lights**: **Add > Spot light** places a lamp that shines along its blue axis. Drag the handle on the cone's edge to change the angle. **Cookie** is a picture the light shines through, such as window bars or leaves.
+- **Shadows**: tick **Shadow** on a light. The project setting `shadowLocalSlots` says how many shadow tiles there are. A spot light needs one, a point light six, and the nearest lights get them.
+- **Lights panel**: every light of the scene in one list, with its color, intensity, range, cone, shadow and cookie. It says when there are more lights or shadows than the project draws.
+
+## Post areas
+
+A **Post area** is a box that changes the picture while the camera is inside it: a dark cave, fog in a valley, a bright desert. Tick the groups it sets (exposure, bloom, lens effects, fog, height fog); the others stay as in the **Environment** window.
+
+- **Blend distance**: how many meters outside the box the change fades in.
+- **Priority**: where areas overlap, the higher one wins. Among equal ones the smaller box wins.
+- A color LUT belongs to the whole scene. An area can't change it.
+
+New projects from the **empty** and **empty2d** templates draw cookies and post areas. In an older project a programmer adds them to the view code ({doc}`game_code`): `render::addSceneLights(scene, lights, &sprites)` with a `render::SpriteTextures`, and `render::applyPostAreas(scene, frame)` after the environment is set.
+
 ## Assets
 
 The **Assets** window lists models, prefabs, images and scenes, with pictures of models and images (**Pictures**). Drag a file into the viewport to place it on the surface under the mouse; right-click it for **Find uses in this scene**.
@@ -161,6 +211,8 @@ It saves the scene, the painted files and the changed tables into the project ev
 | `--select <id>[,<id>...]` | Select objects |
 | `--frames <n>`, `--capture <png>` | Exit after n frames, saving a screenshot |
 | `--check-scene <file>` | Read and write a scene in memory and report whether it comes back the same |
+| `--check-prefabs <project>` | List broken prefab links, and scenes and prefabs that are behind. The exit code is 1 if there are any |
+| `--update-prefabs <project>` | Bring those scenes and prefabs up to date without a window |
 | `--check-terrain <png\|scatter>` | The same for a heightmap or scatter file |
 | `--bake-probes`, `--grading-capture` | Bake every probe / save the grading capture once the scene is open |
 | `--editor-play` | Ask the running editor to play the scene once it is found |
