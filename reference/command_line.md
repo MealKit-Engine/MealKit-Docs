@@ -79,7 +79,9 @@ The example game is called `sandbox`. In a game project, the executables carry t
 | `--replay-inputs <file>` | Replay a recorded match and compare every tick hash (no network) |
 | `--verify-job <file>` [`--verify-max-ticks <n>`] | Verify one uploaded recording from its inputs alone; prints one `VERIFY` line (exit 0 ok, 2 recorded hashes differ, 3 rejected, 1 error) |
 | `--test <file>` [`--update-expected`] | Run a scenario test (`tests/*.scenario`) and check state values |
-| `--write-kinds`, `--final-state`, `--query` [`--query-path <path>`], `--gym` | Write `kinds.txt`/`systems.txt` for MkRender; print the final state numbers; print one JSON `QUERY` line (needs `--exit-tick`); learning-agent environment over stdin/stdout |
+| `--project <folder>` | Read `assets/` and `modules/` from this project folder instead of the one the program was built from |
+| `--bots <n>` | A match with n scripted players in one process, without a session (balance runs) |
+| `--write-kinds`, `--final-state`, `--query` [`--query-path <path>`], `--gym` | Write `kinds.txt`/`systems.txt` for MkRender; print the final state numbers, and a `ROUND <n> ticks <t> winner <side>` line per finished round if the game reports rounds; print one JSON `QUERY` line (needs `--exit-tick`); learning-agent environment over stdin/stdout |
 
 Window options (`--bot`, `--vsync`, `--fps`, `--size`, `--debug`, `--mute`, `--debug-ui`, `--settings`, `--lang`) are accepted and ignored.
 

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 09:28+0000\n"
+"POT-Creation-Date: 2026-12-28 18:09+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -444,11 +444,23 @@ msgstr "`--test <file>` [`--update-expected`]"
 msgid "Run a scenario test (`tests/*.scenario`) and check state values"
 msgstr "시나리오 테스트(`tests/*.scenario`)를 실행하고 상태 값 검사"
 
+msgid "`--project <folder>`"
+msgstr "`--project <folder>`"
+
+msgid "Read `assets/` and `modules/` from this project folder instead of the one the program was built from"
+msgstr "`assets/`와 `modules/`를 프로그램이 빌드된 프로젝트 대신 이 프로젝트 폴더에서 읽기"
+
+msgid "`--bots <n>`"
+msgstr "`--bots <n>`"
+
+msgid "A match with n scripted players in one process, without a session (balance runs)"
+msgstr "스크립트로 움직이는 플레이어 n명이 세션 없이 한 프로세스에서 하는 매치 (밸런스 실행용)"
+
 msgid "`--write-kinds`, `--final-state`, `--query` [`--query-path <path>`], `--gym`"
 msgstr "`--write-kinds`, `--final-state`, `--query` [`--query-path <path>`], `--gym`"
 
-msgid "Write `kinds.txt`/`systems.txt` for MkRender; print the final state numbers; print one JSON `QUERY` line (needs `--exit-tick`); learning-agent environment over stdin/stdout"
-msgstr "MkRender용 `kinds.txt`/`systems.txt` 쓰기; 최종 상태 수치 출력; JSON `QUERY` 줄 하나 출력 (`--exit-tick` 필요); stdin/stdout으로 통신하는 학습 에이전트 환경"
+msgid "Write `kinds.txt`/`systems.txt` for MkRender; print the final state numbers, and a `ROUND <n> ticks <t> winner <side>` line per finished round if the game reports rounds; print one JSON `QUERY` line (needs `--exit-tick`); learning-agent environment over stdin/stdout"
+msgstr "MkRender용 `kinds.txt`/`systems.txt` 쓰기; 최종 상태 수치와, 게임이 라운드를 알려 주면 끝난 라운드마다 `ROUND <n> ticks <t> winner <side>` 줄 출력; JSON `QUERY` 줄 하나 출력 (`--exit-tick` 필요); stdin/stdout으로 통신하는 학습 에이전트 환경"
 
 msgid "Window options (`--bot`, `--vsync`, `--fps`, `--size`, `--debug`, `--mute`, `--debug-ui`, `--settings`, `--lang`) are accepted and ignored."
 msgstr "창 옵션(`--bot`, `--vsync`, `--fps`, `--size`, `--debug`, `--mute`, `--debug-ui`, `--settings`, `--lang`)은 받기만 하고 무시한다."
@@ -461,9 +473,6 @@ msgstr "(없음)"
 
 msgid "The start screen: recent projects and Open folder"
 msgstr "시작 화면: 최근 프로젝트와 폴더 열기"
-
-msgid "`--project <folder>`"
-msgstr "`--project <folder>`"
 
 msgid "Open a project"
 msgstr "프로젝트 열기"

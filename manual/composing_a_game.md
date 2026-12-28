@@ -17,7 +17,7 @@ There are three sorts of system:
 | Sort | What it is | Written under |
 |---|---|---|
 | Object system | One part per object (health of each pawn) | `kind Pawn` |
-| Match system | One part for the whole match (`matchflow`: phases, rounds, winners) | `kind Match` |
+| Match system | One part for the whole match (`matchflow`: phases, rounds, winners; `dialogue`: conversations) | `kind Match` |
 | View system | Only settings for the screen and the camera (`screens`, `camrig`), nothing the simulation reads | `kind Match` |
 
 `Match` is a kind the engine always has: it is the match itself. Your game's own kinds (`Pawn`, `Crate`) come from the game code.
@@ -30,9 +30,10 @@ In MkRender, open the **Composition** window: pick a kind, **add** a system, set
 pwsh tools/kit.ps1 list
 pwsh tools/kit.ps1 add combat -Project <folder> -Kind Pawn
 pwsh tools/kit.ps1 add match -Project <folder>
+pwsh tools/kit.ps1 add dialogue -Project <folder>
 ```
 
-**combat** adds status effects and health to a kind; **match** adds the match flow, the screens and the camera controls to `Match`. Running a kit again changes nothing that is already there. The C++ developer has to run the composition for a new kind in the game code once; after that you only edit data.
+**combat** adds status effects and health to a kind; **match** adds the match flow, the screens and the camera controls to `Match`; **dialogue** adds conversations to `Match`, with a first one to change. Running a kit again changes nothing that is already there. The C++ developer has to run the composition for a new kind in the game code once; after that you only edit data.
 
 In a project from the arena template the characters already have the combat kit: a push hurts and slows whoever it hits, and the name tag shows a health bar. Take `health` off `Pawn` (and out of the order, with the flow rows that use it) and the bar disappears and nobody can be hurt; change `effect[0].percent` under `effects` and a push slows more or less. None of this needs a rebuild.
 
@@ -49,11 +50,57 @@ run health.respawn
 amount 3
 ```
 
-Rows have no branches and no loops: if a row is not enough, ask the developer for a new system instead of a longer row.
+Rows have no branches and no loops: if a row is not enough, ask for a new system instead of a longer row (below).
+
+## Conversations
+
+With `dialogue` under `kind Match`, a conversation is a text file in `assets/dialogue`, written like a play:
+
+```
+@format dialogue 1
+=== host.hello
+Host: Shall I make everyone a little tougher?
+-> Yes, please.
+    Host: There you go. <<event give_tough>>
+-> No, thanks.
+    Host: Brave!
+```
+
+One row starts it, and another acts on the choice:
+
+```
+row host_hello
+when matchflow.roundStart
+run dialogue.start
+with host.hello
+
+row host_tough
+when dialogue.event
+from give_tough
+run effects.apply
+target All
+amount 4
+```
+
+`with` is the name after `===`. `from` is the name in `<<event ...>>`.
+
+With several players everyone sees the same conversation. Any of them can go on or choose, and the first press counts. `lineTime` and `choiceTime` under `use dialogue` let it go on by itself, so a match never waits for a player who is away.
+
+## Changing things while you play
+
+Press **Play** for a solo match, change a value and save. The running match goes on with the new rules: settings in `game.compose`, tables, flow rows, tuning and conversations. Health, positions and scores stay as they are. A system you add starts fresh.
+
+With a mistake in the file nothing changes, and a notice says what is wrong. The match keeps the rules it had until you fix it.
+
+In a match with several players the rules stay as they were at the start, because every player needs the same ones.
+
+## Is it fair, is it too long?
+
+**Window > More Diagnostics > Balance** plays many matches with bots and shows how long the rounds took and how often each side won. Set **Players in a match**, start it, then pick another tuning to compare. Bots don't play like people: use it to see what a number changes, not to decide what is fun.
 
 ## When something is wrong
 
-The editor checks the composition when you save and does not start **Play** while it is wrong. The messages are in the **Console** (**Window > Console**), and each says what to change:
+The editor checks the composition when you save and does not start **Play** while it is wrong. The messages are in the **Console** (**Window > Console**), and each says what to change. The **Data > Composition** page lists them too, with buttons that make the change: use the name you probably meant, remove the line, move it to `Match`, put a system earlier, take the default value. The buttons for a flow row work once the table is saved.
 
 | Message | What to do |
 |---|---|
@@ -69,4 +116,16 @@ The editor checks the composition when you save and does not start **Play** whil
 
 1. Set `rounds 3` and `roundLength` for a round time under `matchflow` (projects from the arena template have it; in others add the `match` kit first).
 2. Press **Play**: the match waits, counts down, plays three rounds and shows the results.
-3. Change a number, save and press **Play** again. Settings are read when a match starts, so no rebuild is needed.
+3. Keep playing, set another `roundLength` and save: the next round is as long as you wrote. No rebuild is needed.
+
+## Asking for a new system
+
+When no system does what you need, describe it with the form **New system** ([MealKit > New issue](https://github.com/MealKit-Engine/MealKit/issues/new/choose)), or give your developer the same answers:
+
+- What happens, as a player would tell it.
+- What it goes on: a kind of object, or the match.
+- The numbers you want to change, with units and first values.
+- What it reports (events) and what it can be told to do (actions).
+- One or two flow rows you would like to write with it.
+- What the player sees and hears.
+- How to tell that it works. The developer turns this into tests.
