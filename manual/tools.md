@@ -46,6 +46,24 @@ MkRender.exe --write scenes/arena.scene --from new.scene --project D:\Games\MyGa
 MkRender.exe --undo-write scenes/arena.scene --project D:\Games\MyGame
 ```
 
+## Language
+
+The editor, MkManager and the tools share one language. The first time, they take the language of your system, or English if they have no translation for it. To change it, use the language icon at the right end of a tool's menu bar or MkManager's **Settings > General**; programs that are open follow within a second.
+
+Korean and English come with every tool. MkManager's **Settings > General** also lists **Language packs** when there are any: a pack adds its language to the editor and the tools, which show it from their next start. Text a pack doesn't translate stays in English.
+
+### Translating into another language
+
+A language pack is one text file, `%LOCALAPPDATA%\MealKit\languages\<code>.txt`, for example `de.txt`. It starts with the language's own name, then has one line per text, with the English on the left:
+
+```text
+#name = Deutsch
+Save = Speichern
+%d files = %d Dateien
+```
+
+Keep marks such as `%d` and `%s` as they are and in the same order; a line where they differ is ignored. To see all texts, open the `strings/ko.txt` next to a tool's program, and the engine's `engine/res/strings/ko.txt` for the editor.
+
 ## Live connection
 
 While a development build of the game or the editor runs, tools can connect to it to change values and read its state without restarting, like FMOD's Live Update. The editor and every development game window (the game's `build\windows\Release`, `Debug` or `Profile` exe) open a small server on this computer only, and write how to reach it in the project's `build\live\` folder. Export builds (**Build > Build Active Profile** with an export profile, or `build.bat Export`) do not have it.
