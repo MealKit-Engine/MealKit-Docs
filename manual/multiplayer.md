@@ -93,7 +93,11 @@ Project Settings `keepReplays` sets how many are kept (default 20, oldest are de
 Press **F9** in the game to save the current match for a developer: the user folder's `bugreports/<date>_<time>.zip` holds the input recording so far (`replay.rec`), the build and data versions (`info.txt`), the recent log, a screenshot and one line the player writes (development builds ask for it; shipped builds save without a note).
 Open the zip with **Scene > Open Replay...** in the editor (or `--replay <file.zip>`): it replays to the tick where F9 was pressed and pauses there. Project Settings `bugReports` turns the key off.
 
-If the game crashes, it leaves the same kind of zip by itself: on the next start the game says so, offers to open the folder, and saves `crash/<date>_<time>.zip` in the user folder with the input recording up to the crash, `info.txt`, the recent log, `crash.txt` (exception code and address) and `crash.dmp` (a minidump to open in Visual Studio with the matching `.pdb`). **Scene > Open Replay...** plays it to the tick where the game crashed. The same `bugReports` setting turns it off.
+If the game crashes, it leaves the same kind of zip by itself: on the next start the game says so, offers to open the folder, and saves `crash/<date>_<time>.zip` in the user folder with the input recording up to the crash, `info.txt`, the recent log, `crash.txt` (exception code, address and call stack) and `crash.dmp` (a minidump to open in Visual Studio with the matching `.pdb`). **Scene > Open Replay...** plays it to the tick where the game crashed. The same `bugReports` setting turns it off.
+
+MkQA shows the crash's functions and lines. For that, every export keeps the symbols of its build in `build/symbols/`; the game you ship doesn't have them. Keep that folder, or copy it to a share and name it with `symbols <folder>` in the project's `qa/settings.txt`, for as long as people play the build. A crash that came several times is one row, also when it comes from different builds.
+
+**Working on reports as a team.** In MkQA a report has a status, an owner, a note, an issue and attached files such as a video. When a crash that was marked as fixed comes from a version that has the fix, MkQA says that it came back. **File > Shared Report Folder...** names a folder on a share where the reports of several PCs come together, and **Send to Shared Folder** puts one there. **Report as Issue...** fills in a new issue on GitHub; read the text before you send it, because everybody can read the issues of a public repository.
 
 ## When the host leaves
 

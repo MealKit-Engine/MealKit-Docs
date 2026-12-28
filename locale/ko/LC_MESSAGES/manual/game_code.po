@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 15:45+0000\n"
+"POT-Creation-Date: 2026-12-27 18:58+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -600,6 +600,27 @@ msgstr "하나를 실행하려면 `build\\windows\\Release\\bin\\<name>_headless
 msgid "During solo play in the editor, **Save Scenario** in the play bar saves the inputs so far as `tests/scenarioN.rec` plus a `tests/scenarioN.scenario` with the current top-level state values. Keep the checks that state your rule and delete the rest. Solo play must keep replays (`keepReplays` in project settings)."
 msgstr "에디터에서 혼자 플레이하는 중에 플레이 막대의 **시나리오로 저장**을 누르면 지금까지의 입력을 `tests/scenarioN.rec`로, 현재 최상위 상태 값을 담은 `tests/scenarioN.scenario`를 저장합니다. 규칙을 나타내는 검사만 남기고 나머지는 지우세요. 혼자 플레이가 리플레이를 남겨야 합니다(프로젝트 설정 `keepReplays`)."
 
-msgid "A scenario file with no `tick` lines is accepted only together with `--update-expected`, which then writes one `==` check per top-level state value at the last tick (the same checks Save Scenario writes). MkQA uses this: in its report list, **Save as Scenario** turns a bug report's, crash report's or replay's recording into `tests/<kind>_<name>.scenario` that runs to the report's tick, so a reported bug becomes a test you can keep. Its **Tests** page runs the project's scenarios and `mp_test` and shows the results (without a window: `MkQA --run-tests --project <folder> [--mp-test]`; `--junit <file.xml>` also writes the results for a CI service). **Export Results...** on that page writes the same file from the window. When code changed after the last build, MkQA warns that the tests run the old game. A crash that came several times is one row in the report list, with its count. A report that somebody packed again with another zip program opens like the original, and `MkQA --file <recording or report>` shows one file that is not in the game's folder. The tests run in the background with a **Stop** button."
-msgstr "`tick` 줄이 없는 시나리오 파일은 `--update-expected`와 함께일 때만 받아들이며, 이때 마지막 틱의 최상위 상태 값마다 `==` 검사를 하나씩 씁니다(Save Scenario가 쓰는 검사와 같습니다). MkQA가 이것을 씁니다. 리포트 목록의 **시나리오로 저장**은 버그 리포트, 크래시 리포트, 리플레이의 녹화를 리포트 시점까지 실행하는 `tests/<kind>_<name>.scenario`로 바꿔, 보고된 버그를 계속 남겨 둘 테스트로 만듭니다. **테스트** 페이지는 프로젝트의 시나리오와 `mp_test`를 실행하고 결과를 보여 줍니다(창 없이: `MkQA --run-tests --project <folder> [--mp-test]`, `--junit <file.xml>`을 붙이면 CI 서비스용 결과 파일도 씁니다). 같은 페이지의 **결과 내보내기...**는 창에서 같은 파일을 저장합니다. 마지막 빌드 뒤에 코드가 바뀌었으면 테스트가 예전 게임으로 돌아간다고 알려 줍니다. 여러 번 난 크래시는 리포트 목록에 횟수와 함께 한 줄로 나옵니다. 다른 압축 프로그램으로 다시 묶은 리포트도 원본처럼 열리고, `MkQA --file <녹화나 리포트>`는 게임 폴더에 없는 파일 하나를 보여 줍니다. 테스트는 뒤에서 돌고 **중지** 버튼으로 멈출 수 있습니다."
+msgid "A scenario file with no `tick` lines is accepted only together with `--update-expected`, which then writes one `==` check per top-level state value at the last tick (the same checks Save Scenario writes). MkQA uses this: in its report list, **Save as Scenario** turns a bug report's, crash report's or replay's recording into `tests/<kind>_<name>.scenario` that runs to the report's tick, so a reported bug becomes a test you can keep. A report that somebody packed again with another zip program opens like the original, and `MkQA --file <recording or report>` shows one file that is not in the game's folder."
+msgstr "`tick` 줄이 없는 시나리오 파일은 `--update-expected`와 함께일 때만 받아들이며, 이때 마지막 틱의 최상위 상태 값마다 `==` 검사를 하나씩 씁니다(Save Scenario가 쓰는 검사와 같습니다). MkQA가 이것을 씁니다. 리포트 목록의 **시나리오로 저장**은 버그 리포트, 크래시 리포트, 리플레이의 녹화를 리포트 시점까지 실행하는 `tests/<kind>_<name>.scenario`로 바꿔, 보고된 버그를 계속 남겨 둘 테스트로 만듭니다. 다른 압축 프로그램으로 다시 묶은 리포트도 원본처럼 열리고, `MkQA --file <녹화나 리포트>`는 게임 폴더에 없는 파일 하나를 보여 줍니다."
+
+msgid "**Tests in MkQA.** The **Tests** page runs the project's scenarios, several at once in the background, and warns when code changed after the last build. A picked test can be edited there: scene, seed, recording, ticks and checks, with undo, and a list of the state's fields with their values at that tick. Four things go beyond a single run:"
+msgstr "**MkQA의 테스트.** **테스트** 페이지는 프로젝트의 시나리오를 뒤에서 여러 개씩 동시에 실행하고, 마지막 빌드 뒤에 코드가 바뀌었으면 알려 줍니다. 고른 테스트는 그 자리에서 고칠 수 있습니다. 씬, 시드, 녹화, 틱, 검사를 바꾸고 되돌릴 수 있으며, 그 틱의 상태 필드와 값을 목록에서 고릅니다. 한 번 실행하는 것 말고도 네 가지가 더 있습니다."
+
+msgid "**Tags and suites**: `#@ tags smoke` in a scenario, and `suite quick smoke` in `qa/settings.txt` of the project, run a part of the tests. `#@ param seed 1 2 3` runs a scenario once per value (seed, scene, ticks or inputs). For the engine these lines are comments."
+msgstr "**태그와 묶음**: 시나리오의 `#@ tags smoke`와 프로젝트 `qa/settings.txt`의 `suite quick smoke`로 테스트의 일부만 실행합니다. `#@ param seed 1 2 3`은 시나리오를 값마다 한 번씩 실행합니다(seed, scene, ticks, inputs). 엔진에게 이 줄들은 주석입니다."
+
+msgid "**Again and again**: a failed test that passes on another try is marked **flaky**. Repeated and soak runs look for a failure that only comes sometimes. All runs of one test are compared tick by tick, and the same input with another result is a failure, because in multiplayer it would be a desync."
+msgstr "**여러 번 실행**: 실패했다가 다시 하니 통과한 테스트는 **불안정**으로 표시합니다. 반복 실행과 장시간 실행은 가끔만 나는 실패를 찾습니다. 한 테스트의 모든 실행을 틱마다 비교하며, 같은 입력에 결과가 다르면 실패입니다. 멀티플레이어에서는 디싱크가 되기 때문입니다."
+
+msgid "**Random input** presses random buttons for every player and fails when the game crashes, hangs or doesn't come out the same twice. The recording that failed is kept."
+msgstr "**무작위 입력**은 모든 플레이어의 버튼을 아무렇게나 누르고, 게임이 크래시되거나 멈추거나 두 번의 결과가 다르면 실패합니다. 실패한 녹화는 남겨 둡니다."
+
+msgid "**The multiplayer test** (`mp_test`) runs every combination of clients, lag, jitter and loss you type in."
+msgstr "**멀티플레이어 테스트**(`mp_test`)는 적어 넣은 클라이언트 수, 지연, 지터, 손실의 모든 조합을 실행합니다."
+
+msgid "Without a window: `MkQA --run-tests --project <folder>`, with `--suite quick`, `--retry 1`, `--random 50` or `--mp-test --clients 1,3 --lag 0,80`. `--junit <file.xml>` writes the results for a CI service, `--html <file>` a page to read. A nightly run is this line in a scheduled job of your CI."
+msgstr "창 없이는 `MkQA --run-tests --project <folder>`에 `--suite quick`, `--retry 1`, `--random 50`, `--mp-test --clients 1,3 --lag 0,80` 같은 옵션을 붙입니다. `--junit <file.xml>`은 CI 서비스용 결과를, `--html <file>`은 읽을 페이지를 씁니다. 밤마다 돌리려면 CI의 예약 작업에 이 한 줄을 넣습니다."
+
+msgid "**Results per build.** MkQA keeps the results of every build as text and says what broke since the build before, what was fixed and what got slower (**Build History**, or `MkQA --history`). They stay on your computer unless `results <folder>` in `qa/settings.txt` names another folder. **Checklists** are for what a person has to look at: text files in `qa/checklists/` with one `- item` per line, and MkQA notes who found what in which build."
+msgstr "**빌드별 결과.** MkQA는 모든 빌드의 결과를 텍스트로 보관하고, 앞 빌드에 비해 무엇이 깨졌고 고쳐졌고 느려졌는지 알려 줍니다(**빌드 기록**, 또는 `MkQA --history`). `qa/settings.txt`의 `results <folder>`로 다른 폴더를 적지 않으면 이 컴퓨터에만 남습니다. **체크리스트**는 사람이 직접 봐야 하는 것을 위한 것입니다. `qa/checklists/`의 텍스트 파일에 `- item`을 한 줄에 하나씩 적으면, 누가 어느 빌드에서 무엇을 확인했는지 MkQA가 적어 둡니다."
 
