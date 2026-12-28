@@ -28,6 +28,26 @@ toolPath D:\MealKitTools
 
 A `toolPath` folder can be a tool folder itself or a folder of tool folders. `MkEditor.exe --list-tools` prints what the editor finds, and `--tool-path <folder>` adds a folder for one run (useful while building a tool).
 
+### Finding and renaming assets
+
+MkEditor, MkRender, MkUI, MkFx and MkAudio can list every place in the project that names an asset, and rename or move the asset together with all these places: scenes, prefabs, tables, screens, effects, sound events, cutscenes, feedback, the project settings and the game's code.
+
+Right-click the asset where the tool lists it (**Assets** in the editor and MkRender, **Files** and **Screens** in MkUI, **Effects** in MkFx, a clip of an event in MkAudio) and choose **Where it is used** or **Rename or move**. Type the new path: the window lists the places first and changes nothing until you press **Rename**. Save your work before, because a rename changes files.
+
+- Yellow lines can't be changed there: an exported model names its textures and shaders itself, and the files of a module belong to the module. Export or edit them yourself, and choose to leave them if you want to rename anyway.
+- Gray lines with a question mark are the same word with perhaps another meaning, such as an effect named without its folder in game code. A rename leaves them: check them yourself.
+- **Undo asset rename** in the **Edit** menu takes the newest rename back, up to 20. They are kept in the project's `build/undo-rename/` folder. When one of the files was changed since, nothing happens and the message says which.
+
+Every tool does the same in a terminal, also for a folder of assets:
+
+```bat
+MkRender.exe --uses models/tree.glb --project D:\Games\MyGame
+MkRender.exe --rename-asset models/tree.glb --to models/nature/oak.glb --project D:\Games\MyGame --dry-run
+MkRender.exe --undo-rename --project D:\Games\MyGame
+```
+
+`--dry-run` only shows what would change, and `--anyway` renames although places stay that can't be changed. With MealKit-MCP, an AI assistant can do it too, with a preview first.
+
 ### MealKit-MCP
 
 **MealKit-MCP** lets an AI assistant that speaks MCP, such as Claude Code, look at a project and run the engine's checks and tests. It has no window, so it is not in the **Tools** menu, and it needs [Node.js](https://nodejs.org/).
