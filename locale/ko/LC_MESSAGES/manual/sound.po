@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:28+0000\n"
+"POT-Creation-Date: 2026-12-29 09:56+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -1851,8 +1851,15 @@ msgstr "이벤트에 `mouth true`를 적으면 `ctx.audio.mouthOf(\"guard\")`가
 msgid "const f32 open = ctx.audio.mouthOf(\"guard\"); // 0 when the guard says nothing\n"
 msgstr "const f32 open = ctx.audio.mouthOf(\"guard\"); // 0 when the guard says nothing\n"
 
-msgid "It is the loudness of the recording, whatever the distance and the volume, and not the shape of the sounds: \"a\" and \"m\" look alike. It is for the picture only, so never use it for rules of the game."
-msgstr "거리나 볼륨과 상관없는 녹음 자체의 크기이며, 소리의 모양은 아니다. \"아\"와 \"음\"이 비슷하게 보인다. 보여 주기 위한 값이므로 게임 규칙에는 쓰지 않는다."
+msgid "It is the loudness of the recording, whatever the distance and the volume."
+msgstr "녹음의 크기이며, 거리나 볼륨과 상관없다."
+
+#, python-brace-format
+msgid "`ctx.audio.mouthShapeOf(\"guard\")` also hears which vowel it is: how much of `a`, `i`, `u`, `e` and `o`, which together make how far the mouth is open. It works for any language and needs no preparation. {doc}`assets` tells how to put it on a face. It listens for vowels only, so the lips don't close on \"m\", \"b\" and \"p\", and it sometimes takes an \"o\" for a \"u\". In MkAudio, the preview shows the vowel while a line plays."
+msgstr "`ctx.audio.mouthShapeOf(\"guard\")`는 어떤 모음인지도 듣는다. `a`, `i`, `u`, `e`, `o`가 각각 얼마인지 주고, 모두 더하면 입이 열린 정도이다. 어떤 언어든 되고 미리 준비할 것이 없다. 얼굴에 입히는 방법은 {doc}`assets`에 있다. 모음만 들으므로 \"m\", \"b\", \"p\"에서 입술이 닫히지 않고, 가끔 \"o\"를 \"u\"로 듣는다. MkAudio의 미리 듣기는 대사가 나오는 동안 모음을 보여 준다."
+
+msgid "Both are for the picture only, so never use them for rules of the game."
+msgstr "둘 다 화면에만 쓰는 값이니 게임 규칙에는 쓰지 않는다."
 
 msgid "Banks"
 msgstr "뱅크"

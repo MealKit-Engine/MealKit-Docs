@@ -192,14 +192,31 @@ Bake again after you change the scene's solid objects or terrain, and after you 
 
 The size of your characters and other settings are `navmesh.*` in the project settings: **agentRadius** is how far paths stay from walls, **agentHeight** the headroom, **stepHeight** the highest step and **maxSlope** the steepest floor. **maxHeightError** is how closely the mesh follows hills.
 
+## Things that break
+
+A model that was cut into pieces ({doc}`blender`) stands in the scene as one body. When it has been hit enough, it is swapped for one rigid body per piece (`mealkit/sim/Fracture.h`). The pieces are part of the game's state: all players see them in the same place and can stand on them and push them.
+
+In the example, set an object's kind to **Breakable** and give it such a model; `assets/scenes/break.scene` has walls and crates to try. To add them to your own game:
+
+1. Put a `Pool<sim::Breakable>` and a `Pool<sim::BreakPiece>` in `WorldState`, and a `sim::BreakTuning` in your tuning.
+2. When a match starts, make a `BreakShape` for each model with `asset::breakShape(model)`, and call `createBreakable` for each object, in scene order.
+3. After `physics.step()`, call `hitBreakables` (impacts), `stepBreakables` (breaks what has had enough, and ends old pieces) and `senseBreakables` (positions). For your own hits, such as a sword or an explosion, call `damageBreakable`.
+4. Draw the model while the thing is whole, and `model.pieces[i].mesh` for each piece afterwards. `pieceScale` lets a piece shrink away at the end of its time.
+
+`BreakTuning` sets how much a thing takes (**strength**, the speeds of the impacts added up), which hits are too soft to count (**softest**), how the pieces fly (**burst**, **spin**), how long they stay (**life**, 8 seconds) and how many there can be at a time (**maxPieces**, 192; the oldest go first). `mendBreakable` makes a thing whole again, for example in a new round.
+
+Navigation grids and meshes keep the unbroken thing as an obstacle.
+
 ## Water
 
 `water` objects in the scene are boxes with a flat surface on top (`mealkit/sim/Water.h`). The visible waves don't move the surface in the simulation.
 
 - Read them once when a match starts: `readWaterVolumes(scene)`. They come from the scene, so they aren't state.
 - Before `physics.step()`, call `applyWater(physics, waters, body, dt)` for each dynamic body, always in the same order (pool slot order). `liftScale` makes one kind float higher or sink.
-- For characters, pass `waterDepth(waters, feet)` to `move()`. Wading slows every movement mode; only `Kinematic` characters swim, on the surface, and can jump out from it. There is no diving.
+- For characters, pass `waterDepth(waters, feet)` to `move()`. Wading slows every movement mode; `Kinematic` and `Ragdoll` characters swim. On the surface, a jump takes a `Kinematic` one out of the water.
 - A box's `flow` is its current. `applyWater` drags bodies with it; pass `waterFlow(waters, feet)` to `move()` (after the `SwimTuning` argument) so characters drift too.
+- **Diving**: set `MoveIntent::dive` to 1 while the player holds the button for down, and to -1 for up. Without either a swimmer rises by themselves. `underwater(mover, depth)` tells how far the head is below the surface; for a breath meter, run a `TickTimer` on it.
+- A `Ragdoll` character that was knocked down floats when you call `floatRagdoll(physics, waters, mover, dt)` after `move()`.
 - To tune it, add a `SwimTuning` field to your tuning and pass it to `move()`.
 
 What you see and hear is view code. Fill `FrameParams::ripples` with the points where something recently touched a surface (at most 32, each with its age and strength), and the water draws rings there. The example's `view/Water.cpp` does this, plays the `Splash` row of the {doc}`feedback file <sound>` when a character or box falls in, and turns on water fog while the camera is below a surface (colors and strength in `view.tuning`, `water`).

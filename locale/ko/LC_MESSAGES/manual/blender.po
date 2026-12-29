@@ -8,15 +8,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 05:33+0000\n"
+"POT-Creation-Date: 2026-12-29 09:56+0000\n"
 "PO-Revision-Date: 2026-10-21 18:00+0900\n"
 "Last-Translator: KingProtea99\n"
-"Language-Team: ko <LL@li.org>\n"
 "Language: ko\n"
+"Language-Team: ko <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Blender add-on"
@@ -203,6 +203,10 @@ msgid "The check warns about the parts in the right column. They are exported wi
 msgstr "검사는 오른쪽 열의 것에 경고한다. 그것 없이 내보낸다(뼈가 64개를 넘는 아마추어는 바인드 자세로 그린다). 목록은 엔진에서 온다: 애드온의 `schema.json`이 엔진 모델 불러오기와 같은지 엔진 단위 테스트가 보므로, 애드온과 엔진이 어긋날 수 없다."
 
 #, python-brace-format
+msgid "**Things that break**: select an object, set the number of **Pieces** in the MealKit panel (2 to 64) and press **Cut into Pieces**. The object stays as it is, and its pieces come beside it in the collection **`<name> pieces`**; cutting again replaces them. Another **Seed** cuts in other places, and **Inside** is the material of the faces that only show after it breaks. The object should be closed, without holes. You can also model the pieces yourself, for example the parts of a clock: give each one the custom property `mealkit_piece` with the value 1. Pieces are best closed and roundish, because the game collides with their outer hull. Whole object and pieces are exported together in one `.glb`; the game shows the pieces only after it breaks ({doc}`game_code`). A model with an armature can't break."
+msgstr "**부서지는 물체**: 오브젝트를 고르고 MealKit 패널에서 **Pieces**(조각 수, 2~64)를 정한 뒤 **Cut into Pieces**를 누른다. 오브젝트는 그대로 남고 조각은 **`<이름> pieces`** 컬렉션에 생긴다. 다시 자르면 조각이 바뀐다. **Seed**를 바꾸면 다른 곳이 잘리고, **Inside**는 부서진 뒤에만 보이는 면의 재질이다. 오브젝트는 구멍 없이 닫혀 있어야 한다. 시계의 부품처럼 조각을 직접 만들 수도 있다. 조각마다 커스텀 프로퍼티 `mealkit_piece`를 값 1로 준다. 게임은 조각의 바깥 껍질로 충돌하므로 닫혀 있고 둥글둥글한 모양이 좋다. 온전한 오브젝트와 조각은 `.glb` 하나로 함께 내보내지고, 게임은 부서진 뒤에만 조각을 보여 준다({doc}`game_code`). 아마추어가 있는 모델은 부서질 수 없다."
+
+#, python-brace-format
 msgid "**Shape keys** (faces, lip sync) come with the model, up to 256 of them. Blender's exporter applies no modifiers in a model that has shape keys, so **Check** names the ones to apply yourself first. Keep the parts that move small: every vertex a shape key moves costs a little time in each frame, and the engine warns above about 16,000 of them in one model. {doc}`assets` tells how the game uses them."
 msgstr "**셰이프 키**(얼굴, 입 모양)는 모델과 함께 최대 256개까지 나간다. Blender 내보내기는 셰이프 키가 있는 모델에서 모디파이어를 적용하지 않으므로, 먼저 직접 적용할 것을 **검사**가 알려 준다. 움직이는 부분은 작게 둔다. 셰이프 키가 움직이는 정점마다 프레임 시간이 조금씩 들고, 한 모델에서 약 16,000개를 넘으면 엔진이 경고한다. 게임에서 쓰는 방법은 {doc}`assets`에 있다."
 
@@ -288,3 +292,4 @@ msgstr "[비용] 창에는 모든 표면 셰이더가 추가 명령 수, 텍스�
 
 msgid "The color of a feature appears after its main value is added. Colors are linear; values above 1 make the glow brighter. The engine warns when it finds a `mealkit_` property it does not know."
 msgstr "기능의 색은 큰 값을 더한 뒤에 보인다. 색은 선형이고 1보다 크면 더 밝게 빛난다. 엔진은 모르는 `mealkit_` 속성을 보면 경고한다."
+
