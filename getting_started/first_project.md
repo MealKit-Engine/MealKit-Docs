@@ -23,7 +23,7 @@ powershell -ExecutionPolicy Bypass -File tools\new_project.ps1 -Name MyGame -Tem
 
 - `arena` (default) copies the example game's code and `assets/`: a physics party versus game with AI, boxes, jump pads and cutscenes.
 - `coop` copies the co-op third person example the same way.
-- `racing` copies the racing example: laps on a track drawn from a scene path, two cars and a motorbike, computer drivers and boost pads. It is offered once the engine's `samples.lock` lists `sample-racing`.
+- `racing` copies the racing example: laps on a track drawn from a scene path, two cars and a motorbike, computer drivers and boost pads.
 - A git address or folder of another sample repo (for example `-Template https://github.com/MealKit-Engine/sample-coop`) copies that sample like `arena`. A git address uses the repo's newest `v*` tag.
 - `empty` starts with one character per player on a floor and goes straight into the match: no menus, no countdown, no rounds. `empty2d` is the same as a side view on a plane, drawn with pixel-art sprites (a character that idles and runs, platforms) with pixel snapping on.
 
