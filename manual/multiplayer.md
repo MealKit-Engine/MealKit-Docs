@@ -184,6 +184,36 @@ Players choose in the Audio tab of the settings screen: **Voice chat** (Off, Pus
 
 Not done yet: Android (the `RECORD_AUDIO` permission and capture) and the browser. Steam and EOS voice paths use the same packets but have not been tried with real accounts.
 
+## Players who misbehave
+
+Chat and names are written by strangers. `ctx.moderation` (`mealkit/game/Moderation.h`) keeps them bearable, for each player by themselves: nothing of it reaches the match or the other players. The source module `screens` uses it in the lobby, the chat and the results, and has a **Players** button in the lobby and the pause menu with block, report and, for the host, remove.
+
+**Bad words** are shown as `***`. The list is yours: `assets/strings/<language>.words`, a text file with one entry per line. The lists of all languages count at once, also those of source modules (`screens` brings a short start in English and Korean).
+
+| Line | Hides |
+|---|---|
+| `word` | This word alone; `sword` stays |
+| `word*`, `*word` | Words that begin or end with it |
+| `*word*` | It anywhere. Korean needs this one, because words take endings |
+| `!word` | Nothing: this word is never hidden, also when an entry above is in it |
+| `# text` | A comment |
+
+Capitals, accents, repeated letters, signs or single spaces between the letters (`w.o.r.d`, `w o r d`) and digits for letters (`w0rd`) don't get around it. Players can switch it off in the settings. What is sent and recorded in a report stays as typed.
+
+**Blocking** hides someone's chat and voice for the player who blocked them. It lasts after a restart, under another name and in other rooms, because people are known by `LobbyMember::person`: the platform's user id in an online lobby, otherwise a number made from the random id of their installation. The list is `blocked_players.txt` in the user folder.
+
+**Reports** go to the first of these that takes them: your own function (`setReportTo`, for a game with a server), then Epic's player reports in a lobby over Epic Online Services. A copy with the reason and the person's last chat lines is always kept in `reports/` in the user folder, and the player is told whether it was sent or only saved. Steam has no call for reports.
+
+In a game that draws names and chat itself:
+
+```cpp
+line.text = ctx.moderation.text(message.text);                              // what others wrote, before it is shown
+if (ctx.moderation.blocked(message)) continue;                              // a line of ctx.session.chatLog()
+m_voice.setBlockedPlayers(ctx.moderation.blockedMask(ctx.session));         // voice::Service, every frame
+ctx.moderation.setBlocked(ctx.session, player, true);
+ctx.moderation.report(ctx.match, player, mealkit::game::ReportReason::Spam);
+```
+
 ## Steamworks
 
 Valve's terms do not allow the Steamworks SDK in the repository. Download it yourself and CMake detects it.

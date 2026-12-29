@@ -8,15 +8,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:28+0000\n"
+"POT-Creation-Date: 2026-12-29 12:24+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: ko\n"
 "Language-Team: ko <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Game UI"
@@ -1053,6 +1053,57 @@ msgstr "아이템은 게임이 직접 옮긴다. 액션의 `dragNode`와 `dragIn
 msgid "With the mouse, press and drag. On a touch screen inside a scroll area, hold for a moment first. With a gamepad, `ui.confirm` picks up and puts down and `ui.back` cancels; if the node is a button too, add an action `ui.pick` to `assets/input.bindings` to pick it up."
 msgstr "마우스는 누른 채 끈다. 터치 화면의 스크롤 영역 안에서는 잠깐 누르고 있다가 끈다. 게임패드는 `ui.confirm`으로 집고 놓으며 `ui.back`으로 취소한다. 노드가 버튼이기도 하면 `assets/input.bindings`에 `ui.pick` 액션을 추가해 그것으로 집는다."
 
+msgid "Reading a screen aloud"
+msgstr "화면을 소리로 읽기"
+
+#, python-brace-format
+msgid "With the player setting \"Read menus aloud\" ({doc}`settings`) the system's voice reads the game's screens. Most of it needs no work: a button says the text in it, a slider its percentage. These lines say the rest:"
+msgstr "플레이어 설정 \"메뉴 읽어 주기\"({doc}`settings`)를 켜면 시스템의 목소리가 게임 화면을 읽습니다. 대부분은 할 일이 없습니다. 버튼은 안의 글자를, 슬라이더는 퍼센트를 말합니다. 나머지는 이 줄들이 말합니다:"
+
+msgid "What it does"
+msgstr "하는 일"
+
+msgid "`role heading`"
+msgstr "`role heading`"
+
+msgid "On the title: said first when the screen opens"
+msgstr "제목에: 화면이 열릴 때 가장 먼저 말합니다"
+
+msgid "`label <key or text>`"
+msgstr "`label <key or text>`"
+
+#, python-brace-format
+msgid "What a widget is called, when the text in it doesn't say it: a slider beside its name, an input field, a button with only a picture. `label {label}` takes a field, as anywhere"
+msgstr "안의 글자로 알 수 없을 때 위젯의 이름: 이름이 옆에 있는 슬라이더, 입력 칸, 그림만 있는 버튼. `label {label}`처럼 어디서나 그렇듯 필드를 쓸 수 있습니다"
+
+msgid "`value <key or text>`"
+msgstr "`value <key or text>`"
+
+#, python-brace-format
+msgid "What it is worth, instead of the number of the widget: `value {quality}` on the arrows that choose the quality. Said again when it changes"
+msgstr "위젯의 숫자 대신 말할 값: 품질을 고르는 화살표에 `value {quality}`. 바뀌면 다시 말합니다"
+
+msgid "`hint <key or text>`"
+msgstr "`hint <key or text>`"
+
+msgid "Said last, for what isn't obvious"
+msgstr "마지막에 말합니다. 한눈에 알기 어려운 것에 씁니다"
+
+msgid "`live`, `live now`"
+msgstr "`live`, `live now`"
+
+msgid "On a text that changes by itself: errors, \"Waiting for the host\". `now` cuts off what is being said. On a countdown add a `label` without the number, or it is read every second"
+msgstr "저절로 바뀌는 글자에: 오류, \"호스트를 기다리는 중\". `now`는 하던 말을 끊습니다. 카운트다운에는 숫자가 없는 `label`을 더하세요. 없으면 매초 읽습니다"
+
+msgid "`unread`"
+msgstr "`unread`"
+
+msgid "On decoration such as the `<` and `>` of a choice: never read"
+msgstr "선택의 `<`와 `>` 같은 장식에: 읽지 않습니다"
+
+msgid "For what no widget shows, call `ctx.ui.say(\"Mina joined\")`; it does nothing while reading aloud is off. Try a screen with your eyes closed: that finds what is missing fastest."
+msgstr "위젯이 보여 주지 않는 것은 `ctx.ui.say(\"Mina joined\")`로 말합니다. 읽어 주기가 꺼져 있으면 아무 일도 하지 않습니다. 눈을 감고 화면을 써 보세요. 빠진 것을 가장 빨리 찾는 방법입니다."
+
 msgid "Designing in Penpot"
 msgstr "Penpot에서 디자인하기"
 
@@ -1499,4 +1550,3 @@ msgstr "플레이 중 화면 확인"
 
 msgid "The editor has no UI window. To see a running game's screens with their live view model values, use MkUI's **Values > From a running game** (above). Binding errors (fields the view model doesn't have) are written to the editor's console as warnings."
 msgstr "에디터에는 UI 창이 없다. 실행 중인 게임의 화면과 실시간 뷰모델 값은 MkUI의 **Values > From a running game**(위)으로 본다. 바인딩 오류(뷰모델에 없는 필드)는 에디터 콘솔에 경고로 적힌다."
-

@@ -4,17 +4,17 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version:  MealKit\n"
+"Project-Id-Version: MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-29 10:17+0000\n"
+"POT-Creation-Date: 2026-12-29 12:24+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
-"Language: ko\n"
 "Language-Team: Korean\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Multiplayer and determinism"
@@ -332,6 +332,76 @@ msgstr "**비용**: 말하는 사람 한 명은 음성 패킷으로 약 3.1 KB/s
 msgid "Not done yet: Android (the `RECORD_AUDIO` permission and capture) and the browser. Steam and EOS voice paths use the same packets but have not been tried with real accounts."
 msgstr "아직 안 한 것: Android(`RECORD_AUDIO` 권한과 캡처)와 브라우저입니다. Steam과 EOS 음성 경로는 같은 패킷을 쓰지만 실제 계정으로는 시험하지 못했습니다."
 
+msgid "Players who misbehave"
+msgstr "문제를 일으키는 플레이어"
+
+msgid "Chat and names are written by strangers. `ctx.moderation` (`mealkit/game/Moderation.h`) keeps them bearable, for each player by themselves: nothing of it reaches the match or the other players. The source module `screens` uses it in the lobby, the chat and the results, and has a **Players** button in the lobby and the pause menu with block, report and, for the host, remove."
+msgstr "채팅과 이름은 모르는 사람이 씁니다. `ctx.moderation`(`mealkit/game/Moderation.h`)이 각 플레이어에게 견딜 만한 상태로 지켜 줍니다. 매치나 다른 플레이어에게는 아무 영향이 없습니다. 소스 모듈 `screens`가 로비, 채팅, 결과 화면에서 이것을 쓰고, 로비와 일시 정지 메뉴에 차단, 신고, 그리고 호스트에게는 내보내기가 있는 **플레이어** 버튼이 있습니다."
+
+msgid "**Bad words** are shown as `***`. The list is yours: `assets/strings/<language>.words`, a text file with one entry per line. The lists of all languages count at once, also those of source modules (`screens` brings a short start in English and Korean)."
+msgstr "**욕설**은 `***`로 보입니다. 목록은 여러분의 것입니다. `assets/strings/<언어>.words`는 한 줄에 하나씩 적는 텍스트 파일입니다. 모든 언어의 목록이 함께 쓰이고, 소스 모듈의 목록도 그렇습니다(`screens`에는 영어와 한국어의 짧은 시작 목록이 있습니다)."
+
+msgid "Line"
+msgstr "줄"
+
+msgid "Hides"
+msgstr "가리는 것"
+
+msgid "`word`"
+msgstr "`word`"
+
+msgid "This word alone; `sword` stays"
+msgstr "이 낱말만. `sword`는 그대로입니다"
+
+msgid "`word*`, `*word`"
+msgstr "`word*`, `*word`"
+
+msgid "Words that begin or end with it"
+msgstr "이것으로 시작하거나 끝나는 낱말"
+
+msgid "`*word*`"
+msgstr "`*word*`"
+
+msgid "It anywhere. Korean needs this one, because words take endings"
+msgstr "어디에 있든. 한국어는 낱말에 조사와 어미가 붙으므로 이것을 씁니다"
+
+msgid "`!word`"
+msgstr "`!word`"
+
+msgid "Nothing: this word is never hidden, also when an entry above is in it"
+msgstr "가리지 않습니다. 위의 항목이 안에 들어 있어도 이 낱말은 그대로입니다"
+
+msgid "`# text`"
+msgstr "`# text`"
+
+msgid "A comment"
+msgstr "설명"
+
+msgid "Capitals, accents, repeated letters, signs or single spaces between the letters (`w.o.r.d`, `w o r d`) and digits for letters (`w0rd`) don't get around it. Players can switch it off in the settings. What is sent and recorded in a report stays as typed."
+msgstr "대문자, 악센트, 반복한 글자, 글자 사이의 기호나 한 칸 띄어쓰기(`w.o.r.d`, `w o r d`), 글자 대신 쓴 숫자(`w0rd`)로 피할 수 없습니다. 플레이어는 설정에서 끌 수 있습니다. 보내는 글과 신고에 남는 글은 친 그대로입니다."
+
+msgid "**Blocking** hides someone's chat and voice for the player who blocked them. It lasts after a restart, under another name and in other rooms, because people are known by `LobbyMember::person`: the platform's user id in an online lobby, otherwise a number made from the random id of their installation. The list is `blocked_players.txt` in the user folder."
+msgstr "**차단**하면 차단한 플레이어에게만 그 사람의 채팅과 목소리가 사라집니다. 다시 시작해도, 이름을 바꿔도, 다른 방에서도 유지됩니다. 사람을 `LobbyMember::person`으로 알아보기 때문입니다. 온라인 로비에서는 플랫폼의 사용자 ID이고, 아니면 설치마다 있는 무작위 ID로 만든 숫자입니다. 목록은 사용자 폴더의 `blocked_players.txt`입니다."
+
+msgid "**Reports** go to the first of these that takes them: your own function (`setReportTo`, for a game with a server), then Epic's player reports in a lobby over Epic Online Services. A copy with the reason and the person's last chat lines is always kept in `reports/` in the user folder, and the player is told whether it was sent or only saved. Steam has no call for reports."
+msgstr "**신고**는 다음 가운데 먼저 받는 곳으로 갑니다. 게임이 정한 함수(`setReportTo`, 서버가 있는 게임), 그다음 Epic Online Services 로비에서는 Epic의 플레이어 신고입니다. 이유와 그 사람의 마지막 채팅이 담긴 사본이 항상 사용자 폴더의 `reports/`에 남고, 플레이어에게는 보냈는지 저장만 했는지 알려 줍니다. Steam에는 신고를 받는 기능이 없습니다."
+
+msgid "In a game that draws names and chat itself:"
+msgstr "이름과 채팅을 직접 그리는 게임에서는:"
+
+msgid ""
+"line.text = ctx.moderation.text(message.text);                              // what others wrote, before it is shown\n"
+"if (ctx.moderation.blocked(message)) continue;                              // a line of ctx.session.chatLog()\n"
+"m_voice.setBlockedPlayers(ctx.moderation.blockedMask(ctx.session));         // voice::Service, every frame\n"
+"ctx.moderation.setBlocked(ctx.session, player, true);\n"
+"ctx.moderation.report(ctx.match, player, mealkit::game::ReportReason::Spam);\n"
+msgstr ""
+"line.text = ctx.moderation.text(message.text);                              // what others wrote, before it is shown\n"
+"if (ctx.moderation.blocked(message)) continue;                              // a line of ctx.session.chatLog()\n"
+"m_voice.setBlockedPlayers(ctx.moderation.blockedMask(ctx.session));         // voice::Service, every frame\n"
+"ctx.moderation.setBlocked(ctx.session, player, true);\n"
+"ctx.moderation.report(ctx.match, player, mealkit::game::ReportReason::Spam);\n"
+
 msgid "Steamworks"
 msgstr "Steamworks"
 
@@ -514,4 +584,3 @@ msgstr "sandbox_headless.exe --dedicated --host 27015 --players 6 --auto-start 2
 
 msgid "The server keeps slot 0 and plays nobody, so clients are players 1 to 7 (`--players` is at most 7) and the game must treat slot 0 as a player who is not connected. It is not listed in the lobby and starts the match by itself once `--auto-start` clients have joined. One process runs one match and exits when the last client leaves. There is no host migration: when the server closes or dies, the match ends for everyone. All clients still run the whole simulation, so a dedicated server removes the host's input-delay advantage and the NAT problem but does not stop cheating or hide information."
 msgstr "서버는 슬롯 0을 차지하고 아무도 플레이하지 않으므로 클라이언트는 플레이어 1~7이 되고(`--players`는 최대 7) 게임은 슬롯 0을 접속하지 않은 플레이어로 다뤄야 한다. 로비 목록에 나오지 않고 `--auto-start` 명의 클라이언트가 들어오면 스스로 매치를 시작한다. 프로세스 하나가 매치 하나를 돌리고 마지막 클라이언트가 나가면 끝난다. 호스트 이전은 없다: 서버가 닫히거나 죽으면 모두의 매치가 끝난다. 모든 클라이언트가 여전히 전체 시뮬레이션을 돌리므로, 전용 서버는 호스트의 입력 지연 이점과 NAT 문제를 없애지만 치팅을 막거나 정보를 숨기지는 않는다."
-
