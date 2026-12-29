@@ -1,0 +1,159 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 10:17+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ko\n"
+"Language-Team: ko <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Several players on one PC"
+msgstr "한 PC에서 여럿이 하기"
+
+msgid "Up to four people can play on one PC, with a view for each (split screen) or all in one picture (a shared camera). They can also join online rooms together: the others see that many more players."
+msgstr "한 PC에서 네 명까지 할 수 있다. 사람마다 화면을 나누거나(화면 분할) 한 화면에 모두 담는다(공유 카메라). 함께 온라인 방에 들어갈 수도 있고, 다른 사람에게는 그 수만큼의 플레이어로 보인다."
+
+msgid "To try it, open the co-op sample, go to the lobby and set **On this PC** to 2 or more. Or start the game with `--local-players 2`."
+msgstr "해 보려면 협동(coop) 샘플을 열고 로비에서 **이 PC에서**를 2명 이상으로 바꾼다. 또는 `--local-players 2`로 게임을 켠다."
+
+msgid "Who plays with what"
+msgstr "누가 무엇으로 하나"
+
+msgid "The first player has the keyboard and mouse. Each further player needs a gamepad."
+msgstr "첫 플레이어는 키보드와 마우스를 쓴다. 나머지는 한 명마다 게임패드가 하나씩 필요하다."
+
+msgid "The first player gets a gamepad too when one is left over. When only one is connected, it goes to the second player."
+msgstr "게임패드가 남으면 첫 플레이어도 하나 받는다. 하나만 연결돼 있으면 두 번째 플레이어의 것이다."
+
+msgid "A gamepad that is unplugged and plugged in again goes back to a player without one."
+msgstr "뽑았다가 다시 꽂은 게임패드는 게임패드가 없는 플레이어에게 돌아간다."
+
+msgid "Everyone uses the same button layout and settings: those of the PC. Two players on one keyboard are not supported."
+msgstr "버튼 배치와 설정은 모두 같고, 그 PC의 것을 쓴다. 키보드 하나로 둘이 하는 것은 지원하지 않는다."
+
+msgid "Menus listen to everyone. What a view shows on its own, such as an inventory, listens to its player only."
+msgstr "메뉴는 모두의 입력을 받는다. 인벤토리처럼 한 화면에만 뜨는 것은 그 플레이어의 입력만 받는다."
+
+msgid "How the screen is divided"
+msgstr "화면을 나누는 방법"
+
+msgid "Players"
+msgstr "플레이어"
+
+msgid "Views"
+msgstr "화면"
+
+msgid "1"
+msgstr "1"
+
+msgid "The whole window"
+msgstr "창 전체"
+
+msgid "2"
+msgstr "2"
+
+msgid "Left and right halves"
+msgstr "왼쪽과 오른쪽 절반"
+
+msgid "3"
+msgstr "3"
+
+msgid "Quarters, the last one stays empty"
+msgstr "4등분, 마지막 칸은 비어 있다"
+
+msgid "4"
+msgstr "4"
+
+msgid "Quarters"
+msgstr "4등분"
+
+#, python-brace-format
+msgid "Every view is a whole picture of its own, so two views cost the graphics card nearly as much as two frames of half the size, plus shadows and preparation for each. Lower the quality preset if it gets slow ({doc}`performance`)."
+msgstr "화면 하나하나가 온전한 그림이다. 그래서 화면 둘은 절반 크기 프레임 두 장만큼 그래픽 카드를 쓰고, 그림자와 준비 작업이 화면마다 더 든다. 느려지면 품질 프리셋을 낮춘다({doc}`performance`)."
+
+msgid "Sounds are heard from all views: each sound uses the nearest listener. The headphone mode (sounds from above and behind) is off while there are several."
+msgstr "소리는 모든 화면에서 듣는다. 소리마다 가장 가까운 청취자를 쓴다. 화면이 여럿이면 헤드폰 모드(위와 뒤에서 나는 소리)는 꺼진다."
+
+msgid "Adding it to your game"
+msgstr "내 게임에 넣기"
+
+msgid "One PC with three players takes three places in the match, each with its own 8 bytes of input per tick. The simulation doesn't know who sits where, so nothing in `sim/` changes, and recordings and online play work as before."
+msgstr "세 명이 하는 PC 하나는 매치에서 세 자리를 차지하고, 자리마다 틱당 8바이트의 입력을 보낸다. 시뮬레이션은 누가 어느 PC에 있는지 모르므로 `sim/`은 바뀌지 않고, 녹화와 온라인 플레이도 그대로 된다."
+
+msgid "**Say how many can play.** With the `screens` module set `flow.localPlayers = session::kMaxLocalPlayers;` where you fill in `FlowGame`. The lobby then shows the choice. A game with its own menus calls `ctx.match.setLocalPlayers(count)` in the menu or the lobby. It returns `false` when the room has no space for them."
+msgstr "**몇 명까지 할 수 있는지 정한다.** `screens` 모듈을 쓰면 `FlowGame`을 채우는 곳에서 `flow.localPlayers = session::kMaxLocalPlayers;`로 둔다. 그러면 로비에 선택이 나온다. 메뉴를 직접 만든 게임은 메뉴나 로비에서 `ctx.match.setLocalPlayers(count)`를 부른다. 방에 자리가 없으면 `false`를 돌려준다."
+
+msgid "**Give an input for each player.** The function you pass to `updateSim` takes a second number, the player on this PC:"
+msgstr "**플레이어마다 입력을 준다.** `updateSim`에 넘기는 함수가 두 번째 숫자로 이 PC의 몇 번째 플레이어인지를 받는다:"
+
+#, python-brace-format
+msgid ""
+"auto sample = [&](u32 tick, u32 i) {\n"
+"    return m_locals[i].input.sample(ctx.actionsOf(i), m_locals[i].camera);\n"
+"};\n"
+msgstr ""
+"auto sample = [&](u32 tick, u32 i) {\n"
+"    return m_locals[i].input.sample(ctx.actionsOf(i), m_locals[i].camera);\n"
+"};\n"
+
+msgid "`ctx.actionsOf(0)` is `ctx.actions`. With the old form, `sample(tick)`, only the first player moves."
+msgstr "`ctx.actionsOf(0)`은 `ctx.actions`다. 예전 모양인 `sample(tick)`을 쓰면 첫 플레이어만 움직인다."
+
+msgid "**Keep what belongs to one player per player**: camera, latched buttons, prediction, HUD. The co-op sample has a `struct Local` for it in `app/GameSession.h`."
+msgstr "**한 플레이어의 것은 플레이어마다 따로 둔다**: 카메라, 눌러 둔 버튼, 예측, HUD. 협동 샘플은 `app/GameSession.h`의 `struct Local`에 모아 둔다."
+
+msgid "**Ask for the views.** `buildFrame` is then called once for each, with `ctx.view` and `ctx.viewport` set:"
+msgstr "**화면 수를 알려 준다.** 그러면 `buildFrame`이 화면마다 한 번씩 불리고, `ctx.view`와 `ctx.viewport`가 채워져 있다:"
+
+#, python-brace-format
+msgid ""
+"u32 GameSession::viewCount(const game::GameContext& ctx) const {\n"
+"    return sim().started() ? ctx.session.localPlayerCount() : 1u;\n"
+"}\n"
+msgstr ""
+"u32 GameSession::viewCount(const game::GameContext& ctx) const {\n"
+"    return sim().started() ? ctx.session.localPlayerCount() : 1u;\n"
+"}\n"
+
+msgid "In `buildFrame`, `ctx.session.localPlayerAt(ctx.view)` is the player to follow. Clocks that move in `buildFrame` have to move for view 0 only."
+msgstr "`buildFrame`에서 따라갈 플레이어는 `ctx.session.localPlayerAt(ctx.view)`다. `buildFrame`에서 흐르는 시계는 화면 0에서만 움직여야 한다."
+
+msgid "**Place each HUD in its view** with `ctx.ui.setPlayer(screen, i, &part)`, where `part` is `game::splitArea(ctx.viewport, i, count)`. The screen is laid out inside that part and listens to that player's gamepad."
+msgstr "**HUD를 각자의 화면에 놓는다.** `ctx.ui.setPlayer(screen, i, &part)`를 부르고, `part`는 `game::splitArea(ctx.viewport, i, count)`다. 그 화면은 그 칸 안에 배치되고 그 플레이어의 게임패드를 받는다."
+
+msgid "For a **shared camera**, leave out step 4: with one view, aim the camera so that all of `localPlayerAt(0)` to `localPlayerAt(localPlayerCount() - 1)` are in the picture. To divide the window in another way, override `GameInstance::viewArea`."
+msgstr "**공유 카메라**라면 4단계를 뺀다. 화면이 하나이므로 `localPlayerAt(0)`부터 `localPlayerAt(localPlayerCount() - 1)`까지 모두 담기게 카메라를 맞춘다. 창을 다르게 나누려면 `GameInstance::viewArea`를 재정의한다."
+
+msgid "Good to know"
+msgstr "알아 둘 것"
+
+msgid "Everyone on a PC leaves together, and removing one of them from a room removes the PC. A further player can't join in the middle of a match."
+msgstr "한 PC의 사람들은 함께 나가고, 그중 한 명을 방에서 내보내면 그 PC가 나간다. 매치 도중에는 이 PC에 플레이어를 더할 수 없다."
+
+msgid "A freeze frame on a hit and a full screen tint are for all views, not for one player's."
+msgstr "타격 때의 멈춤과 화면 전체 색조는 한 플레이어가 아니라 모든 화면에 걸린다."
+
+msgid "What is picked in the lobby, such as the body in the co-op sample, is for everyone on the PC."
+msgstr "협동 샘플의 체형처럼 로비에서 고른 것은 그 PC의 모두에게 적용된다."
+
+msgid "Photo mode uses the whole window."
+msgstr "포토 모드는 창 전체를 쓴다."
+
+msgid "In the editor, **Play** starts with one player. Pause, go back to the lobby and choose the number there."
+msgstr "에디터의 **플레이**는 한 명으로 시작한다. 일시정지에서 로비로 돌아가 인원을 고른다."
+
+msgid "To test without gamepads, add `--bot`: every player on the PC is moved by the bot. `tools\\mp_test.ps1 -LocalPlayers 2` runs such a match over the network and compares the results."
+msgstr "게임패드 없이 시험하려면 `--bot`을 붙인다. 그 PC의 모든 플레이어를 봇이 움직인다. `tools\\mp_test.ps1 -LocalPlayers 2`는 그런 매치를 네트워크로 돌리고 결과를 비교한다."
+

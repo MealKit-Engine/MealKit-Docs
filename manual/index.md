@@ -19,6 +19,7 @@ settings
 debug_ui
 photo_mode
 multiplayer
+split_screen
 modules
 composing_a_game
 building_and_shipping

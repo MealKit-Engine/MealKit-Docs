@@ -2,6 +2,7 @@
 
 MealKit multiplayer is **deterministic input lockstep**. Peers send only their inputs (8 bytes per player per tick), every PC runs the same simulation, and state hashes detect desyncs.
 The host is both a player and the relay, or, in a headless server run with `--dedicated`, only the relay (see "Dedicated server" below).
+Several people can also play on one PC, with or without others online: {doc}`split_screen`.
 
 ## Playing together
 
