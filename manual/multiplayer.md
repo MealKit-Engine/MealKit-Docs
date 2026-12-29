@@ -188,7 +188,7 @@ Not done yet: Android (the `RECORD_AUDIO` permission and capture) and the browse
 
 Chat and names are written by strangers. `ctx.moderation` (`mealkit/game/Moderation.h`) keeps them bearable, for each player by themselves: nothing of it reaches the match or the other players. The source module `screens` uses it in the lobby, the chat and the results, and has a **Players** button in the lobby and the pause menu with block, report and, for the host, remove.
 
-**Bad words** are shown as `***`. The list is yours: `assets/strings/<language>.words`, a text file with one entry per line. The lists of all languages count at once, also those of source modules (`screens` brings a short start in English and Korean).
+**Bad words** are shown as `***`. The list is yours: `assets/strings/words/<language>.txt`, a text file with one entry per line. The lists of all languages count at once, also those of source modules (`screens` brings a short start in English and Korean).
 
 | Line | Hides |
 |---|---|
