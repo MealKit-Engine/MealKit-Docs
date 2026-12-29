@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-29 06:39+0000\n"
+"POT-Creation-Date: 2026-12-29 10:17+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -78,6 +78,13 @@ msgstr "`--players <n>`"
 
 msgid "Maximum players when hosting (default: `game.defaultMaxPlayers`, at most 8)"
 msgstr "방을 만들 때 최대 인원 (기본: `game.defaultMaxPlayers`, 최대 8)"
+
+msgid "`--local-players <n>`"
+msgstr "`--local-players <n>`"
+
+#, python-brace-format
+msgid "Players on this PC, up to 4: the first has keyboard and mouse, the others a gamepad each ({doc}`../manual/split_screen`). Also in the headless exe"
+msgstr "이 PC의 플레이어 수, 4까지: 첫 플레이어는 키보드와 마우스, 나머지는 게임패드 하나씩({doc}`../manual/split_screen`). 헤드리스 exe에도 있다"
 
 msgid "`--bodies <n>`"
 msgstr "`--bodies <n>`"
@@ -772,3 +779,4 @@ msgstr "샘플 모델, 소리, 지형 다시 만들기"
 
 msgid "The full index of `tools\\` is `tools/README.md` in the engine repository."
 msgstr "`tools\\`의 전체 색인은 엔진 저장소의 `tools/README.md`다."
+

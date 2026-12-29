@@ -14,6 +14,7 @@ The example game is called `sandbox`. In a game project, the executables carry t
 | `--scene <file>` | Scene to play (default: `scene` in `mealkit.project`) |
 | `--tuning <file>` | Tuning values (default `assets/game.tuning`) |
 | `--players <n>` | Maximum players when hosting (default: `game.defaultMaxPlayers`, at most 8) |
+| `--local-players <n>` | Players on this PC, up to 4: the first has keyboard and mouse, the others a gamepad each ({doc}`../manual/split_screen`). Also in the headless exe |
 | `--bodies <n>` | Number of boxes in the example (default: the scene's box spawn areas; set by the host; same as `--match-data`) |
 | `--delay <ms>` | Fixed input delay in milliseconds (default: chosen by the host from the players' ping, `inputDelayAuto` in `mealkit.project`) |
 | `--seed <n>` | World seed |

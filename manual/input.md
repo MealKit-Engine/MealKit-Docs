@@ -50,7 +50,7 @@ Action values are only seen by the view side. The game turns them into its 8-byt
 
 ## Gamepads
 
-On Windows the engine reads Xbox and XInput-compatible gamepads (four slots) and passes the first connected one to the actions. Unconnected slots are checked once a second, because checking an empty slot is slow.
+On Windows the engine reads Xbox and XInput-compatible gamepads (four slots) and passes the first connected one to the actions. With several players on one PC each gets one ({doc}`split_screen`). Unconnected slots are checked once a second, because checking an empty slot is slow.
 A `-` in front of a gamepad input makes it the negative side, so two buttons make one axis: `pad DPadUp -DPadDown`. A trigger bound to a `Button` action is pressed from halfway.
 Gamepads are only read while the game window has focus (in the editor, while the game view has the keyboard). PlayStation and Switch controllers are not supported yet.
 
