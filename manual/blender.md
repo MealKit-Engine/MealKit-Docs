@@ -68,11 +68,14 @@ tools\fbx_to_glb.ps1 -Path art\characters\hero.fbx -Out assets\models\characters
 | Triangles (faces are triangulated on export), normals, the first UV map | A second UV map |
 | Principled BSDF: Base Color, Metallic, Roughness, Normal (through a Normal Map node) and Emission, as values or image textures | Base color from other nodes, other BSDF inputs |
 | Alpha clip | Alpha blend |
-| The active color attribute (multiplied with the base color) | Shape keys, a second armature |
+| The active color attribute (multiplied with the base color) | A second armature |
 | One armature with up to 64 bones, and its actions (each action becomes a clip) | Animated objects without an armature |
+| Shape keys with their names, and their values in the actions | Shape keys on an object with other modifiers (see below) |
 
 The check warns about the parts in the right column. They are exported without them (an armature with more than 64 bones is drawn in its bind pose).
 The list comes from the engine itself: the add-on's `schema.json` is checked against the engine's model loader by the engine's unit tests, so the add-on and the engine cannot disagree.
+
+**Shape keys** (faces, lip sync) come with the model, up to 256 of them. Blender's exporter applies no modifiers in a model that has shape keys, so **Check** names the ones to apply yourself first. Keep the parts that move small: every vertex a shape key moves costs a little time in each frame, and the engine warns above about 16,000 of them in one model. {doc}`assets` tells how the game uses them.
 
 ## Material panel
 
@@ -84,6 +87,7 @@ The list comes from the engine itself: the add-on's `schema.json` is checked aga
 | Wind | sway in metres (default 0.1) | Paint the amount into the **alpha of the color attribute**: 0 at the root, 1 at the tip. Without alpha the whole object sways. |
 | Rim light | strength (default 0.5), and a color | The edges facing away from the camera get brighter. |
 | Dissolve | edge width (default 0.05), and a glow color | The object disappears in a noisy pattern as the game raises its dissolve value; the edge glows. Without the game setting the value, nothing happens. |
+| Cloth reach | how far it may swing in metres (default 1) | Capes, flags, banners. Paint the **alpha of the color attribute**: 0 where the cloth hangs, 1 where it swings freely. Without paint the top edge is held. Cloth stiffness (0 silk to 1 leather), Cloth damping and Cloth wind tune it. |
 
 **Surface shader.** A project can draw a material with its own pixel shader, `assets/shaders/<name>.surface.hlsl`. **Add Surface shader** lists the files in the project and saves the choice as `mealkit_surface`. The file has one function, `Surface surf(SurfaceInput input)`: `input.base` is what the material gives without a shader, and lighting, shadows and fog stay the engine's. Saved changes are reloaded in a running editor or development build, and Export compiles the shaders into the game (not in web builds).
 

@@ -1,0 +1,141 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 05:33+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: ko <LL@li.org>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Photo mode"
+msgstr "사진 모드"
+
+msgid "Photo mode lets players stop the game, fly a camera of their own around and save pictures larger than the window. It is built into the engine: a project turns it on, gives it keys and a panel, and has nothing to do in code. It works in the finished game and while playing in the editor. The co-op sample has it on the P key (Back on a gamepad)."
+msgstr "사진 모드에서는 플레이어가 게임을 멈추고, 자유 카메라를 날려 창보다 큰 사진을 저장한다. 엔진에 들어 있으므로 프로젝트는 켜고, 키와 패널만 주면 되고 코드로 할 일은 없다. 완성된 게임에서도, 에디터에서 플레이할 때도 된다. 협동 샘플은 P 키(게임패드는 Back)로 연다."
+
+msgid "Turning it on"
+msgstr "켜기"
+
+msgid "Set `photoMode true` in `mealkit.project`, or tick it under Project > Settings."
+msgstr "`mealkit.project`에 `photoMode true`를 쓰거나 프로젝트 > 설정에서 체크한다."
+
+msgid "Copy the `photo.*` actions from the co-op sample's `assets/input.bindings` into yours. `photo.toggle` opens and closes it; the others work only inside it, so they may use the same keys as your game."
+msgstr "협동 샘플의 `assets/input.bindings`에 있는 `photo.*` 액션을 프로젝트의 것으로 복사한다. `photo.toggle`이 열고 닫으며, 나머지는 사진 모드 안에서만 동작하므로 게임과 같은 키를 써도 된다."
+
+msgid "Copy `assets/ui/photo.ui` and the `photo.*` texts of `assets/strings/`. Without the panel photo mode works too, just with nothing on the screen."
+msgstr "`assets/ui/photo.ui`와 `assets/strings/`의 `photo.*` 글을 복사한다. 패널이 없어도 사진 모드는 되고, 화면에 아무것도 나오지 않을 뿐이다."
+
+msgid "Project setting"
+msgstr "프로젝트 설정"
+
+msgid "Meaning"
+msgstr "뜻"
+
+msgid "`photoMode`"
+msgstr "`photoMode`"
+
+msgid "On or off (off by default)."
+msgstr "켜기 또는 끄기(기본은 끔)."
+
+msgid "`photoModeDistance`"
+msgstr "`photoModeDistance`"
+
+msgid "How far the camera may leave the place where it started, in metres (default 10, 0 for no limit)."
+msgstr "카메라가 처음 자리에서 떠날 수 있는 거리(미터, 기본 10, 0이면 제한 없음)."
+
+msgid "`photoModeScale`"
+msgstr "`photoModeScale`"
+
+msgid "The size of a picture, times the window's (1 to 4, default 2). A side is at most 8192 pixels."
+msgstr "사진 크기, 창 크기의 배수(1~4, 기본 2). 한 변은 최대 8192픽셀이다."
+
+msgid "`photoModeOnline`"
+msgstr "`photoModeOnline`"
+
+msgid "Also in matches with other players (off by default)."
+msgstr "다른 플레이어와 하는 매치에서도 쓰기(기본은 끔)."
+
+msgid "What it does"
+msgstr "하는 일"
+
+msgid "**Time**: in solo play and in replays the game stands still. `photo.step` goes on by one tick, so the player can wait for the right moment."
+msgstr "**시간**: 혼자 하는 플레이와 리플레이에서는 게임이 멈춘다. `photo.step`은 한 틱씩 나아가므로, 딱 맞는 순간을 고를 수 있다."
+
+msgid "**With other players** the match cannot wait for one of them. With `photoModeOnline` it goes on while the player takes pictures, and the character stands still. A free camera also sees behind walls, so leave it off in games where that is an advantage."
+msgstr "**다른 플레이어와 함께**면 매치가 한 사람을 기다릴 수 없다. `photoModeOnline`을 켜면 사진을 찍는 동안에도 매치는 계속되고 캐릭터는 가만히 서 있다. 자유 카메라는 벽 뒤도 보므로, 그것이 유리해지는 게임에서는 꺼 둔다."
+
+msgid "**Camera**: move, look, zoom, tilt, depth of field with a focus distance, and exposure. It flies through walls. A game with an orthographic camera (2D) keeps its own camera and only gets the still time, the hidden UI and the pictures."
+msgstr "**카메라**: 이동, 둘러보기, 확대, 기울이기, 초점 거리가 있는 피사계 심도, 노출. 벽을 통과한다. 직교 카메라를 쓰는 게임(2D)은 자기 카메라를 그대로 쓰고, 멈춘 시간과 숨긴 UI와 사진만 얻는다."
+
+msgid "**UI**: only the panel `ui/photo.ui` is drawn, and `photo.hide` hides that too. Nothing of it is on a picture."
+msgstr "**UI**: 패널 `ui/photo.ui`만 그리고, `photo.hide`는 그것도 숨긴다. 사진에는 아무 UI도 들어가지 않는다."
+
+msgid "**Pictures** are PNG files, `photo_0001.png` and on, in the folder `photos` of the user folder (where the saves are). The game stops for a moment while a large one is drawn."
+msgstr "**사진**은 PNG 파일이다. `photo_0001.png`부터 차례로, 사용자 폴더(저장 파일이 있는 곳)의 `photos` 폴더에 들어간다. 큰 사진을 그리는 동안 게임이 잠깐 멈춘다."
+
+msgid "Browser games have no photo mode, because a page has no folder to put the pictures in."
+msgstr "브라우저 게임에는 사진 모드가 없다. 웹 페이지에는 사진을 넣을 폴더가 없기 때문이다."
+
+msgid "The panel"
+msgstr "패널"
+
+#, python-brace-format
+msgid "`photo.ui` is an ordinary screen ({doc}`ui`) that reads these values:"
+msgstr "`photo.ui`는 보통 화면({doc}`ui`)이며, 다음 값을 읽는다."
+
+msgid "Field"
+msgstr "필드"
+
+msgid "`fov`, `roll`, `exposure`"
+msgstr "`fov`, `roll`, `exposure`"
+
+msgid "The field of view and the tilt in degrees, and the exposure in stops (0 is the game's own)."
+msgstr "시야각과 기울기(도), 노출(스톱, 0이면 게임의 원래 값)."
+
+msgid "`blur`, `focus`"
+msgstr "`blur`, `focus`"
+
+msgid "Whether depth of field is on, and its distance in metres."
+msgstr "피사계 심도를 켰는지와 그 거리(미터)."
+
+msgid "`width`, `height`"
+msgstr "`width`, `height`"
+
+msgid "The size of a picture in pixels."
+msgstr "사진 크기(픽셀)."
+
+msgid "`frozen`"
+msgstr "`frozen`"
+
+msgid "The game stands still (show the step key only then)."
+msgstr "게임이 멈춰 있다(이때만 한 틱 키를 보여 준다)."
+
+msgid "`atLimit`"
+msgstr "`atLimit`"
+
+msgid "The camera is as far away as `photoModeDistance` allows."
+msgstr "카메라가 `photoModeDistance`가 허락하는 끝까지 갔다."
+
+msgid "`saving`, `saved`, `failed`, `file`"
+msgstr "`saving`, `saved`, `failed`, `file`"
+
+msgid "The last picture: being written, done, or not written, and its file name."
+msgstr "마지막 사진의 상태(쓰는 중, 완료, 실패)와 파일 이름."
+
+msgid "For game code"
+msgstr "게임 코드에서"
+
+msgid "The game gets no input and no time while it stands still: `GameSession::update` is not called, and `buildFrame` gets the same `now` every frame. View code that keeps to the time it is given stops with it. If something still moves in photo mode, it reads a clock of its own."
+msgstr "게임이 멈춘 동안에는 입력도 시간도 받지 않는다. `GameSession::update`는 불리지 않고, `buildFrame`은 매 프레임 같은 `now`를 받는다. 받은 시간만 쓰는 뷰 코드는 함께 멈춘다. 사진 모드에서도 움직이는 것이 있다면 자기 시계를 따로 읽고 있는 것이다."

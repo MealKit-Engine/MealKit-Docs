@@ -17,6 +17,7 @@ input
 ui
 settings
 debug_ui
+photo_mode
 multiplayer
 modules
 composing_a_game
