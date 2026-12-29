@@ -17,7 +17,7 @@ There are three sorts of system:
 | Sort | What it is | Written under |
 |---|---|---|
 | Object system | One part per object (health of each pawn) | `kind Pawn` |
-| Match system | One part for the whole match (`matchflow`: phases, rounds, winners; `dialogue`: conversations) | `kind Match` |
+| Match system | One part for the whole match (`matchflow`: phases, rounds, winners; `dialogue`: conversations; `quest`: quests everyone shares) | `kind Match` |
 | View system | Only settings for the screen and the camera (`screens`, `camrig`), nothing the simulation reads | `kind Match` |
 
 `Match` is a kind the engine always has: it is the match itself. Your game's own kinds (`Pawn`, `Crate`) come from the game code.
@@ -31,9 +31,10 @@ pwsh tools/kit.ps1 list
 pwsh tools/kit.ps1 add combat -Project <folder> -Kind Pawn
 pwsh tools/kit.ps1 add match -Project <folder>
 pwsh tools/kit.ps1 add dialogue -Project <folder>
+pwsh tools/kit.ps1 add quest -Project <folder>
 ```
 
-**combat** adds status effects and health to a kind; **match** adds the match flow, the screens and the camera controls to `Match`; **dialogue** adds conversations to `Match`, with a first one to change. Running a kit again changes nothing that is already there. The C++ developer has to run the composition for a new kind in the game code once; after that you only edit data.
+**combat** adds status effects and health to a kind; **match** adds the match flow, the screens and the camera controls to `Match`; **dialogue** adds conversations to `Match`, with a first one to change; **quest** adds quests, with a first one that a guide gives in a conversation. Running a kit again changes nothing that is already there. The C++ developer has to run the composition for a new kind in the game code once; after that you only edit data.
 
 In a project from the arena template the characters already have the combat kit: a push hurts and slows whoever it hits, and the name tag shows a health bar. Take `health` off `Pawn` (and out of the order, with the flow rows that use it) and the bar disappears and nobody can be hurt; change `effect[0].percent` under `effects` and a push slows more or less. None of this needs a rebuild.
 
@@ -85,6 +86,71 @@ amount 4
 `with` is the name after `===`. `from` is the name in `<<event ...>>`.
 
 With several players everyone sees the same conversation. Any of them can go on or choose, and the first press counts. `lineTime` and `choiceTime` under `use dialogue` let it go on by itself, so a match never waits for a player who is away.
+
+## Quests
+
+With `quest` under `kind Match`, a quest is a text file in `assets/quest`: a title, a line about it and its objectives, each with a number to reach.
+
+```
+@format quest 1
+quest see_the_view
+  title See the view
+  about The lookout is the best place to see it all.
+  objective[0].text Take the lift to the lookout
+  objective[0].count 1
+```
+
+Rows connect it to the rest of the game. This one lets a conversation give the quest, this one counts when someone reaches a zone with the tag `lookout`, and this one opens the next conversation when it is done:
+
+```
+row view_given
+when dialogue.event
+from give_view
+run quest.start
+with see_the_view
+
+row view_reached
+when objects.trigger.enter
+from lookout
+run quest.count
+with see_the_view
+
+row view_thanks
+when quest.completed
+from see_the_view
+run dialogue.start
+with host.thanks
+```
+
+Any event can count for a quest. For the second objective, write `with see_the_view.2`. `dialogue.set` and `dialogue.clear` change a flag that a conversation asks about, so people talk differently once a quest is done. A wrong name of a quest or a conversation is reported when the match starts.
+
+## Lifts and moving platforms
+
+An object with the system `objects.platform` follows a `path` drawn in the scene: there and back, around a closed line, or once each time it is called. A row calls it. `to` is the tag of the objects an action is for, here a lift with the tag `lift`:
+
+```
+row call_lift
+when objects.trigger.enter
+from lift_button
+run objects.platform.go
+to lift
+```
+
+`objects.platform.stop` and `turn` stop it and send it back, and it reports `arrived` and `left`. Characters standing on it travel along. Moving the object itself is game code: the `sandbox` sample has it in `sim/Platforms.cpp`, ready to copy.
+
+## Cars and motorbikes
+
+With the system `vehicle` on a car, rows can use what happens to it: `vehicle.landed` (with the seconds it was in the air), `vehicle.drift`, `vehicle.driftEnd` and `vehicle.recovered`. `vehicle.boost` gives the engine more power for a while. In the `sandbox` sample, landing a jump gives a boost:
+
+```
+row jump_boost
+when vehicle.landed
+run vehicle.boost
+amount 50
+duration 2
+```
+
+How a car drives is a set of numbers, the same for every kind of vehicle. `twoWheels` makes it a motorbike that leans into turns, and `rearGrip` above 1 keeps it from spinning around. The page of the module `vehicle` has a table of starting points.
 
 ## Changing things while you play
 
