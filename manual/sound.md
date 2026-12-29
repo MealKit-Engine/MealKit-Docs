@@ -885,7 +885,11 @@ With `mouth true` in the event, `ctx.audio.mouthOf("guard")` tells how far the g
 const f32 open = ctx.audio.mouthOf("guard"); // 0 when the guard says nothing
 ```
 
-It is the loudness of the recording, whatever the distance and the volume, and not the shape of the sounds: "a" and "m" look alike. It is for the picture only, so never use it for rules of the game.
+It is the loudness of the recording, whatever the distance and the volume.
+
+`ctx.audio.mouthShapeOf("guard")` also hears which vowel it is: how much of `a`, `i`, `u`, `e` and `o`, which together make how far the mouth is open. It works for any language and needs no preparation. {doc}`assets` tells how to put it on a face. It listens for vowels only, so the lips don't close on "m", "b" and "p", and it sometimes takes an "o" for a "u". In MkAudio, the preview shows the vowel while a line plays.
+
+Both are for the picture only, so never use them for rules of the game.
 
 ### Banks
 

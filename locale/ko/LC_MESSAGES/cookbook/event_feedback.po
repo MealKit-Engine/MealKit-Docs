@@ -36,10 +36,10 @@ msgstr "이벤트 종류는 `MEALKIT_ENUM`이라 에디터의 [Feedback] 패널�
 
 msgid ""
 "MEALKIT_ENUM(EventKind, u8, Push, Bounce, Spawn, Fall, Jump, Impact, Countdown, MatchStart, MatchEnd, RoundEnd,\n"
-"             CarEnter, CarLeave, CarLand, QuestStep, QuestDone);\n"
+"             CarEnter, CarLeave, CarLand, QuestStep, QuestDone, Break);\n"
 msgstr ""
 "MEALKIT_ENUM(EventKind, u8, Push, Bounce, Spawn, Fall, Jump, Impact, Countdown, MatchStart, MatchEnd, RoundEnd,\n"
-"             CarEnter, CarLeave, CarLand, QuestStep, QuestDone);\n"
+"             CarEnter, CarLeave, CarLand, QuestStep, QuestDone, Break);\n"
 
 msgid "2. Push the event in the simulation"
 msgstr "2. 시뮬레이션에서 이벤트를 넣는다"

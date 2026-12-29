@@ -75,6 +75,8 @@ tools\fbx_to_glb.ps1 -Path art\characters\hero.fbx -Out assets\models\characters
 The check warns about the parts in the right column. They are exported without them (an armature with more than 64 bones is drawn in its bind pose).
 The list comes from the engine itself: the add-on's `schema.json` is checked against the engine's model loader by the engine's unit tests, so the add-on and the engine cannot disagree.
 
+**Things that break**: select an object, set the number of **Pieces** in the MealKit panel (2 to 64) and press **Cut into Pieces**. The object stays as it is, and its pieces come beside it in the collection **`<name> pieces`**; cutting again replaces them. Another **Seed** cuts in other places, and **Inside** is the material of the faces that only show after it breaks. The object should be closed, without holes. You can also model the pieces yourself, for example the parts of a clock: give each one the custom property `mealkit_piece` with the value 1. Pieces are best closed and roundish, because the game collides with their outer hull. Whole object and pieces are exported together in one `.glb`; the game shows the pieces only after it breaks ({doc}`game_code`). A model with an armature can't break.
+
 **Shape keys** (faces, lip sync) come with the model, up to 256 of them. Blender's exporter applies no modifiers in a model that has shape keys, so **Check** names the ones to apply yourself first. Keep the parts that move small: every vertex a shape key moves costs a little time in each frame, and the engine warns above about 16,000 of them in one model. {doc}`assets` tells how the game uses them.
 
 ## Material panel
