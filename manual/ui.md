@@ -476,6 +476,21 @@ end
 - The game moves the item itself: in the action, `dragNode` and `dragIndex` say what was dropped, `node` and `listIndex` where.
 - With the mouse, press and drag. On a touch screen inside a scroll area, hold for a moment first. With a gamepad, `ui.confirm` picks up and puts down and `ui.back` cancels; if the node is a button too, add an action `ui.pick` to `assets/input.bindings` to pick it up.
 
+## Reading a screen aloud
+
+With the player setting "Read menus aloud" ({doc}`settings`) the system's voice reads the game's screens. Most of it needs no work: a button says the text in it, a slider its percentage. These lines say the rest:
+
+| Line | What it does |
+|---|---|
+| `role heading` | On the title: said first when the screen opens |
+| `label <key or text>` | What a widget is called, when the text in it doesn't say it: a slider beside its name, an input field, a button with only a picture. `label {label}` takes a field, as anywhere |
+| `value <key or text>` | What it is worth, instead of the number of the widget: `value {quality}` on the arrows that choose the quality. Said again when it changes |
+| `hint <key or text>` | Said last, for what isn't obvious |
+| `live`, `live now` | On a text that changes by itself: errors, "Waiting for the host". `now` cuts off what is being said. On a countdown add a `label` without the number, or it is read every second |
+| `unread` | On decoration such as the `<` and `>` of a choice: never read |
+
+For what no widget shows, call `ctx.ui.say("Mina joined")`; it does nothing while reading aloud is off. Try a screen with your eyes closed: that finds what is missing fastest.
+
 ## Designing in Penpot
 
 [Penpot](https://penpot.app) is the source of the game's screens: a designer draws them there, and the MealKit plugin turns each screen board into a `.ui` file. The plugin comes with the MkUI Designer (see [Editing screens in MkUI](#editing-screens-in-mkui)), which serves it, so nothing is installed besides Penpot and the Designer.

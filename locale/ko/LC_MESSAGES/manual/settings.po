@@ -8,15 +8,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 13:31+0900\n"
+"POT-Creation-Date: 2026-12-29 12:24+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: ko\n"
 "Language-Team: ko <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Player settings and saves"
@@ -37,8 +37,8 @@ msgstr "설정"
 msgid "Display"
 msgstr "화면"
 
-msgid "Window mode (windowed, borderless window, fullscreen), resolution of the window, vertical sync, frame limit, render scale, graphics quality, field of view, brightness, bloom, anti-aliasing, film grain, chromatic aberration"
-msgstr "창 모드(창, 테두리 없는 창, 전체 화면), 창 해상도, 수직 동기, 프레임 제한, 렌더 배율, 그래픽 품질, 시야각, 밝기, 블룸, 안티에일리어싱, 필름 그레인, 색수차"
+msgid "Window mode (windowed, borderless window, fullscreen), resolution of the window, vertical sync, frame limit, render scale, graphics quality, field of view, brightness, bloom, anti-aliasing, film grain, chromatic aberration. HDR while the screen under the window has it on"
+msgstr "창 모드(창, 테두리 없는 창, 전체 화면), 창 해상도, 수직 동기, 프레임 제한, 렌더 배율, 그래픽 품질, 시야각, 밝기, 블룸, 안티에일리어싱, 필름 그레인, 색수차. 창이 있는 화면에서 HDR이 켜져 있으면 HDR도"
 
 msgid "Audio"
 msgstr "소리"
@@ -62,12 +62,23 @@ msgstr "버튼 액션마다 한 줄: 누른 다음 새 키를 누른다(Esc는 �
 msgid "Game"
 msgstr "게임"
 
-msgid "Language, voice language (when the game has recordings in two languages or more), interface size, text size, less motion in menus, high contrast, reading menus aloud, subtitles, network status (ping and the player a match is waiting for), screen shake, screen flashes, hit stop, color blindness correction"
-msgstr "언어, 음성 언어(게임에 두 언어 이상의 녹음이 있으면), 인터페이스 크기, 글자 크기, 메뉴 움직임 줄이기, 고대비, 메뉴 읽어 주기, 자막, 네트워크 상태(핑, 매치가 기다리는 플레이어), 화면 흔들림, 화면 번쩍임, 화면 정지, 색각 이상 보정"
+msgid "Language, voice language (when the game has recordings in two languages or more), interface size, text size, less motion in menus, high contrast, reading menus aloud and the speed of the voice, hiding bad words in chat and names, subtitles, network status (ping and the player a match is waiting for), screen shake, screen flashes, hit stop, color blindness correction"
+msgstr "언어, 음성 언어(게임에 두 언어 이상의 녹음이 있으면), 인터페이스 크기, 글자 크기, 메뉴 움직임 줄이기, 고대비, 메뉴 읽어 주기와 읽는 속도, 채팅과 이름의 욕설 가리기, 자막, 네트워크 상태(핑, 매치가 기다리는 플레이어), 화면 흔들림, 화면 번쩍임, 화면 정지, 색각 이상 보정"
 
 #, python-brace-format
 msgid "**Accessibility**: screen shake and screen flashes scale what the feedback file does (0 % turns them off), and hit stop can be turned off; these change only the picture. Subtitles show a line at the bottom of the screen while a sound with a subtitle plays (see {doc}`sound`). **Color blindness correction** (protanopia, deuteranopia, tritanopia) shifts the colors those players cannot tell apart into ones they can; it is folded into the scene's color LUT, so it costs nothing extra. Text size, less motion in menus, high contrast (the theme's `variant contrast` lines) and reading menus aloud (the system's voice: Windows, macOS, Linux with Speech Dispatcher, browsers) change the game's screens; the standard screen shows each of these four rows only when the string tables have its text: `settings.gameplay.textScale`, `settings.gameplay.reducedMotion`, `settings.gameplay.highContrast`, `settings.gameplay.screenReader`."
 msgstr "**접근성**: 화면 흔들림과 화면 번쩍임은 연출 파일이 하는 것에 배율을 곱하고(0 %면 끈다), 화면 정지는 끌 수 있다. 바뀌는 것은 그림뿐이다. 자막은 자막이 있는 소리가 나는 동안 화면 아래에 한 줄을 보인다({doc}`sound` 참고). **색각 이상 보정**(1형·2형·3형)은 그 플레이어가 구별하지 못하는 색 차이를 구별할 수 있는 색으로 옮긴다. 씬의 색 보정 LUT에 겹치므로 비용이 더 들지 않는다. 글자 크기, 메뉴 움직임 줄이기, 고대비(테마의 `variant contrast` 줄), 메뉴 읽어 주기(시스템 목소리: Windows, macOS, Speech Dispatcher가 있는 Linux, 브라우저)는 게임 화면을 바꾼다. 표준 설정 화면은 문자열 표에 그 글자가 있을 때만 이 네 줄을 보인다: `settings.gameplay.textScale`, `settings.gameplay.reducedMotion`, `settings.gameplay.highContrast`, `settings.gameplay.screenReader`."
+
+#, python-brace-format
+msgid "**Menus read aloud**: the voice says the title of a screen that opens, then the widget the focus is on with its value, then what changes by itself. Android speaks too. `settings.gameplay.speechRate` adds a row for the speed of the voice, shown while reading aloud is on. On a player's first start reading aloud is already on when the system's own screen reader runs (Windows, macOS, Android), as long as the game has the row to turn it off. What your screens should say: {doc}`ui`, \"Reading a screen aloud\"."
+msgstr "**메뉴 읽어 주기**: 화면이 열리면 제목을, 그다음 포커스가 있는 위젯과 그 값을, 이어서 저절로 바뀌는 것을 읽습니다. Android에서도 읽습니다. `settings.gameplay.speechRate`는 읽는 속도 줄을 더하고, 이 줄은 읽어 주기가 켜져 있을 때만 보입니다. 시스템의 스크린 리더가 켜져 있으면(Windows, macOS, Android) 플레이어가 처음 시작할 때부터 읽어 주기가 켜져 있습니다. 게임에 이를 끄는 줄이 있을 때만 그렇습니다. 화면이 무엇을 말해야 하는지: {doc}`ui`의 \"화면을 소리로 읽기\"."
+
+#, python-brace-format
+msgid "**Bad words**: `settings.gameplay.chatFilter` adds the row that hides them in chat and names ({doc}`multiplayer`, \"Players who misbehave\")."
+msgstr "**욕설**: `settings.gameplay.chatFilter`는 채팅과 이름의 욕설을 가리는 줄을 더합니다({doc}`multiplayer`의 \"문제를 일으키는 플레이어\")."
+
+msgid "**HDR**: with `settings.display.hdr` in the string tables, the Display tab has a switch for it while the screen under the window has HDR on in the system (DirectX 12 and Vulkan; HDR10 or scRGB, whichever the screen takes). It is off until the player turns it on. Three more rows then set the brightness of white in nits (`settings.display.hdrPaperWhite`), the brightest highlights (`settings.display.hdrPeak`; 0 takes what the screen reports, with the text `settings.display.hdrPeak.auto`) and the brightness of the interface (`settings.display.hdrUi`). A scene needs no changes: up to white it looks as it does without HDR, and what is brighter than white shines. Screenshots stay normal pictures."
+msgstr "**HDR**: 문자열 표에 `settings.display.hdr`가 있으면, 창이 있는 화면의 HDR이 시스템에서 켜져 있는 동안 화면 탭에 HDR 스위치가 보입니다(DirectX 12와 Vulkan, 화면이 받는 HDR10 또는 scRGB). 플레이어가 켜기 전에는 꺼져 있습니다. 켜면 세 줄이 더 나옵니다. 흰색 밝기(니트, `settings.display.hdrPaperWhite`), 가장 밝은 부분(`settings.display.hdrPeak`, 0이면 화면이 알려주는 값이고 글자는 `settings.display.hdrPeak.auto`), 인터페이스 밝기(`settings.display.hdrUi`)입니다. 씬은 바꿀 것이 없습니다. 흰색까지는 HDR이 없을 때와 같고, 흰색보다 밝은 것이 빛납니다. 스크린샷은 보통 그림으로 남습니다."
 
 msgid "Fullscreen is a borderless window the size of the monitor. Brightness multiplies the scene's exposure. Bloom, anti-aliasing, film grain and chromatic aberration turn those post effects off even when the scene uses them. Render scale and graphics quality are stored now and used by later graphics features of stage 2. When the resolution or window mode changes, a box asks to keep it and reverts after 15 seconds without an answer."
 msgstr "전체 화면은 모니터 크기의 테두리 없는 창이다. 밝기는 씬의 노출에 곱한다. 블룸, 안티에일리어싱, 필름 그레인, 색수차는 씬이 써도 그 포스트 효과를 끈다. 렌더 배율과 그래픽 품질은 지금은 저장만 하고 2단계의 다음 그래픽 기능이 쓴다. 해상도나 창 모드를 바꾸면 유지할지 묻는 창이 뜨고, 15초 안에 답하지 않으면 되돌린다."
@@ -105,4 +116,3 @@ msgstr ""
 
 msgid "The file `saves/progress.save` starts with its format version. Reading drops fields the game no longer has and gives new fields their default, so adding and removing fields needs nothing. When the meaning of a field changes, raise the version and pass a migrate function that rewrites the old lines. Writing keeps the previous file as `.bak`. `ctx.userFolder` is empty in automated runs and in the editor's extra player windows, and then nothing is saved. The simulation never reads save data; values that matter in a match go to the match start data. For Steam, Auto-Cloud (set the `saves` folder in Steamworks) synchronizes the files without code."
 msgstr "파일 `saves/progress.save`는 형식 버전으로 시작한다. 읽을 때 게임에 더는 없는 필드는 버리고 새 필드는 기본값을 주므로, 필드를 더하고 지울 때는 할 일이 없다. 필드의 뜻이 바뀌면 버전을 올리고 예전 줄을 고치는 migrate 함수를 넘긴다. 쓸 때는 직전 파일을 `.bak`으로 남긴다. 자동 실행과 에디터의 추가 플레이어 창에서는 `ctx.userFolder`가 비어 있어 저장하지 않는다. 시뮬레이션은 세이브를 읽지 않고, 매치에 영향을 주는 값은 매치 시작 데이터로 보낸다. Steam은 Auto-Cloud(Steamworks에서 `saves` 폴더 지정)가 코드 없이 파일을 동기화한다."
-
