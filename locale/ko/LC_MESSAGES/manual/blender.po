@@ -8,15 +8,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 04:32+0000\n"
+"POT-Creation-Date: 2026-12-29 05:33+0000\n"
 "PO-Revision-Date: 2026-10-21 18:00+0900\n"
 "Last-Translator: KingProtea99\n"
-"Language: ko\n"
 "Language-Team: ko <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Blender add-on"
@@ -184,8 +184,8 @@ msgstr "알파 블렌드"
 msgid "The active color attribute (multiplied with the base color)"
 msgstr "활성 색 속성 (기본 색과 곱한다)"
 
-msgid "Shape keys, a second armature"
-msgstr "셰이프 키, 두 번째 아마추어"
+msgid "A second armature"
+msgstr "두 번째 아마추어"
 
 msgid "One armature with up to 64 bones, and its actions (each action becomes a clip)"
 msgstr "뼈 64개까지의 아마추어 하나와 그 액션 (액션마다 클립 하나)"
@@ -193,8 +193,18 @@ msgstr "뼈 64개까지의 아마추어 하나와 그 액션 (액션마다 클�
 msgid "Animated objects without an armature"
 msgstr "아마추어 없이 움직이는 오브젝트"
 
+msgid "Shape keys with their names, and their values in the actions"
+msgstr "셰이프 키와 그 이름, 액션 안의 셰이프 키 값"
+
+msgid "Shape keys on an object with other modifiers (see below)"
+msgstr "다른 모디파이어가 있는 오브젝트의 셰이프 키 (아래 참고)"
+
 msgid "The check warns about the parts in the right column. They are exported without them (an armature with more than 64 bones is drawn in its bind pose). The list comes from the engine itself: the add-on's `schema.json` is checked against the engine's model loader by the engine's unit tests, so the add-on and the engine cannot disagree."
 msgstr "검사는 오른쪽 열의 것에 경고한다. 그것 없이 내보낸다(뼈가 64개를 넘는 아마추어는 바인드 자세로 그린다). 목록은 엔진에서 온다: 애드온의 `schema.json`이 엔진 모델 불러오기와 같은지 엔진 단위 테스트가 보므로, 애드온과 엔진이 어긋날 수 없다."
+
+#, python-brace-format
+msgid "**Shape keys** (faces, lip sync) come with the model, up to 256 of them. Blender's exporter applies no modifiers in a model that has shape keys, so **Check** names the ones to apply yourself first. Keep the parts that move small: every vertex a shape key moves costs a little time in each frame, and the engine warns above about 16,000 of them in one model. {doc}`assets` tells how the game uses them."
+msgstr "**셰이프 키**(얼굴, 입 모양)는 모델과 함께 최대 256개까지 나간다. Blender 내보내기는 셰이프 키가 있는 모델에서 모디파이어를 적용하지 않으므로, 먼저 직접 적용할 것을 **검사**가 알려 준다. 움직이는 부분은 작게 둔다. 셰이프 키가 움직이는 정점마다 프레임 시간이 조금씩 들고, 한 모델에서 약 16,000개를 넘으면 엔진이 경고한다. 게임에서 쓰는 방법은 {doc}`assets`에 있다."
 
 msgid "Material panel"
 msgstr "머티리얼 패널"
@@ -247,6 +257,15 @@ msgstr "경계 폭(기본 0.05)과 발광 색"
 
 msgid "The object disappears in a noisy pattern as the game raises its dissolve value; the edge glows. Without the game setting the value, nothing happens."
 msgstr "게임이 디졸브 값을 올리면 물체가 얼룩 무늬로 사라지고 경계가 빛난다. 게임이 값을 넣지 않으면 아무 일도 없다."
+
+msgid "Cloth reach"
+msgstr "천 흔들림 거리 (Cloth reach)"
+
+msgid "how far it may swing in metres (default 1)"
+msgstr "흔들릴 수 있는 거리(미터, 기본 1)"
+
+msgid "Capes, flags, banners. Paint the **alpha of the color attribute**: 0 where the cloth hangs, 1 where it swings freely. Without paint the top edge is held. Cloth stiffness (0 silk to 1 leather), Cloth damping and Cloth wind tune it."
+msgstr "망토, 깃발, 현수막. **색 속성의 알파**를 칠한다. 0은 천이 매달린 곳, 1은 자유롭게 흔들리는 곳이다. 칠하지 않으면 위쪽 가장자리가 고정된다. Cloth stiffness(0은 비단, 1은 가죽), Cloth damping, Cloth wind로 조절한다."
 
 msgid "**Surface shader.** A project can draw a material with its own pixel shader, `assets/shaders/<name>.surface.hlsl`. **Add Surface shader** lists the files in the project and saves the choice as `mealkit_surface`. The file has one function, `Surface surf(SurfaceInput input)`: `input.base` is what the material gives without a shader, and lighting, shadows and fog stay the engine's. Saved changes are reloaded in a running editor or development build, and Export compiles the shaders into the game (not in web builds)."
 msgstr "**서피스 셰이더.** 프로젝트는 머티리얼을 자체 픽셀 셰이더 `assets/shaders/<name>.surface.hlsl`로 그릴 수 있다. **Add Surface shader**는 프로젝트에 있는 파일을 보여 주고, 고른 것을 `mealkit_surface`로 저장한다. 파일에는 `Surface surf(SurfaceInput input)` 함수 하나를 쓴다. `input.base`는 셰이더가 없을 때 머티리얼이 내는 값이고, 조명·그림자·안개는 엔진이 그대로 처리한다. 저장한 변경은 실행 중인 에디터나 개발 빌드에서 다시 읽히며, Export는 셰이더를 게임에 컴파일해 넣는다(웹 빌드 제외)."

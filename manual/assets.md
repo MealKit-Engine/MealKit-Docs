@@ -61,6 +61,12 @@ state move
 
 When the game itself should move the character as far as the clip does, write `rootMotion <joint> sim`. The travel is taken out of the pose and nothing is added when drawing, because the simulation plays the same clip's movement from `assets/tables/motion.table` ({doc}`game_code`). `rootMotion <joint> sim y` takes the up and down travel out too, for rows with **Vertical**.
 
+**Faces (shape keys)**: a model's shape keys ({doc}`blender`) move with the clips that have values for them, blended like the poses. Game view code sets some on top: `asset::animMorphs` gives the weights of the character's animation state, `asset::setMorph(model.morphs, weights, "smile", 0.7f)` changes one by name, and `render::addDeformed` draws the character with them. `asset::blinkWeight(seconds, seed)` blinks every few seconds, and `asset::talkWeight(seconds, seed)` opens and closes a mouth like speech while a line is spoken. The co-op sample's `view/Draw.cpp` (`drawHero`) shows all of it with the hero model `models/characters/hero.glb`.
+
+**Cloth**: a material with the **Cloth reach** feature in Blender swings: a character's cape follows the body and slides over it, a flag on a scene object moves in the wind. For scene objects, keep one `asset::DeformStates` in the view, call `begin(viewTime, wind)` once per frame and pass it to `render::addModel` with the object's id. The scene view of the editor moves cloth too. Cloth touches the body it hangs on and the floor height you give it, not the walls or other characters.
+
+Both are only drawn: they are never part of the game's rules or the content hash, and two players may see a different fold.
+
 **Material features** are set per material in Blender's MealKit material panel ({doc}`blender`): outline, wind sway, rim light and dissolve. A model can mix materials with and without features. **View > View Mode > Material Features** in the editor shows which material uses which feature.
 
 **Per-object values** change while the game runs: a white flash (for example when a character is hit) and the dissolve progress. The game's view code sets them on the object it draws ({doc}`game_code`).

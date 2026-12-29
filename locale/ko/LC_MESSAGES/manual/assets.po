@@ -4,17 +4,17 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version:  MealKit\n"
+"Project-Id-Version: MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 18:57+0000\n"
+"POT-Creation-Date: 2026-12-29 05:39+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
-"Language: ko\n"
 "Language-Team: Korean\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Assets"
@@ -147,6 +147,16 @@ msgstr "**블렌드 공간, IK, 루트 모션**: 파라미터 둘로 `blend <x> 
 #, python-brace-format
 msgid "When the game itself should move the character as far as the clip does, write `rootMotion <joint> sim`. The travel is taken out of the pose and nothing is added when drawing, because the simulation plays the same clip's movement from `assets/tables/motion.table` ({doc}`game_code`). `rootMotion <joint> sim y` takes the up and down travel out too, for rows with **Vertical**."
 msgstr "게임이 클립이 가는 만큼 캐릭터를 정말로 옮겨야 하면 `rootMotion <관절> sim`이라고 쓴다. 이동은 자세에서 빠지고 그릴 때 더해지는 것도 없다. 시뮬레이션이 같은 클립의 이동을 `assets/tables/motion.table`에서 재생하기 때문이다({doc}`game_code`). `rootMotion <관절> sim y`는 위아래 이동도 빼며, **Vertical**을 켠 행에 쓴다."
+
+#, python-brace-format
+msgid "**Faces (shape keys)**: a model's shape keys ({doc}`blender`) move with the clips that have values for them, blended like the poses. Game view code sets some on top: `asset::animMorphs` gives the weights of the character's animation state, `asset::setMorph(model.morphs, weights, \"smile\", 0.7f)` changes one by name, and `render::addDeformed` draws the character with them. `asset::blinkWeight(seconds, seed)` blinks every few seconds, and `asset::talkWeight(seconds, seed)` opens and closes a mouth like speech while a line is spoken. The co-op sample's `view/Draw.cpp` (`drawHero`) shows all of it with the hero model `models/characters/hero.glb`."
+msgstr "**얼굴(셰이프 키)**: 모델의 셰이프 키({doc}`blender`)는 그 값이 든 클립과 함께 움직이고, 자세처럼 섞인다. 게임 뷰 코드가 그 위에 값을 더 준다. `asset::animMorphs`는 캐릭터 애니메이션 상태의 가중치를 주고, `asset::setMorph(model.morphs, weights, \"smile\", 0.7f)`는 이름으로 하나를 바꾸고, `render::addDeformed`는 그 가중치로 캐릭터를 그린다. `asset::blinkWeight(seconds, seed)`는 몇 초마다 눈을 깜빡이고, `asset::talkWeight(seconds, seed)`는 대사가 나오는 동안 말하듯 입을 여닫는다. 협동 샘플의 `view/Draw.cpp`(`drawHero`)가 주인공 모델 `models/characters/hero.glb`로 전부 보여 준다."
+
+msgid "**Cloth**: a material with the **Cloth reach** feature in Blender swings: a character's cape follows the body and slides over it, a flag on a scene object moves in the wind. For scene objects, keep one `asset::DeformStates` in the view, call `begin(viewTime, wind)` once per frame and pass it to `render::addModel` with the object's id. The scene view of the editor moves cloth too. Cloth touches the body it hangs on and the floor height you give it, not the walls or other characters."
+msgstr "**천**: Blender에서 **Cloth reach** 기능을 준 재질은 흔들린다. 캐릭터의 망토는 몸을 따라가며 몸 위로 미끄러지고, 씬 물체의 깃발은 바람에 움직인다. 씬 물체에는 뷰에 `asset::DeformStates` 하나를 두고, 프레임마다 `begin(viewTime, wind)`를 한 번 부른 뒤 물체의 id와 함께 `render::addModel`에 넘긴다. 에디터의 씬 뷰도 천을 움직인다. 천은 자기가 달린 몸과 넘겨준 바닥 높이에만 닿고, 벽이나 다른 캐릭터에는 닿지 않는다."
+
+msgid "Both are only drawn: they are never part of the game's rules or the content hash, and two players may see a different fold."
+msgstr "둘 다 그리기만 한다. 게임 규칙이나 콘텐츠 해시에 절대 들어가지 않으므로, 두 플레이어가 보는 주름이 서로 다를 수 있다."
 
 #, python-brace-format
 msgid "**Material features** are set per material in Blender's MealKit material panel ({doc}`blender`): outline, wind sway, rim light and dissolve. A model can mix materials with and without features. **View > View Mode > Material Features** in the editor shows which material uses which feature."
@@ -394,4 +404,3 @@ msgstr "콘텐츠 해시"
 
 msgid "When the scene's collision data, model files, tuning values, simulation tables or dialogue scripts (`assets/dialogue/`) change, the content hash changes. Peers using different data are refused when they connect. View tuning and display-only tables are not included."
 msgstr "씬 충돌 데이터, 모델 파일, 튜닝 값, 시뮬레이션 표, 대화 대본(`assets/dialogue/`)이 바뀌면 콘텐츠 해시가 바뀐다. 다른 데이터를 쓰는 피어는 접속이 거부된다. 화면용 튜닝과 화면 전용 표는 들어가지 않는다."
-
