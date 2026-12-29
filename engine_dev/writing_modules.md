@@ -48,7 +48,7 @@ requires
 |---|---|
 | `name` | Folder name, C++ namespace and asset path prefix. Lowercase letters, digits and `_`. The registry gives each name to the first module that registers it |
 | `version` | Semantic version. Must match the repository tag `v<version>` |
-| `engine` | Engine `MAJOR.MINOR` the module is made for. The minor version is the API boundary; the build warns when it differs |
+| `engine` | The engine the module is made for. `0.9` is every 0.9 engine; `0.9.74` is 0.9 engines from 0.9.74 on, for a module that uses something new in that version. Older engines are offered your last version that fits them; the build warns when the engine doesn't fit |
 | `requires` | Required modules as `name minimum-version`, separated by spaces |
 | `title`, `tags` | Shown in lists and search |
 | `summary` | What a game gets, in at most 80 characters |
