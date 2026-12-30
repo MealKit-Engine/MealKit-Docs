@@ -104,7 +104,17 @@ While a development build of the game or the editor runs, tools can connect to i
 powershell -ExecutionPolicy Bypass -File tools\live_probe.ps1 -Project D:\Games\MyGame -Events 2
 ```
 
+With a game running, or the editor playing, the MkUI Designer and MkFx show what you change in a screen or an effect before you save it. Saving, or closing the tool, goes back to the file.
+
 How tools use the connection is in {doc}`../reference/tool_contract`.
+
+## Check the whole project
+
+MkQA checks every file of a project at once, each with the tool it belongs to, and lists the errors and warnings:
+
+```bat
+MkQA.exe --check --project D:\Games\MyGame
+```
 
 ## Files tools share
 
