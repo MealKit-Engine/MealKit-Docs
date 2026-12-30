@@ -334,6 +334,7 @@ During solo play in the editor, **Save Scenario** in the play bar saves the inpu
 A scenario file with no `tick` lines is accepted only together with `--update-expected`, which then writes one `==` check per top-level state value at the last tick (the same checks Save Scenario writes).
 MkQA uses this: in its report list, **Save as Scenario** turns a bug report's, crash report's or replay's recording into `tests/<kind>_<name>.scenario` that runs to the report's tick, so a reported bug becomes a test you can keep. A report that somebody packed again with another zip program opens like the original, and `MkQA --file <recording or report>` shows one file that is not in the game's folder.
 
+(tests-in-mkqa)=
 **Tests in MkQA.** The **Tests** page runs the project's scenarios, several at once in the background, and warns when code changed after the last build. A picked test can be edited there: scene, seed, recording, ticks and checks, with undo, and a list of the state's fields with their values at that tick. Four things go beyond a single run:
 
 - **Tags and suites**: `#@ tags smoke` in a scenario, and `suite quick smoke` in `qa/settings.txt` of the project, run a part of the tests. `#@ param seed 1 2 3` runs a scenario once per value (seed, scene, ticks or inputs). For the engine these lines are comments.

@@ -98,6 +98,7 @@ If the game crashes, it leaves the same kind of zip by itself: on the next start
 
 MkQA shows the crash's functions and lines. For that, every export keeps the symbols of its build in `build/symbols/`; the game you ship doesn't have them. Keep that folder, or copy it to a share and name it with `symbols <folder>` in the project's `qa/settings.txt`, for as long as people play the build. A crash that came several times is one row, also when it comes from different builds.
 
+(reports-as-a-team)=
 **Working on reports as a team.** In MkQA a report has a status, an owner, a note, an issue and attached files such as a video. When a crash that was marked as fixed comes from a version that has the fix, MkQA says that it came back. **File > Shared Report Folder...** names a folder on a share where the reports of several PCs come together, and **Send to Shared Folder** puts one there. **Report as Issue...** fills in a new issue on GitHub; read the text before you send it, because everybody can read the issues of a public repository.
 
 ## When the host leaves
