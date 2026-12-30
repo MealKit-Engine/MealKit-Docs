@@ -343,12 +343,38 @@ MkQA uses this: in its report list, **Save as Scenario** turns a bug report's, c
 
 Without a window: `MkQA --run-tests --project <folder>`, with `--suite quick`, `--retry 1`, `--random 50` or `--mp-test --clients 1,3 --lag 0,80`. `--junit <file.xml>` writes the results for a CI service, `--html <file>` a page to read. A nightly run is this line in a scheduled job of your CI.
 
+**Performance tests.** `qa/performance.txt` of the project names matches to measure and what they may cost:
+
+```
+@format qa-performance 1
+run arena scene scenes/arena.scene seconds 10
+budget frame 16.6
+budget arena memory 800
+```
+
+MkQA plays each one with `--benchmark` ({doc}`performance`) three times and takes the middle of every value. The test fails over a budget (`frame`, `p99`, `worst`, `tick`, `gpu` and `load` in milliseconds, `memory` and `gpumemory` in MB, `allocations`), or when a value is 20% more than in the last builds on the same PC. A chart shows each value over the builds. When the game does more on purpose, **Accept as Usual** starts from the new numbers.
+
+**Picture tests.** `tests/golden/shots.txt` names shots, and MkQA compares what is drawn now with the picture you approved:
+
+```
+arena scenes/arena.scene 0 6 -14 0 -20
+game start tick 2s
+game settings frame 120 press 60:settings
+ignore settings 1040 680 240 40
+```
+
+The first line is a scene from a fixed camera (position, yaw, pitch), drawn by MkRender. A `game` line is the game itself: at a tick of a match the bot plays (or a recording, with `inputs goal.rec`), or its menus after a number of frames. A new shot fails until you have looked at it and pressed **Approve Picture**, which saves it as `tests/golden/<name>.png`. After that you see the two side by side, with a slider, or only the difference. `tolerance` lines say how much may differ, and `ignore` lines leave out a part that always changes, such as the version number on the title screen. Approve pictures on the PC that compares them, because graphics cards draw a little differently.
+
+Both kinds need a screen, so `--run-tests` runs them only when asked: `--performance`, `--pictures`, or `--tag picture` for those alone. They need engine 0.9.75.
+
 More for a terminal, all with `--project <folder>`:
 
 | Command | What it does |
 |---|---|
 | `MkQA --fields --file tests/push.scenario --tick 180` | the state's fields with their values after that tick (`3s` works too) |
 | `MkQA --write tests/push.scenario --from new.txt` | checks a scenario and saves it; `--dry-run` only shows the difference, `--undo-write tests/push.scenario` takes the last one back |
-| `MkQA --open <report>` | opens a bug report or replay in the editor at its tick |
+| `MkQA --open <report>` | opens a bug report or replay in the editor at its tick; `--tick 300` at another one |
+| `MkQA --approve start` | the picture the last run drew is the right one (`all` for every one) |
+| `MkQA --accept-performance arena` | the numbers of the last run are the usual ones |
 
 **Results per build.** MkQA keeps the results of every build as text and says what broke since the build before, what was fixed and what got slower (**Build History**, or `MkQA --history`). They stay on your computer unless `results <folder>` in `qa/settings.txt` names another folder. **Checklists** are for what a person has to look at: text files in `qa/checklists/` with one `- item` per line, and MkQA notes who found what in which build.
