@@ -53,7 +53,8 @@ build\windows\Release\bin\sandbox.exe --benchmark
 
 - It plays offline with a fixed seed (`--seed 1` unless given) and bot input, with vsync off (unless `--vsync` is given) and sound off. The camera follows the bot's character, so the same build and data take the same path.
 - It skips the first 3 seconds of the match (warm-up), measures for 30 seconds (or the given number), writes `benchmark.txt` (`--benchmark-out <file>` for another path) and exits. Player settings are not read, as in other automated runs.
-- The console gets one line for scripts: `BENCHMARK frames=... avg=...ms p99=...ms worst=...ms sim=...ms gpu=...ms`.
+- The console gets one line for scripts: `BENCHMARK frames=... avg=...ms p99=...ms worst=...ms sim=...ms gpu=...ms ... load=...ms`.
+- To check every build against budgets and against the builds before, let MkQA run it: "Performance tests" in {doc}`game_code`.
 
 The report lists the game version and commit, CPU, GPU and driver, the screen size, and then:
 
@@ -61,6 +62,7 @@ The report lists the game version and commit, CPU, GPU and driver, the screen si
 |---|---|
 | `frame` | Average frame time and rate, **1% worst** (99th percentile: 1% of frames were slower) and the single worst frame |
 | `simulation` | CPU time per tick |
+| `load` | Time from the start of the program to the match |
 | `draws` | Average draw calls and instances |
 | `memory` | Peak process memory, peak GPU memory and the GPU memory budget |
 | `gpu time` | GPU time per pass next to its budget, `OVER` when above it |

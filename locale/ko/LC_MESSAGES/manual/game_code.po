@@ -8,15 +8,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 09:56+0000\n"
+"POT-Creation-Date: 2026-12-29 15:10+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: ko\n"
 "Language-Team: ko <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Game code"
@@ -756,6 +756,44 @@ msgstr "**멀티플레이어 테스트**(`mp_test`)는 적어 넣은 클라이�
 msgid "Without a window: `MkQA --run-tests --project <folder>`, with `--suite quick`, `--retry 1`, `--random 50` or `--mp-test --clients 1,3 --lag 0,80`. `--junit <file.xml>` writes the results for a CI service, `--html <file>` a page to read. A nightly run is this line in a scheduled job of your CI."
 msgstr "창 없이는 `MkQA --run-tests --project <folder>`에 `--suite quick`, `--retry 1`, `--random 50`, `--mp-test --clients 1,3 --lag 0,80` 같은 옵션을 붙입니다. `--junit <file.xml>`은 CI 서비스용 결과를, `--html <file>`은 읽을 페이지를 씁니다. 밤마다 돌리려면 CI의 예약 작업에 이 한 줄을 넣습니다."
 
+msgid "**Performance tests.** `qa/performance.txt` of the project names matches to measure and what they may cost:"
+msgstr "**성능 테스트.** 프로젝트의 `qa/performance.txt`에 잴 매치와 그 매치가 써도 되는 양을 적습니다:"
+
+msgid ""
+"@format qa-performance 1\n"
+"run arena scene scenes/arena.scene seconds 10\n"
+"budget frame 16.6\n"
+"budget arena memory 800\n"
+msgstr ""
+"@format qa-performance 1\n"
+"run arena scene scenes/arena.scene seconds 10\n"
+"budget frame 16.6\n"
+"budget arena memory 800\n"
+
+#, python-brace-format
+msgid "MkQA plays each one with `--benchmark` ({doc}`performance`) three times and takes the middle of every value. The test fails over a budget (`frame`, `p99`, `worst`, `tick`, `gpu` and `load` in milliseconds, `memory` and `gpumemory` in MB, `allocations`), or when a value is 20% more than in the last builds on the same PC. A chart shows each value over the builds. When the game does more on purpose, **Accept as Usual** starts from the new numbers."
+msgstr "MkQA는 매치마다 `--benchmark`({doc}`performance`)로 세 번 실행하고 값마다 가운데 값을 씁니다. 예산(`frame`, `p99`, `worst`, `tick`, `gpu`, `load`는 밀리초, `memory`와 `gpumemory`는 MB, `allocations`)을 넘거나, 같은 PC의 지난 빌드들보다 20% 넘게 커지면 실패합니다. 차트에서 값마다 빌드별 변화를 볼 수 있습니다. 게임이 일부러 더 많은 일을 하게 됐다면 **평소 수치로 삼기**를 눌러 새 숫자를 기준으로 삼으세요."
+
+msgid "**Picture tests.** `tests/golden/shots.txt` names shots, and MkQA compares what is drawn now with the picture you approved:"
+msgstr "**그림 테스트.** `tests/golden/shots.txt`에 찍을 화면을 적으면, MkQA가 지금 그린 그림을 승인해 둔 그림과 비교합니다:"
+
+msgid ""
+"arena scenes/arena.scene 0 6 -14 0 -20\n"
+"game start tick 2s\n"
+"game settings frame 120 press 60:settings\n"
+"ignore settings 1040 680 240 40\n"
+msgstr ""
+"arena scenes/arena.scene 0 6 -14 0 -20\n"
+"game start tick 2s\n"
+"game settings frame 120 press 60:settings\n"
+"ignore settings 1040 680 240 40\n"
+
+msgid "The first line is a scene from a fixed camera (position, yaw, pitch), drawn by MkRender. A `game` line is the game itself: at a tick of a match the bot plays (or a recording, with `inputs goal.rec`), or its menus after a number of frames. A new shot fails until you have looked at it and pressed **Approve Picture**, which saves it as `tests/golden/<name>.png`. After that you see the two side by side, with a slider, or only the difference. `tolerance` lines say how much may differ, and `ignore` lines leave out a part that always changes, such as the version number on the title screen. Approve pictures on the PC that compares them, because graphics cards draw a little differently."
+msgstr "첫 줄은 고정 카메라(위치, yaw, pitch)로 본 씬이고 MkRender가 그립니다. `game` 줄은 게임 화면입니다. 봇이 하는 매치(`inputs goal.rec`을 붙이면 녹화한 매치)의 한 틱이나, 프레임 몇 개가 지난 뒤의 메뉴를 찍습니다. 새로 적은 화면은 직접 보고 **그림 승인**을 누를 때까지 실패합니다. 승인한 그림은 `tests/golden/<name>.png`로 저장됩니다. 그다음부터는 두 그림을 나란히 보거나, 슬라이더로 겹쳐 보거나, 다른 부분만 볼 수 있습니다. `tolerance` 줄은 얼마나 달라도 되는지 정하고, `ignore` 줄은 타이틀 화면의 버전 번호처럼 늘 바뀌는 부분을 뺍니다. 그래픽 카드마다 조금씩 다르게 그리므로 비교할 PC에서 그림을 승인하세요."
+
+msgid "Both kinds need a screen, so `--run-tests` runs them only when asked: `--performance`, `--pictures`, or `--tag picture` for those alone. They need engine 0.9.75."
+msgstr "두 가지 모두 화면이 필요해서 `--run-tests`는 따로 요청할 때만 실행합니다. `--performance`나 `--pictures`를 붙이고, 그것만 실행하려면 `--tag picture`를 쓰세요. 엔진 0.9.75부터 됩니다."
+
 msgid "More for a terminal, all with `--project <folder>`:"
 msgstr "터미널에서 쓰는 명령이 더 있습니다. 모두 `--project <folder>`를 붙입니다."
 
@@ -780,9 +818,20 @@ msgstr "시나리오를 검사하고 저장합니다. `--dry-run`은 차이만 �
 msgid "`MkQA --open <report>`"
 msgstr "`MkQA --open <report>`"
 
-msgid "opens a bug report or replay in the editor at its tick"
-msgstr "버그 리포트나 리플레이를 에디터에서 해당 틱으로 엽니다"
+msgid "opens a bug report or replay in the editor at its tick; `--tick 300` at another one"
+msgstr "버그 리포트나 리플레이를 에디터에서 해당 틱으로 엽니다. `--tick 300`을 붙이면 다른 틱으로 엽니다"
+
+msgid "`MkQA --approve start`"
+msgstr "`MkQA --approve start`"
+
+msgid "the picture the last run drew is the right one (`all` for every one)"
+msgstr "마지막 실행에서 그린 그림을 맞는 그림으로 승인합니다 (`all`은 전부)"
+
+msgid "`MkQA --accept-performance arena`"
+msgstr "`MkQA --accept-performance arena`"
+
+msgid "the numbers of the last run are the usual ones"
+msgstr "마지막 실행의 숫자를 평소 값으로 삼습니다"
 
 msgid "**Results per build.** MkQA keeps the results of every build as text and says what broke since the build before, what was fixed and what got slower (**Build History**, or `MkQA --history`). They stay on your computer unless `results <folder>` in `qa/settings.txt` names another folder. **Checklists** are for what a person has to look at: text files in `qa/checklists/` with one `- item` per line, and MkQA notes who found what in which build."
 msgstr "**빌드별 결과.** MkQA는 모든 빌드의 결과를 텍스트로 보관하고, 앞 빌드에 비해 무엇이 깨졌고 고쳐졌고 느려졌는지 알려 줍니다(**빌드 기록**, 또는 `MkQA --history`). `qa/settings.txt`의 `results <folder>`로 다른 폴더를 적지 않으면 이 컴퓨터에만 남습니다. **체크리스트**는 사람이 직접 봐야 하는 것을 위한 것입니다. `qa/checklists/`의 텍스트 파일에 `- item`을 한 줄에 하나씩 적으면, 누가 어느 빌드에서 무엇을 확인했는지 MkQA가 적어 둡니다."
-

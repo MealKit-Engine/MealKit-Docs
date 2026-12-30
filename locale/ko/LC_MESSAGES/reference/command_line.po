@@ -3,17 +3,17 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version:  MealKit\n"
+"Project-Id-Version: MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-29 10:17+0000\n"
+"POT-Creation-Date: 2026-12-29 15:11+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
-"Language: ko\n"
 "Language-Team: Korean\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Command line"
@@ -200,6 +200,12 @@ msgstr "`--capture <png> [tick]`"
 
 msgid "Save a screenshot after the given tick (without a tick: the last frame of `--frames`)"
 msgstr "그 틱 뒤 스크린샷을 저장한다(틱이 없으면 `--frames`의 마지막 프레임)"
+
+msgid "`--fixed-fps <n>`"
+msgstr "`--fixed-fps <n>`"
+
+msgid "Every frame is 1/n seconds of game time however long it takes to draw, and nothing loads in the background, so the pictures of two runs can be compared (picture tests)"
+msgstr "그리는 데 얼마가 걸리든 매 프레임이 게임 시간으로 1/n초이고, 백그라운드에서 읽는 것이 없다. 그래서 두 번 실행한 그림을 비교할 수 있다 (그림 테스트)"
 
 msgid "`--frames <n>`"
 msgstr "`--frames <n>`"
@@ -527,6 +533,12 @@ msgstr "플레이 모드 시작(`--play-menus`는 게임의 메뉴를 거친다)
 msgid "Start by playing a saved replay or bug report zip (Scene > Open Replay...)"
 msgstr "저장된 리플레이나 버그 리포트 zip을 재생하며 시작 (씬 > 리플레이 열기...)"
 
+msgid "`--replay-tick <n>`"
+msgstr "`--replay-tick <n>`"
+
+msgid "With `--replay`: play as fast as possible to tick n and pause there"
+msgstr "`--replay`와 함께: 틱 n까지 최대한 빠르게 재생하고 거기서 일시 정지"
+
 msgid "`--build-game`"
 msgstr "`--build-game`"
 
@@ -779,4 +791,3 @@ msgstr "샘플 모델, 소리, 지형 다시 만들기"
 
 msgid "The full index of `tools\\` is `tools/README.md` in the engine repository."
 msgstr "`tools\\`의 전체 색인은 엔진 저장소의 `tools/README.md`다."
-
