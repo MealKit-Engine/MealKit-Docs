@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 13:15+0000\n"
+"POT-Creation-Date: 2026-12-30 23:49+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -645,6 +645,9 @@ msgstr "MkAudio"
 #, python-brace-format
 msgid "MkAudio is a separate program for sound designers ([MkAudio](https://github.com/MealKit-Engine/MkAudio), free, MIT). Open it from the editor's **Tools** menu once it is installed ({doc}`tools`), or start it with `MkAudio --project <project folder>`."
 msgstr "MkAudio는 사운드 디자이너용 별도 프로그램이다([MkAudio](https://github.com/MealKit-Engine/MkAudio), 무료, MIT). 설치하면 에디터 **도구** 메뉴에서 열거나({doc}`tools`) `MkAudio --project <프로젝트 폴더>`로 실행한다."
+
+msgid "**Assets**: the project's sound files with thumbnails of their waveform. Drag one onto an event or a clip field, also from the editor's **Assets** ({doc}`tools`)."
+msgstr "**에셋**: 프로젝트의 소리 파일을 파형 그림과 함께 보여 준다. 이벤트나 클립 칸에 끌어 놓는다. 에디터의 **Assets**에서 끌어와도 된다({doc}`tools`)."
 
 msgid "**Events**: the list of events, with add, duplicate and delete. Events with a missing clip are red. Double-click an event to play it. Ctrl and Shift click select several, and a change then goes to all of them. Events can have a folder, tags (search for `tag:combat`) and a color, and be muted or soloed while you listen."
 msgstr "**Events**: 이벤트 목록. 추가, 복제, 삭제를 한다. 클립이 없는 이벤트는 빨간색이다. 이벤트를 더블클릭하면 재생한다. Ctrl과 Shift를 누르고 클릭하면 여러 개를 고르고, 이때 값을 바꾸면 모두 바뀐다. 이벤트에 폴더, 태그(`tag:combat`으로 검색), 색을 줄 수 있고, 듣는 동안 음소거하거나 솔로로 들을 수 있다."
@@ -2201,4 +2204,3 @@ msgstr "예전 파일"
 
 msgid "Files from before engine 0.9.64 (`@format effect 1`) still work and look the same. MkFx and the editor write the new format when they save one, and `upgrade_project.ps1` converts all of them."
 msgstr "엔진 0.9.64 이전의 파일(`@format effect 1`)도 그대로 쓸 수 있고 모습도 같다. MkFx와 에디터는 저장할 때 새 형식으로 쓰고, `upgrade_project.ps1`은 모든 파일을 한 번에 바꾼다."
-

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 18:57+0000\n"
+"POT-Creation-Date: 2026-12-30 23:49+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -79,6 +79,9 @@ msgstr "`Ctrl+T`"
 
 msgid "Show or hide the Tables data page"
 msgstr "표 데이터 페이지 보이기·숨기기"
+
+msgid "The **Help** menu opens this manual at the page about the window you are in (`Shift+F1`) and **Report a Problem...**. The theme and the sizes are in **Preferences**, shared with the tools ({doc}`tools`)."
+msgstr "**도움말** 메뉴는 지금 보는 창에 관한 매뉴얼 쪽을 열고(`Shift+F1`), **문제 신고...**도 여기 있다. 테마와 크기는 **Preferences**에서 바꾸며 도구와 같이 쓴다({doc}`tools`)."
 
 msgid "Panels"
 msgstr "패널"
@@ -380,4 +383,3 @@ msgstr "플레이 옵션의 플레이어 수는 프로젝트에 `net` 엔진 모
 #, python-brace-format
 msgid "How the editor works inside (game DLL loading, hot reload, play mode, rewind) is in {doc}`../engine_dev/internals/editor`."
 msgstr "에디터가 안에서 어떻게 돌아가는지(게임 DLL 불러오기, 핫 리로드, 플레이 모드, 되감기)는 {doc}`../engine_dev/internals/editor`에 있다."
-
