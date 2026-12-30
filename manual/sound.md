@@ -952,6 +952,8 @@ reaction Push.local
 
 **Hit stop freezes only the view.** The simulation keeps running in lockstep with the other players; when the stop ends, the view jumps back to the current state.
 
+**At most three big flashes a second.** Fast flashing can cause seizures, so the engine limits it in every game: `flash`, `exposureKick`, `bloomKick` and event lights that reach the camera count when they change the brightness by about a tenth or more. A reaction past the limit skips those parts, and its sound, shake and particles play. The log says when a flash was left out. Lights of particles and what your own code draws are not counted, so keep those slow yourself.
+
 ### Feedback panel
 
 Assets > Data > Feedback lists the game's event kinds and their reactions. Edits are saved automatically and a playing game picks them up at once (the file can also be edited in the **Text** window). **Preview** plays the reactions of the selected kind right now, even while editing.
