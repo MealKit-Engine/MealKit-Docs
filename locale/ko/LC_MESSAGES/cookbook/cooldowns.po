@@ -3,12 +3,11 @@
 # This file is distributed under the same license as the MealKit package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 11:40+0900\n"
+"POT-Creation-Date: 2026-12-29 15:05+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -35,8 +34,8 @@ msgid "The timer belongs to the object that has the cooldown, declared like any 
 msgstr "타이머는 재사용 대기가 있는 객체에 속하고, 다른 상태 필드와 똑같이 선언한다:"
 
 #, python-brace-format
-msgid "    MEALKIT_FIELD(TickTimer, shove, {}, \"밀치기 재사용\");      // heroes\n"
-msgstr "    MEALKIT_FIELD(TickTimer, shove, {}, \"밀치기 재사용\");      // heroes\n"
+msgid "    MEALKIT_FIELD(TickTimer, shove, {}, \"Shove cooldown\");      // heroes\n"
+msgstr "    MEALKIT_FIELD(TickTimer, shove, {}, \"Shove cooldown\");      // heroes\n"
 
 msgid "2. Put the length in tuning"
 msgstr "2. 길이는 튜닝에 넣는다"
@@ -44,8 +43,8 @@ msgstr "2. 길이는 튜닝에 넣는다"
 msgid "How long the cooldown lasts is a game rule, so it goes in `Tuning` as `mealkit::Ticks`. The file and the editor's [Tuning] panel show seconds; the simulation gets ticks:"
 msgstr "재사용 대기 시간은 게임 규칙이므로 `Tuning`에 `mealkit::Ticks`로 넣는다. 파일과 에디터의 [Tuning] 패널은 초로 보여 주고, 시뮬레이션은 틱으로 받는다:"
 
-msgid "    MEALKIT_FIELD(mealkit::Ticks, shoveCooldown, mealkit::Ticks::seconds(1.5f), \"밀치기 재사용 대기 (초)\");\n"
-msgstr "    MEALKIT_FIELD(mealkit::Ticks, shoveCooldown, mealkit::Ticks::seconds(1.5f), \"밀치기 재사용 대기 (초)\");\n"
+msgid "    MEALKIT_FIELD(mealkit::Ticks, shoveCooldown, mealkit::Ticks::seconds(1.5f), \"Shove cooldown (s)\");\n"
+msgstr "    MEALKIT_FIELD(mealkit::Ticks, shoveCooldown, mealkit::Ticks::seconds(1.5f), \"Shove cooldown (s)\");\n"
 
 msgid "3. Check and start it"
 msgstr "3. 확인하고 시작한다"

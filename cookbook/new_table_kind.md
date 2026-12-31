@@ -12,9 +12,9 @@ The row type lists the numbers a kind has, with defaults. `MEALKIT_TABLE` ties i
 % from: samples/sandbox/sim/Tables.h
 ```cpp
 MEALKIT_STRUCT(PropKind) {
-    MEALKIT_FIELD(mealkit::f32, sizeMin, 0.28f, "반 크기 최소 (m)");
-    MEALKIT_FIELD(mealkit::f32, density, 200.0f, "밀도 (kg/m³)|range=1..2000");
-    MEALKIT_FIELD(mealkit::f32, restitution, 0.15f, "반발|range=0..1");
+    MEALKIT_FIELD(mealkit::f32, sizeMin, 0.28f, "Smallest half size (m)");
+    MEALKIT_FIELD(mealkit::f32, density, 200.0f, "Density (kg/m³)|range=1..2000");
+    MEALKIT_FIELD(mealkit::f32, restitution, 0.15f, "Bounciness|range=0..1");
 };
 MEALKIT_TABLE(PropKind, "tables/props.table", 0); // simulation table: goes into the content hash
 ```
@@ -42,7 +42,7 @@ Scene objects, other tables and loadouts refer to a row with `RowRef<Row>`: the 
 
 % from: samples/sandbox/sim/Objects.h
 ```cpp
-    MEALKIT_FIELD(mealkit::RowRef<PropKind>, kind, "crate", "상자 종류");
+    MEALKIT_FIELD(mealkit::RowRef<PropKind>, kind, "crate", "Kind of crate");
 ```
 
 Place the object in MkRender and pick `bouncy` in its inspector.

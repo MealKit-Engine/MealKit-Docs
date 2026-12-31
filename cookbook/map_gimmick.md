@@ -12,9 +12,9 @@ A map gimmick has three parts: an **object kind** the editor can place, a **stat
 % from: samples/sandbox/sim/Objects.h
 ```cpp
 MEALKIT_OBJECT(JumpPad) {
-    static constexpr const char* kObjectLabel = "점프대";
-    MEALKIT_FIELD(mealkit::f32, power, 14.0f, "점프 힘 (m/s)");
-    MEALKIT_FIELD(mealkit::Ticks, cooldown, mealkit::Ticks::seconds(0.6667f), "재사용 대기 (초)");
+    static constexpr const char* kObjectLabel = "Jump pad";
+    MEALKIT_FIELD(mealkit::f32, power, 14.0f, "Jump power (m/s)");
+    MEALKIT_FIELD(mealkit::Ticks, cooldown, mealkit::Ticks::seconds(0.6667f), "Cooldown (s)");
 };
 ```
 
@@ -27,11 +27,11 @@ What changes during the match (here, when the pad can be used again) must be a f
 % from: samples/sandbox/sim/World.h
 ```cpp
 MEALKIT_STRUCT(Pad) {
-    MEALKIT_FIELD(Vec3, center, {}, "중심");
-    MEALKIT_FIELD(Vec3, halfExtents, {}, "반 크기");
-    MEALKIT_FIELD(f32, power, 0.0f, "점프 힘");
-    MEALKIT_FIELD(u32, cooldownTicks, 0, "재사용 대기");
-    MEALKIT_FIELD(mealkit::sim::TickTimer, ready, {}, "다음 사용");
+    MEALKIT_FIELD(Vec3, center, {}, "Center");
+    MEALKIT_FIELD(Vec3, halfExtents, {}, "Half size");
+    MEALKIT_FIELD(f32, power, 0.0f, "Jump power");
+    MEALKIT_FIELD(u32, cooldownTicks, 0, "Cooldown");
+    MEALKIT_FIELD(mealkit::sim::TickTimer, ready, {}, "Ready again");
 };
 ```
 
