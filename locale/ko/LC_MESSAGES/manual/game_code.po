@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 13:02+0000\n"
+"POT-Creation-Date: 2026-12-31 13:22+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: ko <LL@li.org>\n"
@@ -756,8 +756,11 @@ msgstr "**멀티플레이어 테스트**(`mp_test`)는 적어 넣은 클라이�
 msgid "**Build first, then test.** **Build first** in the run settings (or `--build` on the command line) builds the game with the engine's build script before the tests, so they never run an old game. A build that fails stops the run."
 msgstr "**먼저 빌드하고 테스트.** 실행 설정의 **Build first**(명령줄에서는 `--build`)를 켜면 테스트 전에 엔진의 빌드 스크립트로 게임을 빌드해서, 예전 게임을 테스트하지 않습니다. 빌드에 실패하면 실행을 멈춥니다."
 
-msgid "**Which change broke it.** On a failing test, **Find the Change** (or `MkQA --bisect <test>`) builds earlier commits in a copy of your repository and runs the test on each until it can name the commit that broke it. Your own files are not touched, and a commit that does not build is stepped over. It works for a game project in a git repository; a change in the engine itself is not found. The first build in the copy takes as long as a full build."
-msgstr "**어떤 변경이 망가뜨렸나.** 실패한 테스트에서 **Find the Change**(또는 `MkQA --bisect <test>`)를 누르면 저장소 복사본에서 이전 커밋들을 빌드하고 그 테스트를 돌려, 망가뜨린 커밋을 알려줍니다. 내 파일은 건드리지 않고, 빌드되지 않는 커밋은 건너뜁니다. git 저장소에 있는 게임 프로젝트에서 동작하며, 엔진 쪽의 변경은 찾지 못합니다. 복사본의 첫 빌드는 전체 빌드만큼 걸립니다."
+msgid "**Which change broke it.** On a failing test, **Find the Change** (or `MkQA --bisect <test>`) builds earlier commits in a copy of your repository and runs the test on each until it can name the commit that broke it. Your own files are not touched, and a commit that does not build is stepped over. It works for a game project in a git repository; **Search the Engine** (`--engine`) goes through the engine's commits instead, for a test that broke after an engine update; it needs the engine as a git checkout. The first build in the copy takes as long as a full build."
+msgstr "**어떤 변경이 망가뜨렸나.** 실패한 테스트에서 **Find the Change**(또는 `MkQA --bisect <test>`)를 누르면 저장소 복사본에서 이전 커밋들을 빌드하고 그 테스트를 돌려, 망가뜨린 커밋을 알려줍니다. 내 파일은 건드리지 않고, 빌드되지 않는 커밋은 건너뜁니다. git 저장소에 있는 게임 프로젝트에서 동작합니다. 엔진을 업데이트한 뒤 망가진 테스트는 **Search the Engine**(`--engine`)으로 엔진의 커밋에서 찾습니다. 이때 엔진은 git으로 받은 폴더여야 합니다. 복사본의 첫 빌드는 전체 빌드만큼 걸립니다."
+
+msgid "**Code coverage.** **Measure Coverage** in **Build History** (or `MkQA --run-tests --coverage --build`) shows which lines of your game's code the scenarios and random input ran, the least covered files first, with a page that marks every line. It works on Linux and macOS and needs LLVM's `llvm-cov`, `llvm-profdata` and clang's profile runtime."
+msgstr "**코드 커버리지.** **Build History**의 **Measure Coverage**(또는 `MkQA --run-tests --coverage --build`)는 시나리오와 무작위 입력이 게임 코드의 어느 줄을 실행했는지, 가장 덜 실행된 파일부터 보여주고, 모든 줄을 표시한 페이지를 만듭니다. Linux와 macOS에서 동작하며 LLVM의 `llvm-cov`, `llvm-profdata`와 clang의 프로파일 런타임이 필요합니다."
 
 msgid "**Known failures.** **Mute...** keeps a failure you already know about from failing the run while somebody works on it. The test still runs and shows what it found. The mute is written to `qa/muted.txt` for the whole team and ends after 14 days unless you choose otherwise."
 msgstr "**알고 있는 실패.** **Mute...**를 쓰면 이미 알고 있는 실패가 고치는 동안 전체 실행을 실패시키지 않습니다. 테스트는 계속 돌고 결과도 보여줍니다. 팀이 함께 보도록 `qa/muted.txt`에 적히며, 따로 정하지 않으면 14일 뒤에 풀립니다."
@@ -780,8 +783,8 @@ msgstr ""
 "budget arena memory 800\n"
 
 #, python-brace-format
-msgid "MkQA plays each one with `--benchmark` ({doc}`performance`) three times and takes the middle of every value. The test fails over a budget (`frame`, `p99`, `worst`, `tick`, `gpu` and `load` in milliseconds, `memory` and `gpumemory` in MB, `allocations`), or when a value is 20% more than in the last builds on the same PC. A chart shows each value over the builds. When the game does more on purpose, **Accept as Usual** starts from the new numbers."
-msgstr "MkQA는 매치마다 `--benchmark`({doc}`performance`)로 세 번 실행하고 값마다 가운데 값을 씁니다. 예산(`frame`, `p99`, `worst`, `tick`, `gpu`, `load`는 밀리초, `memory`와 `gpumemory`는 MB, `allocations`)을 넘거나, 같은 PC의 지난 빌드들보다 20% 넘게 커지면 실패합니다. 차트에서 값마다 빌드별 변화를 볼 수 있습니다. 게임이 일부러 더 많은 일을 하게 됐다면 **평소 수치로 삼기**를 눌러 새 숫자를 기준으로 삼으세요."
+msgid "MkQA plays each one with `--benchmark` ({doc}`performance`) three times and takes the middle of every value. The test fails over a budget (`frame`, `p99`, `worst`, `tick`, `gpu` and `load` in milliseconds, `memory` and `gpumemory` in MB, `allocations`), or when a value is 20% more than in the last builds on the same PC. A chart shows each value over the builds. When the game does more on purpose, **Accept as Usual** starts from the new numbers. The last run is also drawn frame by frame, and **hitches** (frames over twice the usual one and 8 ms over it) are counted, so `budget hitches 3` can fail a run that stutters."
+msgstr "MkQA는 각 경기를 `--benchmark`({doc}`performance`)로 세 번 실행해 값마다 가운데 값을 씁니다. 예산(`frame`, `p99`, `worst`, `tick`, `gpu`, `load`는 밀리초, `memory`와 `gpumemory`는 MB, `allocations`)을 넘거나, 같은 PC의 최근 빌드보다 20% 넘게 커지면 실패합니다. 차트는 값마다 빌드에 따른 변화를 보여줍니다. 게임이 의도적으로 더 많은 일을 하게 되면 **Accept as Usual**로 새 수치에서 다시 시작합니다. 마지막 실행은 프레임 하나하나도 그려 주고 **끊김**(보통 프레임의 두 배를 넘고 8 ms 넘게 긴 프레임)을 세므로, `budget hitches 3`으로 끊기는 실행을 실패시킬 수 있습니다."
 
 msgid "**Picture tests.** `tests/golden/shots.txt` names shots, and MkQA compares what is drawn now with the picture you approved:"
 msgstr "**그림 테스트.** `tests/golden/shots.txt`에 찍을 화면을 적으면, MkQA가 지금 그린 그림을 승인해 둔 그림과 비교합니다:"
