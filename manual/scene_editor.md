@@ -42,7 +42,7 @@ The object kinds come from the game (`MEALKIT_OBJECT` declarations) and appear i
 - **Match area** and **Box spawn area**: invisible area boxes. Their edges are drawn in the viewport.
 - **Water volume**: a box whose top face is the water surface. **Buoyancy** above 1 floats bodies, below 1 sinks them; the two drag values slow them. **Flow** is a current: the water's velocity along x and z, which carries bodies and swimmers. It has no look of its own: put a decoration with a water material over it for the surface. Rotation is ignored. See {doc}`game_code`.
 
-**Blockout.** To try a level's shape before there are models, **Add > Stairs** and **Add > Room** make them out of solid boxes: set the sizes, then **Add the stairs** or **Add the room**. The boxes are ordinary objects in one folder. **View > Collision boxes** draws the edges of every solid box.
+**Blockout.** To try a level's shape before there are models, **Add > Stairs**, **Room**, **Ramp** and **Cylinder** make them out of solid boxes: set the sizes, then press the button that adds the shape. The boxes are ordinary objects. **View > Collision shapes** shows what the game collides with: a box for a solid object, or the outline around its model if it has one.
 
 Objects can carry a **model** (glTF): drag one from **Assets** into the viewport, or set the **Model** field. See {doc}`assets`. A skinned model plays the clip chosen in the inspector's **Clip** box (the object's `anim` field) in a loop; **View > Play animations** stops them.
 
@@ -67,6 +67,10 @@ After a crash, the next start with the project asks whether to recover the unsav
 ## Layers
 
 The **Layers** panel puts objects into named layers, such as "Props" or "Collision". One click hides a layer or locks it, so its objects can't be picked in the view. An object is in one layer at most. The layer's name is saved in the scene. What is hidden or locked is your own and not saved with it.
+
+The hierarchy draws lines from folders and parents to their children and shades every other row. Point at a row to outline its object in the view, or point at an object in the view to outline its row.
+
+**Navigation mesh.** **View > Bake navmesh** works out where characters can walk in the saved scene (the game needs a Release build), and **View > Navigation mesh** shows the result. While it bakes, click the message in the status bar to cancel.
 
 ## The view
 
@@ -219,6 +223,8 @@ The camera itself is animated in a 3D tool such as Blender and exported as glTF.
 ## Assets
 
 The **Assets** window lists models, prefabs, images and scenes, with pictures of models and images (**Pictures**). Drag a file into the viewport to place it on the surface under the mouse; right-click it for **Find uses in this scene**. Files are grouped by folder; a search shows one flat list.
+
+Right-click a folder or the empty part of the list to make a new folder, and drag an asset onto a folder name to move it; every place that names it is updated. **Delete** lists the places that use the asset and then moves it to the project's `build/trash` folder without erasing it. **Edit > Undo asset delete** brings back the most recently deleted one.
 
 ## Checking the whole project
 
