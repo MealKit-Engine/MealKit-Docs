@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 09:56+0000\n"
+"POT-Creation-Date: 2026-12-31 05:33+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -454,6 +454,12 @@ msgstr "에셋"
 
 msgid "The **Assets** window lists models, prefabs, images and scenes, with pictures of models and images (**Pictures**). Drag a file into the viewport to place it on the surface under the mouse; right-click it for **Find uses in this scene**."
 msgstr "**Assets** 창은 모델, 프리팹, 그림, 씬을 보여 주고, 모델과 그림은 사진으로 보여 준다(**Pictures**). 파일을 뷰포트로 끌면 마우스 아래 표면에 놓이고, 오른쪽 클릭하면 **Find uses in this scene**이 있다."
+
+msgid "Checking the whole project"
+msgstr "프로젝트 전체 검사"
+
+msgid "**Check all scenes and prefabs** in the [View] menu lists what is wrong in any scene or prefab of the project, not only in the open one: lines that would be dropped, missing files and broken prefab links. Click a line of a scene to open that scene and select the object it names. The check reads the files as saved, so save first."
+msgstr "[View] 메뉴의 **모든 씬과 프리팹 검사**는 열려 있는 씬뿐 아니라 프로젝트의 모든 씬과 프리팹에서 잘못된 곳을 보여 준다. 버려질 줄, 없는 파일, 끊어진 프리팹 연결이다. 씬의 줄을 누르면 그 씬을 열고 그 줄이 가리키는 오브젝트를 고른다. 저장된 파일을 읽으므로 먼저 저장한다."
 
 msgid "Playing"
 msgstr "플레이"
