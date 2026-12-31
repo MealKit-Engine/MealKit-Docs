@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 15:30+0000\n"
+"POT-Creation-Date: 2026-12-31 15:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -2208,8 +2208,8 @@ msgstr "파티클 효과는 파일 하나다: `assets/effects/<name>.fx`. 안에
 msgid "Edit effects in the **MkFx** tool ({doc}`tools`). It plays them with the same particle code as the game and starts a new effect from a preset such as sparks, smoke or an explosion. The `...` button of a value makes it change over the particle's life (a curve or a color ramp), lets each particle take its own value between two, or multiplies it by a **parameter**, a named number or color of the effect. Renaming an effect in MkFx also changes the reactions that use it. Its status bar shows how much one play draws: above 2 screens, use fewer or smaller particles."
 msgstr "효과는 **MkFx** 도구({doc}`tools`)에서 편집한다. 게임과 같은 파티클 코드로 재생하고, 새 효과를 불꽃, 연기, 폭발 같은 프리셋에서 시작한다. 값 옆의 `...` 버튼으로 그 값을 파티클의 수명에 따라 바뀌게 하거나(곡선 또는 색 띠), 파티클마다 두 값 사이에서 고르게 하거나, 효과에 이름을 붙여 둔 숫자나 색인 **매개변수**를 곱할 수 있다. MkFx에서 효과 이름을 바꾸면 그 효과를 쓰는 반응도 함께 바뀐다. 상태 표시줄에는 한 번 재생할 때 그리는 양이 나온다. 화면 2장을 넘으면 파티클을 줄이거나 작게 한다."
 
-msgid "MkFx draws the effect with the game's renderer, so fog, tone mapping and light look as in the game. The `...` button of the preview puts a floor, a model or a scene of the project behind it, and **Overdraw** colors how often each pixel is drawn. While a game or the editor runs with the same project, it shows your edits before you save them (**Preview > Show edits in the game**). **File > Import pictures** packs the frames of an animation into one flipbook."
-msgstr "MkFx는 효과를 게임의 렌더러로 그리므로 안개, 톤 매핑, 조명이 게임에서와 같다. 미리보기의 `...` 버튼으로 바닥, 모델, 프로젝트의 씬을 효과 뒤에 둘 수 있고, **겹쳐 그리기**는 픽셀마다 몇 번 그리는지를 색으로 보여 준다. 같은 프로젝트로 게임이나 에디터가 켜져 있으면 저장하기 전의 편집이 거기에 바로 보인다(**미리보기 > 게임에서 편집 보기**). **파일 > 그림 가져오기**는 애니메이션의 프레임들을 플립북 하나로 묶는다."
+msgid "MkFx draws the effect with the game's renderer, so fog, tone mapping and light look as in the game. The `...` button of the preview puts a floor, a model or a scene of the project behind it, and **Overdraw** colors how often each pixel is drawn. **Count graph** in the preview's options shows how many particles there are over time. While a game or the editor runs with the same project, it shows your edits before you save them (**Preview > Show edits in the game**). **File > Import pictures** packs the frames of an animation into one flipbook."
+msgstr "MkFx는 효과를 게임의 렌더러로 그리므로 안개, 톤 매핑, 조명이 게임에서와 같다. 미리보기의 `...` 버튼으로 바닥, 모델, 프로젝트의 씬을 효과 뒤에 둘 수 있고, **겹쳐 그리기**는 픽셀마다 몇 번 그리는지를 색으로 보여 준다. 미리보기 옵션의 **개수 그래프**는 시간에 따른 파티클 수를 보여 준다. 같은 프로젝트로 게임이나 에디터가 켜져 있으면 저장하기 전의 편집이 거기에 바로 보인다(**미리보기 > 게임에서 편집 보기**). **파일 > 그림 가져오기**는 애니메이션의 프레임들을 플립북 하나로 묶는다."
 
 msgid "**New effect** also offers finished templates (muzzle flash, hit impact, fireball, campfire, rain, snow, portal, firework and more), and the button beside **Picture** has built-in pictures: soft dot, ring, spark, star, smoke, flame and others, two of them flipbooks. The ones an effect uses are written into `assets/textures/mkfx/`. **Edit > Resize or retime** makes the whole effect larger or smaller, faster or slower. **File > Bake to flipbook** draws it from the front into one picture with transparency, a cell per moment, for far away or for many copies at once."
 msgstr "**새 효과**에는 완성된 본보기(총구 화염, 타격, 화염구, 모닥불, 비, 눈, 차원문, 불꽃놀이 등)도 있고, **그림** 옆 버튼에는 기본 그림이 있다: 부드러운 점, 고리, 불티, 별, 연기, 불꽃 등이며 그중 둘은 플립북이다. 효과가 쓰는 그림은 `assets/textures/mkfx/`에 저장된다. **편집 > 크기와 속도 바꾸기**는 효과 전체를 크게나 작게, 빠르게나 느리게 만든다. **파일 > 플립북으로 굽기**는 효과를 앞에서 본 모습을 투명한 그림 한 장에 순간마다 한 칸씩 그린다. 멀리 있거나 한꺼번에 많이 띄울 때 쓴다."
@@ -2289,6 +2289,12 @@ msgstr "`speedScale`, `orbit`, `radial`"
 msgid "Over a particle's life: the share of its speed that moves it, turns per second around `direction`, and speed away from the emitter (or toward it)"
 msgstr "파티클의 수명 동안: 속도 중 움직이는 데 쓰는 비율, `direction`을 축으로 초당 도는 횟수, 이미터에서 멀어지는(또는 모이는) 속도"
 
+msgid "`sizeBySpeed`, `colorBySpeed`, `speedRange`"
+msgstr "`sizeBySpeed`, `colorBySpeed`, `speedRange`"
+
+msgid "Size and color multiplied by a curve over the particle's speed, from standing still to `speedRange` (m/s)"
+msgstr "파티클의 속력에 따른 곡선을 크기와 색에 곱한다. 멈춰 있을 때부터 `speedRange`(m/s)까지다"
+
 msgid "`space`, `inherit`"
 msgstr "`space`, `inherit`"
 
@@ -2312,6 +2318,18 @@ msgstr "`draw`"
 
 msgid "`sprite`, `stretched` along the way, a `ribbon` through the particles, a `beam` to a point, a `mesh`, or a `distortion` of the picture behind"
 msgstr "`sprite`(기본), 움직이는 방향으로 늘인 `stretched`, 파티클을 잇는 띠 `ribbon`, 한 점까지의 빛줄기 `beam`, 모델 `mesh`, 뒤의 화면을 휘는 `distortion`"
+
+msgid "`facing`"
+msgstr "`facing`"
+
+msgid "For a `sprite`: `camera` turns it to the viewer, `flat` lays it across `direction`, on the ground when that points up"
+msgstr "`sprite`일 때: `camera`는 보는 사람을 향하고, `flat`은 `direction`에 수직으로 눕는다. 방향이 위면 바닥에 깔린다"
+
+msgid "`upright`, `angle`"
+msgstr "`upright`, `angle`"
+
+msgid "Whether particles start the way their picture is drawn instead of turned by chance, and how many degrees an upright one is turned"
+msgstr "파티클이 무작위로 돌지 않고 그림 그대로 시작할지, 그리고 그렇게 바로 선 것을 몇 도 돌릴지"
 
 msgid "`texture`, `columns`, `rows`, `fps`, `frameBlend`"
 msgstr "`texture`, `columns`, `rows`, `fps`, `frameBlend`"
