@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 15:39+0000\n"
+"POT-Creation-Date: 2026-12-31 15:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -191,6 +191,9 @@ msgstr "**블록아웃.** 모델이 생기기 전에 레벨의 모양을 시험�
 msgid "Objects can carry a **model** (glTF): drag one from **Assets** into the viewport, or set the **Model** field. See {doc}`assets`. A skinned model plays the clip chosen in the inspector's **Clip** box (the object's `anim` field) in a loop; **View > Play animations** stops them."
 msgstr "물체는 **모델**(glTF)을 가질 수 있다: **Assets**에서 뷰포트로 끌어 놓거나 **Model** 필드를 정한다. {doc}`assets` 참고. 스킨 모델은 인스펙터 **Clip** 상자에서 고른 클립(물체의 `anim` 필드)을 반복 재생한다. **View > Play animations**로 멈춘다."
 
+msgid "**Materials.** To give one object a different material, select it, choose a model file under **Material** in the Inspector, then pick the **Material name**; **(the model's own)** puts the original back."
+msgstr "**머티리얼.** 물체 하나에만 다른 머티리얼을 입히려면 물체를 고르고 인스펙터의 **Material**에서 모델 파일을 고른 다음 **Material name**을 고른다. **(the model's own)**를 고르면 원래대로 돌아간다."
+
 msgid "**Collision shapes.** Select an object with a model and choose **Collision** in the inspector: convex hull (the default), box, sphere, capsule, triangle mesh, none, or shapes you place by hand with numbers. The choice is saved in `<model file>.import` next to the model and applies to every object that uses it, and **View > Collision shapes** shows the result. The game follows it where its code creates bodies with `asset::createModelBody`, as projects made from the current templates do."
 msgstr "**충돌 모양.** 모델이 있는 물체를 고르고 인스펙터의 **Collision**에서 볼록 껍질(기본), 상자, 구, 캡슐, 삼각형 메시, 없음, 또는 숫자로 직접 놓는 모양 중에서 고른다. 선택은 모델 옆의 `<모델 파일>.import`에 저장되고 그 모델을 쓰는 모든 물체에 적용되며, **View > Collision shapes**로 결과를 본다. 게임은 `asset::createModelBody`로 바디를 만드는 곳에서 이를 따른다(지금 템플릿으로 만든 프로젝트가 그렇다)."
 
@@ -221,6 +224,15 @@ msgstr "**GPU 시간과 사진.** **Stats**를 열고 **GPU time graph**를 펼�
 
 msgid "**Replacing.** Select objects, then right-click a model or prefab in **Assets** and choose **Replace the selection with this**. The new objects take their places."
 msgstr "**바꾸기.** 물체를 선택하고 **Assets**에서 모델이나 프리팹을 오른쪽 클릭해 **Replace the selection with this**를 고른다. 새 물체가 그 자리에 들어간다."
+
+msgid "**Import settings.** The same inspector part has **Import scale**, **Far-away versions** and **Texture size** for the object's model. A picture in the **Assets** panel has **Texture size in models** in its menu, for pictures a `.gltf` refers to by file. They are saved in the same `.import` file, and the game follows them."
+msgstr "**가져오기 설정.** 인스펙터의 같은 곳에 물체 모델의 **Import scale**, **Far-away versions**, **Texture size**가 있다. **Assets** 패널의 그림 메뉴에는 **Texture size in models**가 있고, `.gltf`가 파일로 참조하는 그림에 쓴다. 같은 `.import` 파일에 저장하며 게임도 그대로 따른다."
+
+msgid "Comparing objects"
+msgstr "물체 비교"
+
+msgid "**Pin** in the inspector, or **View > Compare Objects**, shows up to four pinned objects side by side with the selected one. Values that differ are highlighted and can be typed over, and a value's menu copies it to the selected object. The inspector's sections fold with a click on their titles and stay that way."
+msgstr "인스펙터의 **Pin**이나 **View > Compare Objects**는 고정한 물체를 네 개까지 선택한 물체와 나란히 보여 준다. 다른 값은 강조해 보여 주고, 값을 직접 입력할 수 있으며, 값의 메뉴로 선택한 물체에 복사한다. 인스펙터의 항목 묶음은 제목을 눌러 접고, 접은 상태는 기억한다."
 
 msgid "Layers"
 msgstr "레이어"
@@ -302,6 +314,9 @@ msgstr "**브러시**: 지형을 고르고 `B`를 누르거나(인스펙터의 *
 
 msgid "**Erode** and **Stamp**: drag with **Erode** to let rain cut gullies into slopes. With **Stamp**, choose Hill, Mountain, Mesa or Crater with its height and radius and click to place it (Shift turns it upside down)."
 msgstr "**Erode**와 **Stamp**: **Erode**로 끌면 빗물이 비탈에 골을 판다. **Stamp**는 Hill, Mountain, Mesa, Crater 중 하나와 높이, 반지름을 고르고 클릭해 올린다 (Shift는 거꾸로)."
+
+msgid "**Holes**: pick the **Hole** brush on a terrain and drag to cut through the ground; hold Shift to fill it again. Holes cannot be cut during a co-edit session."
+msgstr "**구멍**: 지형에서 **Hole** 브러시를 고르고 끌면 땅이 뚫린다. Shift를 누른 채 끌면 다시 메운다. 공동 편집 중에는 구멍을 뚫을 수 없다."
 
 msgid "Scatter layers"
 msgstr "흩뿌리기 레이어"
@@ -466,11 +481,60 @@ msgstr "조명"
 msgid "**Spot lights**: **Add > Spot light** places a lamp that shines along its blue axis. Drag the handle on the cone's edge to change the angle. **Cookie** is a picture the light shines through, such as window bars or leaves."
 msgstr "**스포트 조명**: **Add > Spot light**는 파란 축 방향으로 비추는 조명을 놓는다. 원뿔 가장자리의 손잡이를 끌면 각도가 바뀐다. **Cookie**는 창살이나 나뭇잎처럼 빛이 통과하는 그림이다."
 
-msgid "**Shadows**: tick **Shadow** on a light. The project setting `shadowLocalSlots` says how many shadow tiles there are. A spot light needs one, a point light six, and the nearest lights get them."
-msgstr "**그림자**: 조명의 **Shadow**를 켠다. 프로젝트 설정 `shadowLocalSlots`가 그림자 타일의 수다. 스포트 조명은 하나, 점광원은 여섯이 필요하고, 가까운 조명부터 받는다."
+msgid "**Area lights**: **Add > Area light** places a glowing rectangle, such as a window, a lit panel or a screen. It shines along its blue axis, and its width runs along the red one. Set **Width** and **Height** in the **Lights** panel or the inspector. While both are above 0, the cone angle and the cookie are ignored. The rectangle itself is not drawn: put a glowing object there if players should see it."
+msgstr "**면 조명**: **Add > Area light**는 창문, 빛나는 패널, 화면 같은 빛나는 사각형을 놓는다. 파란 축 방향으로 비추고, 너비는 빨간 축을 따른다. **Lights** 패널이나 인스펙터에서 **Width**와 **Height**를 정한다. 둘 다 0보다 크면 원뿔 각도와 쿠키는 무시된다. 사각형 자체는 그려지지 않으므로, 플레이어에게 보여야 하면 그 자리에 빛나는 오브젝트를 둔다."
+
+msgid "**Shadows**: tick **Shadow** on a light. The project setting `shadowLocalSlots` says how many shadow tiles there are. A spot light needs one, a point light or an area light six, and the nearest lights get them."
+msgstr "**그림자**: 조명의 **Shadow**를 켠다. 프로젝트 설정 `shadowLocalSlots`가 그림자 타일의 수다. 스포트 조명은 하나, 점광원과 면 조명은 여섯이 필요하고, 가까운 조명부터 받는다."
 
 msgid "**Lights panel**: every light of the scene in one list, with its color, intensity, range, cone, shadow and cookie. It says when there are more lights or shadows than the project draws."
 msgstr "**Lights 패널**: 씬의 모든 조명을 색, 세기, 거리, 원뿔, 그림자, 쿠키와 함께 한 목록으로 보여 준다. 프로젝트가 그리는 수보다 조명이나 그림자가 많으면 알려 준다."
+
+msgid "Global illumination"
+msgstr "전역 조명"
+
+msgid "Light bounces: a red wall tints the floor beside it, and a corner the sun does not reach still gets some light. Without a volume, shaded surfaces only get the light of the sky."
+msgstr "빛은 튕긴다. 빨간 벽은 옆 바닥을 물들이고, 해가 닿지 않는 구석에도 빛이 조금 든다. 볼륨이 없으면 그늘진 면은 하늘빛만 받는다."
+
+msgid "**Add > Global illumination volume**, then scale the box over the room or yard that needs it. Turning the box has no effect."
+msgstr "**Add > Global illumination volume**으로 추가하고, 필요한 방이나 마당을 덮도록 상자 크기를 맞춘다. 상자를 돌려도 효과는 없다."
+
+msgid "**Strength**: how strong the bounced light is. 1 is natural."
+msgstr "**Strength**: 튕긴 빛의 세기. 1이 자연스럽다."
+
+msgid "The box holds a fixed grid of 8 x 4 x 8 measuring points, so a small box is more exact than a large one. Walls thinner than the distance between two points let a little light through."
+msgstr "상자에는 측정점이 8 x 4 x 8개로 정해져 있으므로, 작은 상자가 큰 상자보다 정확하다. 두 점 사이 거리보다 얇은 벽은 빛을 조금 통과시킨다."
+
+msgid "One volume is lit at a time: the smallest one the camera is inside, or else the nearest. On entering another one, its light fades in over about half a second."
+msgstr "한 번에 볼륨 하나만 비춘다. 카메라가 들어 있는 가장 작은 것, 없으면 가장 가까운 것이다. 다른 볼륨에 들어가면 그 빛이 약 0.5초에 걸쳐 나타난다."
+
+msgid "It follows moving objects and lights with a short delay. It costs graphics card time while something moves and works only at the **High** quality level."
+msgstr "움직이는 물체와 조명을 조금 늦게 따라간다. 무언가 움직이는 동안 그래픽 카드 시간을 쓰고, **High** 품질에서만 작동한다."
+
+msgid "The scene view shows it while the game look is on. Games that call `render::applyPostAreas` (see **Post areas**) need no other code."
+msgstr "씬 뷰에서는 게임 모습이 켜져 있을 때 보인다. `render::applyPostAreas`를 부르는 게임(**Post areas** 참고)은 다른 코드가 필요 없다."
+
+msgid "Occluders"
+msgstr "가림 상자"
+
+msgid "An **Occluder** is an invisible box that tells the game what blocks the view. Objects completely hidden behind it are not drawn, which saves time in towns and buildings."
+msgstr "**Occluder**(가림 상자)는 무엇이 시야를 가리는지 게임에 알려 주는 보이지 않는 상자다. 그 뒤에 완전히 가려진 오브젝트는 그리지 않으므로 마을이나 건물 안에서 시간이 절약된다."
+
+msgid "**Add > Occluder**, then place and scale the box inside a thick wall, a building or a hill. Keep it a little smaller than what it stands for. If it sticks out, things behind it disappear while they should be visible."
+msgstr "**Add > Occluder**로 추가한 뒤 두꺼운 벽, 건물, 언덕 안에 상자를 놓고 크기를 맞춘다. 대신하는 물체보다 조금 작게 한다. 밖으로 튀어나오면 보여야 할 뒤쪽 물체가 사라진다."
+
+msgid "Leave openings free: use several boxes around a door or a window."
+msgstr "뚫린 곳은 비워 둔다. 문이나 창문 둘레에는 상자를 여러 개 쓴다."
+
+msgid "A few large boxes work best. Small ones cost time and hide little."
+msgstr "큰 상자 몇 개가 가장 좋다. 작은 상자는 시간만 들고 가리는 것이 적다."
+
+msgid "The scene view leaves hidden objects out as well, so mistakes show up while you work. Occluders do not collide, and they do not change shadows or reflections in water."
+msgstr "씬 뷰에서도 가려진 오브젝트를 그리지 않으므로 작업하는 동안 실수가 바로 보인다. 가림 상자는 충돌하지 않고, 그림자나 물에 비친 모습도 바꾸지 않는다."
+
+#, python-brace-format
+msgid "New projects from the **empty** template use occluders. In an older project a programmer adds `render::addSceneOccluders(scene, list)` where the view code draws the scene ({doc}`game_code`). Area lights need no code."
+msgstr "**empty** 템플릿으로 만든 새 프로젝트는 가림 상자를 쓴다. 예전 프로젝트에서는 프로그래머가 뷰 코드에서 씬을 그리는 곳에 `render::addSceneOccluders(scene, list)`를 추가한다({doc}`game_code`). 면 조명에는 코드가 필요 없다."
 
 msgid "Post areas"
 msgstr "후처리 구역"
@@ -515,8 +579,8 @@ msgstr "바꾼 내용은 바로 파일에 쓰이고, **Undo event change**로 �
 msgid "To see how a state plays, choose **State preview**, then a state file and a state. For a blend state, drag the parameter sliders (or the point in the square) to see how the clips mix. The transition buttons fade to the next state as the game would, without checking their conditions. Tick **Joints** to see the name and position of each joint on the posed character."
 msgstr "상태가 어떻게 재생되는지 보려면 **State preview**를 고른 뒤 상태 파일과 상태를 고른다. 블렌드 상태는 파라미터 슬라이더(또는 사각형 안의 점)를 끌어 클립이 섞이는 모습을 본다. 전환 버튼은 조건을 검사하지 않고 게임처럼 다음 상태로 넘어간다. **Joints**를 켜면 자세를 잡은 캐릭터에 관절 이름과 위치가 보인다."
 
-msgid "To see a character holding something, open **Hold a model at a joint**, then pick a joint and a model, and play or drag along the ruler. This is only a preview: nothing is saved."
-msgstr "캐릭터가 물건을 든 모습을 보려면 **Hold a model at a joint**를 열고 관절과 모델을 고른 뒤 재생하거나 눈금을 끈다. 미리보기일 뿐이고 아무것도 저장하지 않는다."
+msgid "To see a character holding something, open **Hold a model at a joint**, then pick a joint and a model, and play or drag along the ruler. **Offset** and **Rotation** place it from the joint. Type a name and press **Save attach point** to keep the joint, offset and rotation in the model's `.import` file; game code asks for the point by name and places things there with `asset::attachPlace`. The model held in the window is only a preview."
+msgstr "캐릭터가 물건을 든 모습을 보려면 **Hold a model at a joint**을 열고 관절과 모델을 고른 뒤 재생하거나 눈금자를 끈다. **Offset**과 **Rotation**으로 관절에서의 위치를 정한다. 이름을 입력하고 **Save attach point**를 누르면 관절, 간격, 회전을 모델의 `.import` 파일에 저장한다. 게임 코드는 이름으로 지점을 찾아 `asset::attachPlace`로 물건을 놓는다. 창에서 든 모델은 미리보기일 뿐이다."
 
 msgid "Cutscenes"
 msgstr "컷신"

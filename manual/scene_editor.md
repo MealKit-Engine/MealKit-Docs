@@ -46,6 +46,8 @@ The object kinds come from the game (`MEALKIT_OBJECT` declarations) and appear i
 
 Objects can carry a **model** (glTF): drag one from **Assets** into the viewport, or set the **Model** field. See {doc}`assets`. A skinned model plays the clip chosen in the inspector's **Clip** box (the object's `anim` field) in a loop; **View > Play animations** stops them.
 
+**Materials.** To give one object a different material, select it, choose a model file under **Material** in the Inspector, then pick the **Material name**; **(the model's own)** puts the original back.
+
 **Collision shapes.** Select an object with a model and choose **Collision** in the inspector: convex hull (the default), box, sphere, capsule, triangle mesh, none, or shapes you place by hand with numbers. The choice is saved in `<model file>.import` next to the model and applies to every object that uses it, and **View > Collision shapes** shows the result. The game follows it where its code creates bodies with `asset::createModelBody`, as projects made from the current templates do.
 
 **Several objects at once.** Select them with `Ctrl` or `Shift` + click, or with a rectangle. The inspector then shows what they share: name, folder, transform, color and the fields all of them have. A dash means the values differ. A new value goes to all of them and is one undo step. The arrow at the end of a row puts the default back.
@@ -65,6 +67,12 @@ After a crash, the next start with the project asks whether to recover the unsav
 **GPU time and pictures.** Open **Stats** and expand **GPU time graph** to see the times of the frame and of each pass over recent frames; click a pass name to hide its line. **File > Capture pictures...** saves the current view at twice or four times its size, or at a width you type (up to four times). To make a turntable, select objects, frame the shot, set the number of frames and press **Save turntable**: MkRender circles the selection and writes numbered PNGs. Pictures are taken in the lit view and saved in the project's `art/captures` folder.
 
 **Replacing.** Select objects, then right-click a model or prefab in **Assets** and choose **Replace the selection with this**. The new objects take their places.
+
+**Import settings.** The same inspector part has **Import scale**, **Far-away versions** and **Texture size** for the object's model. A picture in the **Assets** panel has **Texture size in models** in its menu, for pictures a `.gltf` refers to by file. They are saved in the same `.import` file, and the game follows them.
+
+## Comparing objects
+
+**Pin** in the inspector, or **View > Compare Objects**, shows up to four pinned objects side by side with the selected one. Values that differ are highlighted and can be typed over, and a value's menu copies it to the selected object. The inspector's sections fold with a click on their titles and stay that way.
 
 ## Layers
 
@@ -111,6 +119,7 @@ A terrain is a heightmap stretched over its object's box: black is the bottom of
 - **Brushes**: select the terrain, press `B` (or tick **Brush** in the inspector) and drag with the left mouse button. **Raise** and **Lower** push the ground, **Flatten** levels it to the height where the stroke started, **Smooth** softens it. **Radius** and **Strength** set the size and speed. Each stroke is one undo step; saving the scene writes the heightmap file.
 
 - **Erode** and **Stamp**: drag with **Erode** to let rain cut gullies into slopes. With **Stamp**, choose Hill, Mountain, Mesa or Crater with its height and radius and click to place it (Shift turns it upside down).
+- **Holes**: pick the **Hole** brush on a terrain and drag to cut through the ground; hold Shift to fill it again. Holes cannot be cut during a co-edit session.
 
 ### Scatter layers
 
@@ -194,8 +203,32 @@ The **Environment** window edits the open scene's sun, sky, fog, sky HDRI and po
 ## Lights
 
 - **Spot lights**: **Add > Spot light** places a lamp that shines along its blue axis. Drag the handle on the cone's edge to change the angle. **Cookie** is a picture the light shines through, such as window bars or leaves.
-- **Shadows**: tick **Shadow** on a light. The project setting `shadowLocalSlots` says how many shadow tiles there are. A spot light needs one, a point light six, and the nearest lights get them.
+- **Area lights**: **Add > Area light** places a glowing rectangle, such as a window, a lit panel or a screen. It shines along its blue axis, and its width runs along the red one. Set **Width** and **Height** in the **Lights** panel or the inspector. While both are above 0, the cone angle and the cookie are ignored. The rectangle itself is not drawn: put a glowing object there if players should see it.
+- **Shadows**: tick **Shadow** on a light. The project setting `shadowLocalSlots` says how many shadow tiles there are. A spot light needs one, a point light or an area light six, and the nearest lights get them.
 - **Lights panel**: every light of the scene in one list, with its color, intensity, range, cone, shadow and cookie. It says when there are more lights or shadows than the project draws.
+
+## Global illumination
+
+Light bounces: a red wall tints the floor beside it, and a corner the sun does not reach still gets some light. Without a volume, shaded surfaces only get the light of the sky.
+
+- **Add > Global illumination volume**, then scale the box over the room or yard that needs it. Turning the box has no effect.
+- **Strength**: how strong the bounced light is. 1 is natural.
+- The box holds a fixed grid of 8 x 4 x 8 measuring points, so a small box is more exact than a large one. Walls thinner than the distance between two points let a little light through.
+- One volume is lit at a time: the smallest one the camera is inside, or else the nearest. On entering another one, its light fades in over about half a second.
+- It follows moving objects and lights with a short delay. It costs graphics card time while something moves and works only at the **High** quality level.
+
+The scene view shows it while the game look is on. Games that call `render::applyPostAreas` (see **Post areas**) need no other code.
+
+## Occluders
+
+An **Occluder** is an invisible box that tells the game what blocks the view. Objects completely hidden behind it are not drawn, which saves time in towns and buildings.
+
+- **Add > Occluder**, then place and scale the box inside a thick wall, a building or a hill. Keep it a little smaller than what it stands for. If it sticks out, things behind it disappear while they should be visible.
+- Leave openings free: use several boxes around a door or a window.
+- A few large boxes work best. Small ones cost time and hide little.
+- The scene view leaves hidden objects out as well, so mistakes show up while you work. Occluders do not collide, and they do not change shadows or reflections in water.
+
+New projects from the **empty** template use occluders. In an older project a programmer adds `render::addSceneOccluders(scene, list)` where the view code draws the scene ({doc}`game_code`). Area lights need no code.
 
 ## Post areas
 
@@ -222,7 +255,7 @@ A change is written to the file at once, and **Undo event change** takes it back
 To see how a state plays, choose **State preview**, then a state file and a state. For a blend state, drag the parameter sliders (or the point in the square) to see how the clips mix. The transition buttons fade to the next state as the game would, without checking their conditions. Tick **Joints** to see the name and position of each joint on the posed character.
 
 
-To see a character holding something, open **Hold a model at a joint**, then pick a joint and a model, and play or drag along the ruler. This is only a preview: nothing is saved.
+To see a character holding something, open **Hold a model at a joint**, then pick a joint and a model, and play or drag along the ruler. **Offset** and **Rotation** place it from the joint. Type a name and press **Save attach point** to keep the joint, offset and rotation in the model's `.import` file; game code asks for the point by name and places things there with `asset::attachPlace`. The model held in the window is only a preview.
 
 ## Cutscenes
 
