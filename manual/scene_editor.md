@@ -42,6 +42,8 @@ The object kinds come from the game (`MEALKIT_OBJECT` declarations) and appear i
 - **Match area** and **Box spawn area**: invisible area boxes. Their edges are drawn in the viewport.
 - **Water volume**: a box whose top face is the water surface. **Buoyancy** above 1 floats bodies, below 1 sinks them; the two drag values slow them. **Flow** is a current: the water's velocity along x and z, which carries bodies and swimmers. It has no look of its own: put a decoration with a water material over it for the surface. Rotation is ignored. See {doc}`game_code`.
 
+**Blockout.** To try a level's shape before there are models, **Add > Stairs** and **Add > Room** make them out of solid boxes: set the sizes, then **Add the stairs** or **Add the room**. The boxes are ordinary objects in one folder. **View > Collision boxes** draws the edges of every solid box.
+
 Objects can carry a **model** (glTF): drag one from **Assets** into the viewport, or set the **Model** field. See {doc}`assets`. A skinned model plays the clip chosen in the inspector's **Clip** box (the object's `anim` field) in a loop; **View > Play animations** stops them.
 
 **Several objects at once.** Select them with `Ctrl` or `Shift` + click, or with a rectangle. The inspector then shows what they share: name, folder, transform, color and the fields all of them have. A dash means the values differ. A new value goes to all of them and is one undo step. The arrow at the end of a row puts the default back.
@@ -184,6 +186,26 @@ A **Post area** is a box that changes the picture while the camera is inside it:
 - A color LUT belongs to the whole scene. An area can't change it.
 
 New projects from the **empty** and **empty2d** templates draw cookies and post areas. In an older project a programmer adds them to the view code ({doc}`game_code`): `render::addSceneLights(scene, lights, &sprites)` with a `render::SpriteTextures`, and `render::applyPostAreas(scene, frame)` after the environment is set.
+
+## Animation
+
+**View > Animation** opens a window for the selected object, if its model has animations. Pick a clip, press **Play**, step a frame at a time with `<` and `>`, or drag along the ruler. The window only poses the view; the object's `anim` field stays as it is.
+
+Under the ruler are the events that the animation state files (`assets/animation/<set>.anim`) play along this clip. Pick the state in **State**, then:
+
+- double-click the track, or press **Add here**, to add an event. **Event** is the name of the feedback reaction it plays;
+- drag an event to move it;
+- pick an event to rename it or **Remove** it.
+
+A change is written to the file at once, and **Undo event change** takes it back. During a shared editing session events are read only.
+
+## Cutscenes
+
+**View > Cutscene** shows the project's cutscene files (`assets/cutscenes/<name>.cutscene`). The view becomes the cutscene's camera: press **Play** or drag along the ruler. Turn off **Look through the camera**, or fly the view with the mouse, to go back to your own camera.
+
+Events are changed on the track like in the Animation window, at a time in seconds. **Clip** picks the camera animation, and **Blend in** and **Blend out** set how long the game takes to move to and from its own camera. A change is written to the file at once, and **Undo cutscene change** takes it back.
+
+The camera itself is animated in a 3D tool such as Blender and exported as glTF.
 
 ## Assets
 
