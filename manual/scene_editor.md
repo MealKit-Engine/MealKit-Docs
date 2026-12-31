@@ -70,6 +70,10 @@ The view shows what the game shows: shadows, ambient occlusion, reflections, fog
 
 **View > Panels > Side Views** shows the scene from the top, front and side beside the 3D view.
 
+**View > Icons by kind** shows or hides the icons and lines of one kind, such as spawn points, cameras or paths. A hidden kind can't be clicked in the view. A selected object is always drawn.
+
+Select a virtual camera to see its picture in a small window in the corner of the view. It shows the start of the game, without player input, walls or blending. A camera that follows the player is shown with the player at the first spawn point. **View > Camera preview** switches the window off.
+
 ## Prefabs
 
 A prefab is a group of objects saved to a file so you can place it many times, like a lamp post with its light or a furnished room.

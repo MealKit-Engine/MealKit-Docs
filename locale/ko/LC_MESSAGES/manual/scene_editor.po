@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 05:33+0000\n"
+"POT-Creation-Date: 2026-12-31 06:02+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -227,6 +227,12 @@ msgstr "뷰는 게임과 같은 모습을 보여 준다. 그림자, 앰비언트
 
 msgid "**View > Panels > Side Views** shows the scene from the top, front and side beside the 3D view."
 msgstr "**View > Panels > Side Views**는 3D 뷰 옆에 씬을 위, 앞, 옆에서 본 모습을 보여 준다."
+
+msgid "**View > Icons by kind** shows or hides the icons and lines of one kind, such as spawn points, cameras or paths. A hidden kind can't be clicked in the view. A selected object is always drawn."
+msgstr "**View > Icons by kind**는 스폰 지점, 카메라, 경로 같은 한 종류의 아이콘과 선을 보이거나 감춘다. 감춘 종류는 뷰에서 클릭되지 않는다. 선택한 객체는 항상 그려진다."
+
+msgid "Select a virtual camera to see its picture in a small window in the corner of the view. It shows the start of the game, without player input, walls or blending. A camera that follows the player is shown with the player at the first spawn point. **View > Camera preview** switches the window off."
+msgstr "가상 카메라를 선택하면 뷰 구석의 작은 창에 그 카메라의 화면이 보인다. 게임이 시작할 때의 모습이며 플레이어 입력, 벽, 블렌딩은 반영하지 않는다. 플레이어를 따라가는 카메라는 플레이어가 첫 스폰 지점에 있다고 보고 보여 준다. **View > Camera preview**로 창을 끈다."
 
 msgid "Prefabs"
 msgstr "프리팹"
