@@ -280,11 +280,15 @@ To see a character holding something, open **Hold a model at a joint**, then pic
 
 ## Cutscenes
 
-**View > Cutscene** shows the project's cutscene files (`assets/cutscenes/<name>.cutscene`). **New cutscene** makes one: give it a name, pick a glTF with an animated camera (best kept in `assets/models/cutscenes`), pick the animation if the file has several, and press **Create**. The view becomes the cutscene's camera: press **Play** or drag along the ruler. Turn off **Look through the camera**, or fly the view with the mouse, to go back to your own camera.
+**View > Cutscene** shows the project's cutscene files (`assets/cutscenes/<name>.cutscene`). **New cutscene** makes one: give it a name and press **Create** to key the camera here, or first pick a glTF with an animated camera (best kept in `assets/models/cutscenes`) and, if the file has several, the animation. The view becomes the cutscene's camera: press **Play** or drag along the ruler. Turn off **Look through the camera**, or fly the view with the mouse, to go back to your own camera.
 
 Events are changed on the track like in the Animation window, at a time in seconds. **Clip** picks the camera animation, and **Blend in** and **Blend out** set how long the game takes to move to and from its own camera. A change is written to the file at once, and **Undo cutscene change** takes it back.
 
-The camera itself is animated in a 3D tool such as Blender and exported as glTF.
+A camera made here has a track of keys under the events. The first key is the view as it was when you created the cutscene. To add one, fly the view to where the camera should be, click the time on the ruler and press **Key from view**. A key at the same time is replaced. Click a key to look at it, drag it to another time, or press **Remove key**. **Smooth** moves the camera along curves through the keys instead of straight lines, and **Field of view** is the same for the whole cutscene. The keys are saved in `assets/models/cutscenes/<name>.gltf`.
+
+A camera can also be animated in a 3D tool such as Blender and exported as glTF. Its keys are changed there.
+
+A cutscene plays when the game asks for it. With the `camrig` module, a flow row does that without code: `run camrig.cutscene.play` `with <name>`.
 
 ## Project Settings
 
@@ -349,6 +353,10 @@ git config merge.mkscene.driver "MkRender --merge %O %A %B"
 ```
 
 In the Stats window, **RenderDoc capture** takes a frame when MkRender was started from RenderDoc.
+
+## Comparing versions
+
+**View > Compare Versions** lists what differs between the open scene, with its unsaved edits, and another version of the file. **Last commit** reads it from git (the project has to be a git repository with a commit that holds the scene), **Saved file** reads the file on disk and **Another file...** any scene file, such as a copy someone sent you. Each object is listed as added, removed or changed, with the values before and after; the environment comes first. A click on an object selects it. The list does not follow later edits: compare again to refresh it.
 
 ## Command line
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 17:33+0000\n"
+"POT-Creation-Date: 2026-12-31 17:37+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -621,14 +621,20 @@ msgstr "캐릭터가 물건을 든 모습을 보려면 **Hold a model at a joint
 msgid "Cutscenes"
 msgstr "컷신"
 
-msgid "**View > Cutscene** shows the project's cutscene files (`assets/cutscenes/<name>.cutscene`). **New cutscene** makes one: give it a name, pick a glTF with an animated camera (best kept in `assets/models/cutscenes`), pick the animation if the file has several, and press **Create**. The view becomes the cutscene's camera: press **Play** or drag along the ruler. Turn off **Look through the camera**, or fly the view with the mouse, to go back to your own camera."
-msgstr "**View > Cutscene**은 프로젝트의 컷신 파일(`assets/cutscenes/<name>.cutscene`)을 보여 줍니다. **새 컷신**으로 새로 만듭니다. 이름을 정하고, 카메라에 애니메이션이 있는 glTF를 고르고(`assets/models/cutscenes`에 두는 것이 좋습니다), 파일에 애니메이션이 여러 개면 하나를 고른 뒤 **만들기**를 누릅니다. 화면은 컷신의 카메라가 됩니다. **Play**를 누르거나 눈금자를 따라 끌어 보세요. **Look through the camera**를 끄거나 마우스로 화면을 날아다니면 내 카메라로 돌아옵니다."
+msgid "**View > Cutscene** shows the project's cutscene files (`assets/cutscenes/<name>.cutscene`). **New cutscene** makes one: give it a name and press **Create** to key the camera here, or first pick a glTF with an animated camera (best kept in `assets/models/cutscenes`) and, if the file has several, the animation. The view becomes the cutscene's camera: press **Play** or drag along the ruler. Turn off **Look through the camera**, or fly the view with the mouse, to go back to your own camera."
+msgstr "**View > Cutscene**은 프로젝트의 컷신 파일(`assets/cutscenes/<name>.cutscene`)을 보여 줍니다. **새 컷신**으로 새로 만듭니다. 이름을 정하고 **만들기**를 누르면 여기서 카메라 키를 찍습니다. 또는 먼저 카메라에 애니메이션이 있는 glTF를 고르고(`assets/models/cutscenes`에 두는 것이 좋습니다), 파일에 애니메이션이 여러 개면 하나를 고릅니다. 화면은 컷신의 카메라가 됩니다. **Play**를 누르거나 눈금자를 따라 끌어 보세요. **Look through the camera**를 끄거나 마우스로 화면을 날아다니면 내 카메라로 돌아옵니다."
 
 msgid "Events are changed on the track like in the Animation window, at a time in seconds. **Clip** picks the camera animation, and **Blend in** and **Blend out** set how long the game takes to move to and from its own camera. A change is written to the file at once, and **Undo cutscene change** takes it back."
 msgstr "이벤트는 애니메이션 창처럼 트랙에서 바꾸고, 시간은 초 단위예요. **Clip**에서 카메라 애니메이션을 고르고, **Blend in**과 **Blend out**으로 게임이 자기 카메라에서 옮겨 가고 돌아오는 시간을 정해요. 바꾼 내용은 바로 파일에 쓰이고, **Undo cutscene change**로 되돌려요."
 
-msgid "The camera itself is animated in a 3D tool such as Blender and exported as glTF."
-msgstr "카메라 움직임 자체는 Blender 같은 3D 도구에서 만들어 glTF로 내보내요."
+msgid "A camera made here has a track of keys under the events. The first key is the view as it was when you created the cutscene. To add one, fly the view to where the camera should be, click the time on the ruler and press **Key from view**. A key at the same time is replaced. Click a key to look at it, drag it to another time, or press **Remove key**. **Smooth** moves the camera along curves through the keys instead of straight lines, and **Field of view** is the same for the whole cutscene. The keys are saved in `assets/models/cutscenes/<name>.gltf`."
+msgstr "여기서 만든 카메라는 이벤트 아래에 키 트랙이 있어요. 첫 키는 컷신을 만들 때 보던 화면이에요. 키를 더하려면 카메라를 둘 곳으로 화면을 옮기고, 눈금자에서 시간을 누른 뒤 **보는 화면으로 키 추가**를 누르세요. 같은 시간의 키는 바뀝니다. 키를 누르면 그 모습을 보고, 끌어서 다른 시간으로 옮기고, **키 지우기**로 지워요. **부드럽게**는 직선 대신 키를 지나는 곡선으로 카메라를 움직이고, **시야각**은 컷신 전체에서 같아요. 키는 `assets/models/cutscenes/<name>.gltf`에 저장돼요."
+
+msgid "A camera can also be animated in a 3D tool such as Blender and exported as glTF. Its keys are changed there."
+msgstr "Blender 같은 3D 도구에서 애니메이션해 glTF로 내보낸 카메라도 쓸 수 있어요. 그 키는 그 도구에서 바꿔요."
+
+msgid "A cutscene plays when the game asks for it. With the `camrig` module, a flow row does that without code: `run camrig.cutscene.play` `with <name>`."
+msgstr "컷신은 게임이 재생을 요청할 때 나와요. `camrig` 모듈을 쓰면 코드 없이 흐름 표 행으로 할 수 있어요: `run camrig.cutscene.play` `with <name>`."
 
 msgid "Project Settings"
 msgstr "프로젝트 설정"
@@ -716,6 +722,12 @@ msgstr "git config merge.mkscene.driver \"MkRender --merge %O %A %B\"\n"
 
 msgid "In the Stats window, **RenderDoc capture** takes a frame when MkRender was started from RenderDoc."
 msgstr "MkRender를 RenderDoc에서 실행했다면 Stats 창의 **RenderDoc 캡처**로 한 프레임을 캡처합니다."
+
+msgid "Comparing versions"
+msgstr "버전 비교"
+
+msgid "**View > Compare Versions** lists what differs between the open scene, with its unsaved edits, and another version of the file. **Last commit** reads it from git (the project has to be a git repository with a commit that holds the scene), **Saved file** reads the file on disk and **Another file...** any scene file, such as a copy someone sent you. Each object is listed as added, removed or changed, with the values before and after; the environment comes first. A click on an object selects it. The list does not follow later edits: compare again to refresh it."
+msgstr "**View > 버전 비교**는 열린 씬(저장하지 않은 편집 포함)과 파일의 다른 버전이 어떻게 다른지 목록으로 보여줍니다. **마지막 커밋**은 git에서 읽고(프로젝트가 git 저장소이고 그 씬이 든 커밋이 있어야 합니다), **저장된 파일**은 디스크의 파일을, **다른 파일...**은 누가 보내 준 사본 같은 아무 씬 파일을 읽습니다. 오브젝트마다 추가됨, 삭제됨, 변경됨으로 표시하고 이전 값과 이후 값을 보여주며, 환경이 맨 앞에 옵니다. 오브젝트를 누르면 선택됩니다. 목록은 이후의 편집을 따라가지 않으므로, 다시 비교하면 갱신됩니다."
 
 msgid "Command line"
 msgstr "명령줄"
