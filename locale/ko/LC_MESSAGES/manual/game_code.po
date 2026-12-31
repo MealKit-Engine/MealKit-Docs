@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 23:26+0000\n"
+"POT-Creation-Date: 2026-12-31 13:02+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: ko <LL@li.org>\n"
@@ -753,8 +753,17 @@ msgstr "**무작위 입력**은 모든 플레이어의 버튼을 아무렇게나
 msgid "**The multiplayer test** (`mp_test`) runs every combination of clients, lag, jitter and loss you type in."
 msgstr "**멀티플레이어 테스트**(`mp_test`)는 적어 넣은 클라이언트 수, 지연, 지터, 손실의 모든 조합을 실행합니다."
 
-msgid "Without a window: `MkQA --run-tests --project <folder>`, with `--suite quick`, `--retry 1`, `--random 50` or `--mp-test --clients 1,3 --lag 0,80`. `--junit <file.xml>` writes the results for a CI service, `--html <file>` a page to read. A nightly run is this line in a scheduled job of your CI."
-msgstr "창 없이는 `MkQA --run-tests --project <folder>`에 `--suite quick`, `--retry 1`, `--random 50`, `--mp-test --clients 1,3 --lag 0,80` 같은 옵션을 붙입니다. `--junit <file.xml>`은 CI 서비스용 결과를, `--html <file>`은 읽을 페이지를 씁니다. 밤마다 돌리려면 CI의 예약 작업에 이 한 줄을 넣습니다."
+msgid "**Build first, then test.** **Build first** in the run settings (or `--build` on the command line) builds the game with the engine's build script before the tests, so they never run an old game. A build that fails stops the run."
+msgstr "**먼저 빌드하고 테스트.** 실행 설정의 **Build first**(명령줄에서는 `--build`)를 켜면 테스트 전에 엔진의 빌드 스크립트로 게임을 빌드해서, 예전 게임을 테스트하지 않습니다. 빌드에 실패하면 실행을 멈춥니다."
+
+msgid "**Which change broke it.** On a failing test, **Find the Change** (or `MkQA --bisect <test>`) builds earlier commits in a copy of your repository and runs the test on each until it can name the commit that broke it. Your own files are not touched, and a commit that does not build is stepped over. It works for a game project in a git repository; a change in the engine itself is not found. The first build in the copy takes as long as a full build."
+msgstr "**어떤 변경이 망가뜨렸나.** 실패한 테스트에서 **Find the Change**(또는 `MkQA --bisect <test>`)를 누르면 저장소 복사본에서 이전 커밋들을 빌드하고 그 테스트를 돌려, 망가뜨린 커밋을 알려줍니다. 내 파일은 건드리지 않고, 빌드되지 않는 커밋은 건너뜁니다. git 저장소에 있는 게임 프로젝트에서 동작하며, 엔진 쪽의 변경은 찾지 못합니다. 복사본의 첫 빌드는 전체 빌드만큼 걸립니다."
+
+msgid "**Known failures.** **Mute...** keeps a failure you already know about from failing the run while somebody works on it. The test still runs and shows what it found. The mute is written to `qa/muted.txt` for the whole team and ends after 14 days unless you choose otherwise."
+msgstr "**알고 있는 실패.** **Mute...**를 쓰면 이미 알고 있는 실패가 고치는 동안 전체 실행을 실패시키지 않습니다. 테스트는 계속 돌고 결과도 보여줍니다. 팀이 함께 보도록 `qa/muted.txt`에 적히며, 따로 정하지 않으면 14일 뒤에 풀립니다."
+
+msgid "Without a window: `MkQA --run-tests --project <folder>`, with `--suite quick`, `--retry 1`, `--random 50` or `--mp-test --clients 1,3 --lag 0,80`. `--junit <file.xml>` writes the results for a CI service, `--html <file>` a page to read. A nightly run is this line in a scheduled job of your CI. `--shard 2/4` runs the second quarter of the tests, to share them between four machines. `--notify <address>` (or the `MKQA_NOTIFY` environment variable) posts failures to a Slack, Discord or Teams channel through an incoming webhook; keep that address out of the repository."
+msgstr "창 없이 실행: `MkQA --run-tests --project <folder>`에 `--suite quick`, `--retry 1`, `--random 50`, `--mp-test --clients 1,3 --lag 0,80`을 붙입니다. `--junit <file.xml>`은 CI 서비스용 결과를, `--html <file>`은 읽기용 페이지를 씁니다. 매일 밤 실행은 CI의 예약 작업에 이 한 줄을 넣으면 됩니다. `--shard 2/4`는 테스트의 두 번째 4분의 1만 돌려 네 대가 나눠 맡게 합니다. `--notify <address>`(또는 환경 변수 `MKQA_NOTIFY`)는 수신 웹훅으로 Slack, Discord, Teams 채널에 실패를 알립니다. 이 주소는 저장소에 넣지 마세요."
 
 msgid "**Performance tests.** `qa/performance.txt` of the project names matches to measure and what they may cost:"
 msgstr "**성능 테스트.** 프로젝트의 `qa/performance.txt`에 잴 매치와 그 매치가 써도 되는 양을 적습니다:"
@@ -833,5 +842,5 @@ msgstr "`MkQA --accept-performance arena`"
 msgid "the numbers of the last run are the usual ones"
 msgstr "마지막 실행의 숫자를 평소 값으로 삼습니다"
 
-msgid "**Results per build.** MkQA keeps the results of every build as text and says what broke since the build before, what was fixed and what got slower (**Build History**, or `MkQA --history`). They stay on your computer unless `results <folder>` in `qa/settings.txt` names another folder. **Checklists** are for what a person has to look at: text files in `qa/checklists/` with one `- item` per line, and MkQA notes who found what in which build."
-msgstr "**빌드별 결과.** MkQA는 모든 빌드의 결과를 텍스트로 보관하고, 앞 빌드에 비해 무엇이 깨졌고 고쳐졌고 느려졌는지 알려 줍니다(**빌드 기록**, 또는 `MkQA --history`). `qa/settings.txt`의 `results <folder>`로 다른 폴더를 적지 않으면 이 컴퓨터에만 남습니다. **체크리스트**는 사람이 직접 봐야 하는 것을 위한 것입니다. `qa/checklists/`의 텍스트 파일에 `- item`을 한 줄에 하나씩 적으면, 누가 어느 빌드에서 무엇을 확인했는지 MkQA가 적어 둡니다."
+msgid "**Results per build.** MkQA keeps the results of every build as text and says what broke since the build before, what was fixed and what got slower (**Build History**, or `MkQA --history`). Above the results, **Reports by game version** (or `MkQA --health`) counts crashes, bug reports and desyncs for each version and marks the crash places no older version had. They stay on your computer unless `results <folder>` in `qa/settings.txt` names another folder. **Checklists** are for what a person has to look at: text files in `qa/checklists/` with one `- item` per line, and MkQA notes who found what in which build."
+msgstr "**빌드별 결과.** MkQA는 빌드마다 결과를 텍스트로 남기고, 이전 빌드 이후 무엇이 망가지고 고쳐지고 느려졌는지 알려줍니다(**Build History** 또는 `MkQA --history`). 결과 위의 **Reports by game version**(또는 `MkQA --health`)은 버전마다 크래시, 버그 리포트, 동기화 오류를 세고, 이전 버전에 없던 크래시 위치를 표시합니다. `qa/settings.txt`의 `results <folder>`로 다른 폴더를 지정하지 않으면 결과는 내 컴퓨터에만 남습니다. **Checklists**는 사람이 직접 확인할 것들입니다. `qa/checklists/`의 텍스트 파일에 한 줄에 `- item` 하나씩 적으면, MkQA가 누가 어느 빌드에서 무엇을 확인했는지 기록합니다."

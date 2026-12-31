@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 12:53+0000\n"
+"POT-Creation-Date: 2026-12-31 13:16+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -540,8 +540,8 @@ msgstr "`lfo`"
 msgid "Goes up and down in a loop"
 msgstr "오르내리기를 되풀이한다"
 
-msgid "`.rate` (times per second, up to about 20), `.shape` (`sine`, `triangle`, `square`, `saw`, `random`), `.phase` (0 to 1)"
-msgstr "`.rate`(초당 횟수, 20 정도까지), `.shape`(`sine`, `triangle`, `square`, `saw`, `random`), `.phase`(0~1)"
+msgid "`.rate` (times per second, up to about 20), `.shape` (`sine`, `triangle`, `square`, `saw`, `random`, `noise` for a smooth random), `.phase` (0 to 1)"
+msgstr "`.rate` (초당 횟수, 약 20까지), `.shape` (`sine`, `triangle`, `square`, `saw`, `random`, 부드러운 랜덤은 `noise`), `.phase` (0~1)"
 
 msgid "`adsr`"
 msgstr "`adsr`"
@@ -638,6 +638,77 @@ msgstr "재생할 때마다 조금씩 다르다. `.seed 1`(또는 0보다 큰 �
 
 msgid "In MkAudio, **Add > Sound without a file** makes one, with a slider for each key and a gas pedal to try a motor. An older engine warns and leaves the part silent. The co-op sample has a quiet wind made this way."
 msgstr "MkAudio에서는 **추가 > 파일 없는 소리**로 만들고, 키마다 슬라이더가 있으며, 엔진은 가속 페달로 시험할 수 있다. 오래된 엔진은 경고를 남기고 그 부분을 소리 없이 둔다. 협동 샘플에는 이렇게 만든 조용한 바람이 있다."
+
+msgid "Actions"
+msgstr "액션"
+
+msgid "An event can do things beside sounding, so a sound designer can change the mix, the music or other sounds without game code:"
+msgstr "이벤트는 소리를 내는 것 말고도 다른 일을 할 수 있어요. 게임 코드 없이 사운드 디자이너가 믹스, 음악, 다른 소리를 바꿀 수 있어요."
+
+msgid ""
+"event boss_roar\n"
+"clips sounds/roar.wav\n"
+"do start snapshot fear on\n"
+"do start stop birds fade 1\n"
+"do start play rumble with\n"
+"do start music boss after 0.5\n"
+"do end snapshot fear off\n"
+msgstr ""
+"event boss_roar\n"
+"clips sounds/roar.wav\n"
+"do start snapshot fear on\n"
+"do start stop birds fade 1\n"
+"do start play rumble with\n"
+"do start music boss after 0.5\n"
+"do end snapshot fear off\n"
+
+msgid "Each `do` line says when (`start` or `end` of the sound) and what:"
+msgstr "`do` 줄 하나에 언제(`start` 소리가 시작할 때, `end` 끝날 때)와 무엇을 할지 써요."
+
+msgid "What happens"
+msgstr "하는 일"
+
+msgid "`play EVENT`"
+msgstr "`play EVENT`"
+
+msgid "Another event plays at the same place with the same parameters. With `with`, it follows this sound and stops when this sound is over"
+msgstr "다른 이벤트를 같은 자리에서 같은 파라미터로 재생해요. `with`를 붙이면 이 소리를 따라가고, 이 소리가 끝나면 함께 멈춰요"
+
+msgid "`stop EVENT`"
+msgstr "`stop EVENT`"
+
+msgid "Every sound of that event stops. An event that stops its own name stops the others, so only the newest is heard"
+msgstr "그 이벤트의 소리를 모두 멈춰요. 자기 이름을 멈추면 다른 것들만 멈춰서, 가장 새 소리만 들려요"
+
+msgid "`snapshot NAME on` or `off`"
+msgstr "`snapshot NAME on` 또는 `off`"
+
+msgid "Turns a snapshot on or off"
+msgstr "스냅샷을 켜거나 꺼요"
+
+msgid "`set PARAMETER VALUE`"
+msgstr "`set PARAMETER VALUE`"
+
+msgid "Sets a global parameter, to a number or a state"
+msgstr "전역 파라미터를 숫자나 상태로 바꿔요"
+
+msgid "`music TRACK` or `music none`"
+msgstr "`music TRACK` 또는 `music none`"
+
+msgid "Switches the music, or stops it"
+msgstr "음악을 바꾸거나 멈춰요"
+
+msgid "`after SECONDS` makes any of them wait, and `stop` and `music none` take `fade SECONDS`."
+msgstr "`after 초`를 붙이면 그만큼 기다렸다가 해요. `stop`과 `music none`에는 `fade 초`를 쓸 수 있어요."
+
+msgid "A `start` line that still waits is dropped when the sound is stopped, but not when it is simply over."
+msgstr "아직 기다리는 `start` 줄은 소리를 멈추면 취소돼요. 소리가 그냥 끝난 경우에는 그대로 실행돼요."
+
+msgid "A sound that never started (a limit, a cooldown, its chance) does nothing, and stopping all sounds starts nothing."
+msgstr "시작하지 못한 소리(개수 제한, 재사용 대기, 확률)는 아무것도 하지 않아요. 모든 소리를 멈출 때도 아무것도 시작하지 않아요."
+
+msgid "MkAudio edits them in the **Actions** section of an event, and **Problems** reports names that don't exist and events that start each other for ever."
+msgstr "MkAudio에서는 이벤트의 **액션** 부분에서 고쳐요. **문제**에는 없는 이름과, 서로를 끝없이 재생하는 이벤트가 나와요."
 
 msgid "MkAudio"
 msgstr "MkAudio"
@@ -1556,6 +1627,24 @@ msgstr "큰 부분을 줄인다"
 msgid "`threshold`, `ratio`, `attack`, `release`, `makeup`, `sidechain`"
 msgstr "`threshold`, `ratio`, `attack`, `release`, `makeup`, `sidechain`"
 
+msgid "`parametric`"
+msgstr "`parametric`"
+
+msgid "Four bands you place yourself"
+msgstr "직접 위치를 정하는 밴드 네 개"
+
+msgid "`freq1` to `freq4` (Hz), `gain1` to `gain4` (dB), `q1` to `q4` (higher is narrower)"
+msgstr "`freq1`~`freq4` (Hz), `gain1`~`gain4` (dB), `q1`~`q4` (클수록 좁음)"
+
+msgid "`multiband`"
+msgstr "`multiband`"
+
+msgid "A compressor each for lows, mids and highs, so a boom doesn't turn down the whole sound"
+msgstr "저음, 중음, 고음을 각각 압축해서, 쿵 소리 하나가 전체 소리를 줄이지 않음"
+
+msgid "`lowSplit`, `highSplit` (Hz), `lowThreshold`, `midThreshold`, `highThreshold`, `ratio`, `attack`, `release`, `lowGain`, `midGain`, `highGain`"
+msgstr "`lowSplit`, `highSplit` (Hz), `lowThreshold`, `midThreshold`, `highThreshold`, `ratio`, `attack`, `release`, `lowGain`, `midGain`, `highGain`"
+
 msgid "`limiter`"
 msgstr "`limiter`"
 
@@ -1646,6 +1735,45 @@ msgstr "좁게 하거나 넓힌다. `cross`는 양쪽 귀에 반대쪽 소리를
 msgid "`width`, `cross`"
 msgstr "`width`, `cross`"
 
+msgid "`filter`"
+msgstr "`filter`"
+
+msgid "One band with a resonance: `lowpass`, `highpass`, `bandpass`, `notch` or `peak`"
+msgstr "공명이 있는 필터 하나: `lowpass`, `highpass`, `bandpass`, `notch`, `peak`"
+
+msgid "`type`, `cutoff` (Hz), `q`, `gain` (dB, of a peak)"
+msgstr "`type`, `cutoff`(Hz), `q`, `gain`(dB, peak에서만)"
+
+msgid "`gate`"
+msgstr "`gate`"
+
+msgid "Silences what is quieter than the threshold, such as hiss and long tails"
+msgstr "기준보다 작은 소리를 지워요. 잡음이나 긴 잔향 꼬리에 써요"
+
+msgid "`threshold`, `range`, `attack`, `hold`, `release`"
+msgstr "`threshold`, `range`, `attack`, `hold`, `release`"
+
+msgid "`phaser`"
+msgstr "`phaser`"
+
+msgid "A swirl of notches that wander"
+msgstr "움직이는 홈이 만드는 소용돌이 소리"
+
+msgid "`rate`, `depth`, `feedback`, `mix`"
+msgstr "`rate`, `depth`, `feedback`, `mix`"
+
+msgid "`crusher`"
+msgstr "`crusher`"
+
+msgid "Fewer bits and a lower sample rate, like an old console or a broken radio"
+msgstr "비트와 샘플 레이트를 낮춰요. 옛 게임기나 고장 난 라디오 같아요"
+
+msgid "`bits`, `sampleRate` (Hz), `mix`"
+msgstr "`bits`, `sampleRate`(Hz), `mix`"
+
+msgid "MkAudio draws the curve of an `eq`, `filter` or `parametric` above its values."
+msgstr "MkAudio는 `eq`, `filter`, `parametric`의 값 위에 곡선을 그립니다."
+
 msgid "A bus has at most 8 effects and an event 4. Every sound of an event has its own copy, so put costly ones on a bus, above all `convolution`."
 msgstr "효과는 버스에 8개, 이벤트에 4개까지다. 이벤트의 효과는 소리마다 따로 계산하므로, 무거운 효과, 특히 `convolution`은 버스에 둔다."
 
@@ -1654,6 +1782,32 @@ msgstr "이벤트의 효과는 소리가 끝난 뒤에도 최대 10초까지 울
 
 msgid "A curve can move a value of an event's effect: `curve far phone.noise 0:0 50:0.2`."
 msgstr "곡선으로 이벤트 효과의 값을 움직일 수 있다: `curve far phone.noise 0:0 50:0.2`."
+
+msgid "VCA faders"
+msgstr "VCA 페이더"
+
+msgid "A VCA is one volume over several buses, wherever they are in the tree. It does not change where their sound goes:"
+msgstr "VCA는 버스 트리의 어디에 있든 여러 버스의 음량을 하나로 조절합니다. 소리가 가는 길은 바꾸지 않습니다."
+
+msgid ""
+"vca effects 0.8\n"
+"\n"
+"mixbus weapons\n"
+"vca effects\n"
+"\n"
+"mixbus steps\n"
+"vca effects\n"
+msgstr ""
+"vca effects 0.8\n"
+"\n"
+"mixbus weapons\n"
+"vca effects\n"
+"\n"
+"mixbus steps\n"
+"vca effects\n"
+
+msgid "`vca <name> <volume>` lines come before the first block. In MkAudio the faders are above the buses, and a bus picks one in its menu under **VCA fader**. Game code cannot turn a VCA yet."
+msgstr "`vca <이름> <음량>` 줄은 첫 블록보다 앞에 씁니다. MkAudio에서는 페이더가 버스 위에 있고, 버스의 메뉴 **VCA 페이더**에서 하나를 고릅니다. 게임 코드에서는 아직 VCA를 조절할 수 없습니다."
 
 msgid "Sends and returns"
 msgstr "보내기와 리턴"
