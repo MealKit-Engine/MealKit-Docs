@@ -203,6 +203,18 @@ The **Environment** window edits the open scene's sun, sky, fog, sky HDRI and po
 - **Shadows**: tick **Shadow** on a light. The project setting `shadowLocalSlots` says how many shadow tiles there are. A spot light needs one, a point light or an area light six, and the nearest lights get them.
 - **Lights panel**: every light of the scene in one list, with its color, intensity, range, cone, shadow and cookie. It says when there are more lights or shadows than the project draws.
 
+## Global illumination
+
+Light bounces: a red wall tints the floor beside it, and a corner the sun does not reach still gets some light. Without a volume, shaded surfaces only get the light of the sky.
+
+- **Add > Global illumination volume**, then scale the box over the room or yard that needs it. Turning the box has no effect.
+- **Strength**: how strong the bounced light is. 1 is natural.
+- The box holds a fixed grid of 8 x 4 x 8 measuring points, so a small box is more exact than a large one. Walls thinner than the distance between two points let a little light through.
+- One volume is lit at a time: the smallest one the camera is inside, or else the nearest. On entering another one, its light fades in over about half a second.
+- It follows moving objects and lights with a short delay. It costs graphics card time while something moves and works only at the **High** quality level.
+
+The scene view shows it while the game look is on. Games that call `render::applyPostAreas` (see **Post areas**) need no other code.
+
 ## Occluders
 
 An **Occluder** is an invisible box that tells the game what blocks the view. Objects completely hidden behind it are not drawn, which saves time in towns and buildings.
