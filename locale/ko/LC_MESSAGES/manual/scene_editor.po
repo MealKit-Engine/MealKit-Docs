@@ -469,6 +469,12 @@ msgstr "**Color LUT**와 **Grading capture**: 캡처가 화면을 LUT 없이 `ar
 msgid "**Time of day**: choose the hour, the latitude and which way is north. MkRender sets the sun's direction, and with **Colors too** also the sun, sky, ground and fog colors. The scene keeps those values, not the hour."
 msgstr "**시간대**: 시각, 위도, 북쪽 방향을 고른다. MkRender가 해의 방향을 정하고, **Colors too**를 켜면 해, 하늘, 땅, 안개 색도 정한다. 씬에는 시각이 아니라 그 값들이 남는다."
 
+msgid "Decals"
+msgstr "데칼"
+
+msgid "**Add > Decal** places a box that projects a picture onto every surface inside it, along the box's green axis: signs on a wall, dirt, road markings, scorch marks. Pick the picture (a PNG with transparency) in the inspector. The box's width and depth are the picture's size, and its height is how far it reaches through surfaces; turn the box to put the picture on a wall. **Order** decides which decal is on top where two overlap, and **Fades out at this distance** saves work in big levels. Decals are drawn without lighting, and the game shows them with no code or project setting."
+msgstr "**추가 > 데칼**은 상자를 하나 놓고, 상자의 초록 축을 따라 그 안의 모든 표면에 그림을 비춘다: 벽의 표지판, 때, 도로 표시, 그을음 자국. 그림(투명한 부분이 있는 PNG)은 인스펙터에서 고른다. 상자의 가로와 세로가 그림의 크기이고, 높이는 표면을 얼마나 깊이 지나가는지이다. 벽에 붙이려면 상자를 돌린다. 두 데칼이 겹치는 곳에서는 **순서**가 높은 쪽이 위에 오고, **카메라에서 이 거리만큼 멀어지면 사라짐**은 큰 레벨에서 일을 덜어 준다. 데칼은 조명을 받지 않으며, 게임은 코드나 프로젝트 설정 없이 데칼을 보여 준다."
+
 msgid "Lights"
 msgstr "조명"
 
