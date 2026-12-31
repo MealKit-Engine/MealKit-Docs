@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 10:53+0000\n"
+"POT-Creation-Date: 2026-12-31 11:51+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -107,6 +107,12 @@ msgstr "**Automatic exposure**: 눈처럼 밝은 곳과 어두운 곳에 화면�
 
 msgid "**Procedural sky**: in a scene without a sky HDRI, the sky is worked out from the sun. It is blue by day and red at sunrise and sunset, and it lights the scene and its reflections, so changing the sun needs nothing baked. **Haze**, **brightness** and the size of the sun disk are settings."
 msgstr "**Procedural sky**: 하늘 HDRI가 없는 씬에서는 태양으로부터 하늘을 계산합니다. 낮에는 파랗고 일출과 일몰에는 붉으며, 장면과 반사를 비추므로 태양을 바꿔도 다시 구울 것이 없습니다. **Haze**(연무), **brightness**(밝기), 태양 원반 크기는 설정입니다."
+
+msgid "**Upscaling**: how a reduced 3D picture (dynamic resolution, or the player's render scale) is brought back to full size. **Bilinear**, the default, stretches and sharpens it. **Edge** follows edges and is meant to go with temporal anti-aliasing. **Temporal** builds the full-size picture from several frames, which looks closest to full resolution; it also smooths edges at full size, and falls back to Bilinear in browsers without a depth texture."
+msgstr "**업스케일링**: 줄여서 그린 3D 화면(동적 해상도 또는 플레이어의 렌더 스케일)을 원래 크기로 되돌리는 방법입니다. 기본값인 **Bilinear**는 늘린 뒤 선명하게 만듭니다. **Edge**는 윤곽을 따라 늘리며 템포럴 안티앨리어싱과 함께 쓰는 것을 전제로 합니다. **Temporal**은 여러 프레임으로 원래 크기의 화면을 만들어 원래 해상도에 가장 가깝게 보입니다. 원래 크기에서도 윤곽을 다듬고, 깊이 텍스처가 없는 브라우저에서는 Bilinear로 동작합니다."
+
+msgid "**Reflection probe blending**: with a distance above 0, probes fade into each other and into the sky over that many meters inside their boxes, instead of each object switching from one probe to the next."
+msgstr "**리플렉션 프로브 블렌딩**: 거리를 0보다 크게 하면, 물체마다 프로브가 뚝 바뀌는 대신 각 프로브 상자 안쪽의 그 거리(m)에 걸쳐 프로브끼리, 그리고 하늘과 부드럽게 섞입니다."
 
 #, python-brace-format
 msgid "**Skeletal animation**: a model with an armature (exported from Blender with its actions, {doc}`blender`) is a skinned model: up to 64 bones, four bones per vertex, and every action becomes a clip baked at 30 frames per second. MkRender's inspector **Clip** box lists the clips; choosing one stores it in the object's `anim` field and MkRender, the editor and the game loop it (the field is view-only and not part of the content hash; `anim run 0.2` starts 0.2 s into the clip). Game view code picks clips through the animation states (below), or plays them itself: `asset::samplePose` for a time, `asset::blendPoses` for cross-fades, `asset::skinPalette`, then `DrawList::addSkinned`. Animation is only drawn: hit boxes and game rules use the simulation's shapes. Code under `sim/` that needs a pose (for example an active ragdoll's target) uses `asset::samplePoseTick`, which gives the same bits on every machine. `scenes/anim.scene` shows the sample figure `models/characters/rig_figure.glb` in its rest pose and three clips."
@@ -438,3 +444,4 @@ msgstr "콘텐츠 해시"
 
 msgid "When the scene's collision data, model files, tuning values, simulation tables or dialogue scripts (`assets/dialogue/`) change, the content hash changes. Peers using different data are refused when they connect. View tuning and display-only tables are not included."
 msgstr "씬 충돌 데이터, 모델 파일, 튜닝 값, 시뮬레이션 표, 대화 대본(`assets/dialogue/`)이 바뀌면 콘텐츠 해시가 바뀐다. 다른 데이터를 쓰는 피어는 접속이 거부된다. 화면용 튜닝과 화면 전용 표는 들어가지 않는다."
+
