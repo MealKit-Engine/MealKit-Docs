@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 15:51+0000\n"
+"POT-Creation-Date: 2026-12-31 16:46+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -317,6 +317,9 @@ msgstr "**Erode**와 **Stamp**: **Erode**로 끌면 빗물이 비탈에 골을 �
 
 msgid "**Holes**: pick the **Hole** brush on a terrain and drag to cut through the ground; hold Shift to fill it again. Holes cannot be cut during a co-edit session."
 msgstr "**구멍**: 지형에서 **Hole** 브러시를 고르고 끌면 땅이 뚫린다. Shift를 누른 채 끌면 다시 메운다. 공동 편집 중에는 구멍을 뚫을 수 없다."
+
+msgid "**Up to eight ground layers**: the materials of the glTF file in the **Layer material** field are the ground layers, painted with the **Paint layer** brush. A file with more than four materials can use up to eight: pick **Paint layer**, then **New weights for layers 5 to 8**, which adds a second weight image (the **splatmap2** field, the same size as the first). The fields **tiling4** to **tiling7** set how many meters one repeat of layers 5 to 8 covers. The steep-slope and wet-ground rules still use layers 4 and 3. A terrain without the second image looks as before. This needs MkRender 0.52.0 or newer and an engine that has the matching asset and scene modules."
+msgstr "**지형 층 최대 8개**: **Layer material** 필드에 넣은 glTF 파일의 재질이 지형 층이고, **Paint layer** 브러시로 칠한다. 재질이 4개보다 많은 파일은 층을 8개까지 쓸 수 있다. **Paint layer**를 고른 뒤 **New weights for layers 5 to 8**을 누르면 두 번째 가중치 그림(**splatmap2** 필드, 첫 번째와 같은 크기)이 추가된다. **tiling4**~**tiling7** 필드는 5~8번 층의 텍스처가 한 번 반복되는 길이(m)를 정한다. 가파른 경사와 젖은 땅 규칙은 그대로 4번과 3번 층을 쓴다. 두 번째 그림이 없는 지형은 전과 똑같이 보인다. MkRender 0.52.0 이상과, 그에 맞는 asset·scene 모듈이 들어간 엔진이 필요하다."
 
 msgid "Scatter layers"
 msgstr "흩뿌리기 레이어"
