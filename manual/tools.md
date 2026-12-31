@@ -133,6 +133,10 @@ A test can pass while the game reads or writes memory it shouldn't, and crash la
 
 A new version of a game must still load the saves its players have. Keep a copy of the `.save` files of each version you release in `tests/saves/<name>/` (they are in the `saves` folder of the game's user folder), then run the tests with the **Run All** button, or add `--saves` to `--run-tests`. MkQA runs the game for two seconds on a copy of each folder. The test fails when the game never loads a file, reports a problem with one (an unknown field, or a save from a newer version) or ends with an error. It needs module game 0.2.90 or newer and a screen.
 
+## Text that doesn't fit
+
+A text that fits in English can be cut in another language. MkQA's screen check has MkUI lay out every screen in each resolution and language, and once more with stand-in texts a third longer. Run it with **Run All**, or add `--screens` to `--run-tests`. It fails on a text that is cut or runs over the edge of the screen. It needs MkUI but no screen. A text that is meant to be cut, such as a long player name, gets an `allow` line in `art/ui/checks.txt`.
+
 ## Files tools share
 
 Tools read and write the project's files, so every MealKit text file (tables, tuning, scenes, `.ui` screens, string tables, bindings, feedback, animation states, cutscenes, dialogue scripts, `mealkit.project`) has a **format line** after its comment header, for example `@format table 1`. Keep that line when you edit a file by hand. When a format changes, the engine and the tools read the older versions and write the new one.
