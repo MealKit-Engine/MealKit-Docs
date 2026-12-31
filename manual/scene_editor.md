@@ -222,11 +222,21 @@ To see a character holding something, open **Hold a model at a joint**, then pic
 
 ## Cutscenes
 
-**View > Cutscene** shows the project's cutscene files (`assets/cutscenes/<name>.cutscene`). The view becomes the cutscene's camera: press **Play** or drag along the ruler. Turn off **Look through the camera**, or fly the view with the mouse, to go back to your own camera.
+**View > Cutscene** shows the project's cutscene files (`assets/cutscenes/<name>.cutscene`). **New cutscene** makes one: give it a name, pick a glTF with an animated camera (best kept in `assets/models/cutscenes`), pick the animation if the file has several, and press **Create**. The view becomes the cutscene's camera: press **Play** or drag along the ruler. Turn off **Look through the camera**, or fly the view with the mouse, to go back to your own camera.
 
 Events are changed on the track like in the Animation window, at a time in seconds. **Clip** picks the camera animation, and **Blend in** and **Blend out** set how long the game takes to move to and from its own camera. A change is written to the file at once, and **Undo cutscene change** takes it back.
 
 The camera itself is animated in a 3D tool such as Blender and exported as glTF.
+
+## Project Settings
+
+**View > Project Settings** changes the graphics settings of `mealkit.project`: materials and lighting, shadows, exposure, sky, upscaling and reflections. A change is written to the file at once and the view shows it (with **Game look** on). **Undo settings change** takes it back. During a shared editing session the settings are read only.
+
+**3D resolution** at the bottom is not a project setting. It lowers the resolution of this view only, so you can see what upscaling and sharpening do.
+
+## Shader Costs
+
+**View > Shader Costs** lists what every surface shader of the project adds to the plain material, in instructions and texture samples. Figures over the project's budgets are red. Click a shader to open it in the Material Graph window, and press **Read again** after changing files.
 
 ## Assets
 
@@ -236,7 +246,7 @@ Right-click a folder or the empty part of the list to make a new folder, and dra
 
 ## Checking the whole project
 
-**Check all scenes and prefabs** in the [View] menu lists what is wrong in any scene or prefab of the project, not only in the open one: lines that would be dropped, missing files and broken prefab links. Click a line of a scene to open that scene and select the object it names. The check reads the files as saved, so save first.
+**Check all scenes and prefabs** in the [View] menu lists what is wrong in any scene, prefab or cutscene of the project, not only in the open one: lines that would be dropped, missing files, broken prefab links, and cutscenes whose camera file or animation is missing. Click a line of a scene to open that scene and select the object it names. The check reads the files as saved, so save first.
 
 ## Playing
 
@@ -258,6 +268,30 @@ mkcoedit_server assets/scenes/arena.scene --lan --token <text>
 
 It saves the scene, the painted files and the changed tables into the project every few seconds and when you stop it with `Ctrl+C`. `--port <n>` sets the port, `--save <file>` saves the scene somewhere else, `--save-every <seconds>` sets how often, and `--assets <folder>` names the assets folder when the scene is not in one.
 
+### Merging two people's changes
+
+When two people changed the same scene separately, MkRender can merge the files object by object:
+
+```text
+MkRender --project <folder> --merge <base.scene> <ours.scene> <theirs.scene>
+```
+
+The result replaces the second file. Changes to different objects, or to different values of one object, are all kept, and so are objects both people added. Where both changed the same value differently, yours is kept, the place is listed, and the exit code is 1.
+
+To have Git do this by itself, add this line to the project's `.gitattributes`:
+
+```text
+*.scene merge=mkscene
+```
+
+and run this once in each copy of the repository, with the full path to MkRender if it is not on `PATH`:
+
+```text
+git config merge.mkscene.driver "MkRender --merge %O %A %B"
+```
+
+In the Stats window, **RenderDoc capture** takes a frame when MkRender was started from RenderDoc.
+
 ## Command line
 
 | Option | Meaning |
@@ -269,6 +303,7 @@ It saves the scene, the painted files and the changed tables into the project ev
 | `--check-scene <file>` | Read and write a scene in memory and report whether it comes back the same |
 | `--check-prefabs <project>` | List broken prefab links, and scenes and prefabs that are behind. The exit code is 1 if there are any |
 | `--update-prefabs <project>` | Bring those scenes and prefabs up to date without a window |
+| `--merge <base> <ours> <theirs>` | Merge two people's changes to a scene into the second file (above) |
 | `--check-terrain <png\|scatter>` | The same for a heightmap or scatter file |
 | `--bake-probes`, `--grading-capture` | Bake every probe / save the grading capture once the scene is open |
 | `--editor-play` | Ask the running editor to play the scene once it is found |

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 15:24+0000\n"
+"POT-Creation-Date: 2026-12-31 15:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -515,14 +515,29 @@ msgstr "캐릭터가 물건을 든 모습을 보려면 **Hold a model at a joint
 msgid "Cutscenes"
 msgstr "컷신"
 
-msgid "**View > Cutscene** shows the project's cutscene files (`assets/cutscenes/<name>.cutscene`). The view becomes the cutscene's camera: press **Play** or drag along the ruler. Turn off **Look through the camera**, or fly the view with the mouse, to go back to your own camera."
-msgstr "**View > Cutscene**은 프로젝트의 컷신 파일(`assets/cutscenes/<name>.cutscene`)을 보여 줘요. 화면이 컷신 카메라가 돼요. **Play**를 누르거나 눈금자를 따라 끌어 보세요. **Look through the camera**를 끄거나 마우스로 화면을 날아다니면 내 카메라로 돌아와요."
+msgid "**View > Cutscene** shows the project's cutscene files (`assets/cutscenes/<name>.cutscene`). **New cutscene** makes one: give it a name, pick a glTF with an animated camera (best kept in `assets/models/cutscenes`), pick the animation if the file has several, and press **Create**. The view becomes the cutscene's camera: press **Play** or drag along the ruler. Turn off **Look through the camera**, or fly the view with the mouse, to go back to your own camera."
+msgstr "**View > Cutscene**은 프로젝트의 컷신 파일(`assets/cutscenes/<name>.cutscene`)을 보여 줍니다. **새 컷신**으로 새로 만듭니다. 이름을 정하고, 카메라에 애니메이션이 있는 glTF를 고르고(`assets/models/cutscenes`에 두는 것이 좋습니다), 파일에 애니메이션이 여러 개면 하나를 고른 뒤 **만들기**를 누릅니다. 화면은 컷신의 카메라가 됩니다. **Play**를 누르거나 눈금자를 따라 끌어 보세요. **Look through the camera**를 끄거나 마우스로 화면을 날아다니면 내 카메라로 돌아옵니다."
 
 msgid "Events are changed on the track like in the Animation window, at a time in seconds. **Clip** picks the camera animation, and **Blend in** and **Blend out** set how long the game takes to move to and from its own camera. A change is written to the file at once, and **Undo cutscene change** takes it back."
 msgstr "이벤트는 애니메이션 창처럼 트랙에서 바꾸고, 시간은 초 단위예요. **Clip**에서 카메라 애니메이션을 고르고, **Blend in**과 **Blend out**으로 게임이 자기 카메라에서 옮겨 가고 돌아오는 시간을 정해요. 바꾼 내용은 바로 파일에 쓰이고, **Undo cutscene change**로 되돌려요."
 
 msgid "The camera itself is animated in a 3D tool such as Blender and exported as glTF."
 msgstr "카메라 움직임 자체는 Blender 같은 3D 도구에서 만들어 glTF로 내보내요."
+
+msgid "Project Settings"
+msgstr "프로젝트 설정"
+
+msgid "**View > Project Settings** changes the graphics settings of `mealkit.project`: materials and lighting, shadows, exposure, sky, upscaling and reflections. A change is written to the file at once and the view shows it (with **Game look** on). **Undo settings change** takes it back. During a shared editing session the settings are read only."
+msgstr "**View > 프로젝트 설정**에서 `mealkit.project`의 그래픽 설정(재질과 조명, 그림자, 노출, 하늘, 업스케일링과 반사)을 바꿉니다. 바꾸면 바로 파일에 저장되고 화면에 반영됩니다(**Game look**이 켜져 있을 때). **설정 변경 되돌리기**로 되돌립니다. 공동 편집 중에는 읽기 전용입니다."
+
+msgid "**3D resolution** at the bottom is not a project setting. It lowers the resolution of this view only, so you can see what upscaling and sharpening do."
+msgstr "맨 아래의 **3D 해상도**는 프로젝트 설정이 아닙니다. 이 화면의 해상도만 낮춰서 업스케일링과 선명하게의 효과를 볼 수 있습니다."
+
+msgid "Shader Costs"
+msgstr "셰이더 비용"
+
+msgid "**View > Shader Costs** lists what every surface shader of the project adds to the plain material, in instructions and texture samples. Figures over the project's budgets are red. Click a shader to open it in the Material Graph window, and press **Read again** after changing files."
+msgstr "**View > 셰이더 비용**은 프로젝트의 각 서피스 셰이더가 기본 재질에 더하는 명령어 수와 텍스처 샘플 수를 보여 줍니다. 프로젝트 예산을 넘는 값은 빨갛게 표시됩니다. 셰이더를 클릭하면 Material Graph 창에서 열리고, 파일을 바꾼 뒤에는 **다시 읽기**를 누릅니다."
 
 msgid "Assets"
 msgstr "에셋"
@@ -536,8 +551,8 @@ msgstr "폴더나 목록의 빈 곳을 오른쪽 클릭해 새 폴더를 만들�
 msgid "Checking the whole project"
 msgstr "프로젝트 전체 검사"
 
-msgid "**Check all scenes and prefabs** in the [View] menu lists what is wrong in any scene or prefab of the project, not only in the open one: lines that would be dropped, missing files and broken prefab links. Click a line of a scene to open that scene and select the object it names. The check reads the files as saved, so save first."
-msgstr "[View] 메뉴의 **모든 씬과 프리팹 검사**는 열려 있는 씬뿐 아니라 프로젝트의 모든 씬과 프리팹에서 잘못된 곳을 보여 준다. 버려질 줄, 없는 파일, 끊어진 프리팹 연결이다. 씬의 줄을 누르면 그 씬을 열고 그 줄이 가리키는 오브젝트를 고른다. 저장된 파일을 읽으므로 먼저 저장한다."
+msgid "**Check all scenes and prefabs** in the [View] menu lists what is wrong in any scene, prefab or cutscene of the project, not only in the open one: lines that would be dropped, missing files, broken prefab links, and cutscenes whose camera file or animation is missing. Click a line of a scene to open that scene and select the object it names. The check reads the files as saved, so save first."
+msgstr "[View] 메뉴의 **Check all scenes and prefabs**는 열려 있는 것뿐 아니라 프로젝트의 모든 씬, 프리팹, 컷신에서 잘못된 점을 보여 줍니다. 버려질 줄, 없는 파일, 깨진 프리팹 링크, 그리고 카메라 파일이나 애니메이션이 없는 컷신입니다. 씬의 줄을 클릭하면 그 씬이 열리고 해당 오브젝트가 선택됩니다. 검사는 저장된 파일을 읽으므로 먼저 저장하세요."
 
 msgid "Playing"
 msgstr "플레이"
@@ -568,6 +583,33 @@ msgstr "mkcoedit_server assets/scenes/arena.scene --lan --token <text>\n"
 
 msgid "It saves the scene, the painted files and the changed tables into the project every few seconds and when you stop it with `Ctrl+C`. `--port <n>` sets the port, `--save <file>` saves the scene somewhere else, `--save-every <seconds>` sets how often, and `--assets <folder>` names the assets folder when the scene is not in one."
 msgstr "서버는 씬, 칠한 파일, 바뀐 테이블을 몇 초마다, 그리고 `Ctrl+C`로 멈출 때 프로젝트에 저장한다. `--port <n>`은 포트를, `--save <file>`은 씬을 저장할 다른 위치를, `--save-every <seconds>`는 저장 간격을 정하고, `--assets <folder>`는 씬이 assets 폴더 안에 없을 때 그 폴더를 알려 준다."
+
+msgid "Merging two people's changes"
+msgstr "두 사람의 변경 합치기"
+
+msgid "When two people changed the same scene separately, MkRender can merge the files object by object:"
+msgstr "두 사람이 같은 씬을 따로 고쳤다면 MkRender가 오브젝트 단위로 파일을 합칠 수 있습니다."
+
+msgid "MkRender --project <folder> --merge <base.scene> <ours.scene> <theirs.scene>\n"
+msgstr "MkRender --project <folder> --merge <base.scene> <ours.scene> <theirs.scene>\n"
+
+msgid "The result replaces the second file. Changes to different objects, or to different values of one object, are all kept, and so are objects both people added. Where both changed the same value differently, yours is kept, the place is listed, and the exit code is 1."
+msgstr "결과는 두 번째 파일에 덮어씁니다. 서로 다른 오브젝트, 또는 한 오브젝트의 서로 다른 값을 바꾼 것은 모두 남고, 두 사람이 추가한 오브젝트도 모두 남습니다. 같은 값을 서로 다르게 바꿨다면 내 것을 남기고 그 자리를 알려 주며, 종료 코드는 1입니다."
+
+msgid "To have Git do this by itself, add this line to the project's `.gitattributes`:"
+msgstr "Git이 알아서 하게 하려면 프로젝트의 `.gitattributes`에 이 줄을 추가합니다."
+
+msgid "*.scene merge=mkscene\n"
+msgstr "*.scene merge=mkscene\n"
+
+msgid "and run this once in each copy of the repository, with the full path to MkRender if it is not on `PATH`:"
+msgstr "그리고 저장소를 받은 곳마다 한 번씩 이 명령을 실행합니다. MkRender가 `PATH`에 없으면 전체 경로를 씁니다."
+
+msgid "git config merge.mkscene.driver \"MkRender --merge %O %A %B\"\n"
+msgstr "git config merge.mkscene.driver \"MkRender --merge %O %A %B\"\n"
+
+msgid "In the Stats window, **RenderDoc capture** takes a frame when MkRender was started from RenderDoc."
+msgstr "MkRender를 RenderDoc에서 실행했다면 Stats 창의 **RenderDoc 캡처**로 한 프레임을 캡처합니다."
 
 msgid "Command line"
 msgstr "명령줄"
@@ -619,6 +661,12 @@ msgstr "`--update-prefabs <project>`"
 
 msgid "Bring those scenes and prefabs up to date without a window"
 msgstr "그 씬과 프리팹을 창 없이 최신으로 맞춘다"
+
+msgid "`--merge <base> <ours> <theirs>`"
+msgstr "`--merge <base> <ours> <theirs>`"
+
+msgid "Merge two people's changes to a scene into the second file (above)"
+msgstr "씬에 대한 두 사람의 변경을 두 번째 파일에 합치기(위 참고)"
 
 msgid "`--check-terrain <png|scatter>`"
 msgstr "`--check-terrain <png|scatter>`"
