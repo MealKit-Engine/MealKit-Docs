@@ -193,8 +193,20 @@ The **Environment** window edits the open scene's sun, sky, fog, sky HDRI and po
 ## Lights
 
 - **Spot lights**: **Add > Spot light** places a lamp that shines along its blue axis. Drag the handle on the cone's edge to change the angle. **Cookie** is a picture the light shines through, such as window bars or leaves.
-- **Shadows**: tick **Shadow** on a light. The project setting `shadowLocalSlots` says how many shadow tiles there are. A spot light needs one, a point light six, and the nearest lights get them.
+- **Area lights**: **Add > Area light** places a glowing rectangle, such as a window, a lit panel or a screen. It shines along its blue axis, and its width runs along the red one. Set **Width** and **Height** in the **Lights** panel or the inspector. While both are above 0, the cone angle and the cookie are ignored. The rectangle itself is not drawn: put a glowing object there if players should see it.
+- **Shadows**: tick **Shadow** on a light. The project setting `shadowLocalSlots` says how many shadow tiles there are. A spot light needs one, a point light or an area light six, and the nearest lights get them.
 - **Lights panel**: every light of the scene in one list, with its color, intensity, range, cone, shadow and cookie. It says when there are more lights or shadows than the project draws.
+
+## Occluders
+
+An **Occluder** is an invisible box that tells the game what blocks the view. Objects completely hidden behind it are not drawn, which saves time in towns and buildings.
+
+- **Add > Occluder**, then place and scale the box inside a thick wall, a building or a hill. Keep it a little smaller than what it stands for. If it sticks out, things behind it disappear while they should be visible.
+- Leave openings free: use several boxes around a door or a window.
+- A few large boxes work best. Small ones cost time and hide little.
+- The scene view leaves hidden objects out as well, so mistakes show up while you work. Occluders do not collide, and they do not change shadows or reflections in water.
+
+New projects from the **empty** template use occluders. In an older project a programmer adds `render::addSceneOccluders(scene, list)` where the view code draws the scene ({doc}`game_code`). Area lights need no code.
 
 ## Post areas
 

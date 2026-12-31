@@ -466,11 +466,36 @@ msgstr "조명"
 msgid "**Spot lights**: **Add > Spot light** places a lamp that shines along its blue axis. Drag the handle on the cone's edge to change the angle. **Cookie** is a picture the light shines through, such as window bars or leaves."
 msgstr "**스포트 조명**: **Add > Spot light**는 파란 축 방향으로 비추는 조명을 놓는다. 원뿔 가장자리의 손잡이를 끌면 각도가 바뀐다. **Cookie**는 창살이나 나뭇잎처럼 빛이 통과하는 그림이다."
 
-msgid "**Shadows**: tick **Shadow** on a light. The project setting `shadowLocalSlots` says how many shadow tiles there are. A spot light needs one, a point light six, and the nearest lights get them."
-msgstr "**그림자**: 조명의 **Shadow**를 켠다. 프로젝트 설정 `shadowLocalSlots`가 그림자 타일의 수다. 스포트 조명은 하나, 점광원은 여섯이 필요하고, 가까운 조명부터 받는다."
+msgid "**Area lights**: **Add > Area light** places a glowing rectangle, such as a window, a lit panel or a screen. It shines along its blue axis, and its width runs along the red one. Set **Width** and **Height** in the **Lights** panel or the inspector. While both are above 0, the cone angle and the cookie are ignored. The rectangle itself is not drawn: put a glowing object there if players should see it."
+msgstr "**면 조명**: **Add > Area light**는 창문, 빛나는 패널, 화면 같은 빛나는 사각형을 놓는다. 파란 축 방향으로 비추고, 너비는 빨간 축을 따른다. **Lights** 패널이나 인스펙터에서 **Width**와 **Height**를 정한다. 둘 다 0보다 크면 원뿔 각도와 쿠키는 무시된다. 사각형 자체는 그려지지 않으므로, 플레이어에게 보여야 하면 그 자리에 빛나는 오브젝트를 둔다."
+
+msgid "**Shadows**: tick **Shadow** on a light. The project setting `shadowLocalSlots` says how many shadow tiles there are. A spot light needs one, a point light or an area light six, and the nearest lights get them."
+msgstr "**그림자**: 조명의 **Shadow**를 켠다. 프로젝트 설정 `shadowLocalSlots`가 그림자 타일의 수다. 스포트 조명은 하나, 점광원과 면 조명은 여섯이 필요하고, 가까운 조명부터 받는다."
 
 msgid "**Lights panel**: every light of the scene in one list, with its color, intensity, range, cone, shadow and cookie. It says when there are more lights or shadows than the project draws."
 msgstr "**Lights 패널**: 씬의 모든 조명을 색, 세기, 거리, 원뿔, 그림자, 쿠키와 함께 한 목록으로 보여 준다. 프로젝트가 그리는 수보다 조명이나 그림자가 많으면 알려 준다."
+
+msgid "Occluders"
+msgstr "가림 상자"
+
+msgid "An **Occluder** is an invisible box that tells the game what blocks the view. Objects completely hidden behind it are not drawn, which saves time in towns and buildings."
+msgstr "**Occluder**(가림 상자)는 무엇이 시야를 가리는지 게임에 알려 주는 보이지 않는 상자다. 그 뒤에 완전히 가려진 오브젝트는 그리지 않으므로 마을이나 건물 안에서 시간이 절약된다."
+
+msgid "**Add > Occluder**, then place and scale the box inside a thick wall, a building or a hill. Keep it a little smaller than what it stands for. If it sticks out, things behind it disappear while they should be visible."
+msgstr "**Add > Occluder**로 추가한 뒤 두꺼운 벽, 건물, 언덕 안에 상자를 놓고 크기를 맞춘다. 대신하는 물체보다 조금 작게 한다. 밖으로 튀어나오면 보여야 할 뒤쪽 물체가 사라진다."
+
+msgid "Leave openings free: use several boxes around a door or a window."
+msgstr "뚫린 곳은 비워 둔다. 문이나 창문 둘레에는 상자를 여러 개 쓴다."
+
+msgid "A few large boxes work best. Small ones cost time and hide little."
+msgstr "큰 상자 몇 개가 가장 좋다. 작은 상자는 시간만 들고 가리는 것이 적다."
+
+msgid "The scene view leaves hidden objects out as well, so mistakes show up while you work. Occluders do not collide, and they do not change shadows or reflections in water."
+msgstr "씬 뷰에서도 가려진 오브젝트를 그리지 않으므로 작업하는 동안 실수가 바로 보인다. 가림 상자는 충돌하지 않고, 그림자나 물에 비친 모습도 바꾸지 않는다."
+
+#, python-brace-format
+msgid "New projects from the **empty** template use occluders. In an older project a programmer adds `render::addSceneOccluders(scene, list)` where the view code draws the scene ({doc}`game_code`). Area lights need no code."
+msgstr "**empty** 템플릿으로 만든 새 프로젝트는 가림 상자를 쓴다. 예전 프로젝트에서는 프로그래머가 뷰 코드에서 씬을 그리는 곳에 `render::addSceneOccluders(scene, list)`를 추가한다({doc}`game_code`). 면 조명에는 코드가 필요 없다."
 
 msgid "Post areas"
 msgstr "후처리 구역"
