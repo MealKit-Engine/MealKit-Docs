@@ -219,7 +219,7 @@ curve swell volume 0:0 1:1
 
 | Kind | What it does | Settings |
 |---|---|---|
-| `lfo` | Goes up and down in a loop | `.rate` (times per second, up to about 20), `.shape` (`sine`, `triangle`, `square`, `saw`, `random`), `.phase` (0 to 1) |
+| `lfo` | Goes up and down in a loop | `.rate` (times per second, up to about 20), `.shape` (`sine`, `triangle`, `square`, `saw`, `random`, `noise` for a smooth random), `.phase` (0 to 1) |
 | `adsr` | Rises when the sound starts, falls to a level, and fades when the game stops the sound. That fade is only waited for when a curve puts it on the `volume` of the event itself, not on that of a part | `.attack`, `.decay`, `.release` (seconds), `.sustain` (0 to 1) |
 | `follower` | Follows how loud a bus is | `.bus`, `.min` and `.max` (the dB that count as 0 and 1), `.attack`, `.release` (seconds) |
 
@@ -785,6 +785,8 @@ The first word is a name you choose, the second the kind. `<name>.<key>` sets a 
 |---|---|---|
 | `eq` | Turns tones up or down | `highpass`, `eqLow`, `eqMid`, `eqHigh` and their `Hz` keys, as on a bus |
 | `compressor` | Turns loud parts down | `threshold`, `ratio`, `attack`, `release`, `makeup`, `sidechain` |
+| `parametric` | Four bands you place yourself | `freq1` to `freq4` (Hz), `gain1` to `gain4` (dB), `q1` to `q4` (higher is narrower) |
+| `multiband` | A compressor each for lows, mids and highs, so a boom doesn't turn down the whole sound | `lowSplit`, `highSplit` (Hz), `lowThreshold`, `midThreshold`, `highThreshold`, `ratio`, `attack`, `release`, `lowGain`, `midGain`, `highGain` |
 | `limiter` | Never lets the sound over the ceiling | `ceiling` |
 | `echo` | Repeats | `time`, `feedback`, `mix` |
 | `reverb` | A room, with its own values and not those of a reverb zone | `room`, `damp`, `width`, `wet`, `dry` |
@@ -800,9 +802,27 @@ The first word is a name you choose, the second the kind. `<name>.<key>` sets a 
 | `phaser` | A swirl of notches that wander | `rate`, `depth`, `feedback`, `mix` |
 | `crusher` | Fewer bits and a lower sample rate, like an old console or a broken radio | `bits`, `sampleRate` (Hz), `mix` |
 
+MkAudio draws the curve of an `eq`, `filter` or `parametric` above its values.
+
 - A bus has at most 8 effects and an event 4. Every sound of an event has its own copy, so put costly ones on a bus, above all `convolution`.
 - The effect of an event rings on after the sound has ended, up to 10 seconds. `playing` is already false then.
 - A curve can move a value of an event's effect: `curve far phone.noise 0:0 50:0.2`.
+
+### VCA faders
+
+A VCA is one volume over several buses, wherever they are in the tree. It does not change where their sound goes:
+
+```text
+vca effects 0.8
+
+mixbus weapons
+vca effects
+
+mixbus steps
+vca effects
+```
+
+`vca <name> <volume>` lines come before the first block. In MkAudio the faders are above the buses, and a bus picks one in its menu under **VCA fader**. Game code cannot turn a VCA yet.
 
 ### Sends and returns
 
