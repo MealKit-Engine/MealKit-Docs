@@ -8,15 +8,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 12:34+0900\n"
+"POT-Creation-Date: 2026-12-29 15:11+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: ko\n"
 "Language-Team: ko <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Game"
@@ -514,8 +514,8 @@ msgid "`game::FrameStats` ({engine}`modules/game/include/mealkit/game/FrameStats
 msgstr "`game::FrameStats`({engine}`modules/game/include/mealkit/game/FrameStats.h`)는 각 하위 시스템이 자기 `stats()`로 잰 숫자를 모은다: 프레임 시간, 틱당 시뮬레이션 시간, 틱, 플레이어, 왕복 시간과 대역폭, 디싱크, 드로우 콜과 인스턴스, 패스별 GPU 시간, 소리 목소리. `update(dt, sources)`는 매 프레임 부른다. 렌더러의 GPU 시간은 매 프레임 더한다. 주기(기본 0.25초)가 끝나면 프레임 시간과 GPU 시간의 평균을 내고, 가장 긴 프레임과 99번째 백분위 프레임(`frameMsPercentile`)을 남기고, `nullptr`가 아닌 출처를 모두 읽고 `true`를 돌려준다. 렌더러가 있으면 프로세스 메모리(플랫폼 계층 `processMemory`)와 GPU 메모리(`Renderer::gpuMemory`, 드라이버 질의라 주기마다 한 번)도 읽는다."
 
 #, python-brace-format
-msgid "`game::Benchmark` ({engine}`modules/game/src/mealkit/game/Benchmark.h`) is the `--benchmark` mode of the shipped exe. `runGame` turns on the bot, a fixed seed and vsync off before the loop starts. Every frame the loop passes the frame time, whether a match is running and the `FrameStats` sample that just ended (if any). After the warm-up it keeps every frame time (for the 1% worst frame over the whole run) and weights each sample by its length. When the time is up, `report` writes the text with the GPU budget table from `mealkit.project` and `summaryLine` the `BENCHMARK` line. It builds on `FrameStats` instead of reading the subsystems again, because `takeSimMsPerTick` may only have one reader."
-msgstr "`game::Benchmark`({engine}`modules/game/src/mealkit/game/Benchmark.h`)는 출시 exe의 `--benchmark` 모드다. `runGame`이 루프를 시작하기 전에 봇, 고정 시드, 수직동기 끔을 켠다. 루프는 매 프레임 프레임 시간, 매치가 도는지, 방금 끝난 `FrameStats` 묶음(있으면)을 넘긴다. 데우기 시간 뒤로는 모든 프레임 시간을 남기고(실행 전체의 1% 최악 프레임용) 묶음마다 그 길이로 가중한다. 시간이 다 되면 `report`가 `mealkit.project`의 GPU 예산 표와 함께 글자를 쓰고 `summaryLine`이 `BENCHMARK` 줄을 쓴다. 하위 시스템을 다시 읽지 않고 `FrameStats` 위에 만든 것은 `takeSimMsPerTick`을 읽는 곳이 하나여야 하기 때문이다."
+msgid "`game::Benchmark` ({engine}`modules/game/src/mealkit/game/Benchmark.h`) is the `--benchmark` mode of the shipped exe. `runGame` turns on the bot, a fixed seed and vsync off before the loop starts. Every frame the loop passes the frame time, whether a match is running and the `FrameStats` sample that just ended (if any). After the warm-up it keeps every frame time (for the 1% worst frame over the whole run) and weights each sample by its length. When the time is up, `report` writes the text with the GPU budget table from `mealkit.project` and `summaryLine` the `BENCHMARK` line. It builds on `FrameStats` instead of reading the subsystems again, because `takeSimMsPerTick` may only have one reader. `--fixed-fps <n>` replaces the clock of the loop with one that moves 1/n seconds per frame, and waits for models and pictures instead of loading them in the background, so `--capture` gives the same picture on every run, apart from a few pixels. MkQA's picture tests use it."
+msgstr "`game::Benchmark`({engine}`modules/game/src/mealkit/game/Benchmark.h`)는 출시 exe의 `--benchmark` 모드다. `runGame`이 루프를 시작하기 전에 봇, 고정 시드, 수직동기 끔을 켠다. 루프는 매 프레임 프레임 시간, 매치가 도는지, 방금 끝난 `FrameStats` 묶음(있으면)을 넘긴다. 데우기 시간 뒤로는 모든 프레임 시간을 남기고(실행 전체의 1% 최악 프레임용) 묶음마다 그 길이로 가중한다. 시간이 다 되면 `report`가 `mealkit.project`의 GPU 예산 표와 함께 글자를 쓰고 `summaryLine`이 `BENCHMARK` 줄을 쓴다. 하위 시스템을 다시 읽지 않고 `FrameStats` 위에 만든 것은 `takeSimMsPerTick`을 읽는 곳이 하나여야 하기 때문이다. `--fixed-fps <n>`는 루프의 시계를 프레임마다 1/n초씩 가는 시계로 바꾸고, 모델과 그림을 백그라운드에서 읽지 않고 기다린다. 그래서 `--capture`는 실행할 때마다 픽셀 몇 개를 빼면 같은 그림을 낸다. MkQA의 그림 테스트가 이것을 쓴다."
 
 #, python-brace-format
 msgid "`line()` joins the items with ` | ` for the window title and the `perf:` log, and `lines()` puts one item per line for the `F1` overlay. The editor status bar uses the same class. `takeSimMsPerTick` empties its average when read, so only `FrameStats` calls it, and every display shows the same numbers. See {doc}`../../manual/performance` and {engine}`docs/CODING_MODEL.md` \"Collecting and showing performance numbers\"."
@@ -779,4 +779,3 @@ msgstr "`FrameStats::update`"
 
 msgid "Averages frame time over 0.25 seconds and keeps the worst frame, so all displays read one sample."
 msgstr "0.25초 동안 프레임 시간의 평균을 내고 가장 긴 프레임을 남겨, 모든 화면이 샘플 하나를 읽는다."
-

@@ -98,6 +98,7 @@ If the game crashes, it leaves the same kind of zip by itself: on the next start
 
 MkQA shows the crash's functions and lines. For that, every export keeps the symbols of its build in `build/symbols/`; the game you ship doesn't have them. Keep that folder, or copy it to a share and name it with `symbols <folder>` in the project's `qa/settings.txt`, for as long as people play the build. A crash that came several times is one row, also when it comes from different builds.
 
+(reports-as-a-team)=
 **Working on reports as a team.** In MkQA a report has a status, an owner, a note, an issue and attached files such as a video. When a crash that was marked as fixed comes from a version that has the fix, MkQA says that it came back. **File > Shared Report Folder...** names a folder on a share where the reports of several PCs come together, and **Send to Shared Folder** puts one there. **Report as Issue...** fills in a new issue on GitHub; read the text before you send it, because everybody can read the issues of a public repository.
 
 ## When the host leaves
@@ -128,6 +129,8 @@ powershell -File tools\desync_diff.ps1 -Folder build\desync   :: every peer of t
 ```
 
 It prints the first diverging tick, the state fields that differ and the bodies that differ, which usually points at the system that broke a determinism rule. `--desync-test <tick>` deliberately nudges one body on that peer to try this out (`tools\mp_test.ps1 -Headless -Clients 1 -DesyncTest 200`).
+
+MkQA does this comparison for you: the dumps of one desync are one entry in its report list, named after the first thing that differs. The entry shows each player's value beside the others, and who is alone with theirs when there are three or more. **Open in Editor** plays the recording of that match at that tick. Dumps of a shipped game are on each player's PC, so **Send to Shared Folder** brings them together.
 
 ## Determinism rules
 

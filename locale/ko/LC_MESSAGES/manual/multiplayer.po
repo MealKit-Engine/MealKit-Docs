@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-29 12:24+0000\n"
+"POT-Creation-Date: 2026-12-29 15:10+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language-Team: Korean\n"
@@ -238,6 +238,9 @@ msgstr ""
 
 msgid "It prints the first diverging tick, the state fields that differ and the bodies that differ, which usually points at the system that broke a determinism rule. `--desync-test <tick>` deliberately nudges one body on that peer to try this out (`tools\\mp_test.ps1 -Headless -Clients 1 -DesyncTest 200`)."
 msgstr "처음 갈라진 틱, 값이 다른 상태 필드, 다른 바디를 보여 주므로 보통 결정론 규칙을 어긴 시스템을 짚을 수 있습니다. `--desync-test <틱>`은 그 피어에서 바디 하나를 일부러 조금 바꿔 이것을 시험해 봅니다(`tools\\mp_test.ps1 -Headless -Clients 1 -DesyncTest 200`)."
+
+msgid "MkQA does this comparison for you: the dumps of one desync are one entry in its report list, named after the first thing that differs. The entry shows each player's value beside the others, and who is alone with theirs when there are three or more. **Open in Editor** plays the recording of that match at that tick. Dumps of a shipped game are on each player's PC, so **Send to Shared Folder** brings them together."
+msgstr "이 비교는 MkQA가 대신 해 줍니다. 디싱크 하나에서 나온 덤프들은 리포트 목록에 한 항목으로 나오고, 처음으로 달라진 값이 이름이 됩니다. 항목을 열면 플레이어마다의 값을 나란히 보여 주고, 셋 이상이면 누구만 혼자 다른지도 알려 줍니다. **에디터에서 열기**는 그 매치의 녹화를 그 틱까지 재생합니다. 출시한 게임의 덤프는 플레이어마다 자기 PC에 있으므로 **공유 폴더로 보내기**로 한곳에 모으세요."
 
 msgid "Determinism rules"
 msgstr "결정론 규칙"

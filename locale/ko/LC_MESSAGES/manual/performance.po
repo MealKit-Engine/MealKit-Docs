@@ -3,17 +3,17 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version:  MealKit\n"
+"Project-Id-Version: MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-21 20:26+0900\n"
+"POT-Creation-Date: 2026-12-29 15:10+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
-"Language: ko\n"
 "Language-Team: Korean\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Performance"
@@ -180,8 +180,12 @@ msgstr "고정 시드(주지 않으면 `--seed 1`)와 봇 입력으로 혼자 �
 msgid "It skips the first 3 seconds of the match (warm-up), measures for 30 seconds (or the given number), writes `benchmark.txt` (`--benchmark-out <file>` for another path) and exits. Player settings are not read, as in other automated runs."
 msgstr "매치의 처음 3초(데우기)는 버리고, 30초(또는 준 숫자) 동안 재고, `benchmark.txt`(다른 경로는 `--benchmark-out <파일>`)를 쓰고 끝난다. 다른 자동 실행처럼 플레이어 설정은 읽지 않는다."
 
-msgid "The console gets one line for scripts: `BENCHMARK frames=... avg=...ms p99=...ms worst=...ms sim=...ms gpu=...ms`."
-msgstr "콘솔에는 스크립트용 한 줄이 나온다: `BENCHMARK frames=... avg=...ms p99=...ms worst=...ms sim=...ms gpu=...ms`."
+msgid "The console gets one line for scripts: `BENCHMARK frames=... avg=...ms p99=...ms worst=...ms sim=...ms gpu=...ms ... load=...ms`."
+msgstr "콘솔에는 스크립트용 한 줄이 나온다: `BENCHMARK frames=... avg=...ms p99=...ms worst=...ms sim=...ms gpu=...ms ... load=...ms`."
+
+#, python-brace-format
+msgid "To check every build against budgets and against the builds before, let MkQA run it: \"Performance tests\" in {doc}`game_code`."
+msgstr "빌드마다 예산과 지난 빌드에 비교하려면 MkQA에 맡긴다: {doc}`game_code`의 \"성능 테스트\"."
 
 msgid "The report lists the game version and commit, CPU, GPU and driver, the screen size, and then:"
 msgstr "보고서에는 게임 버전과 커밋, CPU, GPU와 드라이버, 화면 크기가 있고, 그 뒤에:"
@@ -201,6 +205,12 @@ msgstr "`simulation`"
 
 msgid "CPU time per tick"
 msgstr "틱당 CPU 시간"
+
+msgid "`load`"
+msgstr "`load`"
+
+msgid "Time from the start of the program to the match"
+msgstr "프로그램을 시작해서 매치가 열릴 때까지 걸린 시간"
 
 msgid "`draws`"
 msgstr "`draws`"
@@ -324,4 +334,3 @@ msgstr "프로파일 빌드는 프로파일러가 붙었을 때만 수집하고(
 
 msgid "`MEALKIT_FRAME_MARK()` marks the end of a frame. Both macros are in `mealkit/core/Profile.h`."
 msgstr "`MEALKIT_FRAME_MARK()`는 프레임 끝을 표시한다. 두 매크로는 `mealkit/core/Profile.h`에 있다."
-
