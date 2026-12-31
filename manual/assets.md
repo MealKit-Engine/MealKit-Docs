@@ -181,7 +181,7 @@ hud.score = 점수 <1>{score}</1>점
 The view side uses only keys: `ctx.strings.get("menu.start")`, or `ctx.strings.format("hud.score", {{"score", "12"}})` to fill the `{name}` places.
 `\n` is a line break. Numbered tags such as `<1>...</1>` mark text spans with their own style; the game UI reads them, and translators only move them.
 
-- The default language is `language` in the project settings (`ko`). The game picks another with `--lang en` (later, the settings screen).
+- A game starts in the player's system language when `assets/strings` has it, otherwise in `language` from the project settings (`ko`). The language picked in the settings screen, or with `--lang en`, comes first.
 - A key missing in the chosen language comes from the default language; a key missing everywhere shows the key name and logs one warning.
 - The tables are reloaded when they change.
 - A mod's folder can bring its own text and pictures: after `setAssetOverlays({folder})` (`mealkit/platform/Paths.h`), `<folder>/strings/<language>.txt` is read over the project's table and `<folder>/textures/` is searched before the project's.
