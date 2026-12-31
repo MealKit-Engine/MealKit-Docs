@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 06:02+0000\n"
+"POT-Creation-Date: 2026-12-31 06:28+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -384,8 +384,11 @@ msgstr "**종류 아이콘**: 계층의 각 줄은 오브젝트 색으로 그린
 msgid "**Problems**: a `!` after a name marks something MkRender can see is wrong: a model or image file that doesn't load, a sprite without an image, a kind the project doesn't have, a reflection probe that isn't baked. Red is an error, orange a warning; hover over the row for the reason. Field values (missing rows, required fields) are checked by MkEditor, which knows the game's types, and reported in its **Console**."
 msgstr "**문제**: 이름 뒤의 `!`는 MkRender가 알아볼 수 있는 문제를 뜻한다: 불러오지 못하는 모델이나 이미지 파일, 이미지가 없는 스프라이트, 프로젝트에 없는 종류, 굽지 않은 반사 프로브. 빨강은 오류, 주황은 경고이고, 줄에 마우스를 올리면 이유가 보인다. 필드 값(없는 행, 필수 필드)은 게임의 타입을 아는 MkEditor가 검사해 **콘솔**에 알린다."
 
-msgid "**Search words**: besides a name, the search field takes `t:<kind>` (for example `t:spawn`), `is:hidden`, `is:locked` and `has:problem`, alone or together. Enter selects everything found."
-msgstr "**검색어**: 검색란에는 이름 말고도 `t:<kind>`(예: `t:spawn`), `is:hidden`(숨김), `is:locked`(잠금), `has:problem`(문제 있음)을 따로 또는 함께 쓸 수 있다. Enter를 누르면 찾은 것을 모두 선택한다."
+msgid "**Search words**: besides a name, the search field takes `t:<kind>` (for example `t:spawn`), `is:hidden`, `is:locked`, `is:favorite` and `has:problem`, alone or together. Enter selects everything found."
+msgstr "**검색어**: 검색란에는 이름 말고도 `t:<kind>`(예: `t:spawn`), `is:hidden`(숨김), `is:locked`(잠금), `is:favorite`(즐겨찾기), `has:problem`(문제 있음)을 따로 또는 함께 쓸 수 있다. Enter를 누르면 찾은 것을 모두 선택한다."
+
+msgid "**Color tags and favorites**: right-click objects for a color tag, shown as a bar at the row's left edge, or **Favorite**, which lists them at the top of the hierarchy. Both are your own and are not saved in the scene."
+msgstr "**색 태그와 즐겨찾기**: 오브젝트를 오른쪽 클릭해 색 태그를 붙이면 줄 왼쪽 끝에 색 막대가 보이고, **Favorite**을 고르면 계층 맨 위에 모아 보여 준다. 둘 다 내 설정이며 씬에 저장되지 않는다."
 
 msgid "**Selecting**: **Edit > Select all of this kind** selects every object of the selected object's kind that isn't hidden or locked. `Alt+Left` and `Alt+Right` go back and forward through what you selected before."
 msgstr "**선택**: **편집 > 같은 종류 모두 선택**은 선택한 오브젝트와 같은 종류 중 숨기거나 잠그지 않은 것을 모두 선택한다. `Alt+왼쪽`과 `Alt+오른쪽`은 전에 선택했던 것으로 되돌아가거나 다시 앞으로 간다."
@@ -458,8 +461,8 @@ msgstr "**empty**와 **empty2d** 템플릿으로 만든 새 프로젝트는 쿠�
 msgid "Assets"
 msgstr "에셋"
 
-msgid "The **Assets** window lists models, prefabs, images and scenes, with pictures of models and images (**Pictures**). Drag a file into the viewport to place it on the surface under the mouse; right-click it for **Find uses in this scene**."
-msgstr "**Assets** 창은 모델, 프리팹, 그림, 씬을 보여 주고, 모델과 그림은 사진으로 보여 준다(**Pictures**). 파일을 뷰포트로 끌면 마우스 아래 표면에 놓이고, 오른쪽 클릭하면 **Find uses in this scene**이 있다."
+msgid "The **Assets** window lists models, prefabs, images and scenes, with pictures of models and images (**Pictures**). Drag a file into the viewport to place it on the surface under the mouse; right-click it for **Find uses in this scene**. Files are grouped by folder; a search shows one flat list."
+msgstr "**Assets** 창은 모델, 프리팹, 그림, 씬을 보여 주고, 모델과 그림은 사진으로 보여 준다(**Pictures**). 파일을 뷰포트로 끌면 마우스 아래 표면에 놓이고, 오른쪽 클릭하면 **Find uses in this scene**이 있다. 파일은 폴더별로 묶이고, 검색하면 한 목록으로 보인다."
 
 msgid "Checking the whole project"
 msgstr "프로젝트 전체 검사"
