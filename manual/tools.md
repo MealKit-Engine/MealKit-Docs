@@ -125,6 +125,10 @@ MkQA checks every file of a project at once, each with the tool it belongs to, a
 MkQA.exe --check --project D:\Games\MyGame
 ```
 
+## Memory check
+
+A test can pass while the game reads or writes memory it shouldn't, and crash later on a player's PC. Build the game with memory checkers (`build.bat Sanitize`, on Linux and macOS `pwsh build.ps1 -Config Sanitize`), then tick **Memory check** in MkQA's run settings, or add `--memory-check` to `--run-tests`. Scenarios and random input then run with that build, and a bad access fails the test with the checker's report first. Runs are slower and are not kept in the build history. On Windows the checker is AddressSanitizer. On Linux and macOS it also reports undefined behavior.
+
 ## Files tools share
 
 Tools read and write the project's files, so every MealKit text file (tables, tuning, scenes, `.ui` screens, string tables, bindings, feedback, animation states, cutscenes, dialogue scripts, `mealkit.project`) has a **format line** after its comment header, for example `@format table 1`. Keep that line when you edit a file by hand. When a format changes, the engine and the tools read the older versions and write the new one.

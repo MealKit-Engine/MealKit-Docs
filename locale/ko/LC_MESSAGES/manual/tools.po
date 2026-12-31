@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 23:53+0000\n"
+"POT-Creation-Date: 2026-12-31 06:46+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -216,8 +216,15 @@ msgstr "MkQA는 프로젝트의 모든 파일을 각 파일의 담당 도구로 
 msgid "MkQA.exe --check --project D:\\Games\\MyGame\n"
 msgstr "MkQA.exe --check --project D:\\Games\\MyGame\n"
 
+msgid "Memory check"
+msgstr "메모리 검사"
+
+msgid "A test can pass while the game reads or writes memory it shouldn't, and crash later on a player's PC. Build the game with memory checkers (`build.bat Sanitize`, on Linux and macOS `pwsh build.ps1 -Config Sanitize`), then tick **Memory check** in MkQA's run settings, or add `--memory-check` to `--run-tests`. Scenarios and random input then run with that build, and a bad access fails the test with the checker's report first. Runs are slower and are not kept in the build history. On Windows the checker is AddressSanitizer. On Linux and macOS it also reports undefined behavior."
+msgstr "게임이 써서는 안 되는 메모리를 읽거나 써도 테스트는 통과할 수 있고, 나중에 플레이어의 PC에서 크래시가 난다. 게임을 메모리 검사용으로 빌드하고(`build.bat Sanitize`, Linux와 macOS는 `pwsh build.ps1 -Config Sanitize`), MkQA의 실행 설정에서 **Memory check**를 켜거나 `--run-tests`에 `--memory-check`를 붙인다. 그러면 시나리오와 무작위 입력이 그 빌드로 돌고, 잘못된 접근이 있으면 검사기의 보고를 맨 앞에 두고 테스트가 실패한다. 실행은 더 느리고 빌드 기록에 남지 않는다. Windows의 검사기는 AddressSanitizer다. Linux와 macOS에서는 정의되지 않은 동작도 알린다."
+
 msgid "Files tools share"
 msgstr "도구가 같이 쓰는 파일"
 
 msgid "Tools read and write the project's files, so every MealKit text file (tables, tuning, scenes, `.ui` screens, string tables, bindings, feedback, animation states, cutscenes, dialogue scripts, `mealkit.project`) has a **format line** after its comment header, for example `@format table 1`. Keep that line when you edit a file by hand. When a format changes, the engine and the tools read the older versions and write the new one."
 msgstr "도구가 프로젝트 파일을 읽고 쓰므로, 모든 MealKit 텍스트 파일(표, 튜닝, 씬, `.ui` 화면, 문자열 표, 바인딩, 연출, 애니메이션 상태, 컷신, 대화 대본, `mealkit.project`)에는 주석 머리 다음에 **형식 줄**이 있다(예: `@format table 1`). 파일을 손으로 고칠 때 이 줄을 지우지 않는다. 형식이 바뀌면 엔진과 도구는 예전 버전을 읽고 새 버전으로 쓴다."
+
