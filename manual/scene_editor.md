@@ -173,6 +173,8 @@ The **Look Dev** tab beside the inspector shows one model on a turning stand und
 
 If the model has **shape keys**, there is a slider for each one, to see a face smile or say a vowel. **Reset** sets them back, and **Copy as code** copies the lines that give the game the same face. The sliders don't change the model. For a model that was cut into pieces, **Pieces** pulls them apart, so you see what it breaks into.
 
+**Reference objects** puts a grey ball, a chrome ball and a color chart beside the model, to judge exposure, reflections and color against something known. **LUT** tries a color grade from `assets/lut/`. **Compare** splits the picture: **A** on the left has its own light, lighting model and LUT, and the settings above show on the right. Drag the white line to move the split. **Hold picture** keeps A as it looks now, so you can change a texture, material or shader and see before and after side by side; **Copy current to A** takes the right side's settings.
+
 The **Materials** page of the Look Dev tab lists the shown model's materials, read only. Click a material to tint its triangles in the picture (click again to clear) and see its factors, the size and format of each texture, its style features (outline, wind, rim, dissolve), the glTF meshes that use it, and what loading ignored (for example clearcoat or a second UV set, marked with `!` in the list). Values are changed in Blender, not here.
 
 ## Environment
