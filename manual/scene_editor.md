@@ -48,6 +48,8 @@ Objects can carry a **model** (glTF): drag one from **Assets** into the viewport
 
 **Materials.** To give one object a different material, select it, choose a model file under **Material** in the Inspector, then pick the **Material name**; **(the model's own)** puts the original back.
 
+**Material Library.** **View > Material Library** lists every named material of every model file of the project, with a picture and a search box. Double-click a material to put it on the selected objects, or drag it onto an object in the view or the hierarchy; each is one undo step. **Select objects using this** selects the objects of the open scene that use the picked material, and **Use the model's own material** takes it off the selected ones. This needs MkRender 0.53.0 or newer.
+
 **Collision shapes.** Select an object with a model and choose **Collision** in the inspector: convex hull (the default), box, sphere, capsule, triangle mesh, none, or shapes you place by hand with numbers. The choice is saved in `<model file>.import` next to the model and applies to every object that uses it, and **View > Collision shapes** shows the result. The game follows it where its code creates bodies with `asset::createModelBody`, as projects made from the current templates do.
 
 **Several objects at once.** Select them with `Ctrl` or `Shift` + click, or with a rectangle. The inspector then shows what they share: name, folder, transform, color and the fields all of them have. A dash means the values differ. A new value goes to all of them and is one undo step. The arrow at the end of a row puts the default back.
