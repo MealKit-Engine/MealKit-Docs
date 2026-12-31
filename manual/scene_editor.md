@@ -197,6 +197,14 @@ Under the ruler are the events that the animation state files (`assets/animation
 
 A change is written to the file at once, and **Undo event change** takes it back. During a shared editing session events are read only.
 
+## Cutscenes
+
+**View > Cutscene** shows the project's cutscene files (`assets/cutscenes/<name>.cutscene`). The view becomes the cutscene's camera: press **Play** or drag along the ruler. Turn off **Look through the camera**, or fly the view with the mouse, to go back to your own camera.
+
+Events are changed on the track like in the Animation window, at a time in seconds. **Clip** picks the camera animation, and **Blend in** and **Blend out** set how long the game takes to move to and from its own camera. A change is written to the file at once, and **Undo cutscene change** takes it back.
+
+The camera itself is animated in a 3D tool such as Blender and exported as glTF.
+
 ## Assets
 
 The **Assets** window lists models, prefabs, images and scenes, with pictures of models and images (**Pictures**). Drag a file into the viewport to place it on the surface under the mouse; right-click it for **Find uses in this scene**. Files are grouped by folder; a search shows one flat list.

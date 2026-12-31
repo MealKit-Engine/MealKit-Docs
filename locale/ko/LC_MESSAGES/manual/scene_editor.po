@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 08:18+0000\n"
+"POT-Creation-Date: 2026-12-31 08:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -478,6 +478,18 @@ msgstr "이벤트를 골라 이름을 바꾸거나 **Remove**로 지워요."
 
 msgid "A change is written to the file at once, and **Undo event change** takes it back. During a shared editing session events are read only."
 msgstr "바꾼 내용은 바로 파일에 쓰이고, **Undo event change**로 되돌려요. 함께 편집하는 중에는 이벤트를 읽기만 할 수 있어요."
+
+msgid "Cutscenes"
+msgstr "컷신"
+
+msgid "**View > Cutscene** shows the project's cutscene files (`assets/cutscenes/<name>.cutscene`). The view becomes the cutscene's camera: press **Play** or drag along the ruler. Turn off **Look through the camera**, or fly the view with the mouse, to go back to your own camera."
+msgstr "**View > Cutscene**은 프로젝트의 컷신 파일(`assets/cutscenes/<name>.cutscene`)을 보여 줘요. 화면이 컷신 카메라가 돼요. **Play**를 누르거나 눈금자를 따라 끌어 보세요. **Look through the camera**를 끄거나 마우스로 화면을 날아다니면 내 카메라로 돌아와요."
+
+msgid "Events are changed on the track like in the Animation window, at a time in seconds. **Clip** picks the camera animation, and **Blend in** and **Blend out** set how long the game takes to move to and from its own camera. A change is written to the file at once, and **Undo cutscene change** takes it back."
+msgstr "이벤트는 애니메이션 창처럼 트랙에서 바꾸고, 시간은 초 단위예요. **Clip**에서 카메라 애니메이션을 고르고, **Blend in**과 **Blend out**으로 게임이 자기 카메라에서 옮겨 가고 돌아오는 시간을 정해요. 바꾼 내용은 바로 파일에 쓰이고, **Undo cutscene change**로 되돌려요."
+
+msgid "The camera itself is animated in a 3D tool such as Blender and exported as glTF."
+msgstr "카메라 움직임 자체는 Blender 같은 3D 도구에서 만들어 glTF로 내보내요."
 
 msgid "Assets"
 msgstr "에셋"
