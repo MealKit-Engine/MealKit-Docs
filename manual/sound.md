@@ -263,6 +263,35 @@ ctx.audio.setPosition(m_motor, position);
 
 In MkAudio, **Add > Sound without a file** makes one, with a slider for each key and a gas pedal to try a motor. An older engine warns and leaves the part silent. The co-op sample has a quiet wind made this way.
 
+### Actions
+
+An event can do things beside sounding, so a sound designer can change the mix, the music or other sounds without game code:
+
+```text
+event boss_roar
+clips sounds/roar.wav
+do start snapshot fear on
+do start stop birds fade 1
+do start play rumble with
+do start music boss after 0.5
+do end snapshot fear off
+```
+
+Each `do` line says when (`start` or `end` of the sound) and what:
+
+| Line | What happens |
+|---|---|
+| `play EVENT` | Another event plays at the same place with the same parameters. With `with`, it follows this sound and stops when this sound is over |
+| `stop EVENT` | Every sound of that event stops. An event that stops its own name stops the others, so only the newest is heard |
+| `snapshot NAME on` or `off` | Turns a snapshot on or off |
+| `set PARAMETER VALUE` | Sets a global parameter, to a number or a state |
+| `music TRACK` or `music none` | Switches the music, or stops it |
+
+- `after SECONDS` makes any of them wait, and `stop` and `music none` take `fade SECONDS`.
+- A `start` line that still waits is dropped when the sound is stopped, but not when it is simply over.
+- A sound that never started (a limit, a cooldown, its chance) does nothing, and stopping all sounds starts nothing.
+- MkAudio edits them in the **Actions** section of an event, and **Problems** reports names that don't exist and events that start each other for ever.
+
 (mkaudio)=
 ### MkAudio
 
@@ -766,6 +795,10 @@ The first word is a name you choose, the second the kind. `<name>.<key>` sets a 
 | `tremolo` | Volume goes up and down | `rate`, `depth` |
 | `pitch` | Higher or lower at the same speed. For voices and creatures, not for music; about 25 ms late | `semitones`, `mix` |
 | `stereo` | Narrower or wider; `cross` lets each ear hear some of the other side, which is easier on headphones | `width`, `cross` |
+| `filter` | One band with a resonance: `lowpass`, `highpass`, `bandpass`, `notch` or `peak` | `type`, `cutoff` (Hz), `q`, `gain` (dB, of a peak) |
+| `gate` | Silences what is quieter than the threshold, such as hiss and long tails | `threshold`, `range`, `attack`, `hold`, `release` |
+| `phaser` | A swirl of notches that wander | `rate`, `depth`, `feedback`, `mix` |
+| `crusher` | Fewer bits and a lower sample rate, like an old console or a broken radio | `bits`, `sampleRate` (Hz), `mix` |
 
 - A bus has at most 8 effects and an event 4. Every sound of an event has its own copy, so put costly ones on a bus, above all `convolution`.
 - The effect of an event rings on after the sound has ended, up to 10 seconds. `playing` is already false then.
