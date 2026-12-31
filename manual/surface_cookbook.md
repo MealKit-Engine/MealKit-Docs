@@ -100,6 +100,8 @@ float3 surfOffset(VertexInput input)
 
 You can also build a surface shader from nodes. In MkRender, choose **View > Material Graph**, type a name and press **New**.
 
+In the graph, drag a box or `Ctrl` + click to select nodes, then press `Ctrl+C`, `X` or `V` to copy, cut or paste them, or `Ctrl+D` to duplicate. The links between them come along, and you can paste into another graph. Right-click the canvas and choose **Comment** to add a note, and type its text beside the canvas. `Ctrl+G` groups the selection (`Ctrl+Shift+G` ungroups). Click a group's title to select and name it, or drag the title to move everything in it.
+
 Right-click the canvas to add a node, drag from a pin to another to connect them, and press Delete to remove what is selected. Connect only the outputs you want to change: the rest keep what the material gives.
 
 The window shows the graph on a sphere or a plane while you edit, lit as a plain white material, with each parameter at its default. It needs no running editor. If the code does not compile, the last picture stays and the error is shown under it.

@@ -60,6 +60,8 @@ After a crash, the next start with the project asks whether to recover the unsav
 
 **Measuring.** Press `M` and click two points. The view shows the distance. Hold `V` to catch corners, and press `Esc` to stop.
 
+**GPU time and pictures.** Open **Stats** and expand **GPU time graph** to see the times of the frame and of each pass over recent frames; click a pass name to hide its line. **File > Capture pictures...** saves the current view at twice or four times its size, or at a width you type (up to four times). To make a turntable, select objects, frame the shot, set the number of frames and press **Save turntable**: MkRender circles the selection and writes numbered PNGs. Pictures are taken in the lit view and saved in the project's `art/captures` folder.
+
 **Replacing.** Select objects, then right-click a model or prefab in **Assets** and choose **Replace the selection with this**. The new objects take their places.
 
 ## Layers
@@ -102,6 +104,8 @@ A terrain is a heightmap stretched over its object's box: black is the bottom of
 - **Size**: the object's scale is the terrain size: x and z are the width and depth, y the height range. Rotation is ignored.
 - **Brushes**: select the terrain, press `B` (or tick **Brush** in the inspector) and drag with the left mouse button. **Raise** and **Lower** push the ground, **Flatten** levels it to the height where the stroke started, **Smooth** softens it. **Radius** and **Strength** set the size and speed. Each stroke is one undo step; saving the scene writes the heightmap file.
 
+- **Erode** and **Stamp**: drag with **Erode** to let rain cut gullies into slopes. With **Stamp**, choose Hill, Mountain, Mesa or Crater with its height and radius and click to place it (Shift turns it upside down).
+
 ### Scatter layers
 
 A scatter layer paints thousands of copies of one model, such as grass, rocks or small props, onto terrain and floors. They are only for looks: players walk through them, and they are not part of the multiplayer content check.
@@ -109,6 +113,8 @@ A scatter layer paints thousands of copies of one model, such as grass, rocks or
 - **Add**: **Add > Scatter layer**, then **New instance file** in the inspector. Set its **Model**, **Density** and size range.
 - **Paint**: with the layer selected and the brush on, drag with the left mouse button. Copies land on whatever is below. Hold Shift (or pick **Erase**) to remove them. Each stroke is one undo step.
 - The copies are saved to `assets/terrain/<scene>_<id>.scatter` when you save the scene. Make one layer per model.
+
+- **Limit slope** and **Limit height** keep new copies on ground within those ranges; the readout beside the cursor shows what is under the brush. **Sink** pushes new copies a little into the ground so they don't float on slopes. They always stand upright.
 
 ## Sprites
 
@@ -198,6 +204,9 @@ Under the ruler are the events that the animation state files (`assets/animation
 - pick an event to rename it or **Remove** it.
 
 A change is written to the file at once, and **Undo event change** takes it back. During a shared editing session events are read only.
+
+To see how a state plays, choose **State preview**, then a state file and a state. For a blend state, drag the parameter sliders (or the point in the square) to see how the clips mix. The transition buttons fade to the next state as the game would, without checking their conditions. Tick **Joints** to see the name and position of each joint on the posed character.
+
 
 ## Cutscenes
 
