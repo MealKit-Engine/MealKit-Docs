@@ -344,7 +344,9 @@ MkQA uses this: in its report list, **Save as Scenario** turns a bug report's, c
 
 **Build first, then test.** **Build first** in the run settings (or `--build` on the command line) builds the game with the engine's build script before the tests, so they never run an old game. A build that fails stops the run.
 
-**Which change broke it.** On a failing test, **Find the Change** (or `MkQA --bisect <test>`) builds earlier commits in a copy of your repository and runs the test on each until it can name the commit that broke it. Your own files are not touched, and a commit that does not build is stepped over. It works for a game project in a git repository; a change in the engine itself is not found. The first build in the copy takes as long as a full build.
+**Which change broke it.** On a failing test, **Find the Change** (or `MkQA --bisect <test>`) builds earlier commits in a copy of your repository and runs the test on each until it can name the commit that broke it. Your own files are not touched, and a commit that does not build is stepped over. It works for a game project in a git repository; **Search the Engine** (`--engine`) goes through the engine's commits instead, for a test that broke after an engine update; it needs the engine as a git checkout. The first build in the copy takes as long as a full build.
+
+**Code coverage.** **Measure Coverage** in **Build History** (or `MkQA --run-tests --coverage --build`) shows which lines of your game's code the scenarios and random input ran, the least covered files first, with a page that marks every line. It works on Linux and macOS and needs LLVM's `llvm-cov`, `llvm-profdata` and clang's profile runtime.
 
 **Known failures.** **Mute...** keeps a failure you already know about from failing the run while somebody works on it. The test still runs and shows what it found. The mute is written to `qa/muted.txt` for the whole team and ends after 14 days unless you choose otherwise.
 
@@ -359,7 +361,7 @@ budget frame 16.6
 budget arena memory 800
 ```
 
-MkQA plays each one with `--benchmark` ({doc}`performance`) three times and takes the middle of every value. The test fails over a budget (`frame`, `p99`, `worst`, `tick`, `gpu` and `load` in milliseconds, `memory` and `gpumemory` in MB, `allocations`), or when a value is 20% more than in the last builds on the same PC. A chart shows each value over the builds. When the game does more on purpose, **Accept as Usual** starts from the new numbers.
+MkQA plays each one with `--benchmark` ({doc}`performance`) three times and takes the middle of every value. The test fails over a budget (`frame`, `p99`, `worst`, `tick`, `gpu` and `load` in milliseconds, `memory` and `gpumemory` in MB, `allocations`), or when a value is 20% more than in the last builds on the same PC. A chart shows each value over the builds. When the game does more on purpose, **Accept as Usual** starts from the new numbers. The last run is also drawn frame by frame, and **hitches** (frames over twice the usual one and 8 ms over it) are counted, so `budget hitches 3` can fail a run that stutters.
 
 **Picture tests.** `tests/golden/shots.txt` names shots, and MkQA compares what is drawn now with the picture you approved:
 
