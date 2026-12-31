@@ -97,6 +97,7 @@ Window options (`--bot`, `--vsync`, `--fps`, `--size`, `--debug`, `--mute`, `--d
 | `[scene file]` | Open this scene |
 | `--lang <code>` | Editor language for this run only (the saved setting is not changed; used for documentation screenshots) |
 | `--frames <n>` | Exit after n frames |
+| `--check-files`, `--check-file <file>` | Check the project's table files, or one, without a window (exit 1 on an error) |
 | `--capture <png>` | Save a screenshot before exiting |
 | `--view-mode <n>` | Start in a view mode: 1 wireframe, 2 normals, 3 LOD level, 4 overdraw, 5 material features, and more numbers for the lighting debug views of MkRender ({doc}`../manual/editor`) |
 | `--gpu-capture` | Load RenderDoc or PIX if installed: the Profiler window's camera button and `F11` capture the next frame |

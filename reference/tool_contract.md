@@ -85,6 +85,8 @@ All paths start with `url` (it contains the token). Responses are JSON.
 The topic `stats` sends the performance numbers about four times a second: frame times, and when present `game` (tick, simulation time), `session` (players, round trip, traffic), `render` (draw calls, GPU time, memory) and `audio` (voices).
 Requests are handled on the engine's main thread between frames, so a service changes engine state safely.
 
+A screen or an effect that isn't saved yet is shown with `POST assets/preview?path=<file under assets>&session=<id>` and the whole text as the body, for 5 seconds after the last request; an empty body goes back to the file, and `GET assets/previews` lists what is shown. The C++ client is `mkcontract/Preview.h` (engine 0.9.77). Every file format the engine and the tools read is written down in the contract's `docs/FORMATS.md`.
+
 A tool can let unsaved edits of the events file be heard with `POST audio/preview`: a form body with a random word as `session` and the whole file as `text`. The engine writes nothing. The preview ends 5 seconds after the last request of that session, or when the file on disk changes; `end=1` ends it at once. A text with errors is refused (400) and changes nothing, and an engine older than mkaudio 0.11.0 answers 404. The fields and answers are in the contract's "Audio service".
 `POST audio/snapshot` turns a snapshot on or off or sets its intensity, and `POST audio/output` chooses the output preset. An engine older than mkaudio 0.12.0 answers 404 to both.
 `GET audio/state?notices=<number>` also gives what sounds and music did after that number: started, ended, markers, beats. An engine older than mkaudio 0.13.0 leaves it out.

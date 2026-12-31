@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 23:49+0000\n"
+"POT-Creation-Date: 2026-12-30 23:53+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -200,9 +200,21 @@ msgstr "엔진의 `tools\\live_probe.ps1`은 프로젝트에서 무엇이 실행
 msgid "powershell -ExecutionPolicy Bypass -File tools\\live_probe.ps1 -Project D:\\Games\\MyGame -Events 2\n"
 msgstr "powershell -ExecutionPolicy Bypass -File tools\\live_probe.ps1 -Project D:\\Games\\MyGame -Events 2\n"
 
+msgid "With a game running, or the editor playing, the MkUI Designer and MkFx show what you change in a screen or an effect before you save it. Saving, or closing the tool, goes back to the file."
+msgstr "게임이 실행 중이거나 에디터에서 플레이 중이면, MkUI Designer와 MkFx에서 화면이나 이펙트를 바꾼 내용이 저장하기 전에 바로 보입니다. 저장하거나 도구를 닫으면 파일 내용으로 돌아갑니다."
+
 #, python-brace-format
 msgid "How tools use the connection is in {doc}`../reference/tool_contract`."
 msgstr "도구가 연결을 쓰는 방법은 {doc}`../reference/tool_contract`에 있다."
+
+msgid "Check the whole project"
+msgstr "프로젝트 전체 검사"
+
+msgid "MkQA checks every file of a project at once, each with the tool it belongs to, and lists the errors and warnings:"
+msgstr "MkQA는 프로젝트의 모든 파일을 각 파일의 담당 도구로 한 번에 검사하고 오류와 경고를 보여 줍니다:"
+
+msgid "MkQA.exe --check --project D:\\Games\\MyGame\n"
+msgstr "MkQA.exe --check --project D:\\Games\\MyGame\n"
 
 msgid "Files tools share"
 msgstr "도구가 같이 쓰는 파일"
