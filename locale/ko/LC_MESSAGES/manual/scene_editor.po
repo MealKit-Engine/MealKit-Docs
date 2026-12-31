@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 16:46+0000\n"
+"POT-Creation-Date: 2026-12-31 16:54+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -193,6 +193,9 @@ msgstr "물체는 **모델**(glTF)을 가질 수 있다: **Assets**에서 뷰포
 
 msgid "**Materials.** To give one object a different material, select it, choose a model file under **Material** in the Inspector, then pick the **Material name**; **(the model's own)** puts the original back."
 msgstr "**머티리얼.** 물체 하나에만 다른 머티리얼을 입히려면 물체를 고르고 인스펙터의 **Material**에서 모델 파일을 고른 다음 **Material name**을 고른다. **(the model's own)**를 고르면 원래대로 돌아간다."
+
+msgid "**Material Library.** **View > Material Library** lists every named material of every model file of the project, with a picture and a search box. Double-click a material to put it on the selected objects, or drag it onto an object in the view or the hierarchy; each is one undo step. **Select objects using this** selects the objects of the open scene that use the picked material, and **Use the model's own material** takes it off the selected ones. This needs MkRender 0.53.0 or newer."
+msgstr "**재질 라이브러리.** **View > Material Library**는 프로젝트의 모든 모델 파일에 있는 이름 있는 재질을 그림, 검색 상자와 함께 보여 준다. 재질을 더블클릭하면 선택한 물체에 입히고, 뷰나 계층의 물체에 끌어 놓아도 된다. 각각 실행 취소 한 번으로 되돌린다. **Select objects using this**는 열린 씬에서 고른 재질을 쓰는 물체를 선택하고, **Use the model's own material**은 선택한 물체에서 그 재질을 뺀다. MkRender 0.53.0 이상이 필요하다."
 
 msgid "**Collision shapes.** Select an object with a model and choose **Collision** in the inspector: convex hull (the default), box, sphere, capsule, triangle mesh, none, or shapes you place by hand with numbers. The choice is saved in `<model file>.import` next to the model and applies to every object that uses it, and **View > Collision shapes** shows the result. The game follows it where its code creates bodies with `asset::createModelBody`, as projects made from the current templates do."
 msgstr "**충돌 모양.** 모델이 있는 물체를 고르고 인스펙터의 **Collision**에서 볼록 껍질(기본), 상자, 구, 캡슐, 삼각형 메시, 없음, 또는 숫자로 직접 놓는 모양 중에서 고른다. 선택은 모델 옆의 `<모델 파일>.import`에 저장되고 그 모델을 쓰는 모든 물체에 적용되며, **View > Collision shapes**로 결과를 본다. 게임은 `asset::createModelBody`로 바디를 만드는 곳에서 이를 따른다(지금 템플릿으로 만든 프로젝트가 그렇다)."
