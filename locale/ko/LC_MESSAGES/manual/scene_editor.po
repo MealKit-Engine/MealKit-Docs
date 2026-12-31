@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 15:24+0000\n"
+"POT-Creation-Date: 2026-12-31 15:38+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -191,6 +191,9 @@ msgstr "**블록아웃.** 모델이 생기기 전에 레벨의 모양을 시험�
 msgid "Objects can carry a **model** (glTF): drag one from **Assets** into the viewport, or set the **Model** field. See {doc}`assets`. A skinned model plays the clip chosen in the inspector's **Clip** box (the object's `anim` field) in a loop; **View > Play animations** stops them."
 msgstr "물체는 **모델**(glTF)을 가질 수 있다: **Assets**에서 뷰포트로 끌어 놓거나 **Model** 필드를 정한다. {doc}`assets` 참고. 스킨 모델은 인스펙터 **Clip** 상자에서 고른 클립(물체의 `anim` 필드)을 반복 재생한다. **View > Play animations**로 멈춘다."
 
+msgid "**Materials.** To give one object a different material, select it, choose a model file under **Material** in the Inspector, then pick the **Material name**; **(the model's own)** puts the original back."
+msgstr "**머티리얼.** 물체 하나에만 다른 머티리얼을 입히려면 물체를 고르고 인스펙터의 **Material**에서 모델 파일을 고른 다음 **Material name**을 고른다. **(the model's own)**를 고르면 원래대로 돌아간다."
+
 msgid "**Collision shapes.** Select an object with a model and choose **Collision** in the inspector: convex hull (the default), box, sphere, capsule, triangle mesh, none, or shapes you place by hand with numbers. The choice is saved in `<model file>.import` next to the model and applies to every object that uses it, and **View > Collision shapes** shows the result. The game follows it where its code creates bodies with `asset::createModelBody`, as projects made from the current templates do."
 msgstr "**충돌 모양.** 모델이 있는 물체를 고르고 인스펙터의 **Collision**에서 볼록 껍질(기본), 상자, 구, 캡슐, 삼각형 메시, 없음, 또는 숫자로 직접 놓는 모양 중에서 고른다. 선택은 모델 옆의 `<모델 파일>.import`에 저장되고 그 모델을 쓰는 모든 물체에 적용되며, **View > Collision shapes**로 결과를 본다. 게임은 `asset::createModelBody`로 바디를 만드는 곳에서 이를 따른다(지금 템플릿으로 만든 프로젝트가 그렇다)."
 
@@ -302,6 +305,9 @@ msgstr "**브러시**: 지형을 고르고 `B`를 누르거나(인스펙터의 *
 
 msgid "**Erode** and **Stamp**: drag with **Erode** to let rain cut gullies into slopes. With **Stamp**, choose Hill, Mountain, Mesa or Crater with its height and radius and click to place it (Shift turns it upside down)."
 msgstr "**Erode**와 **Stamp**: **Erode**로 끌면 빗물이 비탈에 골을 판다. **Stamp**는 Hill, Mountain, Mesa, Crater 중 하나와 높이, 반지름을 고르고 클릭해 올린다 (Shift는 거꾸로)."
+
+msgid "**Holes**: pick the **Hole** brush on a terrain and drag to cut through the ground; hold Shift to fill it again. Holes cannot be cut during a co-edit session."
+msgstr "**구멍**: 지형에서 **Hole** 브러시를 고르고 끌면 땅이 뚫린다. Shift를 누른 채 끌면 다시 메운다. 공동 편집 중에는 구멍을 뚫을 수 없다."
 
 msgid "Scatter layers"
 msgstr "흩뿌리기 레이어"
