@@ -721,7 +721,7 @@ msgid "Comparing versions"
 msgstr "버전 비교"
 
 msgid "**View > Compare Versions** lists what differs between the open scene, with its unsaved edits, and another version of the file. **Last commit** reads it from git (the project has to be a git repository with a commit that holds the scene), **Saved file** reads the file on disk and **Another file...** any scene file, such as a copy someone sent you. Each object is listed as added, removed or changed, with the values before and after; the environment comes first. A click on an object selects it. The list does not follow later edits: compare again to refresh it."
-msgstr"**View > 버전 비교**는 열린 씬(저장하지 않은 편집 포함)과 파일의 다른 버전이 어떻게 다른지 목록으로 보여줍니다. **마지막 커밋**은 git에서 읽고(프로젝트가 git 저장소이고 그 씬이 든 커밋이 있어야 합니다), **저장된 파일**은 디스크의 파일을, **다른 파일...**은 누가 보내 준 사본 같은 아무 씬 파일을 읽습니다. 오브젝트마다 추가됨, 삭제됨, 변경됨으로 표시하고 이전 값과 이후 값을 보여주며, 환경이 맨 앞에 옵니다. 오브젝트를 누르면 선택됩니다. 목록은 이후의 편집을 따라가지 않으므로, 다시 비교하면 갱신됩니다."
+msgstr "**View > 버전 비교**는 열린 씬(저장하지 않은 편집 포함)과 파일의 다른 버전이 어떻게 다른지 목록으로 보여줍니다. **마지막 커밋**은 git에서 읽고(프로젝트가 git 저장소이고 그 씬이 든 커밋이 있어야 합니다), **저장된 파일**은 디스크의 파일을, **다른 파일...**은 누가 보내 준 사본 같은 아무 씬 파일을 읽습니다. 오브젝트마다 추가됨, 삭제됨, 변경됨으로 표시하고 이전 값과 이후 값을 보여주며, 환경이 맨 앞에 옵니다. 오브젝트를 누르면 선택됩니다. 목록은 이후의 편집을 따라가지 않으므로, 다시 비교하면 갱신됩니다."
 
 msgid "Command line"
 msgstr "명령줄"
