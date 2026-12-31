@@ -223,6 +223,8 @@ Light bounces: a red wall tints the floor beside it, and a corner the sun does n
 - One volume is lit at a time: the smallest one the camera is inside, or else the nearest. On entering another one, its light fades in over about half a second.
 - It follows moving objects and lights with a short delay. It costs graphics card time while something moves and works only at the **High** quality level.
 
+**Without a volume**: **View > Project Settings > Screen space global illumination** lets everything lit on screen color its surroundings. Nothing has to be placed and small details bounce light too, but only what is in the picture counts: turn the camera away from a red wall and its tint goes. It works with the Pbr lighting model at the **High** quality level, not in browsers, and is one of the most costly effects. Both can be on together.
+
 The scene view shows it while the game look is on. Games that call `render::applyPostAreas` (see **Post areas**) need no other code.
 
 ## Water surface
@@ -246,6 +248,8 @@ An **Occluder** is an invisible box that tells the game what blocks the view. Ob
 - The scene view leaves hidden objects out as well, so mistakes show up while you work. Occluders do not collide, and they do not change shadows or reflections in water.
 
 New projects from the **empty** template use occluders. In an older project a programmer adds `render::addSceneOccluders(scene, list)` where the view code draws the scene ({doc}`game_code`). Area lights need no code.
+
+**Without boxes**: **View > Project Settings > Cull on the graphics card** with **Skip hidden objects** finds hidden objects by itself, every frame, from what is really drawn. It is meant for scenes with thousands of objects; in a small open scene it costs more than it saves. Animated characters and translucent objects are not covered, and it does not work in browsers. The picture is the same with and without it.
 
 ## Post areas
 
