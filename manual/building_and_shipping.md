@@ -15,6 +15,17 @@ Other configurations of the build script: `ClangCL`, `Vulkan`, `VulkanEditor`, `
 The Editor and Release builds use different CRTs and library kinds, so they live in separate folders.
 The shipped exe stays a single static file and never links the editor. Dear ImGui is only in development builds and the editor (see {doc}`debug_ui`): the export builds the game again in its own folder with the debug UI turned off, so the first export takes longer.
 
+### Built engine libraries
+
+An engine installed by MkManager brings its libraries already built, so the Release, Export and (on Linux) Headless builds of a project compile only the game. The engine is compiled from source, which takes several minutes the first time, when its built libraries don't fit:
+
+- The project leaves out an engine module, or its copy in `modules/` was edited or has another version than the engine's.
+- The project uses Steam or Epic Online Services and their SDK is in the engine folder.
+- The compiler is older than the one that built the engine, or, on Linux, not Clang.
+- The build is for another configuration, such as Debug, Profile, the browser or Android.
+
+The build output says which of these it was, in a line that starts with "Compiling the engine from source". The built libraries are not optimized together with the game's code. For the last bit of speed in a release, set `MEALKIT_PREBUILT=0` in the environment: the engine is then compiled from source and link-time optimization covers both.
+
 (export)=
 ## Release build (export)
 
