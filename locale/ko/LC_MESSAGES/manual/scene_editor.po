@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 08:23+0000\n"
+"POT-Creation-Date: 2026-12-31 08:27+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -183,6 +183,9 @@ msgstr "**경기 영역**과 **상자 생성 영역**: 보이지 않는 영역 �
 #, python-brace-format
 msgid "**Water volume**: a box whose top face is the water surface. **Buoyancy** above 1 floats bodies, below 1 sinks them; the two drag values slow them. **Flow** is a current: the water's velocity along x and z, which carries bodies and swimmers. It has no look of its own: put a decoration with a water material over it for the surface. Rotation is ignored. See {doc}`game_code`."
 msgstr "**물 영역**: 윗면이 수면인 상자. **부력**이 1보다 크면 바디가 뜨고 1보다 작으면 가라앉으며, 두 저항 값은 움직임을 늦춘다. **Flow**는 물살(x, z 방향의 물 속도)이며 바디와 헤엄치는 캐릭터를 떠내려 보낸다. 자체 모습은 없으므로 수면은 물 머티리얼을 쓴 장식을 위에 얹는다. 회전은 무시한다. {doc}`game_code` 참고."
+
+msgid "**Blockout.** To try a level's shape before there are models, **Add > Stairs** and **Add > Room** make them out of solid boxes: set the sizes, then **Add the stairs** or **Add the room**. The boxes are ordinary objects in one folder. **View > Collision boxes** draws the edges of every solid box."
+msgstr "**블록아웃.** 모델이 생기기 전에 레벨의 모양을 시험해 보려면 **Add > Stairs**와 **Add > Room**으로 충돌 상자 오브젝트를 모아 만들어요. 크기를 정한 뒤 **Add the stairs**나 **Add the room**을 누르세요. 상자들은 한 폴더에 든 보통 오브젝트예요. **View > Collision boxes**는 모든 충돌 상자의 모서리를 그려요."
 
 #, python-brace-format
 msgid "Objects can carry a **model** (glTF): drag one from **Assets** into the viewport, or set the **Model** field. See {doc}`assets`. A skinned model plays the clip chosen in the inspector's **Clip** box (the object's `anim` field) in a loop; **View > Play animations** stops them."
