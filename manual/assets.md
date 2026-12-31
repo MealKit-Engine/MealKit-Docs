@@ -181,13 +181,25 @@ hud.score = 점수 <1>{score}</1>점
 The view side uses only keys: `ctx.strings.get("menu.start")`, or `ctx.strings.format("hud.score", {{"score", "12"}})` to fill the `{name}` places.
 `\n` is a line break. Numbered tags such as `<1>...</1>` mark text spans with their own style; the game UI reads them, and translators only move them.
 
-- The default language is `language` in the project settings (`ko`). The game picks another with `--lang en` (later, the settings screen).
+- A game starts in the player's system language when `assets/strings` has it, otherwise in `language` from the project settings (`ko`). The language picked in the settings screen, or with `--lang en`, comes first.
 - A key missing in the chosen language comes from the default language; a key missing everywhere shows the key name and logs one warning.
 - The tables are reloaded when they change.
 - A mod's folder can bring its own text and pictures: after `setAssetOverlays({folder})` (`mealkit/platform/Paths.h`), `<folder>/strings/<language>.txt` is read over the project's table and `<folder>/textures/` is searched before the project's.
 - **Every character must be in a font.** Before the game builds, `mealkit_stringcheck` checks that each character of the tables is in one of the fonts in `assets/fonts` (`.ttf`, `.otf`, `.ttc`). A missing one stops the build with `error STR001` and the line. Put a font's license next to it as a `.txt` file; the release build adds it to the notices.
 
 The example uses Pretendard (SIL Open Font License) for Korean and English.
+
+### Names of your fields in the editor
+
+The names that [Tuning], [Simulation State] and the inspector show for your own data come from the code: the label of a `MEALKIT_FIELD`, its `group=`, and a scene object's `kObjectLabel`. Write them in English. For an editor in another language add `assets/strings/editor.<language>.txt` with one `English = translation` per line:
+
+```text
+# assets/strings/editor.ko.txt
+Jump pad = 점프대
+Jump power (m/s) = 점프 힘 (m/s)
+```
+
+A name without a line stays English. The file is read when the project opens. It isn't a language of the game, so players never see it.
 
 ## Content hash
 

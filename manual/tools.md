@@ -94,6 +94,15 @@ Save = Speichern
 
 Keep marks such as `%d` and `%s` as they are and in the same order; a line where they differ is ignored. To see all texts, open the `strings/ko.txt` next to a tool's program, and the engine's `engine/res/strings/ko.txt` for the editor.
 
+## Look, help and assets
+
+These work the same in the editor, MkManager and the tools.
+
+- **Theme and sizes**: a dark theme (the default), a light one, high contrast, or the one your system uses; the size of everything; and the size of text alone. Change them in a tool's **Settings** (`Ctrl+,`), the editor's **Preferences** or MkManager's **Settings > General**. Programs that are open follow at once. On Linux the tools can also open in a native Wayland window, from their next start.
+- **Panel layouts**: **View > Layouts** saves the arrangement of a tool's panels under a name and brings it back.
+- **Help**: **Help > Manual** (`Shift+F1`) opens this manual, in English or Korean, at the page about the window you are in.
+- **Assets**: where a tool asks for a file of the project, its picker shows thumbnails, and you can drag an asset from the editor or another tool onto the field.
+
 ## Live connection
 
 While a development build of the game or the editor runs, tools can connect to it to change values and read its state without restarting, like FMOD's Live Update. The editor and every development game window (the game's `build\windows\Release`, `Debug` or `Profile` exe) open a small server on this computer only, and write how to reach it in the project's `build\live\` folder. Export builds (**Build > Build Active Profile** with an export profile, or `build.bat Export`) do not have it.

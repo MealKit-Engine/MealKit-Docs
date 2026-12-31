@@ -263,10 +263,12 @@ ctx.audio.setPosition(m_motor, position);
 
 In MkAudio, **Add > Sound without a file** makes one, with a slider for each key and a gas pedal to try a motor. An older engine warns and leaves the part silent. The co-op sample has a quiet wind made this way.
 
+(mkaudio)=
 ### MkAudio
 
 MkAudio is a separate program for sound designers ([MkAudio](https://github.com/MealKit-Engine/MkAudio), free, MIT). Open it from the editor's **Tools** menu once it is installed ({doc}`tools`), or start it with `MkAudio --project <project folder>`.
 
+- **Assets**: the project's sound files with thumbnails of their waveform. Drag one onto an event or a clip field, also from the editor's **Assets** ({doc}`tools`).
 - **Events**: the list of events, with add, duplicate and delete. Events with a missing clip are red. Double-click an event to play it. Ctrl and Shift click select several, and a change then goes to all of them. Events can have a folder, tags (search for `tag:combat`) and a color, and be muted or soloed while you listen.
 - **Event**: every setting of the selected event. Clips are picked from the `.wav` and `.ogg` files under `assets/`. Each clip shows its waveform and length; click it to hear that file alone. Parameters, modulators and curves have a graph each: double-click a curve to add a point, drag to move one, right-click for the shapes. The **Preset** row picks a preset; values that differ from it are bold. The 3D section draws the distance fade.
 - **Buses**: a mixer with a strip per bus: fader, level meter, mute, solo, effects and sends. Drag an effect to change the order. **Table** shows the buses as a list, where the effects button of a bus turns on reverb, sets ducking and holds the fixed effects (below).
@@ -958,6 +960,7 @@ reaction Push.local
 
 Assets > Data > Feedback lists the game's event kinds and their reactions. Edits are saved automatically and a playing game picks them up at once (the file can also be edited in the **Text** window). **Preview** plays the reactions of the selected kind right now, even while editing.
 
+(mkfx)=
 ### Particle effects
 
 A particle effect is one file, `assets/effects/<name>.fx`, with one or more **emitters**: an explosion can be smoke, fire and sparks, each with its own start time, movement and look.

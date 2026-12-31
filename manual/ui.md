@@ -476,6 +476,12 @@ end
 - The game moves the item itself: in the action, `dragNode` and `dragIndex` say what was dropped, `node` and `listIndex` where.
 - With the mouse, press and drag. On a touch screen inside a scroll area, hold for a moment first. With a gamepad, `ui.confirm` picks up and puts down and `ui.back` cancels; if the node is a button too, add an action `ui.pick` to `assets/input.bindings` to pick it up.
 
+### Sounds, languages and stand-in texts
+
+`sound <moment> <event>` plays a sound event of `assets/*.events`. The moments are `press`, `focus`, `change`, `open`, `close` and `refuse` (pressed while disabled). On a node it is that node's sound; in a style or in `ui/theme.ui` it is every widget's, and `sound press none` keeps one quiet. The game plays them for you.
+
+`fonts <language> <file> ...` in `ui/theme.ui` says which fonts a language uses first, for texts without a `font` line and for letters another font doesn't have.
+
 ## Reading a screen aloud
 
 With the player setting "Read menus aloud" ({doc}`settings`) the system's voice reads the game's screens. Most of it needs no work: a button says the text in it, a slider its percentage. These lines say the rest:
@@ -639,6 +645,19 @@ Screens are edited in the **MkUI Designer**, a separate tool from the MkUI repos
 `MkUI.exe --theme-check --project <folder>` lists theme entries nothing uses and fails when a screen uses a name the theme doesn't have.
 
 `MkUI.exe --convert --project <folder>` rewrites `.ui` files of an older format version, those of the project's modules too; `--dry-run` only lists them. There is only version 1 so far, so it finds nothing to do yet. A game reads older files either way.
+
+### Working across screens
+
+- **Find** (`Ctrl+Shift+F`) finds a name, text, action or color in every screen and the theme, and replaces the ticked places at once, as one undo step.
+- **Back** and **Forward** (`Alt+Left`, `Alt+Right`) go through the screens that were open. **Assets** shows pictures, screens and fonts with small pictures; drag one onto the preview.
+- **Paste look** (`Ctrl+Shift+V`) gives the selected nodes only the look of the copied one.
+- The eye and lock in a **Tree** row hide a node from the preview or keep the mouse off it. **View > Rulers and guides** adds your own guides. Neither changes the `.ui` file.
+- Screens that came with modules are listed under each module's name. Saving a change makes your own copy in `assets/ui`, and the module stays as it was.
+- **Show unsaved edits in the game** draws them in a running game before you save. When a file changed on disk while you have edits, **Put both together** merges them.
+
+### Click tests
+
+In **Tests**, press the record button, use the screen in the preview and stop: what you pressed and the actions it sent are a test in `art/ui/tests`. `MkUI.exe --ui-test --project <folder>` runs them without a window and fails when one fails. `MkUI.exe --diff` and `--merge` compare and merge `.ui` files by nodes and properties.
 
 ### Checking how a screen looks
 
