@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 10:25+0000\n"
+"POT-Creation-Date: 2026-12-31 11:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -369,6 +369,9 @@ msgstr "**닫힌 고리**: 마지막 점이 첫 점으로 이어진다. 열린 �
 msgid "**In game code**: `scene::readPath(entity)` gives the points in world space and the length in whole millimeters; the `ai` module's `ai::patrolTarget` walks it (see the module's own docs)."
 msgstr "**게임 코드에서**: `scene::readPath(entity)`가 월드 좌표의 점과 밀리미터 단위 길이를 주고, `ai` 모듈의 `ai::patrolTarget`이 그 경로를 따라간다(모듈 자체 문서 참고)."
 
+msgid "**Along a path.** Select a path, choose a model or prefab under **Place along path** in the Inspector, set the spacing (or **End to end**), the offsets and the collision, then press **Place along path** to build a road or fence. After you move the path or change a setting, **Place again** replaces the objects in its `Along path` folder; one undo brings the previous set back."
+msgstr "**패스를 따라 놓기.** 패스를 고르고 인스펙터의 **Place along path**에서 모델이나 프리팹을 고른 뒤, 간격(또는 **End to end**), 오프셋, 충돌을 정하고 **Place along path**를 눌러 길이나 울타리를 만든다. 패스를 옮기거나 설정을 바꾼 뒤 **Place again**을 누르면 `Along path` 폴더의 물체를 새로 바꾼다. 되돌리기 한 번이면 이전 것이 돌아온다."
+
 msgid "Joints"
 msgstr "조인트"
 
@@ -499,6 +502,9 @@ msgstr "바꾼 내용은 바로 파일에 쓰이고, **Undo event change**로 �
 
 msgid "To see how a state plays, choose **State preview**, then a state file and a state. For a blend state, drag the parameter sliders (or the point in the square) to see how the clips mix. The transition buttons fade to the next state as the game would, without checking their conditions. Tick **Joints** to see the name and position of each joint on the posed character."
 msgstr "상태가 어떻게 재생되는지 보려면 **State preview**를 고른 뒤 상태 파일과 상태를 고른다. 블렌드 상태는 파라미터 슬라이더(또는 사각형 안의 점)를 끌어 클립이 섞이는 모습을 본다. 전환 버튼은 조건을 검사하지 않고 게임처럼 다음 상태로 넘어간다. **Joints**를 켜면 자세를 잡은 캐릭터에 관절 이름과 위치가 보인다."
+
+msgid "To see a character holding something, open **Hold a model at a joint**, then pick a joint and a model, and play or drag along the ruler. This is only a preview: nothing is saved."
+msgstr "캐릭터가 물건을 든 모습을 보려면 **Hold a model at a joint**를 열고 관절과 모델을 고른 뒤 재생하거나 눈금을 끈다. 미리보기일 뿐이고 아무것도 저장하지 않는다."
 
 msgid "Cutscenes"
 msgstr "컷신"
