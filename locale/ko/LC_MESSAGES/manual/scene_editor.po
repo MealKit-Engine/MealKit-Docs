@@ -520,6 +520,9 @@ msgstr "한 번에 볼륨 하나만 비춘다. 카메라가 들어 있는 가장
 msgid "It follows moving objects and lights with a short delay. It costs graphics card time while something moves and works only at the **High** quality level."
 msgstr "움직이는 물체와 조명을 조금 늦게 따라간다. 무언가 움직이는 동안 그래픽 카드 시간을 쓰고, **High** 품질에서만 작동한다."
 
+msgid "**Without a volume**: **View > Project Settings > Screen space global illumination** lets everything lit on screen color its surroundings. Nothing has to be placed and small details bounce light too, but only what is in the picture counts: turn the camera away from a red wall and its tint goes. It works with the Pbr lighting model at the **High** quality level, not in browsers, and is one of the most costly effects. Both can be on together."
+msgstr "**볼륨 없이**: **View > Project Settings > Screen space global illumination**을 켜면 화면에서 빛을 받은 모든 것이 주변을 자기 색으로 물들인다. 놓을 것이 없고 작은 부분에서도 빛이 반사되지만, 화면에 보이는 것만 계산한다. 붉은 벽이 화면에서 벗어나면 그 색도 사라진다. Pbr 조명 모델과 **High** 품질에서만 동작하고 브라우저에서는 동작하지 않으며, 가장 무거운 효과 가운데 하나다. 볼륨과 함께 켜도 된다."
+
 msgid "The scene view shows it while the game look is on. Games that call `render::applyPostAreas` (see **Post areas**) need no other code."
 msgstr "씬 뷰에서는 게임 모습이 켜져 있을 때 보인다. `render::applyPostAreas`를 부르는 게임(**Post areas** 참고)은 다른 코드가 필요 없다."
 
@@ -565,6 +568,9 @@ msgstr "씬 뷰에서도 가려진 오브젝트를 그리지 않으므로 작업
 #, python-brace-format
 msgid "New projects from the **empty** template use occluders. In an older project a programmer adds `render::addSceneOccluders(scene, list)` where the view code draws the scene ({doc}`game_code`). Area lights need no code."
 msgstr "**empty** 템플릿으로 만든 새 프로젝트는 가림 상자를 쓴다. 예전 프로젝트에서는 프로그래머가 뷰 코드에서 씬을 그리는 곳에 `render::addSceneOccluders(scene, list)`를 추가한다({doc}`game_code`). 면 조명에는 코드가 필요 없다."
+
+msgid "**Without boxes**: **View > Project Settings > Cull on the graphics card** with **Skip hidden objects** finds hidden objects by itself, every frame, from what is really drawn. It is meant for scenes with thousands of objects; in a small open scene it costs more than it saves. Animated characters and translucent objects are not covered, and it does not work in browsers. The picture is the same with and without it."
+msgstr "**상자 없이**: **View > Project Settings > Cull on the graphics card**를 **Skip hidden objects**와 함께 켜면 실제로 그려진 것을 보고 가려진 물체를 매 프레임 스스로 찾는다. 물체가 수천 개인 장면을 위한 것이며, 작고 트인 장면에서는 아끼는 것보다 비용이 더 든다. 애니메이션 캐릭터와 반투명 물체에는 적용되지 않고 브라우저에서는 동작하지 않는다. 켜도 화면은 똑같다."
 
 msgid "Post areas"
 msgstr "후처리 구역"
