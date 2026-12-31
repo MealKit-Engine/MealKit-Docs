@@ -293,6 +293,27 @@ Each `do` line says when (`start` or `end` of the sound) and what:
 - MkAudio edits them in the **Actions** section of an event, and **Problems** reports names that don't exist and events that start each other for ever.
 
 (mkaudio)=
+### Events inside events
+
+A clip called `event:<name>` is not a file: where it would play, that event starts. A list can so choose between events, and a timeline or layer can hold one at its time:
+
+```text
+event yell
+clips event:yell_angry event:yell_scared
+
+event blast
+container layer
+clips sounds/blast.wav
+clip debris event:debris
+debris.at 0.4
+```
+
+The inner event keeps its own bus and settings and plays where the outer one is, with its parameters. The outer sound lasts until the inner ones are over, stopping it stops them, and they go at most 8 deep. In MkAudio use **Add event** under the clips.
+
+### Sounds the game chooses
+
+`ctx.audio.playWith("say", file, position)`, or `play2DWith`, plays an event with a sound file the game chose, such as a recording of the player. `file` is a full path. It takes the place of the part called `slot`, or without one of every clip that would play; bus, volume, effects and 3D are those of the event.
+
 ### MkAudio
 
 MkAudio is a separate program for sound designers ([MkAudio](https://github.com/MealKit-Engine/MkAudio), free, MIT). Open it from the editor's **Tools** menu once it is installed ({doc}`tools`), or start it with `MkAudio --project <project folder>`.
@@ -822,7 +843,7 @@ mixbus steps
 vca effects
 ```
 
-`vca <name> <volume>` lines come before the first block. In MkAudio the faders are above the buses, and a bus picks one in its menu under **VCA fader**. Game code cannot turn a VCA yet.
+`vca <name> <volume>` lines come before the first block. In MkAudio the faders are above the buses, and a bus picks one in its menu under **VCA fader**. Game code turns one with `ctx.audio.setVcaVolume("effects", 0.5f)`, on top of the volume in the file.
 
 ### Sends and returns
 
