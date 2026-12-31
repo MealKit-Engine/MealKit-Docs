@@ -68,6 +68,12 @@ After a crash, the next start with the project asks whether to recover the unsav
 
 **Replacing.** Select objects, then right-click a model or prefab in **Assets** and choose **Replace the selection with this**. The new objects take their places.
 
+**Import settings.** The same inspector part has **Import scale**, **Far-away versions** and **Texture size** for the object's model. A picture in the **Assets** panel has **Texture size in models** in its menu, for pictures a `.gltf` refers to by file. They are saved in the same `.import` file, and the game follows them.
+
+## Comparing objects
+
+**Pin** in the inspector, or **View > Compare Objects**, shows up to four pinned objects side by side with the selected one. Values that differ are highlighted and can be typed over, and a value's menu copies it to the selected object. The inspector's sections fold with a click on their titles and stay that way.
+
 ## Layers
 
 The **Layers** panel puts objects into named layers, such as "Props" or "Collision". One click hides a layer or locks it, so its objects can't be picked in the view. An object is in one layer at most. The layer's name is saved in the scene. What is hidden or locked is your own and not saved with it.
