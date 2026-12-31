@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 13:46+0000\n"
+"POT-Creation-Date: 2026-12-31 15:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -2173,6 +2173,12 @@ msgstr "`squash`, `squashFrequency`, `squashDamping`, `targetFrom`"
 
 msgid "Object squash and stretch: a spring kicked on the object whose id is in the `targetFrom` field (negative `squash` squashes, positive stretches), its frequency in Hz and damping (1 is no wobble). View code multiplies `ctx.feedback.objectSquash(id)` into the object's scale with `feedback::squashScale`"
 msgstr "물체 스쿼시와 스트레치: `targetFrom` 필드의 번호를 가진 물체에 스프링을 친다 (`squash`가 음수면 눌리고 양수면 늘어난다). 진동수(Hz)와 감쇠(1이면 출렁임 없음). 뷰 코드는 `ctx.feedback.objectSquash(id)`를 `feedback::squashScale`로 바꿔 물체의 scale에 곱한다"
+
+msgid "`emissivePulse`, `emissivePulseSeconds`"
+msgstr "`emissivePulse`, `emissivePulseSeconds`"
+
+msgid "Object glow: the object whose id is in the `targetFrom` field lights up in its own colors and fades. View code passes `ctx.feedback.objectGlow(id)` to `render::instanceGlow` when it draws the object"
+msgstr "물체 빛남: `targetFrom` 필드에 번호가 든 물체가 자기 색으로 밝아졌다가 사그라든다. 화면 코드가 물체를 그릴 때 `ctx.feedback.objectGlow(id)`를 `render::instanceGlow`에 넘긴다"
 
 msgid "`effect`"
 msgstr "`effect`"
