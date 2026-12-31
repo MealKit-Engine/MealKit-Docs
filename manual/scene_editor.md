@@ -185,6 +185,18 @@ A **Post area** is a box that changes the picture while the camera is inside it:
 
 New projects from the **empty** and **empty2d** templates draw cookies and post areas. In an older project a programmer adds them to the view code ({doc}`game_code`): `render::addSceneLights(scene, lights, &sprites)` with a `render::SpriteTextures`, and `render::applyPostAreas(scene, frame)` after the environment is set.
 
+## Animation
+
+**View > Animation** opens a window for the selected object, if its model has animations. Pick a clip, press **Play**, step a frame at a time with `<` and `>`, or drag along the ruler. The window only poses the view; the object's `anim` field stays as it is.
+
+Under the ruler are the events that the animation state files (`assets/animation/<set>.anim`) play along this clip. Pick the state in **State**, then:
+
+- double-click the track, or press **Add here**, to add an event. **Event** is the name of the feedback reaction it plays;
+- drag an event to move it;
+- pick an event to rename it or **Remove** it.
+
+A change is written to the file at once, and **Undo event change** takes it back. During a shared editing session events are read only.
+
 ## Assets
 
 The **Assets** window lists models, prefabs, images and scenes, with pictures of models and images (**Pictures**). Drag a file into the viewport to place it on the surface under the mouse; right-click it for **Find uses in this scene**. Files are grouped by folder; a search shows one flat list.

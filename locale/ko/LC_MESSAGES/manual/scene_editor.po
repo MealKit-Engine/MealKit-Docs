@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 06:28+0000\n"
+"POT-Creation-Date: 2026-12-31 08:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -457,6 +457,27 @@ msgstr "컬러 LUT는 씬 전체의 것이라 구역이 바꿀 수 없다."
 #, python-brace-format
 msgid "New projects from the **empty** and **empty2d** templates draw cookies and post areas. In an older project a programmer adds them to the view code ({doc}`game_code`): `render::addSceneLights(scene, lights, &sprites)` with a `render::SpriteTextures`, and `render::applyPostAreas(scene, frame)` after the environment is set."
 msgstr "**empty**와 **empty2d** 템플릿으로 만든 새 프로젝트는 쿠키와 후처리 구역을 그린다. 이전 프로젝트는 프로그래머가 화면 코드에 더한다({doc}`game_code`). `render::SpriteTextures`를 넘기는 `render::addSceneLights(scene, lights, &sprites)`와, 환경을 정한 뒤의 `render::applyPostAreas(scene, frame)`이다."
+
+msgid "Animation"
+msgstr "애니메이션"
+
+msgid "**View > Animation** opens a window for the selected object, if its model has animations. Pick a clip, press **Play**, step a frame at a time with `<` and `>`, or drag along the ruler. The window only poses the view; the object's `anim` field stays as it is."
+msgstr "**View > Animation**은 선택한 오브젝트의 모델에 애니메이션이 있으면 그 오브젝트의 창을 열어요. 클립을 고르고 **Play**를 누르거나, `<`와 `>`로 한 프레임씩 넘기거나, 눈금자를 따라 끌어 보세요. 이 창은 보이는 자세만 바꾸고 오브젝트의 `anim` 필드는 그대로 둬요."
+
+msgid "Under the ruler are the events that the animation state files (`assets/animation/<set>.anim`) play along this clip. Pick the state in **State**, then:"
+msgstr "눈금자 아래에는 애니메이션 상태 파일(`assets/animation/<set>.anim`)이 이 클립을 따라 재생하는 이벤트가 보여요. **State**에서 상태를 고른 뒤에:"
+
+msgid "double-click the track, or press **Add here**, to add an event. **Event** is the name of the feedback reaction it plays;"
+msgstr "트랙을 두 번 누르거나 **Add here**를 눌러 이벤트를 추가해요. **Event**는 그때 재생할 피드백 반응의 이름이에요."
+
+msgid "drag an event to move it;"
+msgstr "이벤트를 끌어서 옮겨요."
+
+msgid "pick an event to rename it or **Remove** it."
+msgstr "이벤트를 골라 이름을 바꾸거나 **Remove**로 지워요."
+
+msgid "A change is written to the file at once, and **Undo event change** takes it back. During a shared editing session events are read only."
+msgstr "바꾼 내용은 바로 파일에 쓰이고, **Undo event change**로 되돌려요. 함께 편집하는 중에는 이벤트를 읽기만 할 수 있어요."
 
 msgid "Assets"
 msgstr "에셋"
