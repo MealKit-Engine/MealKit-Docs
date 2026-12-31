@@ -143,6 +143,8 @@ A path is an ordered list of points that an AI character patrols. It is invisibl
 - **Closed loop**: the last point joins the first. An open path is walked there and back.
 - **In game code**: `scene::readPath(entity)` gives the points in world space and the length in whole millimeters; the `ai` module's `ai::patrolTarget` walks it (see the module's own docs).
 
+**Along a path.** Select a path, choose a model or prefab under **Place along path** in the Inspector, set the spacing (or **End to end**), the offsets and the collision, then press **Place along path** to build a road or fence. After you move the path or change a setting, **Place again** replaces the objects in its `Along path` folder; one undo brings the previous set back.
+
 ## Joints
 
 A joint links two solid objects with a physics constraint. It is invisible in the game and the simulation reads it.
@@ -211,6 +213,8 @@ A change is written to the file at once, and **Undo event change** takes it back
 
 To see how a state plays, choose **State preview**, then a state file and a state. For a blend state, drag the parameter sliders (or the point in the square) to see how the clips mix. The transition buttons fade to the next state as the game would, without checking their conditions. Tick **Joints** to see the name and position of each joint on the posed character.
 
+
+To see a character holding something, open **Hold a model at a joint**, then pick a joint and a model, and play or drag along the ruler. This is only a preview: nothing is saved.
 
 ## Cutscenes
 
