@@ -284,7 +284,7 @@ A camera made here has a track of keys under the events. The first key is the vi
 
 A camera can also be animated in a 3D tool such as Blender and exported as glTF. Its keys are changed there.
 
-A cutscene plays when the game asks for it. With the `camrig` module, a flow row does that without code: `run camrig.cutscene.play` `with <name>`.
+A cutscene plays when the game asks for it. In the sample games and projects copied from them, a flow row does that without code: turn the system on in `assets/game.compose` (`use camrig.cutscene` under `kind Match`, and `camrig.cutscene` before `flow` in `order`), then add a row with `run camrig.cutscene.play` and `with <name>`. The empty project templates have no flow rows, so there the game's own code plays it.
 
 ## Project Settings
 
