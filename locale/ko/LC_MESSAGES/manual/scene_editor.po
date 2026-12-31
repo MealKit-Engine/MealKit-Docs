@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 11:04+0000\n"
+"POT-Creation-Date: 2026-12-31 12:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -184,12 +184,15 @@ msgstr "**경기 영역**과 **상자 생성 영역**: 보이지 않는 영역 �
 msgid "**Water volume**: a box whose top face is the water surface. **Buoyancy** above 1 floats bodies, below 1 sinks them; the two drag values slow them. **Flow** is a current: the water's velocity along x and z, which carries bodies and swimmers. It has no look of its own: put a decoration with a water material over it for the surface. Rotation is ignored. See {doc}`game_code`."
 msgstr "**물 영역**: 윗면이 수면인 상자. **부력**이 1보다 크면 바디가 뜨고 1보다 작으면 가라앉으며, 두 저항 값은 움직임을 늦춘다. **Flow**는 물살(x, z 방향의 물 속도)이며 바디와 헤엄치는 캐릭터를 떠내려 보낸다. 자체 모습은 없으므로 수면은 물 머티리얼을 쓴 장식을 위에 얹는다. 회전은 무시한다. {doc}`game_code` 참고."
 
-msgid "**Blockout.** To try a level's shape before there are models, **Add > Stairs**, **Room**, **Ramp** and **Cylinder** make them out of solid boxes: set the sizes, then press the button that adds the shape. The boxes are ordinary objects. **View > Collision shapes** shows what the game collides with: a box for a solid object, or the outline around its model if it has one."
-msgstr "**블록아웃.** 모델이 생기기 전에 레벨의 모양을 시험해 보려면 **Add > Stairs**, **Room**, **Ramp**, **Cylinder**로 솔리드 상자를 이용해 만든다. 크기를 정하고 모양을 추가하는 버튼을 누른다. 상자는 보통 물체다. **View > Collision shapes**는 게임이 충돌하는 모양을 보여 준다. 솔리드 물체는 상자, 모델이 있으면 모델을 감싼 외곽이다."
+msgid "**Blockout.** To try a level's shape before there are models, **Add > Stairs**, **Room**, **Ramp** and **Cylinder** make them out of solid boxes: set the sizes, then press the button that adds the shape. The boxes are ordinary objects. **View > Collision shapes** shows what the game collides with: a box for a solid object, or the shape of its model if it has one."
+msgstr "**블록아웃.** 모델이 생기기 전에 레벨의 모양을 시험해 보려면 **Add > Stairs**, **Room**, **Ramp**, **Cylinder**로 솔리드 상자를 이용해 만든다. 크기를 정하고 모양을 추가하는 버튼을 누른다. 상자는 보통 물체다. **View > Collision shapes**는 게임이 충돌하는 모양을 보여 준다. 솔리드 물체는 상자, 모델이 있으면 그 모델의 모양이다."
 
 #, python-brace-format
 msgid "Objects can carry a **model** (glTF): drag one from **Assets** into the viewport, or set the **Model** field. See {doc}`assets`. A skinned model plays the clip chosen in the inspector's **Clip** box (the object's `anim` field) in a loop; **View > Play animations** stops them."
 msgstr "물체는 **모델**(glTF)을 가질 수 있다: **Assets**에서 뷰포트로 끌어 놓거나 **Model** 필드를 정한다. {doc}`assets` 참고. 스킨 모델은 인스펙터 **Clip** 상자에서 고른 클립(물체의 `anim` 필드)을 반복 재생한다. **View > Play animations**로 멈춘다."
+
+msgid "**Collision shapes.** Select an object with a model and choose **Collision** in the inspector: convex hull (the default), box, sphere, capsule, triangle mesh, none, or shapes you place by hand with numbers. The choice is saved in `<model file>.import` next to the model and applies to every object that uses it, and **View > Collision shapes** shows the result. The game follows it where its code creates bodies with `asset::createModelBody`, as projects made from the current templates do."
+msgstr "**충돌 모양.** 모델이 있는 물체를 고르고 인스펙터의 **Collision**에서 볼록 껍질(기본), 상자, 구, 캡슐, 삼각형 메시, 없음, 또는 숫자로 직접 놓는 모양 중에서 고른다. 선택은 모델 옆의 `<모델 파일>.import`에 저장되고 그 모델을 쓰는 모든 물체에 적용되며, **View > Collision shapes**로 결과를 본다. 게임은 `asset::createModelBody`로 바디를 만드는 곳에서 이를 따른다(지금 템플릿으로 만든 프로젝트가 그렇다)."
 
 msgid "**Several objects at once.** Select them with `Ctrl` or `Shift` + click, or with a rectangle. The inspector then shows what they share: name, folder, transform, color and the fields all of them have. A dash means the values differ. A new value goes to all of them and is one undo step. The arrow at the end of a row puts the default back."
 msgstr "**여러 오브젝트 한꺼번에 바꾸기.** `Ctrl`이나 `Shift`를 누른 채 클릭하거나 사각형으로 끌어 고른다. 그러면 인스펙터에 공통된 값, 곧 이름, 폴더, 트랜스폼, 색과 모두가 가진 필드가 나온다. 줄표는 값이 서로 다르다는 뜻이다. 새 값은 모두에 들어가고 실행 취소 한 번으로 되돌아간다. 줄 끝의 화살표는 기본값으로 되돌린다."
