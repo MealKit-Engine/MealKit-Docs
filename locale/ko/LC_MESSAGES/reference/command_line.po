@@ -475,6 +475,12 @@ msgstr "`--bake-navmesh`, `--check-navmesh`"
 msgid "Bake the navigation mesh of the start scene (or `--scene <file>`) into `assets/navmesh/<scene>.navmesh` and exit; or only check that the file is what a bake would write now (exit 2 when it isn't)"
 msgstr "시작 씬(또는 `--scene <파일>`)의 내비게이션 메시를 `assets/navmesh/<씬>.navmesh`에 굽고 끝낸다. 또는 그 파일이 지금 굽는 결과와 같은지만 확인한다(다르면 종료 코드 2)"
 
+msgid "`--check-files`"
+msgstr "`--check-files`"
+
+msgid "Check `game.tuning` and its presets, `game.compose` and `tables/flow.table` against the game's code: names and values it doesn't take, systems that aren't in the build. Exit code 1 on an error. `MkQA --check` runs it too"
+msgstr "`game.tuning`과 그 프리셋, `game.compose`, `tables/flow.table`을 게임 코드와 맞춰 본다. 코드에 없는 이름, 맞지 않는 값, 빌드에 없는 시스템을 알려 준다. 오류가 있으면 종료 코드 1. `MkQA --check`도 이 검사를 실행한다"
+
 msgid "`--write-kinds`, `--final-state`, `--query` [`--query-path <path>`], `--gym`"
 msgstr "`--write-kinds`, `--final-state`, `--query` [`--query-path <path>`], `--gym`"
 
