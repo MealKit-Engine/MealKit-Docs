@@ -969,6 +969,8 @@ Edit effects in the **MkFx** tool ({doc}`tools`). It plays them with the same pa
 
 MkFx draws the effect with the game's renderer, so fog, tone mapping and light look as in the game. The `...` button of the preview puts a floor, a model or a scene of the project behind it, and **Overdraw** colors how often each pixel is drawn. While a game or the editor runs with the same project, it shows your edits before you save them (**Preview > Show edits in the game**). **File > Import pictures** packs the frames of an animation into one flipbook.
 
+**New effect** also offers finished templates (muzzle flash, hit impact, fireball, campfire, rain, snow, portal, firework and more), and the button beside **Picture** has built-in pictures: soft dot, ring, spark, star, smoke, flame and others, two of them flipbooks. The ones an effect uses are written into `assets/textures/mkfx/`. **Edit > Resize or retime** makes the whole effect larger or smaller, faster or slower. **File > Bake to flipbook** draws it from the front into one picture with transparency, a cell per moment, for far away or for many copies at once.
+
 **Assets > Data > Effects** in the editor (or the **Effects** command) shows the fields of an effect's emitters, with curves as text, and saves edits automatically. **Preview Effect** plays the effect at the camera focus. Put the effect name in a reaction's `effect` field to play it on that event. View code can also play one directly with `ctx.feedback.playEffect(name, position)`; an effect that loops then plays one round. Particles are view side only and freeze during hit stop.
 
 The file is text, and only values that differ from the defaults are in it:
@@ -996,6 +998,8 @@ An emitter starts from these fields. Their tooltips in MkFx say the rest.
 | `duration`, `loop`, `prewarm` | How long `rate` and `bursts` run, whether they start again, and how many seconds the effect seems to have run at its start |
 | `shape`, `radius`, `shapeSize`, `shapeMesh` | Where particles start: `sphere`, `cone`, `box`, `ring`, `edge`, or on the surface of a model (`mesh`) |
 | `from`, `when` | Plays the emitter at the `birth`, `death` or `collision` of each particle of another emitter, like sparks where a shard lands |
+| `offset`, `arc`, `shell` | Where the emitter is from the effect's place, the degrees of a `sphere`, `cone` or `ring` that particles start in, and whether only on the surface or rim of a `sphere` or `cone` |
+| `speedScale`, `orbit`, `radial` | Over a particle's life: the share of its speed that moves it, turns per second around `direction`, and speed away from the emitter (or toward it) |
 | `space`, `inherit` | Whether particles move along with the effect (`local`), and the share of its speed they start with |
 | `gravity`, `drag`, `wind`, `vortex`, `attract`, `noise` | What moves them. Wind works through `drag` |
 | `collide`, `bounce`, `friction`, `hitLoss` | Bouncing off a `floor` under the effect or the `world`, the game's physics |
