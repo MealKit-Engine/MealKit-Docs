@@ -342,7 +342,13 @@ MkQA uses this: in its report list, **Save as Scenario** turns a bug report's, c
 - **Random input** presses random buttons for every player and fails when the game crashes, hangs or doesn't come out the same twice. The recording that failed is kept.
 - **The multiplayer test** (`mp_test`) runs every combination of clients, lag, jitter and loss you type in.
 
-Without a window: `MkQA --run-tests --project <folder>`, with `--suite quick`, `--retry 1`, `--random 50` or `--mp-test --clients 1,3 --lag 0,80`. `--junit <file.xml>` writes the results for a CI service, `--html <file>` a page to read. A nightly run is this line in a scheduled job of your CI.
+**Build first, then test.** **Build first** in the run settings (or `--build` on the command line) builds the game with the engine's build script before the tests, so they never run an old game. A build that fails stops the run.
+
+**Which change broke it.** On a failing test, **Find the Change** (or `MkQA --bisect <test>`) builds earlier commits in a copy of your repository and runs the test on each until it can name the commit that broke it. Your own files are not touched, and a commit that does not build is stepped over. It works for a game project in a git repository; a change in the engine itself is not found. The first build in the copy takes as long as a full build.
+
+**Known failures.** **Mute...** keeps a failure you already know about from failing the run while somebody works on it. The test still runs and shows what it found. The mute is written to `qa/muted.txt` for the whole team and ends after 14 days unless you choose otherwise.
+
+Without a window: `MkQA --run-tests --project <folder>`, with `--suite quick`, `--retry 1`, `--random 50` or `--mp-test --clients 1,3 --lag 0,80`. `--junit <file.xml>` writes the results for a CI service, `--html <file>` a page to read. A nightly run is this line in a scheduled job of your CI. `--shard 2/4` runs the second quarter of the tests, to share them between four machines. `--notify <address>` (or the `MKQA_NOTIFY` environment variable) posts failures to a Slack, Discord or Teams channel through an incoming webhook; keep that address out of the repository.
 
 **Performance tests.** `qa/performance.txt` of the project names matches to measure and what they may cost:
 
@@ -378,4 +384,4 @@ More for a terminal, all with `--project <folder>`:
 | `MkQA --approve start` | the picture the last run drew is the right one (`all` for every one) |
 | `MkQA --accept-performance arena` | the numbers of the last run are the usual ones |
 
-**Results per build.** MkQA keeps the results of every build as text and says what broke since the build before, what was fixed and what got slower (**Build History**, or `MkQA --history`). They stay on your computer unless `results <folder>` in `qa/settings.txt` names another folder. **Checklists** are for what a person has to look at: text files in `qa/checklists/` with one `- item` per line, and MkQA notes who found what in which build.
+**Results per build.** MkQA keeps the results of every build as text and says what broke since the build before, what was fixed and what got slower (**Build History**, or `MkQA --history`). Above the results, **Reports by game version** (or `MkQA --health`) counts crashes, bug reports and desyncs for each version and marks the crash places no older version had. They stay on your computer unless `results <folder>` in `qa/settings.txt` names another folder. **Checklists** are for what a person has to look at: text files in `qa/checklists/` with one `- item` per line, and MkQA notes who found what in which build.
