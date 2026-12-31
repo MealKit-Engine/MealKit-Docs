@@ -8,15 +8,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 23:30+0000\n"
+"POT-Creation-Date: 2026-12-31 12:57+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: ko\n"
 "Language-Team: ko <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Game UI"
@@ -1471,12 +1471,64 @@ msgstr ""
 msgid "The project setting `uiImageStreaming` turns this off: the first frame that shows a picture then waits for it, as in the editor. `modelStreamBudgetMs` is the time per frame for pictures that are ready. SVG pictures and letters are still made at the moment they are first drawn."
 msgstr "프로젝트 설정 `uiImageStreaming`으로 끌 수 있습니다. 끄면 에디터에서처럼 그림을 처음 보여 주는 프레임이 그림을 기다립니다. `modelStreamBudgetMs`는 준비된 그림에 한 프레임에 쓰는 시간입니다. SVG 그림과 글자는 지금도 처음 그려질 때 만들어집니다."
 
+msgid "Video, portraits and minimaps the game draws"
+msgstr "게임이 그리는 영상, 초상화, 미니맵"
+
+msgid "`src live:<name>` shows a picture the game makes itself, such as a video's frames, a character portrait or a minimap. Give it each time it changes:"
+msgstr "`src live:<name>`은 영상 프레임, 캐릭터 초상화, 미니맵처럼 게임이 직접 만드는 그림을 보여 준다. 바뀔 때마다 건네준다:"
+
+msgid "ctx.ui.setPicture(\"portrait\", width, height, rgba); // straight alpha RGBA8, copied; 0 x 0 takes it away\n"
+msgstr "ctx.ui.setPicture(\"portrait\", width, height, rgba); // straight alpha RGBA8, copied; 0 x 0 takes it away\n"
+
+msgid "Until the game gives it, the place stays empty; MkUI shows a box there."
+msgstr "게임이 건네기 전에는 자리가 비어 있고, MkUI는 거기에 상자를 보여 준다."
+
+msgid "Confetti and sparkles"
+msgstr "색종이와 반짝이"
+
+msgid "A node with `particles` or `particleBurst` throws small pieces from its box. They are round, or the frame's `src` picture."
+msgstr "`particles`나 `particleBurst`가 있는 노드는 자기 상자에서 작은 조각을 뿌린다. 조각은 둥글거나 프레임의 `src` 그림이다."
+
+msgid ""
+"frame confetti\n"
+"  size 320 24\n"
+"  particleBurst 120          # at once, when it shows\n"
+"  particles 0 2.5            # a second, and how long each lives (a second number: at most that long)\n"
+"  particleSpeed 200 560      # least and most\n"
+"  particleDirection 0 90     # degrees clockwise from up, and the spread about it\n"
+"  particleGravity 0 520\n"
+"  particleSize 18 10         # at birth and at death\n"
+"  particleSpin -360 360\n"
+"  particleColor #FFD24D #FF4D6D00\n"
+"end\n"
+msgstr ""
+"frame confetti\n"
+"  size 320 24\n"
+"  particleBurst 120          # at once, when it shows\n"
+"  particles 0 2.5            # a second, and how long each lives (a second number: at most that long)\n"
+"  particleSpeed 200 560      # least and most\n"
+"  particleDirection 0 90     # degrees clockwise from up, and the spread about it\n"
+"  particleGravity 0 520\n"
+"  particleSize 18 10         # at birth and at death\n"
+"  particleSpin -360 360\n"
+"  particleColor #FFD24D #FF4D6D00\n"
+"end\n"
+
+msgid "A node has at most 500 at a time, and none with reduced motion. **Library** in MkUI has **Confetti** and **Sparkles** ready."
+msgstr "노드 하나에 한 번에 500개까지이고, 동작 줄이기에서는 나오지 않는다. MkUI의 **Library**에 **색종이**와 **반짝이**가 있다."
+
 msgid "Editing screens in MkUI"
 msgstr "MkUI에서 화면 편집하기"
 
 #, python-brace-format
 msgid "Screens are edited in the **MkUI Designer**, a separate tool from the MkUI repository (like the audio tool). Install it in `%LOCALAPPDATA%\\MealKit\\tools\\ui\\` or add its folder with a `toolPath` line ({doc}`tools`); it then appears in the **Tools** menu. In the editor, double-click a screen in **Assets** (or right-click it > **Open With > MkUI**) to open it, and the **Open MkUI** command opens the tool with the project. Saved screens reload in a running game at once."
 msgstr "화면은 MkUI 저장소의 별도 도구인 **MkUI Designer**에서 편집한다(오디오 도구와 같다). `%LOCALAPPDATA%\\MealKit\\tools\\ui\\`에 설치하거나 `toolPath` 줄로 그 폴더를 추가하면({doc}`tools`) **도구** 메뉴에 나온다. 에디터에서는 **에셋**의 화면을 더블클릭하면(또는 오른쪽 클릭 > **연결 프로그램 > MkUI**) 열리고, **MkUI 열기** 명령은 프로젝트를 연 채로 도구를 띄운다. 저장한 화면은 실행 중인 게임에 바로 다시 읽힌다."
+
+msgid "**Several screens** stay open as tabs above the preview, each with its own unsaved edits, undo steps and selection. `Ctrl+Page Up` and `Page Down` go between them, `Ctrl+W` closes one, **Save all** (`Ctrl+Alt+S`) writes them all."
+msgstr "**여러 화면**은 미리보기 위의 탭으로 함께 열려 있고, 저마다 저장 안 한 내용, 실행 취소 단계, 선택이 따로 남는다. `Ctrl+Page Up`과 `Page Down`으로 오가고, `Ctrl+W`로 닫고, **Save all**(`Ctrl+Alt+S`)로 모두 저장한다."
+
+msgid "**Words**: double-click a text in the preview (or press `F2`) to type it in place; `Enter` keeps it, `Ctrl+Enter` starts a line, `Esc` leaves it. A text with a strings key is typed in the preview's language, and **Properties** has it in every language of the project. **Make translatable** gives a fixed text a key. Undo takes these back, the strings files too."
+msgstr "**글**: 미리보기의 글을 더블클릭하면(또는 `F2`) 그 자리에서 고친다. `Enter`로 확정, `Ctrl+Enter`로 줄 바꿈, `Esc`로 취소. 문자열 키가 있는 글은 미리보기 언어로 입력하고, **Properties**에는 프로젝트의 모든 언어가 있다. **Make translatable**은 고정된 글에 키를 붙인다. 실행 취소는 문자열 파일까지 되돌린다."
 
 msgid "**Files, Tree, Source**: pick a screen; the tree and the source text edit the same file, with comments and order kept. **New screen** writes `ui/<name>.ui` with an empty 1920×1080 board."
 msgstr "**Files, Tree, Source**: 화면을 고른다. 트리와 소스 텍스트는 같은 파일을 고치며 주석과 순서가 유지된다. **New screen**은 빈 1920×1080 보드로 `ui/<name>.ui`를 만든다."
@@ -1505,8 +1557,8 @@ msgstr "**Move to the theme**는 애니메이션을 모든 화면이 함께 쓰�
 msgid "**Screen shapes**: the resolution list has an ultrawide screen, a tablet, a television and phones with a notch, each with its dpi and device; **View > Show covered edges** tints what they cover. Moving or resizing a node changes the `at` line that is active on the chosen screen. **View > Gamepad prompts** shows `<action:name>` as on a gamepad."
 msgstr "**화면 모양**: 해상도 목록에 울트라와이드 화면, 태블릿, TV, 노치가 있는 휴대폰이 있고 저마다 dpi와 기기가 정해져 있다. **View > Show covered edges**가 가려지는 곳에 색을 입힌다. 노드를 옮기거나 크기를 바꾸면 고른 화면에서 적용 중인 `at` 줄이 바뀐다. **View > Gamepad prompts**는 `<action:이름>`을 게임패드 기준으로 보여 준다."
 
-msgid "**Library**: Panel, Text, Image, Button, Toggle, Slider, Progress bar, Text input, List, Scroll area, Cooldown ring, Round picture, Item slots, Tooltip, Key prompt, Minimap, Tree, Table and the project's components. Click one to add it to the selection, or drag it onto the preview. **Make component** moves a selected frame to `ui/components/<name>.ui` and leaves a `use` in its place."
-msgstr "**Library**: Panel, Text, Image, Button, Toggle, Slider, Progress bar, Text input, List, Scroll area, Cooldown ring, Round picture, Item slots, Tooltip, Key prompt, Minimap, Tree, Table과 프로젝트의 컴포넌트. 클릭하면 선택한 곳에 추가하고, 미리보기로 끌어다 놓을 수도 있다. **Make component**는 선택한 프레임을 `ui/components/<name>.ui`로 옮기고 그 자리에 `use`를 남긴다."
+msgid "**Library**: Panel, Text, Image, Button, Toggle, Slider, Progress bar, Text input, List, Scroll area, Cooldown ring, Round picture, Item slots, Tooltip, Key prompt, Confetti, Sparkles, Minimap, Tree, Table and the project's components. Click one to add it to the selection, or drag it onto the preview. **Make component** moves a selected frame to `ui/components/<name>.ui` and leaves a `use` in its place."
+msgstr "**Library**: Panel, Text, Image, Button, Toggle, Slider, Progress bar, Text input, List, Scroll area, Cooldown ring, Round picture, Item slots, Tooltip, Key prompt, Confetti, Sparkles, Minimap, Tree, Table과 프로젝트의 컴포넌트. 클릭하면 선택한 곳에 추가하고, 미리보기로 끌어다 놓을 수도 있다. **Make component**는 선택한 프레임을 `ui/components/<name>.ui`로 옮기고 그 자리에 `use`를 남긴다."
 
 msgid "**Edit menu**: cut, copy, paste and duplicate (`Ctrl+X`, `C`, `V`, `D`) work in the tree and the preview, also from one screen to another; **Wrap in frame** (`Ctrl+G`) puts the selection in a new frame. Drag nodes in the tree to change their order or parent."
 msgstr "**편집 메뉴**: 잘라내기, 복사, 붙여넣기, 복제(`Ctrl+X`, `C`, `V`, `D`)는 트리와 미리보기에서 되고 다른 화면으로도 옮길 수 있다. **프레임으로 감싸기**(`Ctrl+G`)는 고른 노드를 새 프레임에 넣는다. 트리에서 노드를 끌면 순서나 부모가 바뀐다."
@@ -1586,4 +1638,3 @@ msgstr "플레이 중 화면 확인"
 
 msgid "The editor has no UI window. To see a running game's screens with their live view model values, use MkUI's **Values > From a running game** (above). Binding errors (fields the view model doesn't have) are written to the editor's console as warnings."
 msgstr "에디터에는 UI 창이 없다. 실행 중인 게임의 화면과 실시간 뷰모델 값은 MkUI의 **Values > From a running game**(위)으로 본다. 바인딩 오류(뷰모델에 없는 필드)는 에디터 콘솔에 경고로 적힌다."
-
