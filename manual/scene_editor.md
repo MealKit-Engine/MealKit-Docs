@@ -184,6 +184,10 @@ New projects from the **empty** and **empty2d** templates draw cookies and post 
 
 The **Assets** window lists models, prefabs, images and scenes, with pictures of models and images (**Pictures**). Drag a file into the viewport to place it on the surface under the mouse; right-click it for **Find uses in this scene**.
 
+## Checking the whole project
+
+**Check all scenes and prefabs** in the [View] menu lists what is wrong in any scene or prefab of the project, not only in the open one: lines that would be dropped, missing files and broken prefab links. Click a line of a scene to open that scene and select the object it names. The check reads the files as saved, so save first.
+
 ## Playing
 
 MkRender finds the project's running MkEditor and uses its play view: **Editor > Play in editor** (`F5`) saves the scene and plays it there, **Play from here** (`Shift+F5`) starts a solo game from MkRender's camera (or at the selected spawn point), and **Stop** (`F5`) ends it. **Look through selected camera** shows a virtual camera's view in the editor, and **Preview** plays a cutscene there.
