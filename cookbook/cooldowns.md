@@ -11,7 +11,7 @@ The timer belongs to the object that has the cooldown, declared like any other s
 
 % from: samples/coop/sim/World.h
 ```cpp
-    MEALKIT_FIELD(TickTimer, shove, {}, "밀치기 재사용");      // heroes
+    MEALKIT_FIELD(TickTimer, shove, {}, "Shove cooldown");      // heroes
 ```
 
 ## 2. Put the length in tuning
@@ -20,7 +20,7 @@ How long the cooldown lasts is a game rule, so it goes in `Tuning` as `mealkit::
 
 % from: samples/coop/sim/Tuning.h
 ```cpp
-    MEALKIT_FIELD(mealkit::Ticks, shoveCooldown, mealkit::Ticks::seconds(1.5f), "밀치기 재사용 대기 (초)");
+    MEALKIT_FIELD(mealkit::Ticks, shoveCooldown, mealkit::Ticks::seconds(1.5f), "Shove cooldown (s)");
 ```
 
 ## 3. Check and start it
