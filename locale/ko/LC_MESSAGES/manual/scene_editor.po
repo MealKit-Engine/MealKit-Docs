@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 10:06+0000\n"
+"POT-Creation-Date: 2026-12-31 10:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -184,8 +184,8 @@ msgstr "**경기 영역**과 **상자 생성 영역**: 보이지 않는 영역 �
 msgid "**Water volume**: a box whose top face is the water surface. **Buoyancy** above 1 floats bodies, below 1 sinks them; the two drag values slow them. **Flow** is a current: the water's velocity along x and z, which carries bodies and swimmers. It has no look of its own: put a decoration with a water material over it for the surface. Rotation is ignored. See {doc}`game_code`."
 msgstr "**물 영역**: 윗면이 수면인 상자. **부력**이 1보다 크면 바디가 뜨고 1보다 작으면 가라앉으며, 두 저항 값은 움직임을 늦춘다. **Flow**는 물살(x, z 방향의 물 속도)이며 바디와 헤엄치는 캐릭터를 떠내려 보낸다. 자체 모습은 없으므로 수면은 물 머티리얼을 쓴 장식을 위에 얹는다. 회전은 무시한다. {doc}`game_code` 참고."
 
-msgid "**Blockout.** To try a level's shape before there are models, **Add > Stairs** and **Add > Room** make them out of solid boxes: set the sizes, then **Add the stairs** or **Add the room**. The boxes are ordinary objects in one folder. **View > Collision boxes** draws the edges of every solid box."
-msgstr "**블록아웃.** 모델이 생기기 전에 레벨의 모양을 시험해 보려면 **Add > Stairs**와 **Add > Room**으로 충돌 상자 오브젝트를 모아 만들어요. 크기를 정한 뒤 **Add the stairs**나 **Add the room**을 누르세요. 상자들은 한 폴더에 든 보통 오브젝트예요. **View > Collision boxes**는 모든 충돌 상자의 모서리를 그려요."
+msgid "**Blockout.** To try a level's shape before there are models, **Add > Stairs**, **Room**, **Ramp** and **Cylinder** make them out of solid boxes: set the sizes, then press the button that adds the shape. The boxes are ordinary objects. **View > Collision shapes** shows what the game collides with: a box for a solid object, or the outline around its model if it has one."
+msgstr "**블록아웃.** 모델이 생기기 전에 레벨의 모양을 시험해 보려면 **Add > Stairs**, **Room**, **Ramp**, **Cylinder**로 솔리드 상자를 이용해 만든다. 크기를 정하고 모양을 추가하는 버튼을 누른다. 상자는 보통 물체다. **View > Collision shapes**는 게임이 충돌하는 모양을 보여 준다. 솔리드 물체는 상자, 모델이 있으면 모델을 감싼 외곽이다."
 
 #, python-brace-format
 msgid "Objects can carry a **model** (glTF): drag one from **Assets** into the viewport, or set the **Model** field. See {doc}`assets`. A skinned model plays the clip chosen in the inspector's **Clip** box (the object's `anim` field) in a loop; **View > Play animations** stops them."
@@ -224,6 +224,12 @@ msgstr "레이어"
 
 msgid "The **Layers** panel puts objects into named layers, such as \"Props\" or \"Collision\". One click hides a layer or locks it, so its objects can't be picked in the view. An object is in one layer at most. The layer's name is saved in the scene. What is hidden or locked is your own and not saved with it."
 msgstr "**Layers** 패널은 물체를 \"소품\"이나 \"충돌\" 같은 이름의 레이어로 나눈다. 클릭 한 번으로 레이어를 숨기거나, 뷰에서 집히지 않게 잠근다. 물체 하나는 레이어 하나에만 들어간다. 레이어 이름은 씬에 저장된다. 무엇을 숨기고 잠갔는지는 각자의 것이라 씬에 저장되지 않는다."
+
+msgid "The hierarchy draws lines from folders and parents to their children and shades every other row. Point at a row to outline its object in the view, or point at an object in the view to outline its row."
+msgstr "계층 창은 폴더와 부모에서 자식까지 선을 긋고 한 줄 걸러 음영을 넣는다. 줄에 마우스를 올리면 뷰에서 그 물체에 테두리가 생기고, 뷰의 물체에 올리면 그 줄에 테두리가 생긴다."
+
+msgid "**Navigation mesh.** **View > Bake navmesh** works out where characters can walk in the saved scene (the game needs a Release build), and **View > Navigation mesh** shows the result. While it bakes, click the message in the status bar to cancel."
+msgstr "**내비게이션 메시.** **View > Bake navmesh**는 저장한 씬에서 캐릭터가 걸을 수 있는 곳을 계산하고(게임의 Release 빌드가 필요하다), **View > Navigation mesh**로 결과를 본다. 굽는 동안 상태 표시줄의 메시지를 클릭하면 취소된다."
 
 msgid "The view"
 msgstr "뷰"
@@ -511,6 +517,9 @@ msgstr "에셋"
 
 msgid "The **Assets** window lists models, prefabs, images and scenes, with pictures of models and images (**Pictures**). Drag a file into the viewport to place it on the surface under the mouse; right-click it for **Find uses in this scene**. Files are grouped by folder; a search shows one flat list."
 msgstr "**Assets** 창은 모델, 프리팹, 그림, 씬을 보여 주고, 모델과 그림은 사진으로 보여 준다(**Pictures**). 파일을 뷰포트로 끌면 마우스 아래 표면에 놓이고, 오른쪽 클릭하면 **Find uses in this scene**이 있다. 파일은 폴더별로 묶이고, 검색하면 한 목록으로 보인다."
+
+msgid "Right-click a folder or the empty part of the list to make a new folder, and drag an asset onto a folder name to move it; every place that names it is updated. **Delete** lists the places that use the asset and then moves it to the project's `build/trash` folder without erasing it. **Edit > Undo asset delete** brings back the most recently deleted one."
+msgstr "폴더나 목록의 빈 곳을 오른쪽 클릭해 새 폴더를 만들고, 에셋을 폴더 이름에 끌어다 놓아 옮긴다. 그 에셋을 부르는 곳은 모두 고쳐진다. **Delete**는 에셋을 쓰는 곳을 보여 준 뒤, 지우지 않고 프로젝트의 `build/trash` 폴더로 옮긴다. **Edit > Undo asset delete**는 마지막으로 지운 것을 되돌린다."
 
 msgid "Checking the whole project"
 msgstr "프로젝트 전체 검사"
