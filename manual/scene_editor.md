@@ -187,6 +187,10 @@ The **Environment** window edits the open scene's sun, sky, fog, sky HDRI and po
 
 - **Time of day**: choose the hour, the latitude and which way is north. MkRender sets the sun's direction, and with **Colors too** also the sun, sky, ground and fog colors. The scene keeps those values, not the hour.
 
+## Decals
+
+**Add > Decal** places a box that projects a picture onto every surface inside it, along the box's green axis: signs on a wall, dirt, road markings, scorch marks. Pick the picture (a PNG with transparency) in the inspector. The box's width and depth are the picture's size, and its height is how far it reaches through surfaces; turn the box to put the picture on a wall. **Order** decides which decal is on top where two overlap, and **Fades out at this distance** saves work in big levels. Decals are drawn without lighting, and the game shows them with no code or project setting.
+
 ## Lights
 
 - **Spot lights**: **Add > Spot light** places a lamp that shines along its blue axis. Drag the handle on the cone's edge to change the angle. **Cookie** is a picture the light shines through, such as window bars or leaves.
