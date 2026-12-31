@@ -15,7 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 msgid "Assets"
 msgstr "에셋"
@@ -402,6 +402,24 @@ msgstr "**모든 글자는 글꼴에 있어야 한다.** 게임을 빌드하기 
 
 msgid "The example uses Pretendard (SIL Open Font License) for Korean and English."
 msgstr "예제는 한국어와 영어에 Pretendard(SIL Open Font License)를 쓴다."
+
+msgid "Names of your fields in the editor"
+msgstr "에디터에 보이는 필드 이름"
+
+msgid "The names that [Tuning], [Simulation State] and the inspector show for your own data come from the code: the label of a `MEALKIT_FIELD`, its `group=`, and a scene object's `kObjectLabel`. Write them in English. For an editor in another language add `assets/strings/editor.<language>.txt` with one `English = translation` per line:"
+msgstr "[튜닝], [시뮬레이션 상태], 인스펙터가 여러분의 데이터에 보여 주는 이름은 코드에서 옵니다. `MEALKIT_FIELD`의 라벨, 그 안의 `group=`, 씬 오브젝트의 `kObjectLabel`입니다. 영어로 쓰세요. 다른 언어의 에디터를 위해서는 `assets/strings/editor.<언어>.txt`를 만들고 한 줄에 하나씩 `영어 = 번역`을 적습니다."
+
+msgid ""
+"# assets/strings/editor.ko.txt\n"
+"Jump pad = 점프대\n"
+"Jump power (m/s) = 점프 힘 (m/s)\n"
+msgstr ""
+"# assets/strings/editor.ko.txt\n"
+"Jump pad = 점프대\n"
+"Jump power (m/s) = 점프 힘 (m/s)\n"
+
+msgid "A name without a line stays English. The file is read when the project opens. It isn't a language of the game, so players never see it."
+msgstr "줄이 없는 이름은 영어로 보입니다. 이 파일은 프로젝트를 열 때 읽습니다. 게임의 언어가 아니므로 플레이어에게는 보이지 않습니다."
 
 msgid "Content hash"
 msgstr "콘텐츠 해시"

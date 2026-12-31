@@ -34,6 +34,7 @@ The example game is called `sandbox`. In a game project, the executables carry t
 | `--bug-report-at <frame>` | Save a bug report at that frame, as if F9 was pressed (tests) |
 | `--crash-at <frame>` | Crash on purpose at that frame to test crash reports (tests) |
 | `--capture <png> [tick]` | Save a screenshot after the given tick (without a tick: the last frame of `--frames`) |
+| `--fixed-fps <n>` | Every frame is 1/n seconds of game time however long it takes to draw, and nothing loads in the background, so the pictures of two runs can be compared (picture tests) |
 | `--frames <n>` | Draw n frames and exit (screens outside a match, such as the title) |
 | `--ui-press <frame:node,...>` | Press the UI widget with that node name at that frame (screen flow tests, e.g. `20:start,50:solo`) |
 | `--gpu-capture` | Load RenderDoc or PIX if installed; `F11` captures the next frame (development builds, {doc}`../manual/editor`) |
@@ -101,6 +102,7 @@ Window options (`--bot`, `--vsync`, `--fps`, `--size`, `--debug`, `--mute`, `--d
 | `--gpu-capture` | Load RenderDoc or PIX if installed: the Profiler window's camera button and `F11` capture the next frame |
 | `--play`, `--play-menus`, `--players <n>`, `--bot` | Start play mode (`--play-menus` goes through the game's menus), with several players and bot input |
 | `--replay <file>` | Start by playing a saved replay or bug report zip (Scene > Open Replay...) |
+| `--replay-tick <n>` | With `--replay`: play as fast as possible to tick n and pause there |
 | `--build-game` | Build the game code first |
 | `--export` | Make a release build |
 | `--upgrade` | Upgrade the project right away |

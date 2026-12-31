@@ -15,6 +15,8 @@ The general-purpose editor `MkEditor` runs the game in play mode, edits tuning, 
 | `Ctrl+R` / `Ctrl+B` | Build game code (hot reload) / build the active build profile (an export, `Export` when the project has no profiles; `Ctrl+F5` builds and runs it, `Ctrl+Shift+B` opens **Build Profiles...**). If the engine changed while the editor is open, the build can't replace the engine the editor is using: the editor offers **Save, Restart and Rebuild**, which closes it, builds the engine in a console window and opens the project again |
 | `Ctrl+T` | Show or hide the Tables data page |
 
+The **Help** menu opens this manual at the page about the window you are in (`Shift+F1`) and **Report a Problem...**. The theme and the sizes are in **Preferences**, shared with the tools ({doc}`tools`).
+
 ## Panels
 
 - **Layout**: **Assets** is on the left, the viewport, **Modules** and open data documents share the center as tabs, the console and other diagnostics are under them, and the **Inspector** is on the right with **Simulation State** behind it. **Window > Layout** picks Edit, Play, Build, Sounds or Data and resets the layout.

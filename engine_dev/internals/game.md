@@ -275,6 +275,7 @@ With a renderer it also reads the process memory (platform layer `processMemory`
 `game::Benchmark` ({engine}`modules/game/src/mealkit/game/Benchmark.h`) is the `--benchmark` mode of the shipped exe. `runGame` turns on the bot, a fixed seed and vsync off before the loop starts.
 Every frame the loop passes the frame time, whether a match is running and the `FrameStats` sample that just ended (if any). After the warm-up it keeps every frame time (for the 1% worst frame over the whole run) and weights each sample by its length.
 When the time is up, `report` writes the text with the GPU budget table from `mealkit.project` and `summaryLine` the `BENCHMARK` line. It builds on `FrameStats` instead of reading the subsystems again, because `takeSimMsPerTick` may only have one reader.
+`--fixed-fps <n>` replaces the clock of the loop with one that moves 1/n seconds per frame, and waits for models and pictures instead of loading them in the background, so `--capture` gives the same picture on every run, apart from a few pixels. MkQA's picture tests use it.
 
 `line()` joins the items with ` | ` for the window title and the `perf:` log, and `lines()` puts one item per line for the `F1` overlay. The editor status bar uses the same class.
 `takeSimMsPerTick` empties its average when read, so only `FrameStats` calls it, and every display shows the same numbers. See {doc}`../../manual/performance` and {engine}`docs/CODING_MODEL.md` "Collecting and showing performance numbers".

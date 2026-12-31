@@ -189,6 +189,18 @@ The view side uses only keys: `ctx.strings.get("menu.start")`, or `ctx.strings.f
 
 The example uses Pretendard (SIL Open Font License) for Korean and English.
 
+### Names of your fields in the editor
+
+The names that [Tuning], [Simulation State] and the inspector show for your own data come from the code: the label of a `MEALKIT_FIELD`, its `group=`, and a scene object's `kObjectLabel`. Write them in English. For an editor in another language add `assets/strings/editor.<language>.txt` with one `English = translation` per line:
+
+```text
+# assets/strings/editor.ko.txt
+Jump pad = 점프대
+Jump power (m/s) = 점프 힘 (m/s)
+```
+
+A name without a line stays English. The file is read when the project opens. It isn't a language of the game, so players never see it.
+
 ## Content hash
 
 When the scene's collision data, model files, tuning values, simulation tables or dialogue scripts (`assets/dialogue/`) change, the content hash changes. Peers using different data are refused when they connect. View tuning and display-only tables are not included.
