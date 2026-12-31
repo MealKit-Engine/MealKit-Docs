@@ -121,6 +121,8 @@ A terrain is a heightmap stretched over its object's box: black is the bottom of
 - **Erode** and **Stamp**: drag with **Erode** to let rain cut gullies into slopes. With **Stamp**, choose Hill, Mountain, Mesa or Crater with its height and radius and click to place it (Shift turns it upside down).
 - **Holes**: pick the **Hole** brush on a terrain and drag to cut through the ground; hold Shift to fill it again. Holes cannot be cut during a co-edit session.
 
+**Up to eight ground layers**: the materials of the glTF file in the **Layer material** field are the ground layers, painted with the **Paint layer** brush. A file with more than four materials can use up to eight: pick **Paint layer**, then **New weights for layers 5 to 8**, which adds a second weight image (the **splatmap2** field, the same size as the first). The fields **tiling4** to **tiling7** set how many meters one repeat of layers 5 to 8 covers. The steep-slope and wet-ground rules still use layers 4 and 3. A terrain without the second image looks as before. This needs MkRender 0.52.0 or newer and an engine that has the matching asset and scene modules.
+
 ### Scatter layers
 
 A scatter layer paints thousands of copies of one model, such as grass, rocks or small props, onto terrain and floors. They are only for looks: players walk through them, and they are not part of the multiplayer content check.
