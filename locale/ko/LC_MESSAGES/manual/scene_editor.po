@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 12:23+0000\n"
+"POT-Creation-Date: 2026-12-31 15:24+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -428,6 +428,9 @@ msgstr "인스펙터 옆의 **룩데브** 탭은 씬 조명과 상관없이 고�
 
 msgid "If the model has **shape keys**, there is a slider for each one, to see a face smile or say a vowel. **Reset** sets them back, and **Copy as code** copies the lines that give the game the same face. The sliders don't change the model. For a model that was cut into pieces, **Pieces** pulls them apart, so you see what it breaks into."
 msgstr "모델에 **셰이프 키**가 있으면 키마다 슬라이더가 나와, 얼굴이 웃거나 모음을 말하는 모습을 볼 수 있다. **되돌리기**는 처음으로 돌리고, **코드로 복사**는 게임에서 같은 얼굴을 만드는 줄을 복사한다. 슬라이더는 모델을 바꾸지 않는다. 조각으로 자른 모델은 **조각**이 조각들을 벌려, 무엇으로 부서지는지 보여 준다."
+
+msgid "**Reference objects** puts a grey ball, a chrome ball and a color chart beside the model, to judge exposure, reflections and color against something known. **LUT** tries a color grade from `assets/lut/`. **Compare** splits the picture: **A** on the left has its own light, lighting model and LUT, and the settings above show on the right. Drag the white line to move the split. **Hold picture** keeps A as it looks now, so you can change a texture, material or shader and see before and after side by side; **Copy current to A** takes the right side's settings."
+msgstr "**기준 물체**는 모델 옆에 회색 공, 크롬 공, 색상표를 놓아, 이미 아는 것과 견주어 노출, 반사, 색을 판단하게 해 준다. **LUT**는 `assets/lut/`의 색 보정을 시험한다. **비교**는 그림을 둘로 나눈다: 왼쪽 **A**는 조명, 조명 모델, LUT를 따로 고르고, 오른쪽에는 위의 설정이 나온다. 흰 선을 끌면 나누는 위치가 옮겨진다. **화면 고정**은 A를 지금 모습으로 붙잡아 두므로, 텍스처, 머티리얼, 셰이더를 바꾼 뒤 전후를 나란히 볼 수 있다. **지금 설정을 A로 복사**는 오른쪽 설정을 가져온다."
 
 msgid "The **Materials** page of the Look Dev tab lists the shown model's materials, read only. Click a material to tint its triangles in the picture (click again to clear) and see its factors, the size and format of each texture, its style features (outline, wind, rim, dissolve), the glTF meshes that use it, and what loading ignored (for example clearcoat or a second UV set, marked with `!` in the list). Values are changed in Blender, not here."
 msgstr "룩데브 탭의 **머티리얼** 페이지는 보고 있는 모델의 머티리얼을 읽기 전용으로 나열한다. 머티리얼을 누르면 그림에서 그 삼각형이 강조되고(다시 누르면 해제), 계수, 텍스처별 크기와 형식, 스타일 기능(외곽선, 바람, 림, 디졸브), 그것을 쓰는 glTF 메시, 불러올 때 무시된 항목(예: 클리어코트, 두 번째 UV 세트. 목록에 `!`로 표시)을 볼 수 있다. 값은 여기가 아니라 Blender에서 바꾼다."
