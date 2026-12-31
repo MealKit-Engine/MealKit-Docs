@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 20:26+0900\n"
+"POT-Creation-Date: 2026-12-31 10:06+0000\n"
 "PO-Revision-Date: 2026-10-21 18:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -229,6 +229,9 @@ msgstr "머티리얼 그래프"
 
 msgid "You can also build a surface shader from nodes. In MkRender, choose **View > Material Graph**, type a name and press **New**."
 msgstr "노드로도 표면 셰이더를 만들 수 있습니다. MkRender에서 **보기 > 머티리얼 그래프**를 고르고, 이름을 적은 뒤 **새로 만들기**를 누릅니다."
+
+msgid "In the graph, drag a box or `Ctrl` + click to select nodes, then press `Ctrl+C`, `X` or `V` to copy, cut or paste them, or `Ctrl+D` to duplicate. The links between them come along, and you can paste into another graph. Right-click the canvas and choose **Comment** to add a note, and type its text beside the canvas. `Ctrl+G` groups the selection (`Ctrl+Shift+G` ungroups). Click a group's title to select and name it, or drag the title to move everything in it."
+msgstr "그래프에서 상자로 끌거나 `Ctrl` + 클릭으로 노드를 고른 뒤 `Ctrl+C`, `X`, `V`로 복사, 잘라내기, 붙여넣기를 하고 `Ctrl+D`로 복제합니다. 노드 사이의 연결도 함께 가고, 다른 그래프에 붙여넣을 수 있습니다. 캔버스를 오른쪽 클릭해 **Comment**를 고르면 메모가 추가되고, 캔버스 옆에 글을 적습니다. `Ctrl+G`는 선택을 묶습니다(`Ctrl+Shift+G`는 해제). 묶음 제목을 클릭하면 선택하고 이름을 붙이며, 제목을 끌면 안의 것이 모두 움직입니다."
 
 msgid "Right-click the canvas to add a node, drag from a pin to another to connect them, and press Delete to remove what is selected. Connect only the outputs you want to change: the rest keep what the material gives."
 msgstr "캔버스를 오른쪽 클릭해 노드를 추가하고, 핀에서 핀으로 끌어 연결하며, Delete로 선택한 것을 지웁니다. 바꾸고 싶은 출력만 연결하면 나머지는 머티리얼 값을 그대로 씁니다."

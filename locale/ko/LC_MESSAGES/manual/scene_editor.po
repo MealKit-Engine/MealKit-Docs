@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 08:27+0000\n"
+"POT-Creation-Date: 2026-12-31 10:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -213,6 +213,9 @@ msgstr "**피벗.** `Insert`로 피벗 옮기기를 켜고 끈다. 켜면 기즈
 msgid "**Measuring.** Press `M` and click two points. The view shows the distance. Hold `V` to catch corners, and press `Esc` to stop."
 msgstr "**거리 재기.** `M`을 누르고 두 점을 클릭하면 뷰에 거리가 나온다. `V`를 누르면 꼭짓점을 잡고, `Esc`로 끝낸다."
 
+msgid "**GPU time and pictures.** Open **Stats** and expand **GPU time graph** to see the times of the frame and of each pass over recent frames; click a pass name to hide its line. **File > Capture pictures...** saves the current view at twice or four times its size, or at a width you type (up to four times). To make a turntable, select objects, frame the shot, set the number of frames and press **Save turntable**: MkRender circles the selection and writes numbered PNGs. Pictures are taken in the lit view and saved in the project's `art/captures` folder."
+msgstr "**GPU 시간과 사진.** **Stats**를 열고 **GPU time graph**를 펼치면 최근 프레임의 전체 시간과 패스별 시간이 보인다. 패스 이름을 누르면 그 선을 숨긴다. **File > Capture pictures...**는 지금 화면을 2배, 4배 또는 입력한 너비(최대 4배)로 저장한다. 턴테이블을 만들려면 물체를 고르고 화면을 잡은 뒤 장수를 정하고 **Save turntable**을 누른다. MkRender가 고른 물체 주위를 돌며 번호가 붙은 PNG를 쓴다. 사진은 조명 화면(Lit)에서 찍고 프로젝트의 `art/captures` 폴더에 저장된다."
+
 msgid "**Replacing.** Select objects, then right-click a model or prefab in **Assets** and choose **Replace the selection with this**. The new objects take their places."
 msgstr "**바꾸기.** 물체를 선택하고 **Assets**에서 모델이나 프리팹을 오른쪽 클릭해 **Replace the selection with this**를 고른다. 새 물체가 그 자리에 들어간다."
 
@@ -288,6 +291,9 @@ msgstr "**크기**: 물체의 크기가 지형 크기다. x와 z는 너비와 �
 msgid "**Brushes**: select the terrain, press `B` (or tick **Brush** in the inspector) and drag with the left mouse button. **Raise** and **Lower** push the ground, **Flatten** levels it to the height where the stroke started, **Smooth** softens it. **Radius** and **Strength** set the size and speed. Each stroke is one undo step; saving the scene writes the heightmap file."
 msgstr "**브러시**: 지형을 고르고 `B`를 누르거나(인스펙터의 **Brush** 체크) 왼쪽 버튼으로 끈다. **Raise**와 **Lower**는 땅을 올리고 내리고, **Flatten**은 획을 시작한 높이로 평평하게 하고, **Smooth**는 부드럽게 한다. **Radius**와 **Strength**가 크기와 속도다. 획 하나가 되돌리기 한 번이고, 씬을 저장하면 높이맵 파일을 쓴다."
 
+msgid "**Erode** and **Stamp**: drag with **Erode** to let rain cut gullies into slopes. With **Stamp**, choose Hill, Mountain, Mesa or Crater with its height and radius and click to place it (Shift turns it upside down)."
+msgstr "**Erode**와 **Stamp**: **Erode**로 끌면 빗물이 비탈에 골을 판다. **Stamp**는 Hill, Mountain, Mesa, Crater 중 하나와 높이, 반지름을 고르고 클릭해 올린다 (Shift는 거꾸로)."
+
 msgid "Scatter layers"
 msgstr "흩뿌리기 레이어"
 
@@ -302,6 +308,9 @@ msgstr "**칠하기**: 레이어를 고르고 브러시를 켠 뒤 왼쪽 버튼
 
 msgid "The copies are saved to `assets/terrain/<scene>_<id>.scatter` when you save the scene. Make one layer per model."
 msgstr "복사본은 씬을 저장할 때 `assets/terrain/<씬>_<id>.scatter`에 저장된다. 모델마다 레이어를 하나씩 만든다."
+
+msgid "**Limit slope** and **Limit height** keep new copies on ground within those ranges; the readout beside the cursor shows what is under the brush. **Sink** pushes new copies a little into the ground so they don't float on slopes. They always stand upright."
+msgstr "**Limit slope**와 **Limit height**는 정한 범위의 땅에만 새 복사본을 놓는다. 커서 옆 표시에 브러시 아래의 값이 나온다. **Sink**는 새 복사본을 땅에 조금 묻어 비탈에서 뜨지 않게 한다. 복사본은 항상 똑바로 선다."
 
 msgid "Sprites"
 msgstr "스프라이트"
@@ -481,6 +490,9 @@ msgstr "이벤트를 골라 이름을 바꾸거나 **Remove**로 지워요."
 
 msgid "A change is written to the file at once, and **Undo event change** takes it back. During a shared editing session events are read only."
 msgstr "바꾼 내용은 바로 파일에 쓰이고, **Undo event change**로 되돌려요. 함께 편집하는 중에는 이벤트를 읽기만 할 수 있어요."
+
+msgid "To see how a state plays, choose **State preview**, then a state file and a state. For a blend state, drag the parameter sliders (or the point in the square) to see how the clips mix. The transition buttons fade to the next state as the game would, without checking their conditions. Tick **Joints** to see the name and position of each joint on the posed character."
+msgstr "상태가 어떻게 재생되는지 보려면 **State preview**를 고른 뒤 상태 파일과 상태를 고른다. 블렌드 상태는 파라미터 슬라이더(또는 사각형 안의 점)를 끌어 클립이 섞이는 모습을 본다. 전환 버튼은 조건을 검사하지 않고 게임처럼 다음 상태로 넘어간다. **Joints**를 켜면 자세를 잡은 캐릭터에 관절 이름과 위치가 보인다."
 
 msgid "Cutscenes"
 msgstr "컷신"
