@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 12:37+0000\n"
+"POT-Creation-Date: 2026-12-30 23:49+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -170,6 +170,24 @@ msgstr ""
 msgid "Keep marks such as `%d` and `%s` as they are and in the same order; a line where they differ is ignored. To see all texts, open the `strings/ko.txt` next to a tool's program, and the engine's `engine/res/strings/ko.txt` for the editor."
 msgstr "`%d`, `%s` 같은 표시는 같은 순서로 그대로 둔다. 표시가 다른 줄은 쓰지 않는다. 모든 글을 보려면 도구 프로그램 옆의 `strings/ko.txt`를 연다. 에디터의 글은 엔진의 `engine/res/strings/ko.txt`에 있다."
 
+msgid "Look, help and assets"
+msgstr "화면, 도움말, 에셋"
+
+msgid "These work the same in the editor, MkManager and the tools."
+msgstr "에디터, MkManager, 도구에서 똑같이 쓴다."
+
+msgid "**Theme and sizes**: a dark theme (the default), a light one, high contrast, or the one your system uses; the size of everything; and the size of text alone. Change them in a tool's **Settings** (`Ctrl+,`), the editor's **Preferences** or MkManager's **Settings > General**. Programs that are open follow at once. On Linux the tools can also open in a native Wayland window, from their next start."
+msgstr "**테마와 크기**: 어두운 테마(기본), 밝은 테마, 고대비 테마, 또는 시스템을 따르는 테마와, 전체 크기, 글자 크기를 고른다. 도구의 **설정**(`Ctrl+,`), 에디터의 **Preferences**, MkManager의 **설정 > 일반**에서 바꾼다. 열려 있는 프로그램은 바로 따라 바뀐다. Linux에서는 다음에 시작할 때부터 도구를 Wayland 창으로 열 수도 있다."
+
+msgid "**Panel layouts**: **View > Layouts** saves the arrangement of a tool's panels under a name and brings it back."
+msgstr "**패널 배치**: **보기 > 배치**에서 도구의 패널 배치를 이름을 붙여 저장하고 다시 불러온다."
+
+msgid "**Help**: **Help > Manual** (`Shift+F1`) opens this manual, in English or Korean, at the page about the window you are in."
+msgstr "**도움말**: **도움말 > 매뉴얼**(`Shift+F1`)은 이 매뉴얼에서 지금 보는 창에 관한 쪽을 한국어나 영어로 연다."
+
+msgid "**Assets**: where a tool asks for a file of the project, its picker shows thumbnails, and you can drag an asset from the editor or another tool onto the field."
+msgstr "**에셋**: 도구가 프로젝트의 파일을 물으면 고르는 창에 그림이 함께 나오고, 에디터나 다른 도구에서 에셋을 그 칸에 끌어 놓을 수도 있다."
+
 msgid "Live connection"
 msgstr "라이브 연결"
 
@@ -191,4 +209,3 @@ msgstr "도구가 같이 쓰는 파일"
 
 msgid "Tools read and write the project's files, so every MealKit text file (tables, tuning, scenes, `.ui` screens, string tables, bindings, feedback, animation states, cutscenes, dialogue scripts, `mealkit.project`) has a **format line** after its comment header, for example `@format table 1`. Keep that line when you edit a file by hand. When a format changes, the engine and the tools read the older versions and write the new one."
 msgstr "도구가 프로젝트 파일을 읽고 쓰므로, 모든 MealKit 텍스트 파일(표, 튜닝, 씬, `.ui` 화면, 문자열 표, 바인딩, 연출, 애니메이션 상태, 컷신, 대화 대본, `mealkit.project`)에는 주석 머리 다음에 **형식 줄**이 있다(예: `@format table 1`). 파일을 손으로 고칠 때 이 줄을 지우지 않는다. 형식이 바뀌면 엔진과 도구는 예전 버전을 읽고 새 버전으로 쓴다."
-
