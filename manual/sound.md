@@ -1042,7 +1042,7 @@ A particle effect is one file, `assets/effects/<name>.fx`, with one or more **em
 
 Edit effects in the **MkFx** tool ({doc}`tools`). It plays them with the same particle code as the game and starts a new effect from a preset such as sparks, smoke or an explosion. The `...` button of a value makes it change over the particle's life (a curve or a color ramp), lets each particle take its own value between two, or multiplies it by a **parameter**, a named number or color of the effect. Renaming an effect in MkFx also changes the reactions that use it. Its status bar shows how much one play draws: above 2 screens, use fewer or smaller particles.
 
-MkFx draws the effect with the game's renderer, so fog, tone mapping and light look as in the game. The `...` button of the preview puts a floor, a model or a scene of the project behind it, and **Overdraw** colors how often each pixel is drawn. While a game or the editor runs with the same project, it shows your edits before you save them (**Preview > Show edits in the game**). **File > Import pictures** packs the frames of an animation into one flipbook.
+MkFx draws the effect with the game's renderer, so fog, tone mapping and light look as in the game. The `...` button of the preview puts a floor, a model or a scene of the project behind it, and **Overdraw** colors how often each pixel is drawn. **Count graph** in the preview's options shows how many particles there are over time. While a game or the editor runs with the same project, it shows your edits before you save them (**Preview > Show edits in the game**). **File > Import pictures** packs the frames of an animation into one flipbook.
 
 **New effect** also offers finished templates (muzzle flash, hit impact, fireball, campfire, rain, snow, portal, firework and more), and the button beside **Picture** has built-in pictures: soft dot, ring, spark, star, smoke, flame and others, two of them flipbooks. The ones an effect uses are written into `assets/textures/mkfx/`. **Edit > Resize or retime** makes the whole effect larger or smaller, faster or slower. **File > Bake to flipbook** draws it from the front into one picture with transparency, a cell per moment, for far away or for many copies at once.
 
@@ -1075,10 +1075,13 @@ An emitter starts from these fields. Their tooltips in MkFx say the rest.
 | `from`, `when` | Plays the emitter at the `birth`, `death` or `collision` of each particle of another emitter, like sparks where a shard lands |
 | `offset`, `arc`, `shell` | Where the emitter is from the effect's place, the degrees of a `sphere`, `cone` or `ring` that particles start in, and whether only on the surface or rim of a `sphere` or `cone` |
 | `speedScale`, `orbit`, `radial` | Over a particle's life: the share of its speed that moves it, turns per second around `direction`, and speed away from the emitter (or toward it) |
+| `sizeBySpeed`, `colorBySpeed`, `speedRange` | Size and color multiplied by a curve over the particle's speed, from standing still to `speedRange` (m/s) |
 | `space`, `inherit` | Whether particles move along with the effect (`local`), and the share of its speed they start with |
 | `gravity`, `drag`, `wind`, `vortex`, `attract`, `noise` | What moves them. Wind works through `drag` |
 | `collide`, `bounce`, `friction`, `hitLoss` | Bouncing off a `floor` under the effect or the `world`, the game's physics |
 | `draw` | `sprite`, `stretched` along the way, a `ribbon` through the particles, a `beam` to a point, a `mesh`, or a `distortion` of the picture behind |
+| `facing` | For a `sprite`: `camera` turns it to the viewer, `flat` lays it across `direction`, on the ground when that points up |
+| `upright`, `angle` | Whether particles start the way their picture is drawn instead of turned by chance, and how many degrees an upright one is turned |
 | `texture`, `columns`, `rows`, `fps`, `frameBlend` | A PNG under `assets/`, or a flipbook of that many cells |
 | `blend`, `lit`, `light`, `sort` | Glowing (`add`), covering (`alpha`) or darkening (`multiply`), lit by the scene, giving light themselves, and what is in front |
 | `shader` | A particle shader of the project (below) |
