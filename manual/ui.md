@@ -622,10 +622,42 @@ if (ctx.ui.imagesLoading() == 0) openShop();     // checked every frame
 
 The project setting `uiImageStreaming` turns this off: the first frame that shows a picture then waits for it, as in the editor. `modelStreamBudgetMs` is the time per frame for pictures that are ready. SVG pictures and letters are still made at the moment they are first drawn.
 
+### Video, portraits and minimaps the game draws
+
+`src live:<name>` shows a picture the game makes itself, such as a video's frames, a character portrait or a minimap. Give it each time it changes:
+
+```cpp
+ctx.ui.setPicture("portrait", width, height, rgba); // straight alpha RGBA8, copied; 0 x 0 takes it away
+```
+
+Until the game gives it, the place stays empty; MkUI shows a box there.
+
+### Confetti and sparkles
+
+A node with `particles` or `particleBurst` throws small pieces from its box. They are round, or the frame's `src` picture.
+
+```text
+frame confetti
+  size 320 24
+  particleBurst 120          # at once, when it shows
+  particles 0 2.5            # a second, and how long each lives (a second number: at most that long)
+  particleSpeed 200 560      # least and most
+  particleDirection 0 90     # degrees clockwise from up, and the spread about it
+  particleGravity 0 520
+  particleSize 18 10         # at birth and at death
+  particleSpin -360 360
+  particleColor #FFD24D #FF4D6D00
+end
+```
+
+A node has at most 500 at a time, and none with reduced motion. **Library** in MkUI has **Confetti** and **Sparkles** ready.
+
 ## Editing screens in MkUI
 
 Screens are edited in the **MkUI Designer**, a separate tool from the MkUI repository (like the audio tool). Install it in `%LOCALAPPDATA%\MealKit\tools\ui\` or add its folder with a `toolPath` line ({doc}`tools`); it then appears in the **Tools** menu. In the editor, double-click a screen in **Assets** (or right-click it > **Open With > MkUI**) to open it, and the **Open MkUI** command opens the tool with the project. Saved screens reload in a running game at once.
 
+- **Several screens** stay open as tabs above the preview, each with its own unsaved edits, undo steps and selection. `Ctrl+Page Up` and `Page Down` go between them, `Ctrl+W` closes one, **Save all** (`Ctrl+Alt+S`) writes them all.
+- **Words**: double-click a text in the preview (or press `F2`) to type it in place; `Enter` keeps it, `Ctrl+Enter` starts a line, `Esc` leaves it. A text with a strings key is typed in the preview's language, and **Properties** has it in every language of the project. **Make translatable** gives a fixed text a key. Undo takes these back, the strings files too.
 - **Files, Tree, Source**: pick a screen; the tree and the source text edit the same file, with comments and order kept. **New screen** writes `ui/<name>.ui` with an empty 1920×1080 board.
 - **Preview**: draws the screen as the game does, at a chosen resolution and language. The wheel zooms, the middle button pans, `F` fits. Click a box to select it, drag it to move it, drag its handles to resize it. Guides snap it to the edges, centers and gaps of its neighbors and to its parent (`Ctrl` skips them, `Shift` snaps to 10 units instead). `Shift` or `Ctrl` + click, or a rectangle dragged from an empty place, selects several nodes to move together. With **Interact** on, buttons, sliders and inputs work and their actions are listed under **Problems**; the arrow keys, Enter and Esc or a gamepad move the focus. The row above the picture shows the selected button, toggle, slider or input in its Hover, Pressed, Focus, Disabled or On state.
 - **Properties**: **Styles** picks the node's styles, and the rows show the value the node ends up with; editing a row writes the node's own line (a screen's own style blocks are edited in **Source**, theme styles in **Theme**). With several nodes selected a new value goes to all of them, and the buttons at the top align them or make their gaps equal. There are rows for position, width and height (Fixed, Fit content or Fill), the anchor (the edge or center a node outside a layout keeps its distance to, with stretch and scale), how a frame places its children (free, row, column or grid, with wrap, justify, align, gap and padding), fill and text color, corner radius, opacity, text content, size, font and alignment, the image file, and **Behaviour** (button, toggle, slider, list, scroll area or text input, with its action and field). Below them every line of the node as text.
@@ -635,7 +667,7 @@ Screens are edited in the **MkUI Designer**, a separate tool from the MkUI repos
   - **Whole screen** (the first button) puts every node that plays something when the screen opens under the other, on one time line. Drag a bar to let that node wait, or click it to see its keys below it.
   - **Move to the theme** shares an animation with every screen; **Copy into this screen** makes one of the theme changeable here alone.
 - **Screen shapes**: the resolution list has an ultrawide screen, a tablet, a television and phones with a notch, each with its dpi and device; **View > Show covered edges** tints what they cover. Moving or resizing a node changes the `at` line that is active on the chosen screen. **View > Gamepad prompts** shows `<action:name>` as on a gamepad.
-- **Library**: Panel, Text, Image, Button, Toggle, Slider, Progress bar, Text input, List, Scroll area, Cooldown ring, Round picture, Item slots, Tooltip, Key prompt, Minimap, Tree, Table and the project's components. Click one to add it to the selection, or drag it onto the preview. **Make component** moves a selected frame to `ui/components/<name>.ui` and leaves a `use` in its place.
+- **Library**: Panel, Text, Image, Button, Toggle, Slider, Progress bar, Text input, List, Scroll area, Cooldown ring, Round picture, Item slots, Tooltip, Key prompt, Confetti, Sparkles, Minimap, Tree, Table and the project's components. Click one to add it to the selection, or drag it onto the preview. **Make component** moves a selected frame to `ui/components/<name>.ui` and leaves a `use` in its place.
 - **Edit menu**: cut, copy, paste and duplicate (`Ctrl+X`, `C`, `V`, `D`) work in the tree and the preview, also from one screen to another; **Wrap in frame** (`Ctrl+G`) puts the selection in a new frame. Drag nodes in the tree to change their order or parent.
 - **Theme**: the colors, numbers, shadows, styles, gradients, fonts and pictures of `ui/theme.ui`; the screen follows while you change them. The number at the end of a row shows how often it is used. Click it to see and open those places, to rename the entry in the theme and every screen, or to remove one nothing uses. Undoing a rename takes the old name back in all those files, until you open another screen. `Ctrl+S` saves the screen and the theme.
 - **Values**: fake view model values so lists and bound texts show (`art/ui/samples/<screen>.values`, not shipped). Pictures without a value show a placeholder box. A **value set** keeps the screen in one situation, such as a HUD during a chase: **+** saves the values on screen under a name (`<screen>.<set>.values`), and the list above the preview switches between them. **Everything on** shows every part of the screen at once. **From a running game** lists the games and editors playing this project; **Take values** copies the view model that game has bound to the screen, with the lists inside its rows, and **Follow** keeps doing it while the game runs. Names the game translates itself can differ per language: while the preview shows another language than the project's, **Own values in <language>** in that list keeps what you change for that language alone (`<screen>.<set>@<language>.values`). **Take picture** puts the running game, without its UI, behind the screen in the preview (`<screen>.png` beside the values); **View > Show the game behind it** hides it.
