@@ -129,6 +129,10 @@ MkQA.exe --check --project D:\Games\MyGame
 
 A test can pass while the game reads or writes memory it shouldn't, and crash later on a player's PC. Build the game with memory checkers (`build.bat Sanitize`, on Linux and macOS `pwsh build.ps1 -Config Sanitize`), then tick **Memory check** in MkQA's run settings, or add `--memory-check` to `--run-tests`. Scenarios and random input then run with that build, and a bad access fails the test with the checker's report first. Runs are slower and are not kept in the build history. On Windows the checker is AddressSanitizer. On Linux and macOS it also reports undefined behavior.
 
+## Old saves
+
+A new version of a game must still load the saves its players have. Keep a copy of the `.save` files of each version you release in `tests/saves/<name>/` (they are in the `saves` folder of the game's user folder), then run the tests with the **Run All** button, or add `--saves` to `--run-tests`. MkQA runs the game for two seconds on a copy of each folder. The test fails when the game never loads a file, reports a problem with one (an unknown field, or a save from a newer version) or ends with an error. It needs module game 0.2.90 or newer and a screen.
+
 ## Files tools share
 
 Tools read and write the project's files, so every MealKit text file (tables, tuning, scenes, `.ui` screens, string tables, bindings, feedback, animation states, cutscenes, dialogue scripts, `mealkit.project`) has a **format line** after its comment header, for example `@format table 1`. Keep that line when you edit a file by hand. When a format changes, the engine and the tools read the older versions and write the new one.

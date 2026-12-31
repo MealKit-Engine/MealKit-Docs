@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 06:46+0000\n"
+"POT-Creation-Date: 2026-12-31 07:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -221,6 +221,12 @@ msgstr "메모리 검사"
 
 msgid "A test can pass while the game reads or writes memory it shouldn't, and crash later on a player's PC. Build the game with memory checkers (`build.bat Sanitize`, on Linux and macOS `pwsh build.ps1 -Config Sanitize`), then tick **Memory check** in MkQA's run settings, or add `--memory-check` to `--run-tests`. Scenarios and random input then run with that build, and a bad access fails the test with the checker's report first. Runs are slower and are not kept in the build history. On Windows the checker is AddressSanitizer. On Linux and macOS it also reports undefined behavior."
 msgstr "게임이 써서는 안 되는 메모리를 읽거나 써도 테스트는 통과할 수 있고, 나중에 플레이어의 PC에서 크래시가 난다. 게임을 메모리 검사용으로 빌드하고(`build.bat Sanitize`, Linux와 macOS는 `pwsh build.ps1 -Config Sanitize`), MkQA의 실행 설정에서 **Memory check**를 켜거나 `--run-tests`에 `--memory-check`를 붙인다. 그러면 시나리오와 무작위 입력이 그 빌드로 돌고, 잘못된 접근이 있으면 검사기의 보고를 맨 앞에 두고 테스트가 실패한다. 실행은 더 느리고 빌드 기록에 남지 않는다. Windows의 검사기는 AddressSanitizer다. Linux와 macOS에서는 정의되지 않은 동작도 알린다."
+
+msgid "Old saves"
+msgstr "옛 저장 파일"
+
+msgid "A new version of a game must still load the saves its players have. Keep a copy of the `.save` files of each version you release in `tests/saves/<name>/` (they are in the `saves` folder of the game's user folder), then run the tests with the **Run All** button, or add `--saves` to `--run-tests`. MkQA runs the game for two seconds on a copy of each folder. The test fails when the game never loads a file, reports a problem with one (an unknown field, or a save from a newer version) or ends with an error. It needs module game 0.2.90 or newer and a screen."
+msgstr "게임의 새 버전도 플레이어가 가진 저장 파일을 읽을 수 있어야 해요. 배포한 버전마다 `.save` 파일(게임 사용자 폴더의 `saves` 폴더에 있어요)을 `tests/saves/<name>/`에 복사해 두고, **Run All** 버튼으로 돌리거나 `--run-tests`에 `--saves`를 붙이세요. MkQA는 폴더마다 복사본으로 게임을 2초 동안 실행해요. 게임이 파일을 읽지 않거나, 파일에 문제를 알리거나(모르는 필드, 더 새 버전의 저장 파일), 오류로 끝나면 테스트가 실패해요. game 모듈 0.2.90 이상과 화면이 필요해요."
 
 msgid "Files tools share"
 msgstr "도구가 같이 쓰는 파일"
