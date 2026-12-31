@@ -511,8 +511,8 @@ msgstr "n 프레임 뒤 종료"
 msgid "`--check-files`, `--check-file <file>`"
 msgstr "`--check-files`, `--check-file <file>`"
 
-msgid "Check the project's table files, or one, without a window (exit 1 on an error)"
-msgstr "창 없이 프로젝트의 테이블 파일 전체 또는 하나를 검사합니다 (오류가 있으면 종료 코드 1)"
+msgid "Check the project's table, bindings, feedback, animation, cutscene and composition files, or one, without a window (exit 1 on an error)"
+msgstr "창 없이 프로젝트의 테이블, 입력, 피드백, 애니메이션, 컷신, 구성 파일 전체 또는 하나를 검사합니다 (오류가 있으면 종료 코드 1)"
 
 msgid "`--capture <png>`"
 msgstr "`--capture <png>`"
