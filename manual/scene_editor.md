@@ -276,11 +276,15 @@ To see a character holding something, open **Hold a model at a joint**, then pic
 
 ## Cutscenes
 
-**View > Cutscene** shows the project's cutscene files (`assets/cutscenes/<name>.cutscene`). **New cutscene** makes one: give it a name, pick a glTF with an animated camera (best kept in `assets/models/cutscenes`), pick the animation if the file has several, and press **Create**. The view becomes the cutscene's camera: press **Play** or drag along the ruler. Turn off **Look through the camera**, or fly the view with the mouse, to go back to your own camera.
+**View > Cutscene** shows the project's cutscene files (`assets/cutscenes/<name>.cutscene`). **New cutscene** makes one: give it a name and press **Create** to key the camera here, or first pick a glTF with an animated camera (best kept in `assets/models/cutscenes`) and, if the file has several, the animation. The view becomes the cutscene's camera: press **Play** or drag along the ruler. Turn off **Look through the camera**, or fly the view with the mouse, to go back to your own camera.
 
 Events are changed on the track like in the Animation window, at a time in seconds. **Clip** picks the camera animation, and **Blend in** and **Blend out** set how long the game takes to move to and from its own camera. A change is written to the file at once, and **Undo cutscene change** takes it back.
 
-The camera itself is animated in a 3D tool such as Blender and exported as glTF.
+A camera made here has a track of keys under the events. The first key is the view as it was when you created the cutscene. To add one, fly the view to where the camera should be, click the time on the ruler and press **Key from view**. A key at the same time is replaced. Click a key to look at it, drag it to another time, or press **Remove key**. **Smooth** moves the camera along curves through the keys instead of straight lines, and **Field of view** is the same for the whole cutscene. The keys are saved in `assets/models/cutscenes/<name>.gltf`.
+
+A camera can also be animated in a 3D tool such as Blender and exported as glTF. Its keys are changed there.
+
+A cutscene plays when the game asks for it. With the `camrig` module, a flow row does that without code: `run camrig.cutscene.play` `with <name>`.
 
 ## Project Settings
 
