@@ -221,6 +221,8 @@ Navigation grids and meshes keep the unbroken thing as an obstacle.
 
 What you see and hear is view code. Fill `FrameParams::ripples` with the points where something recently touched a surface (at most 32, each with its age and strength), and the water draws rings there. The example's `view/Water.cpp` does this, plays the `Splash` row of the {doc}`feedback file <sound>` when a character or box falls in, and turns on water fog while the camera is below a surface (colors and strength in `view.tuning`, `water`).
 
+The surface itself is drawn by the engine when the object's **Draw the water surface** is on ({doc}`scene_editor`), with its current, caustics, wet shore and mirroring. The next lines are for a game that draws its own.
+
 The rest of the look is opt-in. `FrameParams::waterAreas` (each volume's box, flow, caustics and wet band) makes the surface travel with the current, puts moving light on what is under it and makes a band at the waterline look wet. `FrameParams::planarReflection` with `reflectionHeight` draws the scene a second time, mirrored, so the surface at that height reflects it; this costs one more scene pass and only runs at quality High. For sound, the example switches the `underwater` snapshot and loops an ambience while the camera is under (`sounds.events`).
 
 The example's `assets/scenes/water.scene` is a pool with floating boxes, and `current.scene` the same pool with a circling current.
@@ -285,6 +287,8 @@ out.add(box, {pos, color.value, facing, pl.bodySize, render::instanceFlash(0, fl
 ```
 
 `render::instanceDissolve(flags, progress)` works the same way (progress 1 is fully gone).
+
+`render::instanceEmissive(flags, strength)` makes one object shine in its own color however dark it is around it: a lit lantern, a window at night, a button that is on. 1 is as bright as the color itself, from about 1.5 bloom spreads it, and 7.75 is the most. It lights nothing around it, so add a point light for that.
 
 ## Input
 

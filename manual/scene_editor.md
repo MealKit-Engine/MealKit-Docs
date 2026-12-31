@@ -40,7 +40,7 @@ The object kinds come from the game (`MEALKIT_OBJECT` declarations) and appear i
 - **Decoration (no collision)**: only visible.
 - **Spawn point**: where players start. Not visible in the game.
 - **Match area** and **Box spawn area**: invisible area boxes. Their edges are drawn in the viewport.
-- **Water volume**: a box whose top face is the water surface. **Buoyancy** above 1 floats bodies, below 1 sinks them; the two drag values slow them. **Flow** is a current: the water's velocity along x and z, which carries bodies and swimmers. It has no look of its own: put a decoration with a water material over it for the surface. Rotation is ignored. See {doc}`game_code`.
+- **Water volume**: a box whose top face is the water surface. **Buoyancy** above 1 floats bodies, below 1 sinks them; the two drag values slow them. **Flow** is a current: the water's velocity along x and z, which carries bodies and swimmers. Rotation is ignored. **Draw the water surface** (on in a new object) draws it, see **Water surface**. See {doc}`game_code` for swimming and floating.
 
 **Blockout.** To try a level's shape before there are models, **Add > Stairs**, **Room**, **Ramp** and **Cylinder** make them out of solid boxes: set the sizes, then press the button that adds the shape. The boxes are ordinary objects. **View > Collision shapes** shows what the game collides with: a box for a solid object, or the shape of its model if it has one.
 
@@ -222,6 +222,17 @@ Light bounces: a red wall tints the floor beside it, and a corner the sun does n
 - It follows moving objects and lights with a short delay. It costs graphics card time while something moves and works only at the **High** quality level.
 
 The scene view shows it while the game look is on. Games that call `render::applyPostAreas` (see **Post areas**) need no other code.
+
+## Water surface
+
+**Add > Water volume** places water with waves, reflections, foam at the shore and a view from below. Its top face is the surface. One object is enough for a pond or for a sea that reaches the horizon: make the box as wide as you need, a few kilometers cost no more than a few meters.
+
+- **Color of shallow water**, **Color of deep water**, **How far you see into it**: the water goes from the first color to the second over about that depth. With the camera under water, the view turns murky at the same rate.
+- **Wave height**, **Length of the longest waves**: 0 gives a flat surface with small ripples. The waves are only a picture, bodies float on the flat top of the box.
+- **Foam**, **Moving sunlight on the ground under water**, **Wet look of the shore**: 0 turns each off.
+- **Mirrors the scene**: the surface shows what stands around it instead of only the sky. This draws the scene once more, works at the **High** quality level, and only for the nearest water that has it on.
+
+Scenes from before keep their look: there **Draw the water surface** is off, and a decoration with a water material is the surface. Switch it on and delete the decoration to change over. Games need no code for it.
 
 ## Occluders
 

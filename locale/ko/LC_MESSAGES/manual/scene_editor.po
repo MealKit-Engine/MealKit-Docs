@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 16:54+0000\n"
+"POT-Creation-Date: 2026-12-31 17:02+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -181,8 +181,8 @@ msgid "**Match area** and **Box spawn area**: invisible area boxes. Their edges 
 msgstr "**경기 영역**과 **상자 생성 영역**: 보이지 않는 영역 상자. 뷰포트에 모서리가 그려진다."
 
 #, python-brace-format
-msgid "**Water volume**: a box whose top face is the water surface. **Buoyancy** above 1 floats bodies, below 1 sinks them; the two drag values slow them. **Flow** is a current: the water's velocity along x and z, which carries bodies and swimmers. It has no look of its own: put a decoration with a water material over it for the surface. Rotation is ignored. See {doc}`game_code`."
-msgstr "**물 영역**: 윗면이 수면인 상자. **부력**이 1보다 크면 바디가 뜨고 1보다 작으면 가라앉으며, 두 저항 값은 움직임을 늦춘다. **Flow**는 물살(x, z 방향의 물 속도)이며 바디와 헤엄치는 캐릭터를 떠내려 보낸다. 자체 모습은 없으므로 수면은 물 머티리얼을 쓴 장식을 위에 얹는다. 회전은 무시한다. {doc}`game_code` 참고."
+msgid "**Water volume**: a box whose top face is the water surface. **Buoyancy** above 1 floats bodies, below 1 sinks them; the two drag values slow them. **Flow** is a current: the water's velocity along x and z, which carries bodies and swimmers. Rotation is ignored. **Draw the water surface** (on in a new object) draws it, see **Water surface**. See {doc}`game_code` for swimming and floating."
+msgstr "**물 영역**: 윗면이 수면인 상자. **부력**이 1보다 크면 바디가 뜨고 1보다 작으면 가라앉으며, 두 저항 값은 움직임을 늦춘다. **Flow**는 물살(x, z 방향의 물 속도)이며 바디와 헤엄치는 캐릭터를 떠내려 보낸다. 회전은 무시한다. 수면은 **Draw the water surface**(새 물체에서는 켜져 있음)가 그린다. **수면** 참고. 헤엄치기와 떠오르기는 {doc}`game_code` 참고."
 
 msgid "**Blockout.** To try a level's shape before there are models, **Add > Stairs**, **Room**, **Ramp** and **Cylinder** make them out of solid boxes: set the sizes, then press the button that adds the shape. The boxes are ordinary objects. **View > Collision shapes** shows what the game collides with: a box for a solid object, or the shape of its model if it has one."
 msgstr "**블록아웃.** 모델이 생기기 전에 레벨의 모양을 시험해 보려면 **Add > Stairs**, **Room**, **Ramp**, **Cylinder**로 솔리드 상자를 이용해 만든다. 크기를 정하고 모양을 추가하는 버튼을 누른다. 상자는 보통 물체다. **View > Collision shapes**는 게임이 충돌하는 모양을 보여 준다. 솔리드 물체는 상자, 모델이 있으면 그 모델의 모양이다."
@@ -519,6 +519,27 @@ msgstr "움직이는 물체와 조명을 조금 늦게 따라간다. 무언가 �
 
 msgid "The scene view shows it while the game look is on. Games that call `render::applyPostAreas` (see **Post areas**) need no other code."
 msgstr "씬 뷰에서는 게임 모습이 켜져 있을 때 보인다. `render::applyPostAreas`를 부르는 게임(**Post areas** 참고)은 다른 코드가 필요 없다."
+
+msgid "Water surface"
+msgstr "수면"
+
+msgid "**Add > Water volume** places water with waves, reflections, foam at the shore and a view from below. Its top face is the surface. One object is enough for a pond or for a sea that reaches the horizon: make the box as wide as you need, a few kilometers cost no more than a few meters."
+msgstr "**Add > Water volume**은 파도, 반사, 물가의 거품, 물속에서 올려다본 모습까지 갖춘 물을 놓는다. 상자의 윗면이 수면이다. 연못이든 수평선까지 이어지는 바다든 물체 하나면 된다. 상자를 필요한 만큼 넓히면 되고, 몇 킬로미터여도 몇 미터일 때보다 비용이 더 들지 않는다."
+
+msgid "**Color of shallow water**, **Color of deep water**, **How far you see into it**: the water goes from the first color to the second over about that depth. With the camera under water, the view turns murky at the same rate."
+msgstr "**Color of shallow water**, **Color of deep water**, **How far you see into it**: 대략 그 깊이에 걸쳐 물이 첫째 색에서 둘째 색으로 바뀐다. 카메라가 물속에 있으면 화면도 같은 정도로 흐려진다."
+
+msgid "**Wave height**, **Length of the longest waves**: 0 gives a flat surface with small ripples. The waves are only a picture, bodies float on the flat top of the box."
+msgstr "**Wave height**, **Length of the longest waves**: 높이가 0이면 잔물결만 있는 평평한 수면이다. 파도는 그림일 뿐이고, 바디는 상자의 평평한 윗면에 뜬다."
+
+msgid "**Foam**, **Moving sunlight on the ground under water**, **Wet look of the shore**: 0 turns each off."
+msgstr "**Foam**, **Moving sunlight on the ground under water**, **Wet look of the shore**: 0이면 각각 꺼진다."
+
+msgid "**Mirrors the scene**: the surface shows what stands around it instead of only the sky. This draws the scene once more, works at the **High** quality level, and only for the nearest water that has it on."
+msgstr "**Mirrors the scene**: 수면에 하늘만이 아니라 주변에 있는 것이 비친다. 장면을 한 번 더 그리며, **High** 품질에서만, 이 값을 켠 물 가운데 가장 가까운 하나에만 적용된다."
+
+msgid "Scenes from before keep their look: there **Draw the water surface** is off, and a decoration with a water material is the surface. Switch it on and delete the decoration to change over. Games need no code for it."
+msgstr "이전에 만든 장면은 모습이 그대로다. **Draw the water surface**가 꺼져 있고 물 머티리얼을 쓴 장식이 수면이다. 바꾸려면 이것을 켜고 장식을 지운다. 게임 코드는 필요 없다."
 
 msgid "Occluders"
 msgstr "가림 상자"

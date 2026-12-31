@@ -8,15 +8,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 13:22+0000\n"
+"POT-Creation-Date: 2026-12-31 17:02+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: ko <LL@li.org>\n"
 "Language: ko\n"
+"Language-Team: ko <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Game code"
@@ -527,6 +527,10 @@ msgstr "값을 조절하려면 튜닝에 `SwimTuning` 필드를 추가해 `move(
 msgid "What you see and hear is view code. Fill `FrameParams::ripples` with the points where something recently touched a surface (at most 32, each with its age and strength), and the water draws rings there. The example's `view/Water.cpp` does this, plays the `Splash` row of the {doc}`feedback file <sound>` when a character or box falls in, and turns on water fog while the camera is below a surface (colors and strength in `view.tuning`, `water`)."
 msgstr "보이고 들리는 것은 view 코드의 몫이다. 최근에 무언가가 수면에 닿은 지점들(최대 32개, 각각 지난 시간과 세기)을 `FrameParams::ripples`에 넣으면 물이 그 자리에 고리를 그린다. 예제의 `view/Water.cpp`가 이 일을 하고, 캐릭터나 상자가 물에 빠지면 {doc}`피드백 파일 <sound>`의 `Splash` 행을 재생하며, 카메라가 수면 아래에 있는 동안 물속 안개를 켠다(색과 세기는 `view.tuning`의 `water`)."
 
+#, python-brace-format
+msgid "The surface itself is drawn by the engine when the object's **Draw the water surface** is on ({doc}`scene_editor`), with its current, caustics, wet shore and mirroring. The next lines are for a game that draws its own."
+msgstr "물체의 **Draw the water surface**가 켜져 있으면 수면은 엔진이 물살, 일렁이는 빛, 젖은 물가, 비침까지 직접 그린다({doc}`scene_editor`). 다음 내용은 수면을 직접 그리는 게임을 위한 것이다."
+
 msgid "The rest of the look is opt-in. `FrameParams::waterAreas` (each volume's box, flow, caustics and wet band) makes the surface travel with the current, puts moving light on what is under it and makes a band at the waterline look wet. `FrameParams::planarReflection` with `reflectionHeight` draws the scene a second time, mirrored, so the surface at that height reflects it; this costs one more scene pass and only runs at quality High. For sound, the example switches the `underwater` snapshot and loops an ambience while the camera is under (`sounds.events`)."
 msgstr "나머지 모습은 켜야 나온다. `FrameParams::waterAreas`(영역마다 상자, 물살, 빛 무늬, 젖은 띠)를 넣으면 수면이 물살을 따라 흐르고, 물속 표면에 일렁이는 빛이 비치며, 수면 가장자리 띠가 젖어 보인다. `FrameParams::planarReflection`과 `reflectionHeight`는 장면을 거울처럼 한 번 더 그려 그 높이의 수면에 비춘다. 장면 패스가 하나 더 들며 그래픽 품질 높음에서만 동작한다. 소리는 예제가 카메라가 물속에 있는 동안 `underwater` 스냅샷을 켜고 배경음을 반복한다(`sounds.events`)."
 
@@ -669,6 +673,9 @@ msgstr ""
 
 msgid "`render::instanceDissolve(flags, progress)` works the same way (progress 1 is fully gone)."
 msgstr "`render::instanceDissolve(flags, progress)`도 같다 (진행도 1이면 완전히 사라진다)."
+
+msgid "`render::instanceEmissive(flags, strength)` makes one object shine in its own color however dark it is around it: a lit lantern, a window at night, a button that is on. 1 is as bright as the color itself, from about 1.5 bloom spreads it, and 7.75 is the most. It lights nothing around it, so add a point light for that."
+msgstr "`render::instanceEmissive(flags, strength)`는 주변이 아무리 어두워도 물체 하나를 자기 색으로 빛나게 한다. 불 켜진 등불, 밤의 창문, 켜진 버튼 등에 쓴다. 1이면 색 그대로의 밝기이고, 1.5쯤부터 블룸이 번지며, 최대는 7.75다. 주변을 비추지는 않으므로 그럴 때는 점 조명을 더한다."
 
 msgid "Input"
 msgstr "입력"
@@ -847,3 +854,4 @@ msgstr "마지막 실행의 숫자를 평소 값으로 삼습니다"
 
 msgid "**Results per build.** MkQA keeps the results of every build as text and says what broke since the build before, what was fixed and what got slower (**Build History**, or `MkQA --history`). Above the results, **Reports by game version** (or `MkQA --health`) counts crashes, bug reports and desyncs for each version and marks the crash places no older version had. They stay on your computer unless `results <folder>` in `qa/settings.txt` names another folder. **Checklists** are for what a person has to look at: text files in `qa/checklists/` with one `- item` per line, and MkQA notes who found what in which build."
 msgstr "**빌드별 결과.** MkQA는 빌드마다 결과를 텍스트로 남기고, 이전 빌드 이후 무엇이 망가지고 고쳐지고 느려졌는지 알려줍니다(**Build History** 또는 `MkQA --history`). 결과 위의 **Reports by game version**(또는 `MkQA --health`)은 버전마다 크래시, 버그 리포트, 동기화 오류를 세고, 이전 버전에 없던 크래시 위치를 표시합니다. `qa/settings.txt`의 `results <folder>`로 다른 폴더를 지정하지 않으면 결과는 내 컴퓨터에만 남습니다. **Checklists**는 사람이 직접 확인할 것들입니다. `qa/checklists/`의 텍스트 파일에 한 줄에 `- item` 하나씩 적으면, MkQA가 누가 어느 빌드에서 무엇을 확인했는지 기록합니다."
+
