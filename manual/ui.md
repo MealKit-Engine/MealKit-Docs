@@ -47,6 +47,8 @@ Colors are `#RRGGBB[AA]` or `$token` from the theme `assets/ui/theme.ui` (`color
 Korean text breaks between syllables (`wrap syllable`, the default); `wrap word` breaks only at spaces. Characters missing from one font are taken from another font in `assets/fonts`.
 Files are reloaded within a quarter second when they change, also during play. Errors are logged as `file(line): ...`.
 
+Indic scripts, Thai, Lao, Tibetan, Burmese and Khmer are shaped by HarfBuzz. MkUI and its preview always do; a game does when the engine is configured with `-DMKUI_HARFBUZZ=ON`, and then ships HarfBuzz's license. Put a font with those letters in `assets/fonts`. Thai wraps between letter clusters, not between words.
+
 ## Styles
 
 A style is a named group of property lines, so a look that repeats is written once. Styles shared by every screen go in `assets/ui/theme.ui`; a style for one screen or component goes in its file, above the `board` line. A node takes styles with `style <name> [name...]`:

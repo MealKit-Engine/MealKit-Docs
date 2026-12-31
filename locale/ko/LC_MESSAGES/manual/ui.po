@@ -8,15 +8,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 12:57+0000\n"
+"POT-Creation-Date: 2026-12-31 13:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: ko <LL@li.org>\n"
 "Language: ko\n"
+"Language-Team: ko <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Game UI"
@@ -144,6 +144,9 @@ msgstr "`id <Penpot 도형 id>`(플러그인이 쓴다. 배치 비교가 이것�
 
 msgid "Colors are `#RRGGBB[AA]` or `$token` from the theme `assets/ui/theme.ui` (`color <name> #...`, `number <name> <value>`, [resources](#resources) and [styles](#styles)). Text with several styles uses numbered tags from the string table, `<1>...</1>`, styled by `span 1 ...`. Korean text breaks between syllables (`wrap syllable`, the default); `wrap word` breaks only at spaces. Characters missing from one font are taken from another font in `assets/fonts`. Files are reloaded within a quarter second when they change, also during play. Errors are logged as `file(line): ...`."
 msgstr "색은 `#RRGGBB[AA]` 또는 테마 `assets/ui/theme.ui`의 `$토큰`이다(`color <이름> #...`, `number <이름> <값>`, [리소스](#resources), 그리고 [스타일](#styles)). 여러 스타일 글자는 문자열 표의 번호 태그 `<1>...</1>`를 쓰고 `span 1 ...`로 꾸민다. 한글은 음절 사이에서 줄을 바꾸고(`wrap syllable`, 기본), `wrap word`는 공백에서만 바꾼다. 한 글꼴에 없는 글자는 `assets/fonts`의 다른 글꼴에서 가져온다. 파일이 바뀌면 플레이 중에도 0.25초 안에 다시 읽는다. 오류는 `파일(줄): ...`로 로그에 남는다."
+
+msgid "Indic scripts, Thai, Lao, Tibetan, Burmese and Khmer are shaped by HarfBuzz. MkUI and its preview always do; a game does when the engine is configured with `-DMKUI_HARFBUZZ=ON`, and then ships HarfBuzz's license. Put a font with those letters in `assets/fonts`. Thai wraps between letter clusters, not between words."
+msgstr "인도계 문자, 태국어, 라오어, 티베트어, 버마어, 크메르어는 HarfBuzz로 글자를 조합한다. MkUI와 그 미리보기는 항상 그렇게 하고, 게임은 엔진을 `-DMKUI_HARFBUZZ=ON`으로 구성했을 때 그렇게 하며 이때 HarfBuzz 라이선스를 함께 배포한다. 해당 글자가 있는 글꼴을 `assets/fonts`에 넣는다. 태국어는 단어가 아니라 글자 묶음 사이에서 줄을 바꾼다."
 
 msgid "A style is a named group of property lines, so a look that repeats is written once. Styles shared by every screen go in `assets/ui/theme.ui`; a style for one screen or component goes in its file, above the `board` line. A node takes styles with `style <name> [name...]`:"
 msgstr "스타일은 이름을 붙인 속성 줄 묶음이라서, 되풀이되는 모양을 한 번만 쓴다. 모든 화면이 함께 쓰는 스타일은 `assets/ui/theme.ui`에 두고, 화면이나 컴포넌트 하나에만 쓰는 스타일은 그 파일의 `board` 줄 위에 둔다. 노드는 `style <이름> [이름...]`으로 스타일을 가져온다:"
@@ -1638,3 +1641,4 @@ msgstr "플레이 중 화면 확인"
 
 msgid "The editor has no UI window. To see a running game's screens with their live view model values, use MkUI's **Values > From a running game** (above). Binding errors (fields the view model doesn't have) are written to the editor's console as warnings."
 msgstr "에디터에는 UI 창이 없다. 실행 중인 게임의 화면과 실시간 뷰모델 값은 MkUI의 **Values > From a running game**(위)으로 본다. 바인딩 오류(뷰모델에 없는 필드)는 에디터 콘솔에 경고로 적힌다."
+
