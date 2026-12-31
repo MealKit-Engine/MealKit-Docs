@@ -1,13 +1,14 @@
 # Getting started
 
-Build the engine, make your first project and add your first piece of gameplay. Read these pages in order.
+Install MealKit, make your first project and add your first piece of gameplay. Read these pages in order; building the engine yourself is only for working on the engine.
 
 ```{toctree}
 :maxdepth: 2
 
-building_the_engine
+installing
 first_project
 first_gameplay
 workflow
 editor_quick_start
+building_the_engine
 ```
