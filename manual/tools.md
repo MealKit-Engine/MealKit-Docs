@@ -137,6 +137,10 @@ A new version of a game must still load the saves its players have. Keep a copy 
 
 A text that fits in English can be cut in another language. MkQA's screen check has MkUI lay out every screen in each resolution and language, and once more with stand-in texts a third longer. Run it with **Run All**, or add `--screens` to `--run-tests`. It fails on a text that is cut or runs over the edge of the screen. It needs MkUI but no screen. A text that is meant to be cut, such as a long player name, gets an `allow` line in `art/ui/checks.txt`.
 
+## Daily test runs
+
+MkQA can run a project's tests every day with nobody there: `MkQA --schedule 03:00 --project <folder>`, with the options of `--run-tests` beside it (such as `--screens --saves`). It hands the run to the Task Scheduler on Windows, or cron elsewhere, and `--unschedule` stops it. The results go to the build history, and a report of the last run to `build/mkqa/scheduled.html`. A scheduled run does not build the game first.
+
 ## Files tools share
 
 Tools read and write the project's files, so every MealKit text file (tables, tuning, scenes, `.ui` screens, string tables, bindings, feedback, animation states, cutscenes, dialogue scripts, `mealkit.project`) has a **format line** after its comment header, for example `@format table 1`. Keep that line when you edit a file by hand. When a format changes, the engine and the tools read the older versions and write the new one.
