@@ -350,6 +350,10 @@ git config merge.mkscene.driver "MkRender --merge %O %A %B"
 
 In the Stats window, **RenderDoc capture** takes a frame when MkRender was started from RenderDoc.
 
+## Comparing versions
+
+**View > Compare Versions** lists what differs between the open scene, with its unsaved edits, and another version of the file. **Last commit** reads it from git (the project has to be a git repository with a commit that holds the scene), **Saved file** reads the file on disk and **Another file...** any scene file, such as a copy someone sent you. Each object is listed as added, removed or changed, with the values before and after; the environment comes first. A click on an object selects it. The list does not follow later edits: compare again to refresh it.
+
 ## Command line
 
 | Option | Meaning |
