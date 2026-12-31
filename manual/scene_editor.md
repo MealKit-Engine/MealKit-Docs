@@ -42,9 +42,11 @@ The object kinds come from the game (`MEALKIT_OBJECT` declarations) and appear i
 - **Match area** and **Box spawn area**: invisible area boxes. Their edges are drawn in the viewport.
 - **Water volume**: a box whose top face is the water surface. **Buoyancy** above 1 floats bodies, below 1 sinks them; the two drag values slow them. **Flow** is a current: the water's velocity along x and z, which carries bodies and swimmers. It has no look of its own: put a decoration with a water material over it for the surface. Rotation is ignored. See {doc}`game_code`.
 
-**Blockout.** To try a level's shape before there are models, **Add > Stairs**, **Room**, **Ramp** and **Cylinder** make them out of solid boxes: set the sizes, then press the button that adds the shape. The boxes are ordinary objects. **View > Collision shapes** shows what the game collides with: a box for a solid object, or the outline around its model if it has one.
+**Blockout.** To try a level's shape before there are models, **Add > Stairs**, **Room**, **Ramp** and **Cylinder** make them out of solid boxes: set the sizes, then press the button that adds the shape. The boxes are ordinary objects. **View > Collision shapes** shows what the game collides with: a box for a solid object, or the shape of its model if it has one.
 
 Objects can carry a **model** (glTF): drag one from **Assets** into the viewport, or set the **Model** field. See {doc}`assets`. A skinned model plays the clip chosen in the inspector's **Clip** box (the object's `anim` field) in a loop; **View > Play animations** stops them.
+
+**Collision shapes.** Select an object with a model and choose **Collision** in the inspector: convex hull (the default), box, sphere, capsule, triangle mesh, none, or shapes you place by hand with numbers. The choice is saved in `<model file>.import` next to the model and applies to every object that uses it, and **View > Collision shapes** shows the result. The game follows it where its code creates bodies with `asset::createModelBody`, as projects made from the current templates do.
 
 **Several objects at once.** Select them with `Ctrl` or `Shift` + click, or with a rectangle. The inspector then shows what they share: name, folder, transform, color and the fields all of them have. A dash means the values differ. A new value goes to all of them and is one undo step. The arrow at the end of a row puts the default back.
 
