@@ -21,7 +21,7 @@ Where the thing happens, push one event with who did it, where, and one value:
 
 % from: samples/sandbox/sim/Commands.cpp
 ```cpp
-            world.events.push(makeEvent(EventKind::Push, c.player, pawn->position, world.tuning.pushRadius));
+            world.events.push(makeEvent(EventKind::Push, c.player, pawn->position, world.tuning.pushRadius, controller->pawn));
 ```
 
 Events are cleared every tick and aren't part of the state, so they don't change the hash.
