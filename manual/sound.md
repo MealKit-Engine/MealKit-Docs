@@ -981,11 +981,31 @@ reaction Push.local
 | `shake`, `shakeSeconds`, `shakeFrequency`, `shakeRange` | Camera shake: size at full strength, time, speed, and the distance where it fades out |
 | `flash`, `flashSeconds`, `flashColor` | Screen flash: strength, time and color |
 | `hitStop` | Hit stop: the view freezes for this many seconds |
+| `rumble`, `rumbleHigh`, `rumbleSeconds`, `rumbleFrom` | [Gamepad rumble](#gamepad-rumble): the heavy and the light motor at full strength (0 to 1), for how long, and whose gamepad |
 | `squash`, `squashFrequency`, `squashDamping`, `targetFrom` | Object squash and stretch: a spring kicked on the object whose id is in the `targetFrom` field (negative `squash` squashes, positive stretches), its frequency in Hz and damping (1 is no wobble). View code multiplies `ctx.feedback.objectSquash(id)` into the object's scale with `feedback::squashScale` |
 | `emissivePulse`, `emissivePulseSeconds` | Object glow: the object whose id is in the `targetFrom` field lights up in its own colors and fades. View code passes `ctx.feedback.objectGlow(id)` to `render::instanceGlow` when it draws the object |
 | `effect` | A particle effect played at the event position (`assets/effects/<name>.fx`, the strength scales the particle count) |
 
 **Hit stop freezes only the view.** The simulation keeps running in lockstep with the other players; when the stop ends, the view jumps back to the current state.
+
+(gamepad-rumble)=
+### Gamepad rumble
+
+A reaction with `rumble` or `rumbleHigh` shakes a gamepad. `rumble` is the heavy motor and `rumbleHigh` the light one, both from 0 to 1 and scaled by the reaction's strength; `rumbleSeconds` is 0.2 when left out. Several rumbles at once give the strongest of them.
+
+```text
+reaction Push.local
+  players local
+  rumble 0.5
+  rumbleHigh 0.4
+  rumbleSeconds 0.18
+```
+
+- **Whose gamepad**: that of the player named by the event's `player` field, if that player is on this PC (with split screen, each on their own gamepad). `rumbleFrom` names another event field, for example the attacker. An event without a player (the field is missing or below 0), a reaction played by an animation or cutscene, and `rumbleFrom all` rumble every gamepad on this PC.
+- A Luau rule needs nothing more: `emit("Hit", player, 0.5)` plays `reaction Hit` for that player ({doc}`rules_in_luau`). For a thing instead of a player, or no one, every gamepad on this PC rumbles.
+- Players turn it down or off with **Gamepad rumble** in the settings ({doc}`settings`).
+- It stops while the window is not in front, in photo mode and in a replay. Like all feedback it is only what this PC shows, and changes nothing in the match.
+- It works on Windows (XInput gamepads) and on Linux (gamepads whose driver has force feedback, when the game may write to the device). On macOS, Android and in the browser these fields do nothing yet.
 
 **At most three big flashes a second.** Fast flashing can cause seizures, so the engine limits it in every game: `flash`, `exposureKick`, `bloomKick` and event lights that reach the camera count when they change the brightness by about a tenth or more. A reaction past the limit skips those parts, and its sound, shake and particles play. The log says when a flash was left out. Lights of particles and what your own code draws are not counted, so keep those slow yourself.
 
