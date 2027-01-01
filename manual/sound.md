@@ -345,7 +345,7 @@ When you rename an event, a music track or a snapshot that other files of the pr
 
 #### Dropping files
 
-Drop `.wav` or `.ogg` files on MkAudio:
+Drop `.wav`, `.ogg`, `.mp3` or `.flac` files on MkAudio:
 
 - On the event list they become events. Files that differ only in their number become one random event: `hit_1.wav` to `hit_5.wav` make `hit`. Dropped on an event, the new ones get its folder and bus; dropped on a folder, they go into it.
 - On the **Event** panel they are added to the selected event as clips.
@@ -356,6 +356,8 @@ Without dragging, **Import files from your computer...** at the end of an event'
 Files from outside the project are copied to `assets/sounds/`, with `_` for a space in the name. The same file is not copied twice, and a different one with a name that is taken gets a number, so nothing is overwritten. Undo takes back the events, not the copies. For more than 200 files or 500 MB, MkAudio asks first.
 
 When another program renders over a clip, MkAudio and the running game read it again by themselves. If it still can't be read after 10 seconds, MkAudio says so and the old sound stays.
+
+The game plays WAV and Ogg, so MkAudio turns an `.mp3` or `.flac` into a `.wav` as it takes it in (16 bit, or 24 for a FLAC that has more), and events name the `.wav`. A file that is already under `assets/` gets the `.wav` beside it; the original stays. A recording for a dialogue line that wants a `.wav` can be an `.mp3` or `.flac` too.
 
 #### Loop points
 
@@ -1085,6 +1087,7 @@ An emitter starts from these fields. Their tooltips in MkFx say the rest.
 |---|---|
 | `count`, `delay`, `rate`, `bursts`, `distance` | How many particles, and when: at the start, per second, at given moments, or per meter the effect moves |
 | `duration`, `loop`, `prewarm` | How long `rate` and `bursts` run, whether they start again, and how many seconds the effect seems to have run at its start |
+| `rateOverTime` | A curve over the emitter's `duration` that `rate` is multiplied by (below) |
 | `shape`, `radius`, `shapeSize`, `shapeMesh` | Where particles start: `sphere`, `cone`, `box`, `ring`, `edge`, or on the surface of a model (`mesh`) |
 | `from`, `when` | Plays the emitter at the `birth`, `death` or `collision` of each particle of another emitter, like sparks where a shard lands |
 | `offset`, `arc`, `shell` | Where the emitter is from the effect's place, the degrees of a `sphere`, `cone` or `ring` that particles start in, and whether only on the surface or rim of a `sphere` or `cone` |
@@ -1100,6 +1103,18 @@ An emitter starts from these fields. Their tooltips in MkFx say the rest.
 | `blend`, `lit`, `light`, `sort` | Glowing (`add`), covering (`alpha`) or darkening (`multiply`), lit by the scene, giving light themselves, and what is in front |
 | `shader` | A particle shader of the project (below) |
 | `gpu` | `yes`: moved by the graphics card, for thousands of particles |
+
+Particles can also come unevenly over the duration. `rateOverTime` is a curve from its start (0) to its end (1), and a burst can come again and again or only by chance:
+
+```text
+emitter embers
+  rate 40
+  rateOverTime 0 0, 0.2 1, 1 0               # swells up, then dies away
+  bursts 0 8 every 0.25 x4, 1.2 20 50%       # 8 particles four times, then 20 in half of the plays
+  duration 1.5
+```
+
+A burst is `<seconds> <count>`, then optionally `every <seconds>` (with `x<times>`, else to the end of the duration) and `<percent>%`. The chance is thrown each time the burst comes. In MkFx these are **Rate over time** and the second row of each burst, and the timeline marks where a burst comes again. Chances only change what is seen: they take nothing from the game's simulation, so replays and networked play are as before. An engine before 0.9.110 skips `rateOverTime` and the whole `bursts` line that uses `every` or `%`.
 
 An effect can also start from another one: `base fire` has all of `fire`, and the file keeps only what is different.
 
