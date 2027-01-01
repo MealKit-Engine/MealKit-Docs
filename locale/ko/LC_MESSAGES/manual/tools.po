@@ -150,24 +150,27 @@ msgstr "언어"
 msgid "The editor, MkManager and the tools share one language. The first time, they take the language of your system, or English if they have no translation for it. To change it, use the language icon at the right end of a tool's menu bar or MkManager's **Settings > General**; programs that are open follow within a second."
 msgstr "에디터, MkManager, 도구는 언어를 함께 쓴다. 처음에는 시스템의 언어를 따르고, 그 언어의 번역이 없으면 영어를 쓴다. 바꾸려면 도구 메뉴 막대의 오른쪽 끝에 있는 언어 아이콘이나 MkManager의 **설정 > 일반**을 쓴다. 열려 있는 프로그램도 1초 안에 따라 바뀐다."
 
-msgid "Korean and English come with every tool. MkManager's **Settings > General** also lists **Language packs** when there are any: a pack adds its language to the editor and the tools, which show it from their next start. Text a pack doesn't translate stays in English."
-msgstr "한국어와 영어는 모든 도구에 들어 있다. 받을 수 있는 언어팩이 있으면 MkManager의 **설정 > 일반**에 **언어팩**도 나온다. 언어팩은 에디터와 도구에 그 언어를 더하며, 다음에 시작할 때부터 보인다. 언어팩에 번역이 없는 글은 영어로 남는다."
+msgid "English, Korean, Japanese, Chinese (Simplified and Traditional), Spanish, French, German and Brazilian Portuguese come with every tool. All but English and Korean are machine translated. MkManager's **Settings > General** also lists **Language packs** when there are any: a pack adds its language to the editor and the tools, which show it from their next start. Text a pack doesn't translate stays in English."
+msgstr "영어, 한국어, 일본어, 중국어(간체와 번체), 스페인어, 프랑스어, 독일어, 브라질 포르투갈어는 모든 도구에 들어 있다. 영어와 한국어를 뺀 나머지는 기계 번역이다. 받을 수 있는 언어팩이 있으면 MkManager의 **설정 > 일반**에 **언어팩**도 나온다. 언어팩은 에디터와 도구에 그 언어를 더하며, 다음에 시작할 때부터 보인다. 언어팩에 번역이 없는 글은 영어로 남는다."
+
+msgid "On Linux, Japanese and Chinese text needs a font of the system that has those characters, such as Noto Sans CJK (`fonts-noto-cjk` on Ubuntu and Debian). Without it, some characters show as `?`."
+msgstr "리눅스에서 일본어와 중국어 글에는 그 글자가 들어 있는 시스템 글꼴이 필요하다. 예를 들면 Noto Sans CJK(Ubuntu와 Debian의 `fonts-noto-cjk`)가 있다. 없으면 일부 글자가 `?`로 보인다."
 
 msgid "Translating into another language"
 msgstr "다른 언어로 번역하기"
 
-msgid "A language pack is one text file, `%LOCALAPPDATA%\\MealKit\\languages\\<code>.txt`, for example `de.txt`. It starts with the language's own name, then has one line per text, with the English on the left:"
-msgstr "언어팩은 텍스트 파일 하나다. 예를 들어 독일어는 `%LOCALAPPDATA%\\MealKit\\languages\\<코드>.txt` 자리의 `de.txt`다. 맨 위에 그 언어로 쓴 언어 이름이 오고, 그다음부터 글마다 한 줄씩 왼쪽에 영어를 쓴다:"
+msgid "A language pack is one text file, `%LOCALAPPDATA%\\MealKit\\languages\\<code>.txt`, for example `it.txt`. It starts with the language's own name, then has one line per text, with the English on the left:"
+msgstr "언어팩은 텍스트 파일 하나다. 예를 들어 이탈리아어는 `%LOCALAPPDATA%\\MealKit\\languages\\<코드>.txt` 자리의 `it.txt`다. 맨 위에 그 언어로 쓴 언어 이름이 오고, 그다음부터 글마다 한 줄씩 왼쪽에 영어를 쓴다:"
 
 #, python-format
 msgid ""
-"#name = Deutsch\n"
-"Save = Speichern\n"
-"%d files = %d Dateien\n"
+"#name = Italiano\n"
+"Save = Salva\n"
+"%d files = %d file\n"
 msgstr ""
-"#name = Deutsch\n"
-"Save = Speichern\n"
-"%d files = %d Dateien\n"
+"#name = Italiano\n"
+"Save = Salva\n"
+"%d files = %d file\n"
 
 #, python-format
 msgid "Keep marks such as `%d` and `%s` as they are and in the same order; a line where they differ is ignored. To see all texts, open the `strings/ko.txt` next to a tool's program, and the engine's `engine/res/strings/ko.txt` for the editor."
