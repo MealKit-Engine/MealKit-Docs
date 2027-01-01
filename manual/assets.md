@@ -81,7 +81,7 @@ When the game itself should move the character as far as the clip does, write `r
 
 Both are only drawn: they are never part of the game's rules or the content hash, and two players may see a different fold.
 
-**Material features** are set per material in Blender's MealKit material panel ({doc}`blender`): outline, wind sway, rim light and dissolve. A model can mix materials with and without features. **View > View Mode > Material Features** in the editor shows which material uses which feature.
+**Material features** are set per material in Blender's MealKit material panel ({doc}`blender`): outline, wind sway, rim light and dissolve. A model can mix materials with and without features. **View > View Mode > Material Features** in the editor shows which material uses which feature. Toon shading and outlines of a single material are set in MkRender ({doc}`scene_editor`).
 
 **Per-object values** change while the game runs: a white flash (for example when a character is hit) and the dissolve progress. The game's view code sets them on the object it draws ({doc}`game_code`).
 

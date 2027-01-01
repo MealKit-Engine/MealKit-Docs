@@ -53,6 +53,24 @@ Objects can carry a **model** (glTF): drag one from **Assets** into the viewport
 
 **Material instances.** To change a material's values without going back to Blender, pick it in the Material Library and press **New instance...**. This makes `assets/materials/<name>.material`: the same material with its own **Base color**, **Metallic**, **Roughness** and **Emissive** (tick a value to set it; unticked values follow the original). The view follows while you edit, the window has its own **Undo** and **Redo**, and **Save** writes the file. An instance is put on objects like any material, and renaming it or its model keeps the references. It only changes how things look. This needs MkRender 0.55.0 or newer, and the game needs an engine with asset module 0.27.0 or newer.
 
+**Toon look and outline of a material.** The same window turns on toon shading for one material, in a game with `Pbr` lighting too, so an anime-style character can stand in a realistic scene. Values are close to VRM's MToon. Tick **Toon shading** and set:
+
+| Value | What it does |
+|---|---|
+| **Shade color**, **Shade picture** | The color away from the light and in shadow, and a picture multiplied with it |
+| **Shade shift** | Where the shade starts: above 0 more of the surface is lit |
+| **Edge hardness** | 1 is a sharp edge between light and shade, 0 a gradual one |
+| **Shift picture**, **Shift picture strength** | The red channel is added to the shift, for spots that stay lit or in shade, such as under the chin |
+| **Ramp picture** | The steps from shade (left) to light (right): how much of the lit color shows, per channel. Without one the two colors blend evenly |
+| **Received shadows** | 0 keeps shadows off it, for example the hair's shadow on a face |
+| **Even ambient light** | 1 makes the ambient light the same from every side, so the face stays flat |
+
+Toon materials have no highlight and no reflections; rim light and emissive still work. The `Unlit` lighting model ignores the toon values.
+
+Under **Outline**, **Line** chooses a **Width in meters**, or the **Same width on screen** however far the object is (a part of the picture's height: 0.002 is about 2 pixels at 1080). The green channel of **Width picture** thins the line or removes it where it is black, for example around the mouth. **Closed corners** keeps the line whole at hard edges. **Takes the surface's light** tints the line with the lit surface's color (toon materials only).
+
+Pictures are `.png` files under `assets`. This needs MkRender 0.61.0 or newer, and the game needs an engine that knows these values: an older one reports the `.material` file as broken and doesn't use it.
+
 **Collision shapes.** Select an object with a model and choose **Collision** in the inspector: convex hull (the default), box, sphere, capsule, triangle mesh, none, or shapes you place by hand with numbers. The choice is saved in `<model file>.import` next to the model and applies to every object that uses it, and **View > Collision shapes** shows the result. The game follows it where its code creates bodies with `asset::createModelBody`, as projects made from the current templates do.
 
 **Several objects at once.** Select them with `Ctrl` or `Shift` + click, or with a rectangle. The inspector then shows what they share: name, folder, transform, color and the fields all of them have. A dash means the values differ. A new value goes to all of them and is one undo step. The arrow at the end of a row puts the default back.

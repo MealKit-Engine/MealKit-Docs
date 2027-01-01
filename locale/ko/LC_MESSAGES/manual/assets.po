@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 05:09+0000\n"
+"POT-Creation-Date: 2027-01-01 05:50+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -187,8 +187,8 @@ msgid "Both are only drawn: they are never part of the game's rules or the conte
 msgstr "둘 다 그리기만 한다. 게임 규칙이나 콘텐츠 해시에 절대 들어가지 않으므로, 두 플레이어가 보는 주름이 서로 다를 수 있다."
 
 #, python-brace-format
-msgid "**Material features** are set per material in Blender's MealKit material panel ({doc}`blender`): outline, wind sway, rim light and dissolve. A model can mix materials with and without features. **View > View Mode > Material Features** in the editor shows which material uses which feature."
-msgstr "**머티리얼 기능**은 Blender의 MealKit 머티리얼 패널에서 머티리얼마다 정한다({doc}`blender`): 외곽선, 바람 흔들림, 림 라이트, 디졸브. 한 모델에 기능이 있는 머티리얼과 없는 머티리얼을 섞어도 된다. 에디터의 [보기] > [보기 모드] > [머티리얼 기능]이 어느 머티리얼이 어느 기능을 쓰는지 보여 준다."
+msgid "**Material features** are set per material in Blender's MealKit material panel ({doc}`blender`): outline, wind sway, rim light and dissolve. A model can mix materials with and without features. **View > View Mode > Material Features** in the editor shows which material uses which feature. Toon shading and outlines of a single material are set in MkRender ({doc}`scene_editor`)."
+msgstr "**머티리얼 기능**은 Blender의 MealKit 머티리얼 패널에서 머티리얼마다 정한다({doc}`blender`): 외곽선, 바람 흔들림, 림 라이트, 디졸브. 한 모델에 기능이 있는 머티리얼과 없는 머티리얼을 섞어도 된다. 에디터의 [보기] > [보기 모드] > [머티리얼 기능]이 어느 머티리얼이 어느 기능을 쓰는지 보여 준다. 머티리얼 하나의 툰 셰이딩과 외곽선은 MkRender에서 정한다({doc}`scene_editor`)."
 
 #, python-brace-format
 msgid "**Per-object values** change while the game runs: a white flash (for example when a character is hit) and the dissolve progress. The game's view code sets them on the object it draws ({doc}`game_code`)."
