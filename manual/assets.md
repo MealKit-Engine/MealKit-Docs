@@ -85,6 +85,34 @@ state move
 
 `clip` plays one clip; `blend <parameter>` followed by indented `clip value` lines blends clips by a parameter (for example `speed`). `->` lines are transitions, checked in order, and the first one that holds wins: compare a parameter with `> < >= <= == !=`, `grounded` / `!grounded` for on and off, `end` when a non-looping clip has finished, join conditions with `and`, or `on <trigger>` for one-off triggers. `blendIn` cross-fades into the state, `loop false` plays a clip once, `speed` changes the playback speed. `event <point> <reaction>` plays a feedback reaction at the character at that point of the clip's cycle (0 to below 1): the reaction's sound and effect. Game view code sets the parameters every frame and calls `asset::updateAnim` and `asset::animPose` (`AnimParams::set("speed", ...)`, `AnimParams::trigger("attack")`); the sandbox pawns use the `pawn` set with `speed`, `grounded` and a `push` trigger. Changes to the files apply while the game runs. Like clips, states are only drawn and never change the game's rules.
 
+**Animation layers**: a layer plays on top of the states, for example an attack with the upper body while the legs keep running. Write it in the same `.anim` file, after the character's own states:
+
+```text
+layer upper
+  mask spine
+state none
+  empty
+  -> shoot on fire
+state shoot
+  clip shoot
+  loop false
+  -> none if end
+
+layer breath
+  additive
+state breathe
+  clip breathe
+```
+
+- The states after a `layer` line belong to that layer, up to the next one, and work like the others: clips, blends, transitions and events. The first is the layer's entry state. Transitions stay inside the layer. Layers apply from top to bottom.
+- `mask <joint>` limits the layer to that joint and everything under it. `mask <joint> 0.5` does so by half. Write several lines to add joints or to leave some out (`mask head 0`); the nearest named joint above a bone counts. Without a mask the layer moves the whole body.
+- `empty` in place of a clip: the state shows what is under the layer. `blendIn` fades the layer in and out.
+- `weight <parameter>` sets how strongly the layer shows, from 0 to 1. A number works too. At 0 its events don't play.
+- `additive` adds the clip's movement to the pose under it instead of replacing it, for breathing, recoil or a flinch. The movement is counted from the clip's first frame. `additive <clip>` counts from the first frame of another clip: for aiming up and down, use `additive aim_center` and a state that blends `aim_down`, `aim_center` and `aim_up` by a `pitch` parameter.
+- Shape keys follow a layer whose clips move any, whatever its mask. `rootMotion` works only in the states before the first layer.
+
+The game code stays the same: every layer sees the same parameters and triggers. In multiplayer, set both from the simulation (the pawn's state and tick events), as for the other states, so every player sees the attack. A trigger is missed by someone who joins late; for something that lasts, such as aiming, use a parameter (`-> aim if aiming`). Hit boxes don't follow layers.
+
 **Blend spaces, IK and root motion**: `blend <x> <y>` with two parameters makes a 2D blend space: the indented lines are `clip x y` (`idle 0 0`, `walk 0 1`, `left -1 1`) and the clips are mixed by how close the two parameters are to each point. `rootMotion <joint>` names a root joint (`hips`) in a state: the clip's horizontal travel is taken out of the pose, so the character stays where the game put it, and `asset::animRootDelta` gives the travel of the last update. Add it to an `asset::RootOffset` (it eases back to zero) and draw the model displaced by it; the game's own movement never reads it. `asset::MotionWarp::make(clipTravel, wantedTravel)` turns and stretches that travel so a melee swing lands on its target. **Two-bone IK** (feet on terrain, hands on objects, aiming) is set up in `assets/tables/ik.table`: row id `<set>.<chain>` and the joint names **Root**, **Mid**, **Tip** (thigh, knee, ankle), an optional **Pole** direction the knee bends towards, a default **Weight** and the **Ankle** height above the sole. Game view code finds the chain with `asset::IkChains::find`, picks a target (`asset::groundTarget` for a foot, with the terrain height under it) and calls `asset::solveTwoBone` on the pose before drawing. All three are view side only and never change the game's rules.
 
 When the game itself should move the character as far as the clip does, write `rootMotion <joint> sim`. The travel is taken out of the pose and nothing is added when drawing, because the simulation plays the same clip's movement from `assets/tables/motion.table` ({doc}`game_code`). `rootMotion <joint> sim y` takes the up and down travel out too, for rows with **Vertical**.
