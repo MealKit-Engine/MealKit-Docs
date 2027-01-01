@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 12:28+0000\n"
+"POT-Creation-Date: 2027-01-01 12:54+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -70,8 +70,8 @@ msgid "A git address or folder of another sample repo (for example `-Template ht
 msgstr "다른 예제 저장소의 git 주소나 폴더(예: `-Template https://github.com/MealKit-Engine/sample-coop`)를 주면 그 예제를 `arena`처럼 복사한다. git 주소는 저장소의 가장 새 `v*` 태그를 쓴다."
 
 #, python-brace-format
-msgid "`empty` starts with one character per player on a floor and goes straight into the match: no menus, no countdown, no rounds. `empty2d` is the same as a side view on a plane, drawn with pixel-art sprites (a character that idles and runs, platforms) with pixel snapping on. `empty` and `rules` start with the anime look: no tone mapping, so toon and VRM models keep their painted colors. For a realistic game, turn **Tone mapping** on in MkRender's **Environment** window ({doc}`../manual/scene_editor`)."
-msgstr "`empty`는 바닥 위에 플레이어마다 캐릭터 하나로 시작하고 바로 매치에 들어간다. 메뉴도, 카운트다운도, 라운드도 없다. `empty2d`는 같은 것을 평면 위 옆모습으로 보여 주며, 픽셀 아트 스프라이트(멈춤과 달리기 동작이 있는 캐릭터, 발판)로 그리고 픽셀 스냅이 켜져 있다. `empty`와 `rules`는 애니메이션 룩으로 시작한다. 톤 매핑이 없어 툰 모델과 VRM 모델의 칠한 색이 그대로 보인다. 사실적인 게임이라면 MkRender의 **Environment** 창({doc}`../manual/scene_editor`)에서 **Tone mapping**을 켠다."
+msgid "`empty` starts with one character per player on a floor and goes straight into the match: no menus, no countdown, no rounds. `empty2d` is the same as a side view on a plane, drawn with pixel-art sprites (a character that idles and runs, platforms) with pixel snapping on. `empty` and `rules` start with the anime look: neutral tone mapping, so toon and VRM models keep their painted colors. For a realistic game, set **Tone mapping** to **AgX** in MkRender's **Environment** window ({doc}`../manual/scene_editor`)."
+msgstr "`empty`는 바닥 위에 플레이어마다 캐릭터 하나로 시작하고 바로 매치에 들어간다. 메뉴도, 카운트다운도, 라운드도 없다. `empty2d`는 같은 것을 평면 위 옆모습으로 보여 주며, 픽셀 아트 스프라이트(멈춤과 달리기 동작이 있는 캐릭터, 발판)로 그리고 픽셀 스냅이 켜져 있다. `empty`와 `rules`는 애니메이션 룩으로 시작한다. 중립 톤 매핑이라 툰 모델과 VRM 모델의 칠한 색이 그대로 보인다. 사실적인 게임이라면 MkRender의 **Environment** 창({doc}`../manual/scene_editor`)에서 **Tone mapping**을 **AgX**로 바꾼다."
 
 #, python-brace-format
 msgid "`-Modules` adds source modules at once ({doc}`../manual/modules`): `screens` (title, menu, lobby, pause and results screens), `matchflow` (waiting, start countdown, rounds and results) and `camrig` (orbit and zoom, a 2D follow camera), for example `-Modules screens,matchflow`. Each module's `docs/index.md` shows the few lines that connect it to your game. The example games already use all three."
