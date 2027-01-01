@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 04:09+0000\n"
+"POT-Creation-Date: 2027-01-01 05:03+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -240,8 +240,9 @@ msgstr "**GPU 시간과 사진.** **Stats**(**View > Panels > Stats**)를 열고
 msgid "**Replacing.** Select objects, then right-click a model or prefab in **Assets** and choose **Replace the selection with this**. The new objects take their places."
 msgstr "**바꾸기.** 물체를 선택하고 **Assets**에서 모델이나 프리팹을 오른쪽 클릭해 **Replace the selection with this**를 고른다. 새 물체가 그 자리에 들어간다."
 
-msgid "**Import settings.** The same inspector part has **Import scale**, **Far-away versions** and **Texture size** for the object's model. A picture in the **Assets** panel has **Texture size in models** in its menu, for pictures a `.gltf` refers to by file. They are saved in the same `.import` file, and the game follows them."
-msgstr "**가져오기 설정.** 인스펙터의 같은 곳에 물체 모델의 **Import scale**, **Far-away versions**, **Texture size**가 있다. **Assets** 패널의 그림 메뉴에는 **Texture size in models**가 있고, `.gltf`가 파일로 참조하는 그림에 쓴다. 같은 `.import` 파일에 저장하며 게임도 그대로 따른다."
+#, python-brace-format
+msgid "**Import settings.** The same inspector part has **Import scale**, **Far-away versions** and **Texture size** for the object's model. A picture in the **Assets** panel has **Texture size in models** in its menu, for pictures a `.gltf` refers to by file. **Animation files** adds the clips of other models with the same skeleton ({doc}`assets`). They are saved in the same `.import` file, and the game follows them."
+msgstr "**가져오기 설정.** 인스펙터의 같은 곳에 물체 모델의 **Import scale**, **Far-away versions**, **Texture size**가 있다. **Assets** 패널의 그림 메뉴에는 **Texture size in models**가 있고, `.gltf`가 파일로 참조하는 그림에 쓴다. **Animation files**는 스켈레톤이 같은 다른 모델의 클립을 추가한다({doc}`assets`). 같은 `.import` 파일에 저장하며 게임도 그대로 따른다."
 
 msgid "Comparing objects"
 msgstr "물체 비교"
@@ -895,3 +896,4 @@ msgstr "`--script <file>`, `--check-edits`, `--debug-layer`, `--version`"
 
 msgid "Test script (one line per frame), compare the scene with its recorded edit operations every frame, graphics debug layer, print the version"
 msgstr "시험 스크립트(프레임당 한 줄), 매 프레임 씬을 기록된 편집 작업과 비교, 그래픽 디버그 레이어, 버전 출력"
+

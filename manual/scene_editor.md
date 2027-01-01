@@ -75,7 +75,7 @@ After a crash, the next start with the project asks whether to recover the unsav
 
 **Replacing.** Select objects, then right-click a model or prefab in **Assets** and choose **Replace the selection with this**. The new objects take their places.
 
-**Import settings.** The same inspector part has **Import scale**, **Far-away versions** and **Texture size** for the object's model. A picture in the **Assets** panel has **Texture size in models** in its menu, for pictures a `.gltf` refers to by file. They are saved in the same `.import` file, and the game follows them.
+**Import settings.** The same inspector part has **Import scale**, **Far-away versions** and **Texture size** for the object's model. A picture in the **Assets** panel has **Texture size in models** in its menu, for pictures a `.gltf` refers to by file. **Animation files** adds the clips of other models with the same skeleton ({doc}`assets`). They are saved in the same `.import` file, and the game follows them.
 
 ## Comparing objects
 
