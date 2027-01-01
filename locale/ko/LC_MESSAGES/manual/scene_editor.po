@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 11:31+0000\n"
+"POT-Creation-Date: 2027-01-01 12:28+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -637,6 +637,12 @@ msgstr "환경"
 #, python-brace-format
 msgid "The **Environment** window edits the open scene's sun, sky, fog, sky HDRI and post processing ({doc}`assets`)."
 msgstr "**Environment** 창은 열린 씬의 태양, 하늘, 안개, 하늘 HDRI, 포스트 프로세싱을 고친다({doc}`assets`)."
+
+msgid "**Anime look** is for toon and VRM models. It turns tone mapping off and sets a sun and sky that add up to about full light, so a lit surface shows its texture's own color. The scene's sun direction, fog and sky picture stay. A toon or VRM model put into a new scene that isn't saved yet gets this look by itself, if the scene has no other model and you haven't changed its light; one undo takes back both. Scenes that are saved already change only when you press the button."
+msgstr "**Anime look**은 툰 모델과 VRM 모델용이다. 톤 매핑을 끄고 해와 하늘을 합쳐 1쯤 되는 밝기로 맞추므로, 빛을 받는 면에 텍스처의 원래 색이 보인다. 해의 방향, 안개, 하늘 사진은 그대로다. 아직 저장하지 않은 새 씬에 툰 모델이나 VRM 모델을 놓으면, 다른 모델이 없고 조명을 바꾸지 않은 경우 이 룩이 저절로 적용된다. 실행 취소 한 번이면 둘 다 되돌아간다. 이미 저장된 씬은 버튼을 누를 때만 바뀐다."
+
+msgid "**Tone mapping** off also turns off exposure, bloom, vignette, grain, the color LUT and the FXAA edge smoothing. **Smooth edges**, shown there while the project has no temporal anti-aliasing, turns that on for the whole project."
+msgstr "**Tone mapping**을 끄면 노출, 블룸, 비네트, 그레인, 색 LUT, FXAA 가장자리 처리도 꺼진다. 프로젝트에 시간축 안티에일리어싱이 꺼져 있으면 그 자리에 **Smooth edges**가 나오고, 누르면 프로젝트 전체에 켜진다."
 
 msgid "**Sky HDRI**: pick a `.hdr` under `assets/textures/`. The first use bakes it into `build/cache/environments`, the same file the engine reads."
 msgstr "**하늘 HDRI**: `assets/textures/` 아래의 `.hdr`을 고른다. 처음 쓸 때 `build/cache/environments`에 구워 두고, 엔진도 같은 파일을 읽는다."

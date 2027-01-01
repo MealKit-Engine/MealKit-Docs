@@ -23,6 +23,8 @@ Put a `.vrm` file (VRM 0.x or 1.0, for example from VRoid Studio) under `assets/
 - **Direction**: every avatar faces forward (+z). A VRM 1.0 looks the other way in its file and is turned while loading, and so are the animation files you add to it.
 - **Spring bones**: hair, tails and skirts swing as the author set them up, and stay out of the body's spheres and capsules ([swinging hair and skirts](#swinging-hair-and-skirts)).
 
+If hair looks flat black or colors look dull, press **Anime look** in MkRender's **Environment** window ({doc}`scene_editor`). New projects from the templates **Empty** and **Rules in Luau** start with that look.
+
 Not read yet: expressions that change colors or move textures, and the author's license. MToon materials keep their toon shading, outlines, rim light and matcap (see [material features](#material-features)), but not their moving textures.
 
 :::{note}
