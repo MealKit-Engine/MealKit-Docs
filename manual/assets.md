@@ -23,7 +23,7 @@ Put a `.vrm` file (VRM 0.x or 1.0, for example from VRoid Studio) under `assets/
 - **Direction**: every avatar faces forward (+z). A VRM 1.0 looks the other way in its file and is turned while loading, and so are the animation files you add to it.
 - **Spring bones**: hair, tails and skirts swing as the author set them up, and stay out of the body's spheres and capsules ([swinging hair and skirts](#swinging-hair-and-skirts)).
 
-Not read yet: expressions that change colors or move textures, and the author's license. MToon materials keep their toon shading and outlines (see [material features](#material-features)), but not their rim light, matcap or moving textures.
+Not read yet: expressions that change colors or move textures, and the author's license. MToon materials keep their toon shading, outlines, rim light and matcap (see [material features](#material-features)), but not their moving textures.
 
 :::{note}
 A VRM file names its author and license. The engine doesn't check them. Read them in the program the avatar comes from or on the page you got it from before you put an avatar in a game: some forbid sharing the file, violent scenes or commercial use.
