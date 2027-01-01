@@ -84,7 +84,9 @@ The **Layers** panel puts objects into named layers, such as "Props" or "Collisi
 
 The hierarchy draws lines from folders and parents to their children and shades every other row. Point at a row to outline its object in the view, or point at an object in the view to outline its row.
 
-**Navigation mesh.** **View > Bake navmesh** works out where characters can walk in the saved scene (the game needs a Release build), and **View > Navigation mesh** shows the result. While it bakes, click the message in the status bar to cancel.
+**Navigation mesh.** **View > Bake navmesh** works out where characters can walk in the saved scene, and **View > Navigation mesh** shows the result. While it bakes, click the message in the status bar to cancel.
+
+The game doesn't have to be built for this. Without a Release build, MkRender bakes the scene's solid objects, tilemaps and terrains. It can't know what the game's code adds, such as walls that can break, so the message names the objects of the game's own kinds. If some of them block the way, build the game's Release and bake again: with a Release build there, MkRender bakes with the game itself.
 
 ## The view
 

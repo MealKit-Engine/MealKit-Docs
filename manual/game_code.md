@@ -184,7 +184,7 @@ An AI character needs to know where it can walk. There are two kinds of map, and
 
 To use a navigation mesh:
 
-1. Open the scene in the editor and choose **Scene > Bake Navigation Mesh**. The editor starts a match in the background, takes the scene's static collision from it and writes the file. The first time, it builds the game's test program first, which takes a few minutes. The figures button in the viewport toolbar shows the result: yellow lines are the edges of the walkable floor.
+1. Open the scene in the editor and choose **Scene > Bake Navigation Mesh**. The editor starts a match in the background, takes the scene's static collision from it and writes the file. The first time, it builds the game's test program first, which takes a few minutes. The figures button in the viewport toolbar shows the result: yellow lines are the edges of the walkable floor. MkRender bakes too, without building the game ({doc}`scene_editor`).
 2. Load it in `World::reset`, after the scene's static bodies are made: `asset::loadSceneNavMesh(scene, physics, navMesh)` returns false when the scene has no file, and the game can fall back to a grid.
 3. Ask for a path with `sim::findNavPath(navMesh, search, fromFeet, toFeet, points, maxPoints, count)`. The `ai` module's `ai::follow` accepts both kinds of map.
 
