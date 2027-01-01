@@ -5,15 +5,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 18:57+0000\n"
+"POT-Creation-Date: 2027-01-01 15:20+0000\n"
 "PO-Revision-Date: 2026-10-19 12:45+0900\n"
 "Last-Translator: KingProtea99\n"
-"Language: ko\n"
 "Language-Team: Korean\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Editor"
@@ -270,11 +270,14 @@ msgstr "그림자 검사를 켜면 시뮬레이션이 같은 입력으로 `World
 msgid "Pause, step and rewind"
 msgstr "일시정지, 한 틱 진행, 되감기"
 
-msgid "When playing alone, the simulation records every tick's inputs and state hash, and saves a snapshot every 150 ticks (5 seconds). It keeps 40 snapshots, about 3 minutes and 20 seconds. `F6` pauses, `F7` steps one tick, and the timeline moves to any recorded tick."
-msgstr "혼자 플레이할 때 시뮬레이션은 매 틱의 입력과 상태 해시를 기록하고, 150틱(5초)마다 스냅샷을 남긴다. 스냅샷은 40개, 약 3분 20초를 보관한다. `F6`은 일시정지, `F7`은 한 틱 진행이고, 타임라인으로 기록된 어느 틱으로든 갈 수 있다."
+msgid "When playing alone, `F6` pauses and `F7` steps one tick. Neither needs a recording."
+msgstr "혼자 플레이할 때 `F6`은 일시정지, `F7`은 한 틱 진행이다. 둘 다 기록이 없어도 된다."
 
-msgid "To show a past tick, the simulation loads the nearest earlier snapshot and runs the recorded inputs up to that tick, comparing each tick's hash with the recorded one. A mismatch means the state holds a value that is not declared with `MEALKIT_FIELD` (snapshots only save declared state) or that the code is not deterministic. The editor shows this as an error. Rewind is off in multiplayer play, because one peer cannot pause the others."
-msgstr "과거 틱을 보여 줄 때는 그보다 앞의 가장 가까운 스냅샷을 불러오고, 그 틱까지 기록된 입력으로 다시 돌리며 틱마다 해시를 기록과 비교한다. 다르다면 `MEALKIT_FIELD`로 선언하지 않은 값이 상태에 있거나(스냅샷은 선언된 상태만 저장한다) 코드가 결정론적이지 않다는 뜻이다. 에디터는 이것을 오류로 보여 준다. 여러 명 플레이에서는 한 피어가 다른 피어를 멈출 수 없으므로 되감기가 꺼진다."
+msgid "With **Record for rewind** on (`playRewind` in the editor preferences, off by default), the simulation also keeps every tick's inputs and state hash in memory, and saves a snapshot every 150 ticks (5 seconds). It keeps 40 snapshots, about 3 minutes and 20 seconds, and the timeline moves to any recorded tick. `SimDebug::setRecording` turns it on and off during play: on starts from the current tick, off frees the memory. Replays and bug reports are always recorded."
+msgstr "**되감기용 기록**을 켜면(에디터 환경설정의 `playRewind`, 기본은 꺼짐) 시뮬레이션이 매 틱의 입력과 상태 해시도 메모리에 남기고, 150틱(5초)마다 스냅샷을 남긴다. 스냅샷은 40개, 약 3분 20초를 보관하며, 타임라인으로 기록된 어느 틱으로든 갈 수 있다. `SimDebug::setRecording`으로 플레이 중에 켜고 끈다. 켜면 현재 틱부터 기록하고, 끄면 메모리를 비운다. 리플레이와 버그 신고는 항상 기록한다."
+
+msgid "To show a past tick, the simulation loads the nearest earlier snapshot and runs the recorded inputs up to that tick, comparing each tick's hash with the recorded one. A mismatch means the state holds a value that is not declared with `MEALKIT_FIELD` (snapshots only save declared state) or that the code is not deterministic. The editor shows this as an error. Pausing and rewinding are off in multiplayer play, because one peer cannot pause the others."
+msgstr "과거 틱을 보여 줄 때는 그보다 앞의 가장 가까운 스냅샷을 불러오고, 그 틱까지 기록된 입력으로 다시 돌리며 틱마다 해시를 기록과 비교한다. 다르다면 `MEALKIT_FIELD`로 선언하지 않은 값이 상태에 있거나(스냅샷은 선언된 상태만 저장한다) 코드가 결정론적이지 않다는 뜻이다. 에디터는 이것을 오류로 보여 준다. 여러 명 플레이에서는 한 피어가 다른 피어를 멈출 수 없으므로 일시정지와 되감기가 꺼진다."
 
 msgid "Builds from the editor"
 msgstr "에디터에서 빌드"
@@ -567,4 +570,3 @@ msgstr "`ChildProcess`"
 
 msgid "Builds and checks run in hidden child processes whose output is read without blocking the editor frame."
 msgstr "빌드와 검사는 창 없는 자식 프로세스로 돌고, 그 출력은 에디터 프레임을 막지 않고 읽는다."
-

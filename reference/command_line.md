@@ -142,6 +142,7 @@ For example: `MkEditor.exe --project . --frames 60 --capture out.png`. The scene
 | `ide.ps1 [-Project <folder>] [-Ide vscode\|clangd\|all] [-Os <os>] [-Force] [-DryRun]` | Write `.vscode/` and `.clangd` for a project ({doc}`../getting_started/workflow`) |
 | `check.ps1 [-Changed] [-Quick] [-Only <groups>] [-DryRun]` | The checks by group: builds, unit tests, determinism tests, captures (`-Changed` runs only the groups matching modified files, `-Quick` only build, unit and determinism tests, `-DryRun` with `-Changed` lists the groups) |
 | `mp_test.ps1 -Clients <n> -Ticks <t> [-Headless] [-Exe <path>] [-ClientExe <path>] [-Lag <ms>] [-Jitter <ms>] [-Loss <%>]` | Multiplayer determinism test (`-Lag`, `-Jitter`, `-Loss` pass the network simulation options to every peer) |
+| `soak_test.ps1 [-Minutes <n>] [-Players <n>] [-Exe <path>,...] [-Lag <ms>] [-Jitter <ms>] [-Loss <%>]` | Long matches without a window, alone and with several players: finds memory that keeps growing and players that drift apart ({doc}`../engine_dev/testing`) |
 | `record_replay.ps1` | Remake the committed input recordings after an intended simulation change |
 | `live_probe.ps1 [-Project <folder>] [-Kind game\|editor] [-Wait <s>] [-Events <n>] [-Topics stats]` | Find the running editor and game builds of a project, call `api/hello` and read state events ({doc}`tool_contract`) |
 | `ci_test.ps1`, `ci_compare.ps1` | What CI runs for each build, and the comparison between builds |

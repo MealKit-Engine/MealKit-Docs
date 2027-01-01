@@ -147,7 +147,7 @@ An empty list means only the physics state differs. This finds uninitialized val
 
 ### Recording, snapshots and rewind
 
-With `PlayOptions::record`, every tick's inputs and hash are kept in queues, and a snapshot is taken every 150 ticks (`kSnapshotInterval`, 5 seconds at 30 Hz). The newest 40 snapshots are kept (`kKeepSnapshots`), and inputs older than the first snapshot are dropped.
+With `PlayOptions::record` (off by default, and changed during a match by `setRecording`), every tick's inputs and hash are kept in queues, and a snapshot is taken every 150 ticks (`kSnapshotInterval`, 5 seconds at 30 Hz). The newest 40 snapshots are kept (`kKeepSnapshots`), and inputs older than the first snapshot are dropped.
 
 `seek(tick)` works only while paused:
 
@@ -158,9 +158,11 @@ With `PlayOptions::record`, every tick's inputs and hash are kept in queues, and
 A snapshot that does not restore to its saved hash, or a replayed tick with a different hash, sets `replayError`. Both mean there is state not declared with `MEALKIT_FIELD`, or the code is not deterministic.
 Resuming or stepping past the end returns to the live snapshot.
 
+Pausing and stepping work without a recording. Multiplayer matches keep 3 snapshots of their own for desync dumps, whether or not recording is on.
+
 `modifyWorlds` changes the real and shadow worlds the same way (for example a live tuning change) and clears the history, because old inputs would no longer reproduce the new state.
 
-The editor controls all of this through `game::SimDebug` ({engine}`modules/game/include/mealkit/game/SimDebug.h`): `timeline` (first, live and viewed tick, paused, memory used), `setPaused`, `stepOnce`, `seek`, `shadow` and `replayError`. `GameInstance::debug()` returns the runner, or `nullptr` if the game has none.
+The editor controls all of this through `game::SimDebug` ({engine}`modules/game/include/mealkit/game/SimDebug.h`): `timeline` (first, live and viewed tick, paused, memory used), `setPaused`, `stepOnce`, `seek`, `setRecording`, `shadow` and `replayError`. `GameInstance::debug()` returns the runner, or `nullptr` if the game has none.
 
 ## World snapshots
 

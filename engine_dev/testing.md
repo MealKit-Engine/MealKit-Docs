@@ -57,6 +57,17 @@ With `-Headless`, every peer runs without a window (`--headless`). It runs as fa
 
 Inside one process: `sandbox.exe --bot --exit-tick 900 --shadow --rewind-test --vsync 0` must print `SHADOW ok` and `REWIND ok`.
 
+## Long sessions
+
+`tools/soak_test.ps1` plays each sample for a long time without a window, alone and with several players, and looks for memory that keeps growing and for players whose state drifts apart:
+
+```powershell
+pwsh -NoProfile -File tools/soak_test.ps1                 # 10 minutes of play per match, in about a minute
+pwsh -NoProfile -File tools/soak_test.ps1 -Minutes 240    # four hours of play per match
+```
+
+It needs the Headless build. `-Exe` runs your own game's `<name>_headless` instead. A process fails when its memory in the last quarter of the run is more than `-LimitKB` (512) above the second quarter.
+
 ## Build times
 
 ```powershell
