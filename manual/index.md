@@ -22,6 +22,7 @@ multiplayer
 split_screen
 modules
 composing_a_game
+rules_in_luau
 building_and_shipping
 making_mods
 performance

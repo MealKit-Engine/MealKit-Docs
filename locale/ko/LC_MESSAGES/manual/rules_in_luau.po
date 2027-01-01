@@ -1,0 +1,156 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 07:44+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ko\n"
+"Language-Team: ko <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Game rules in Luau"
+msgstr "Luau로 쓰는 게임 규칙"
+
+msgid "Write what happens in a game as one text file, without C++: who scores, what hurts, when a round ends. The language is [Luau](https://luau.org), a small language that came from Lua. Save the file while the game runs and the change shows at once."
+msgstr "게임에서 일어나는 일을 C++ 없이 텍스트 파일 하나에 씁니다. 누가 점수를 얻는지, 무엇이 피해를 주는지, 라운드가 언제 끝나는지 같은 규칙입니다. 언어는 Lua에서 나온 작은 언어 [Luau](https://luau.org)입니다. 게임이 도는 동안 파일을 저장하면 바뀐 내용이 바로 보입니다."
+
+msgid "Multiplayer works without anything to do. Every player's PC runs the same rules and gets the same numbers, people can join late, and replays play back."
+msgstr "멀티플레이는 따로 할 일이 없습니다. 모든 플레이어의 PC가 같은 규칙을 돌려 같은 값을 얻고, 도중에 참가할 수 있으며, 리플레이도 재생됩니다."
+
+msgid "Start"
+msgstr "시작하기"
+
+msgid "Make a project with the template **Rules in Luau**, in the Manager or with"
+msgstr "Manager에서 **Rules in Luau** 템플릿으로 프로젝트를 만들거나 다음을 실행합니다."
+
+msgid "pwsh tools/new_project.ps1 -Name MyGame -Template rules\n"
+msgstr "pwsh tools/new_project.ps1 -Name MyGame -Template rules\n"
+
+msgid "It is a small co-op game. Its rules are in `assets/rules/main.luau`. Build it, press Play and change a number in that file."
+msgstr "작은 협동 게임입니다. 규칙은 `assets/rules/main.luau`에 있습니다. 빌드하고 플레이를 누른 뒤 그 파일의 숫자를 바꿔 보세요."
+
+msgid "A first game"
+msgstr "첫 게임"
+
+msgid ""
+"local rules = {}\n"
+"\n"
+"rules.state = { time = 60 }        -- the match's own values\n"
+"rules.player = { coins = 0 }       -- one of each per player\n"
+"rules.things = {                   -- what the rules put into the world\n"
+"    coin = { max = 20, size = 0.5, color = \"#FFD040\" },\n"
+"}\n"
+"rules.events = { \"Pickup\" }        -- names for sounds and effects\n"
+"\n"
+"function rules.start()\n"
+"    for i = 1, 10 do spawn(\"coin\", { x = random(-15, 15), z = random(-15, 15) }) end\n"
+"end\n"
+"\n"
+"function rules.tick(dt)\n"
+"    state.time = math.max(state.time - dt, 0)\n"
+"    for p in players() do\n"
+"        for coin in things(\"coin\") do\n"
+"            if p.alive and distance(p, coin) < 1 then\n"
+"                remove(coin)\n"
+"                p.coins += 1\n"
+"                emit(\"Pickup\", p)\n"
+"            end\n"
+"        end\n"
+"    end\n"
+"end\n"
+"\n"
+"function rules.hud(p)\n"
+"    return `{math.ceil(state.time)} s   Coins {p.coins}`\n"
+"end\n"
+"\n"
+"return rules\n"
+msgstr ""
+"local rules = {}\n"
+"\n"
+"rules.state = { time = 60 }        -- the match's own values\n"
+"rules.player = { coins = 0 }       -- one of each per player\n"
+"rules.things = {                   -- what the rules put into the world\n"
+"    coin = { max = 20, size = 0.5, color = \"#FFD040\" },\n"
+"}\n"
+"rules.events = { \"Pickup\" }        -- names for sounds and effects\n"
+"\n"
+"function rules.start()\n"
+"    for i = 1, 10 do spawn(\"coin\", { x = random(-15, 15), z = random(-15, 15) }) end\n"
+"end\n"
+"\n"
+"function rules.tick(dt)\n"
+"    state.time = math.max(state.time - dt, 0)\n"
+"    for p in players() do\n"
+"        for coin in things(\"coin\") do\n"
+"            if p.alive and distance(p, coin) < 1 then\n"
+"                remove(coin)\n"
+"                p.coins += 1\n"
+"                emit(\"Pickup\", p)\n"
+"            end\n"
+"        end\n"
+"    end\n"
+"end\n"
+"\n"
+"function rules.hud(p)\n"
+"    return `{math.ceil(state.time)} s   Coins {p.coins}`\n"
+"end\n"
+"\n"
+"return rules\n"
+
+msgid "`start` runs once when the match begins, `tick` at every step of the game (30 times a second by default), and `hud` gives the line of text on a player's screen."
+msgstr "`start`는 매치가 시작될 때 한 번, `tick`은 게임의 매 단계마다(기본 1초에 30번) 돌고, `hud`는 플레이어 화면에 보일 글 한 줄을 돌려줍니다."
+
+msgid "What lasts"
+msgstr "남는 값"
+
+msgid "Only what is in `rules.state`, in `rules.player` and in the fields of a thing is kept from one tick to the next. The engine shares, saves and replays these values. Everything else in the file is fixed while playing, and a script that tries to change it is refused with a message that names the line."
+msgstr "`rules.state`, `rules.player`, 물건의 필드에 있는 값만 다음 틱까지 남습니다. 엔진은 이 값을 공유하고 저장하고 재생합니다. 파일의 나머지는 플레이하는 동안 바뀌지 않으며, 바꾸려는 스크립트는 그 줄을 알려 주는 메시지와 함께 거부됩니다."
+
+msgid "Bodies, sounds and effects"
+msgstr "물리, 소리, 이펙트"
+
+msgid "A thing with `body = \"box\"` (or `\"ball\"`, `\"capsule\"`) is moved by the physics. `push` gives it speed, `hits()` lists what touched in this tick, and `ray` looks for what is in the way."
+msgstr "`body = \"box\"`(또는 `\"ball\"`, `\"capsule\"`)인 물건은 물리가 움직입니다. `push`는 속도를 더하고, `hits()`는 이번 틱에 부딪힌 것을 알려 주며, `ray`는 길을 막는 것을 찾습니다."
+
+msgid "`emit(\"Pickup\", p)` plays the reaction with the name `Pickup`, which you make in the editor's **Data > Feedback** page: a sound, particles, light, camera shake."
+msgstr "`emit(\"Pickup\", p)`는 이름이 `Pickup`인 반응을 재생합니다. 반응은 에디터의 **Data > Feedback** 페이지에서 만듭니다. 소리, 파티클, 빛, 카메라 흔들림을 넣을 수 있습니다."
+
+msgid "`places(\"Crate\")` gives the objects of the scene with that name, so a level designer decides where things appear."
+msgstr "`places(\"Crate\")`는 씬에서 그 이름을 가진 오브젝트를 돌려줍니다. 그래서 물건이 나타날 자리를 레벨 디자이너가 정할 수 있습니다."
+
+msgid "When something is wrong"
+msgstr "잘못된 곳이 있을 때"
+
+msgid "A mistake is shown on the game's screen and in the log with its line. While you play alone, the rules before it go on."
+msgstr "오류는 줄 번호와 함께 게임 화면과 로그에 나옵니다. 혼자 플레이하는 동안에는 이전 규칙이 계속 돕니다."
+
+msgid "Double-click a rules file in the editor's asset browser to open it. Saving there lists the mistakes of all rules files."
+msgstr "에디터의 에셋 브라우저에서 규칙 파일을 더블클릭하면 열립니다. 거기서 저장하면 모든 규칙 파일의 오류가 나열됩니다."
+
+msgid "Players whose rules files differ can't play together: joining is refused."
+msgstr "규칙 파일이 서로 다른 플레이어는 함께 플레이할 수 없습니다. 참가가 거부됩니다."
+
+msgid "Limits"
+msgstr "한계"
+
+msgid "Rules in Luau are about a hundred times slower than C++. That is enough for the rules of a game and for about a thousand enemies that each look for the nearest player. Thousands of things that think at every tick belong in C++."
+msgstr "Luau 규칙은 C++보다 약 100배 느립니다. 게임의 규칙과, 가장 가까운 플레이어를 저마다 찾는 적 1000명 정도에는 충분합니다. 매 틱 생각하는 것이 수천 개라면 C++로 만드세요."
+
+msgid "A script can't read files, open connections or see the clock of the PC it runs on."
+msgstr "스크립트는 자신이 도는 PC의 파일을 읽거나, 연결을 열거나, 시계를 볼 수 없습니다."
+
+#, python-brace-format
+msgid "Every function and option, and how to add rules to a C++ game: {engine}`docs/RULES.md`. To let players change the look of a game with scripts, see {doc}`making_mods`."
+msgstr "모든 함수와 옵션, C++ 게임에 규칙을 넣는 방법은 {engine}`docs/RULES.md`에 있습니다. 플레이어가 스크립트로 게임의 겉모습을 바꾸게 하려면 {doc}`making_mods`를 보세요."
+
