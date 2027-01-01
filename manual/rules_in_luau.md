@@ -62,6 +62,29 @@ Only what is in `rules.state`, in `rules.player` and in the fields of a thing is
 - `emit("Pickup", p)` plays the reaction with the name `Pickup`, which you make in the editor's **Data > Feedback** page: a sound, particles, light, camera shake.
 - `places("Crate")` gives the objects of the scene with that name, so a level designer decides where things appear.
 
+## Characters and animation
+
+The players are drawn with a character model, and so is a thing whose `model` has a skeleton. They stand, run and turn to where they go, without code.
+
+1. Put a character in `assets/models/characters`, for example a `.vrm` avatar.
+2. In the editor, open the **Tuning** window and choose it under **Character > Character model**. Leave it empty to draw boxes.
+3. If the model has no animations of its own, as a VRM avatar, select it in MkRender and add a file that has some under **Animation files** in the Inspector. `models/characters/rig_figure.glb` in the template has `idle`, `run` and `wave`.
+4. For a weapon, choose a model under **Weapon model**. It is held at the attach point `grip`, or in the right hand when the character has none. To show it only during some animations, press **Hold it in the game** in MkRender instead ({doc}`scene_editor`).
+
+`assets/animation/character.anim` says which clip plays when ({doc}`assets`). The rules reach it in two ways:
+
+```text
+state idle
+  clip idle
+  -> wave on Deliver
+  -> down if down
+```
+
+- `on Deliver` waits for `emit("Deliver", p)` in the rules, for that player or thing.
+- `if down` asks for a field from `rules.player` or the thing's `fields`. `speed` and `grounded` are always there.
+
+A kind of thing can have states of its own: `animation = "slime"` in `rules.things` reads `assets/animation/slime.anim`. All of this is only drawn and never changes the game.
+
 ## When something is wrong
 
 - A mistake is shown on the game's screen and in the log with its line. While you play alone, the rules before it go on.
