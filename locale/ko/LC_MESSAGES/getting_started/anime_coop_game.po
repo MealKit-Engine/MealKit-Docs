@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit Engine 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 16:03+0000\n"
+"POT-Creation-Date: 2027-01-01 22:53+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -618,8 +618,8 @@ msgid "`matchflow` runs the rounds, `dialogue` the conversations, `quest` the li
 msgstr "`matchflow`는 라운드를, `dialogue`는 대화를, `quest`는 할 일 목록을, `objects.trigger`는 구역을 맡는다. 이 파일은 {doc}`../manual/composing_a_game`에서 설명한다."
 
 #, python-brace-format
-msgid "**The keeper.** Save a picture of the keeper, such as {download}`this one <../_static/tutorial/keeper.png>` (Seed-san by VirtualCast, Inc.), as `assets/textures/portraits/keeper.png`. Make the file `assets/dialogue/shrine.dialogue`:"
-msgstr "**신사지기.** {download}`이 그림 <../_static/tutorial/keeper.png>`(VirtualCast, Inc.의 Seed-san) 같은 신사지기 그림을 `assets/textures/portraits/keeper.png`로 저장한다. `assets/dialogue/shrine.dialogue` 파일을 만든다."
+msgid "**The keeper.** Save a picture of the keeper, such as {download}`this one <../_static/tutorial/keeper.png>` (Seed-san by VirtualCast, Inc.), as `assets/textures/portraits/keeper.png`. From engine 0.9.117 the editor can make such a picture from your own character: `MkEditor --project <folder> --portrait models/characters/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. Make the file `assets/dialogue/shrine.dialogue`:"
+msgstr "**신사지기.** {download}`이 그림 <../_static/tutorial/keeper.png>`(VirtualCast, Inc.의 Seed-san) 같은 신사지기 그림을 `assets/textures/portraits/keeper.png`로 저장한다. 엔진 0.9.117부터는 에디터로 내 캐릭터의 그림을 만들 수 있다: `MkEditor --project <folder> --portrait models/characters/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. `assets/dialogue/shrine.dialogue` 파일을 만든다."
 
 msgid ""
 "@format dialogue 1\n"

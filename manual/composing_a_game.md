@@ -87,7 +87,7 @@ amount 4
 
 With several players everyone sees the same conversation. Any of them can go on or choose, and the first press counts. `lineTime` and `choiceTime` under `use dialogue` let it go on by itself, so a match never waits for a player who is away.
 
-From module `dialogue` 0.7.0 the speakers can have pictures. Declare them before the first `===` (`portrait Guard = textures/portraits/guard.png`, another for a look: `portrait Guard [angry] = ...`) and pick one on a line with `<<face angry>>` or `<<pose wave>>`. The box also has a **Log** of what was said and a **Skip** button that goes to the next choice. The module's own documentation has the rules.
+From module `dialogue` 0.7.0 the speakers can have pictures. Declare them before the first `===` (`portrait Guard = textures/portraits/guard.png`, another for a look: `portrait Guard [angry] = ...`) and pick one on a line with `<<face angry>>` or `<<pose wave>>`. The pictures stand above the box, and from `dialogue` 0.7.4 they leave the top corners of the screen to the HUD. A picture with a transparent background can be made from a 3D model with {doc}`MkEditor --portrait <../reference/command_line>` (engine 0.9.117). The box also has a **Log** of what was said and a **Skip** button that goes to the next choice. The module's own documentation has the rules.
 
 ## Quests
 

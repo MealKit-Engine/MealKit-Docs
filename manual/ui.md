@@ -606,7 +606,7 @@ for (const mealkit::ui::Action& a : ctx.ui.actions())
 | `scroll [horizontal]` | Scrolls its content with the wheel |
 | `list <field>` | Repeats its first child for each item; inside, fields are looked up in the item first. Other children are only examples |
 
-Mouse input over a widget or a filled panel does not reach the game. On screens with `navigation`, the input actions `ui.up`, `ui.down`, `ui.left`, `ui.right`, `ui.confirm` and `ui.back` move the focus to the nearest widget in that direction, change sliders and selects, and press buttons. The HUD has no `navigation`, so it never takes the movement keys.
+Mouse input over a widget or a filled panel does not reach the game. On screens with `navigation`, the input actions `ui.up`, `ui.down`, `ui.left`, `ui.right`, `ui.confirm` and `ui.back` move the focus to the nearest widget in that direction, change sliders and selects, and press buttons. The HUD has no `navigation`, so it never takes the movement keys. While such a screen would use `ui.confirm`, the keys and gamepad buttons of that action do not reach the game's other actions until they are let go: pressing `A` to go on in a dialogue does not also jump (gamepad buttons from engine 0.9.117).
 
 **World UI**: a screen opened with `ctx.ui.openWorld("ui/nametag.ui")` is a template. In `buildFrame` the game calls `ctx.ui.drawAt(template, worldPosition, viewModel)` for each name tag; the engine places it on the screen with the frame's camera and hides it behind the camera.
 
