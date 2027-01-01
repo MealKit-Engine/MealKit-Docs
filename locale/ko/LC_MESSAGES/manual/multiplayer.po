@@ -4,17 +4,17 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: MealKit\n"
+"Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-29 15:10+0000\n"
+"POT-Creation-Date: 2027-01-01 08:10+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
-"Language-Team: Korean\n"
 "Language: ko\n"
+"Language-Team: Korean\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Multiplayer and determinism"
@@ -65,8 +65,9 @@ msgstr "입력 지연이 덜 느껴지도록 예제는 내 캐릭터를 보냈�
 msgid "The **input delay** (time between pressing a key and the character moving, which hides the network round trip) is chosen by the host from the players' ping, between `inputDelayMinMs` (60) and `inputDelayMaxMs` (270) in `mealkit.project`, and follows the connection during the match. The lobby warns about players whose ping is above the maximum. `--delay <ms>` fixes it."
 msgstr "**입력 지연**(키를 누르고 캐릭터가 움직이기까지의 시간, 네트워크 왕복을 가린다)은 호스트가 플레이어들의 핑으로 `mealkit.project`의 `inputDelayMinMs`(60)와 `inputDelayMaxMs`(270) 사이에서 정하고, 매치 중에도 연결을 따라갑니다. 로비는 핑이 최대값보다 큰 플레이어를 경고합니다. `--delay <ms>`로 고정합니다."
 
-msgid "To try a match as it feels over the internet without a second PC, add `--net-lag 120 --net-jitter 30 --net-loss 2` to each window (added round trip time, extra random delay, dropped packets)."
-msgstr "두 번째 PC 없이 인터넷에서의 느낌으로 매치를 해 보려면 창마다 `--net-lag 120 --net-jitter 30 --net-loss 2`를 붙인다(늘어난 왕복 시간, 무작위 추가 지연, 잃는 패킷)."
+#, python-brace-format
+msgid "To try a match as it feels over the internet without a second PC, add `--net-lag 120 --net-jitter 30 --net-loss 2` to each window (added round trip time, extra random delay, dropped packets). In the editor, pick it under **Simulated network** in the play options ({doc}`editor`)."
+msgstr "두 번째 PC 없이 인터넷에서의 느낌을 보려면 창마다 `--net-lag 120 --net-jitter 30 --net-loss 2`를 붙인다(더해지는 왕복 시간, 추가 무작위 지연, 버리는 패킷). 에디터에서는 플레이 옵션의 **네트워크 모의**에서 고른다({doc}`editor`)."
 
 msgid "Rooms announce themselves on the local network every second while they wait in the lobby (UDP port 27199). The join screen lists rooms of the same game; a room with a different version or different game data is grayed out."
 msgstr "방은 로비에서 기다리는 동안 1초마다 같은 네트워크에 자신을 알린다(UDP 포트 27199). 참가 화면은 같은 게임의 방을 보이고, 버전이나 게임 데이터가 다른 방은 회색이다."
@@ -587,3 +588,4 @@ msgstr "sandbox_headless.exe --dedicated --host 27015 --players 6 --auto-start 2
 
 msgid "The server keeps slot 0 and plays nobody, so clients are players 1 to 7 (`--players` is at most 7) and the game must treat slot 0 as a player who is not connected. It is not listed in the lobby and starts the match by itself once `--auto-start` clients have joined. One process runs one match and exits when the last client leaves. There is no host migration: when the server closes or dies, the match ends for everyone. All clients still run the whole simulation, so a dedicated server removes the host's input-delay advantage and the NAT problem but does not stop cheating or hide information."
 msgstr "서버는 슬롯 0을 차지하고 아무도 플레이하지 않으므로 클라이언트는 플레이어 1~7이 되고(`--players`는 최대 7) 게임은 슬롯 0을 접속하지 않은 플레이어로 다뤄야 한다. 로비 목록에 나오지 않고 `--auto-start` 명의 클라이언트가 들어오면 스스로 매치를 시작한다. 프로세스 하나가 매치 하나를 돌리고 마지막 클라이언트가 나가면 끝난다. 호스트 이전은 없다: 서버가 닫히거나 죽으면 모두의 매치가 끝난다. 모든 클라이언트가 여전히 전체 시뮬레이션을 돌리므로, 전용 서버는 호스트의 입력 지연 이점과 NAT 문제를 없애지만 치팅을 막거나 정보를 숨기지는 않는다."
+

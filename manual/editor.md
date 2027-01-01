@@ -111,4 +111,6 @@ To see only the game, double-click the viewport's tab: it fills the editor with 
 
 The player count in the play options is shown only when the project has the `net` engine module; without it, play is always one player.
 
+With two to four players, **Simulated network** in the play options makes the player windows' connection to the editor slow or unreliable, to see how the game holds up over the internet: presets (home line, mobile, far abroad, bad), or sliders for lag (added round-trip time), jitter and packet loss. The input delay then follows the ping, as in the released game, and the status line shows both. The setting is kept, and the play options say **(slow net)** while it is on.
+
 How the editor works inside (game DLL loading, hot reload, play mode, rewind) is in {doc}`../engine_dev/internals/editor`.

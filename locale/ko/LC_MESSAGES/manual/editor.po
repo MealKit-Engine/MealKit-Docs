@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 15:30+0000\n"
+"POT-Creation-Date: 2027-01-01 08:10+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -380,6 +380,9 @@ msgstr "게임만 보려면 뷰포트 탭을 더블클릭한다. 다른 창이 �
 
 msgid "The player count in the play options is shown only when the project has the `net` engine module; without it, play is always one player."
 msgstr "플레이 옵션의 플레이어 수는 프로젝트에 `net` 엔진 모듈이 있을 때만 보인다. 없으면 플레이는 늘 한 명이다."
+
+msgid "With two to four players, **Simulated network** in the play options makes the player windows' connection to the editor slow or unreliable, to see how the game holds up over the internet: presets (home line, mobile, far abroad, bad), or sliders for lag (added round-trip time), jitter and packet loss. The input delay then follows the ping, as in the released game, and the status line shows both. The setting is kept, and the play options say **(slow net)** while it is on."
+msgstr "2~4명일 때 플레이 옵션의 **네트워크 모의**는 참가 창과 에디터 사이의 연결을 느리거나 불안정하게 만들어, 게임이 인터넷에서 어떻게 버티는지 보여 준다. 미리 정한 값(가정 회선, 모바일, 먼 해외, 나쁨)을 고르거나 지연(더해지는 왕복 시간), 지터, 패킷 손실을 슬라이더로 정한다. 이때 입력 지연은 출시한 게임처럼 핑을 따르고, 상태 줄에 둘 다 나온다. 설정은 저장되며, 켜져 있는 동안 플레이 옵션에 **(느린 네트워크)**가 표시된다."
 
 #, python-brace-format
 msgid "How the editor works inside (game DLL loading, hot reload, play mode, rewind) is in {doc}`../engine_dev/internals/editor`."
