@@ -781,12 +781,12 @@ msgstr "이벤트를 끌어서 옮겨요."
 msgid "pick an event to rename it or **Remove** it."
 msgstr "이벤트를 골라 이름을 바꾸거나 **Remove**로 지워요."
 
-msgid "A change is written to the file at once, and **Undo event change** takes it back. During a shared editing session events are read only."
-msgstr "바꾼 내용은 바로 파일에 쓰이고, **Undo event change**로 되돌려요. 함께 편집하는 중에는 이벤트를 읽기만 할 수 있어요."
+msgid "A change is written to the file at once, and **Undo file change** takes it back. During a shared editing session events are read only."
+msgstr "바꾼 내용은 바로 파일에 쓰이고, **Undo file change**로 되돌려요. 함께 편집하는 중에는 이벤트를 읽기만 할 수 있어요."
 
 #, python-brace-format
-msgid "To see how a state plays, choose **State preview**, then a state file and a state. For a blend state, drag the parameter sliders (or the point in the square) to see how the clips mix. The transition buttons fade to the next state as the game would, without checking their conditions. Each layer of the file ({doc}`assets`) has its own state box and sliders below; choose the same state again to replay it. A line in the warning color names a clip or joint this model doesn't have. Tick **Joints** to see the name and position of each joint on the posed character."
-msgstr "상태가 어떻게 재생되는지 보려면 **State preview**를 고른 뒤 상태 파일과 상태를 고른다. 블렌드 상태는 파라미터 슬라이더(또는 사각형 안의 점)를 끌어 클립이 섞이는 모습을 본다. 전환 버튼은 조건을 검사하지 않고 게임처럼 다음 상태로 넘어간다. 파일의 레이어({doc}`assets`)마다 상태 상자와 슬라이더가 아래에 따로 있다. 같은 상태를 다시 고르면 처음부터 재생된다. 경고 색으로 표시된 줄은 이 모델에 없는 클립이나 관절의 이름이다. **Joints**를 켜면 자세를 잡은 캐릭터에 관절 이름과 위치가 보인다."
+msgid "To see how a state plays, choose **State preview**, then a state file and a state. For a blend state, drag the parameter sliders (or the point in the square) to see how the clips mix. The transition buttons fade to the next state as the game would, whatever their conditions say; with **Follow conditions** ticked, a playing preview also takes a transition by itself when its condition holds. Each layer of the file ({doc}`assets`) has its own state box and sliders below; choose the same state again to replay it. A line in the warning color names a clip or joint this model doesn't have. Tick **Joints** to see the name and position of each joint on the posed character."
+msgstr "상태가 어떻게 재생되는지 보려면 **State preview**를 고른 뒤 상태 파일과 상태를 고른다. 블렌드 상태는 파라미터 슬라이더(또는 사각형 안의 점)를 끌어 클립이 섞이는 모습을 본다. 전환 버튼은 조건과 상관없이 게임처럼 다음 상태로 넘어간다. **Follow conditions**를 켜면 재생 중인 미리보기가 조건이 맞을 때 스스로 전환하기도 한다. 파일의 레이어({doc}`assets`)마다 상태 상자와 슬라이더가 아래에 따로 있다. 같은 상태를 다시 고르면 처음부터 재생된다. 경고 색으로 표시된 줄은 이 모델에 없는 클립이나 관절의 이름이다. **Joints**를 켜면 자세를 잡은 캐릭터에 관절 이름과 위치가 보인다."
 
 #, python-brace-format
 msgid "Open **Bones** to see which joint of the model is its hips, left upper arm and so on, and which joint of an animation file moves it. Pick another joint if one was not recognized ({doc}`assets`)."
@@ -798,6 +798,28 @@ msgstr "캐릭터가 물건을 든 모습을 보려면 **Hold a model at a joint
 #, python-brace-format
 msgid "**Effects and trails** puts particle effects and weapon trails at the saved attach points, without game code. Press **Add effect** or **Add trail**, pick the attach points, and choose the events that start and end it under **Starts on event** and **Ends on event**. A trail shows on the character while you play or drag along the ruler. A particle effect is only marked where it plays. The lines are kept in the model's `.import` file and explained under {ref}`Effects and weapon trails <effects-at-attach-points>`."
 msgstr "**Effects and trails**에서는 게임 코드 없이 저장한 부착 지점에 파티클 이펙트와 무기 궤적을 붙인다. **Add effect**나 **Add trail**을 누르고 부착 지점을 고른 뒤, **Starts on event**와 **Ends on event**에서 시작하고 끝낼 이벤트를 고른다. 궤적은 재생하거나 눈금자를 끄는 동안 캐릭터에 보인다. 파티클 이펙트는 재생되는 위치만 표시된다. 이 줄들은 모델의 `.import` 파일에 저장되며, 쓰는 법은 {ref}`이펙트와 무기 궤적 <effects-at-attach-points>`에 있다."
+
+msgid "Animation Graph"
+msgstr "애니메이션 그래프"
+
+msgid "**View > Animation Graph** (or **Graph** beside **State preview**'s state file) shows a state file as a graph: a box for each state, an arrow for each transition with its condition, and a mark at the state a character starts in. Where a state has several transitions, their numbers are the order they are checked in. A file with layers has one graph for the states under them (**Base**) and one for each layer."
+msgstr "**View > Animation Graph**(또는 **State preview**의 상태 파일 아래 **Graph**)는 상태 파일을 그래프로 보여 준다. 상태마다 상자가, 전환마다 조건이 적힌 화살표가 있고, 캐릭터가 처음 시작하는 상태에는 표시가 붙는다. 한 상태에 전환이 여러 개면 번호가 검사하는 순서다. 레이어가 있는 파일은 레이어 아래의 상태(**Base**) 그래프와 레이어마다의 그래프가 따로 있다."
+
+msgid "The graph and the Animation window play the same preview on the selected character, with **Follow conditions** on:"
+msgstr "그래프와 애니메이션 창은 선택한 캐릭터에서 같은 미리보기를 재생하며, **Follow conditions**가 켜진다."
+
+msgid "set the **Parameters** on the left and press the **Triggers**. The preview takes the first transition that holds, as the game does: the box of the state it is in is filled, with a bar for its place in the cycle, and the arrow just taken lights up;"
+msgstr "왼쪽의 **Parameters**를 바꾸고 **Triggers**를 누른다. 미리보기는 게임처럼 처음으로 맞는 전환을 탄다. 지금 상태의 상자가 칠해지고 주기 안의 위치가 막대로 보이며, 방금 탄 화살표가 잠깐 밝아진다."
+
+msgid "double-click a state to play it; **Restart** goes back to the first state;"
+msgstr "상태를 두 번 클릭하면 그 상태를 재생한다. **Restart**는 첫 상태로 돌아간다."
+
+msgid "drag a box to move it and the background to move the view; **Arrange** puts the boxes back. Where the boxes are is not saved."
+msgstr "상자를 끌면 옮기고, 배경을 끌면 보는 위치를 옮긴다. **Arrange**은 상자를 처음 자리로 돌린다. 상자 위치는 저장하지 않는다."
+
+#, python-brace-format
+msgid "To change the transitions, pick a state or one of its arrows. On the right, choose where each transition goes, type its condition (without the `if`: `speed > 0.5 and grounded`, `end`, or `on push`), move it up or down to change the order, or **Remove** it. **Add transition** adds one, as does dragging from one state to another with Shift held. A change is written to the file at once, and only that transition's line is rewritten; **Undo file change** takes it back. During a shared editing session the graph is read only. States, their clips and settings are written in the file itself ({doc}`assets`)."
+msgstr "전환을 바꾸려면 상태나 그 화살표를 고른다. 오른쪽에서 전환마다 가는 상태를 고르고, 조건을 적고(`if` 없이: `speed > 0.5 and grounded`, `end`, `on push`), 위아래로 옮겨 순서를 바꾸거나 **Remove**한다. **Add transition**로 새로 만들며, Shift를 누른 채 한 상태에서 다른 상태로 끌어도 된다. 바꾼 것은 바로 파일에 쓰고 그 전환의 줄만 다시 쓴다. **Undo file change**로 되돌린다. 함께 편집하는 중에는 그래프가 읽기 전용이다. 상태와 클립, 설정은 파일에 직접 쓴다({doc}`assets`)."
 
 msgid "Cutscenes"
 msgstr "컷신"
