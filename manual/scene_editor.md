@@ -333,7 +333,7 @@ New projects from the **empty** and **empty2d** templates draw cookies and post 
 
 ## Animation
 
-**View > Animation** opens a window for the selected object, if its model has animations. Pick a clip, press **Play**, step a frame at a time with `<` and `>`, or drag along the ruler. The window only poses the view; the object's `anim` field stays as it is.
+**View > Animation**, or **Animation window** under **Clip** in the inspector, opens a window for the selected object, if its model has animations. A model without clips, such as most VRM avatars, gets them from other files under **Animation files**. Pick a clip, press **Play**, step a frame at a time with `<` and `>`, or drag along the ruler. The window only poses the view; the object's `anim` field stays as it is.
 
 Under the ruler are the events that the animation state files (`assets/animation/<set>.anim`) play along this clip. Pick the state in **State**, then:
 
@@ -348,9 +348,9 @@ To see how a state plays, choose **State preview**, then a state file and a stat
 Open **Bones** to see which joint of the model is its hips, left upper arm and so on, and which joint of an animation file moves it. Pick another joint if one was not recognized ({doc}`assets`).
 
 
-To see a character holding something, open **Hold a model at a joint**, then pick a joint and a model, and play or drag along the ruler. **Offset** and **Rotation** place it from the joint. Type a name and press **Save attach point** to keep the joint, offset and rotation in the model's `.import` file; game code asks for the point by name and places things there with `asset::attachPlace`. The model held in the window is only a preview.
+To see a character holding something, open **Hold a model at a joint** below the timeline, then pick a joint (a humanoid's are also listed by body part, such as `rightHand`) and a model, and play or drag along the ruler. **Offset** and **Rotation** place it from the joint. Type a name and press **Save attach point** to keep the joint, offset and rotation in the model's `.import` file; game code asks for the point by name and places things there with `asset::attachPlace`. The model held in the window is only a preview.
 
-**Effects and trails** puts particle effects and weapon trails at the saved attach points, without game code. Press **Add effect** or **Add trail**, pick the attach points, and choose the events that start and end it under **Starts on event** and **Ends on event**. A trail shows on the character while you play or drag along the ruler. A particle effect is only marked where it plays. The lines are kept in the model's `.import` file and explained under {ref}`Effects and weapon trails <effects-at-attach-points>`.
+**Effects and trails** puts particle effects and weapon trails at the saved attach points, without game code. Press **Add effect** or **Add trail**, pick the attach points, and choose the events that start and end it under **Starts on event** and **Ends on event**. A trail runs between two attach points, usually the grip and the tip of the weapon, so save both. It shows on the character while you play or drag along the ruler. A particle effect is only marked where it plays. The lines are kept in the model's `.import` file and explained under {ref}`Effects and weapon trails <effects-at-attach-points>`.
 ### Animation Graph
 
 **View > Animation Graph** (or **Graph** beside **State preview**'s state file) shows a state file as a graph: a box for each state, an arrow for each transition with its condition, and a mark at the state a character starts in. Where a state has several transitions, their numbers are the order they are checked in. A file with layers has one graph for the states under them (**Base**) and one for each layer.
