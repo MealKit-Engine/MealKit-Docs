@@ -109,6 +109,8 @@ The list at the right end of the viewport's bar sets the play view size, like a 
 
 To see only the game, double-click the viewport's tab: it fills the editor with the other windows hidden (like a maximized game view), and a second double-click brings the layout back.
 
+Playing alone, `F6` pauses and `F7` steps one tick. To go back to an earlier tick as well, turn on **Record for rewind**, either in the play options or with the clock button on the bar during play: the editor then keeps about the last three minutes in memory, from the tick you turn it on, and the timeline on the bar moves through them while paused. It is off by default, so nothing is kept unless you ask for it, and the editor remembers the setting. A replay can always be rewound.
+
 The player count in the play options is shown only when the project has the `net` engine module; without it, play is always one player.
 
 With two to four players, **Simulated network** in the play options makes the player windows' connection to the editor slow or unreliable, to see how the game holds up over the internet: presets (home line, mobile, far abroad, bad), or sliders for lag (added round-trip time), jitter and packet loss. The input delay then follows the ping, as in the released game, and the status line shows both. The setting is kept, and the play options say **(slow net)** while it is on.

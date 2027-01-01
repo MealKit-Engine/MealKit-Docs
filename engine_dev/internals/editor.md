@@ -128,12 +128,14 @@ This catches nondeterminism inside one process, without a second player.
 
 ### Pause, step and rewind
 
-When playing alone, the simulation records every tick's inputs and state hash, and saves a snapshot every 150 ticks (5 seconds). It keeps 40 snapshots, about 3 minutes and 20 seconds.
-`F6` pauses, `F7` steps one tick, and the timeline moves to any recorded tick.
+When playing alone, `F6` pauses and `F7` steps one tick. Neither needs a recording.
+
+With **Record for rewind** on (`playRewind` in the editor preferences, off by default), the simulation also keeps every tick's inputs and state hash in memory, and saves a snapshot every 150 ticks (5 seconds). It keeps 40 snapshots, about 3 minutes and 20 seconds, and the timeline moves to any recorded tick.
+`SimDebug::setRecording` turns it on and off during play: on starts from the current tick, off frees the memory. Replays and bug reports are always recorded.
 
 To show a past tick, the simulation loads the nearest earlier snapshot and runs the recorded inputs up to that tick, comparing each tick's hash with the recorded one.
 A mismatch means the state holds a value that is not declared with `MEALKIT_FIELD` (snapshots only save declared state) or that the code is not deterministic. The editor shows this as an error.
-Rewind is off in multiplayer play, because one peer cannot pause the others.
+Pausing and rewinding are off in multiplayer play, because one peer cannot pause the others.
 
 ## Builds from the editor
 

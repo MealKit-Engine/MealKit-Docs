@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 04:11+0000\n"
+"POT-Creation-Date: 2027-01-01 15:20+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language-Team: Korean\n"
@@ -107,6 +107,22 @@ msgstr "`-Headless`를 붙이면 모든 피어가 창 없이(`--headless`) 돈�
 
 msgid "Inside one process: `sandbox.exe --bot --exit-tick 900 --shadow --rewind-test --vsync 0` must print `SHADOW ok` and `REWIND ok`."
 msgstr "한 프로세스 안에서: `sandbox.exe --bot --exit-tick 900 --shadow --rewind-test --vsync 0`이 `SHADOW ok`, `REWIND ok`를 출력해야 한다."
+
+msgid "Long sessions"
+msgstr "긴 플레이"
+
+msgid "`tools/soak_test.ps1` plays each sample for a long time without a window, alone and with several players, and looks for memory that keeps growing and for players whose state drifts apart:"
+msgstr "`tools/soak_test.ps1`은 각 샘플을 창 없이 오래, 혼자서 그리고 여러 명으로 플레이하면서 계속 늘어나는 메모리와 서로 어긋나는 플레이어 상태를 찾는다:"
+
+msgid ""
+"pwsh -NoProfile -File tools/soak_test.ps1                 # 10 minutes of play per match, in about a minute\n"
+"pwsh -NoProfile -File tools/soak_test.ps1 -Minutes 240    # four hours of play per match\n"
+msgstr ""
+"pwsh -NoProfile -File tools/soak_test.ps1                 # 매치마다 10분 분량, 약 1분 걸림\n"
+"pwsh -NoProfile -File tools/soak_test.ps1 -Minutes 240    # 매치마다 4시간 분량\n"
+
+msgid "It needs the Headless build. `-Exe` runs your own game's `<name>_headless` instead. A process fails when its memory in the last quarter of the run is more than `-LimitKB` (512) above the second quarter."
+msgstr "Headless 빌드가 필요하다. `-Exe`를 주면 자기 게임의 `<name>_headless`를 대신 돌린다. 실행의 마지막 4분의 1에서 쓰는 메모리가 두 번째 4분의 1보다 `-LimitKB`(512) 넘게 많으면 그 프로세스는 실패다."
 
 msgid "Build times"
 msgstr "빌드 시간"
