@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 14:06+0000\n"
+"POT-Creation-Date: 2027-01-01 14:33+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -177,8 +177,8 @@ msgstr "물체 종류는 게임에서 온다(`MEALKIT_OBJECT` 선언). **Add** �
 msgid "**Solid box**: visible and collides."
 msgstr "**충돌 상자**: 보이고 부딪힌다."
 
-msgid "**Decoration (no collision)**: only visible."
-msgstr "**장식**: 보이기만 한다."
+msgid "**Decoration (no collision)**: only visible. With a model it is called **Character** or **Model** in the hierarchy and the inspector, which is what a model dropped into the view becomes. To make it collide, pick **Solid model (collides)** under **Kind**."
+msgstr "**장식**: 보이기만 한다. 모델이 있으면 계층과 인스펙터에서 **Character**나 **Model**로 부르며, 뷰에 끌어다 놓은 모델이 이것이 된다. 부딪히게 하려면 **Kind**에서 **Solid model (collides)**를 고른다."
 
 msgid "**Spawn point**: where players start. Not visible in the game."
 msgstr "**스폰 지점**: 플레이어 시작 위치. 게임에서는 보이지 않는다."
@@ -368,8 +368,8 @@ msgid "**Replacing.** Select objects, then right-click a model or prefab in **As
 msgstr "**바꾸기.** 물체를 선택하고 **Assets**에서 모델이나 프리팹을 오른쪽 클릭해 **Replace the selection with this**를 고른다. 새 물체가 그 자리에 들어간다."
 
 #, python-brace-format
-msgid "**Import settings.** The same inspector part has **Import scale**, **Far-away versions** and **Texture size** for the object's model. A picture in the **Assets** panel has **Texture size in models** in its menu, for pictures a `.gltf` refers to by file. **Animation files** adds the clips of other models, fitted to this one if its skeleton differs ({doc}`assets`). **Single materials** changes one material of the model (see above). They are saved in the same `.import` file, and the game follows them."
-msgstr "**가져오기 설정.** 인스펙터의 같은 곳에 물체 모델의 **Import scale**, **Far-away versions**, **Texture size**가 있다. **Assets** 패널의 그림 메뉴에는 **Texture size in models**가 있고, `.gltf`가 파일로 참조하는 그림에 쓴다. **Animation files**는 다른 모델의 클립을 추가하고, 스켈레톤이 다르면 이 모델에 맞춘다({doc}`assets`). **Single materials**는 모델의 재질 하나만 바꾼다(위 참고). 같은 `.import` 파일에 저장하며 게임도 그대로 따른다."
+msgid "**Import settings.** The same inspector part has **Import scale**, **Far-away versions** and **Texture size** for the object's model. A picture in the **Assets** panel has **Texture size in models** in its menu, for pictures a `.gltf` refers to by file. **Animation files** adds the clips of other models, fitted to this one if its skeleton differs ({doc}`assets`). The list only offers files with animations, and under each added file you see how many clips were taken and how many bones matched, or why nothing was. **Single materials** changes one material of the model (see above). They are saved in the same `.import` file, and the game follows them."
+msgstr "**가져오기 설정.** 인스펙터의 같은 곳에 물체 모델의 **Import scale**, **Far-away versions**, **Texture size**가 있다. **Assets** 패널의 그림 메뉴에는 **Texture size in models**가 있고, `.gltf`가 파일로 참조하는 그림에 쓴다. **Animation files**는 다른 모델의 클립을 추가하고, 스켈레톤이 다르면 이 모델에 맞춘다({doc}`assets`). 목록에는 애니메이션이 있는 파일만 나오고, 추가한 파일 아래에는 가져온 클립 수와 맞은 뼈 수, 가져온 것이 없으면 그 까닭이 보인다. **Single materials**는 모델의 재질 하나만 바꾼다(위 참고). 같은 `.import` 파일에 저장하며 게임도 그대로 따른다."
 
 msgid "Comparing objects"
 msgstr "물체 비교"
@@ -814,12 +814,15 @@ msgstr "상태가 어떻게 재생되는지 보려면 **State preview**를 고�
 msgid "Open **Bones** to see which joint of the model is its hips, left upper arm and so on, and which joint of an animation file moves it. Pick another joint if one was not recognized ({doc}`assets`)."
 msgstr "**Bones**를 펼치면 모델의 어느 관절이 골반이나 왼쪽 위팔인지, 애니메이션 파일의 어느 관절이 그것을 움직이는지 보인다. 알아보지 못한 뼈는 관절을 직접 고른다({doc}`assets`)."
 
-msgid "To see a character holding something, open **Hold a model at a joint** below the timeline, then pick a joint (a humanoid's are also listed by body part, such as `rightHand`) and a model, and play or drag along the ruler. **Offset** and **Rotation** place it from the joint. Type a name and press **Save attach point** to keep the joint, offset and rotation in the model's `.import` file; game code asks for the point by name and places things there with `asset::attachPlace`. The model held in the window is only a preview."
-msgstr "캐릭터가 물건을 든 모습을 보려면 타임라인 아래의 **Hold a model at a joint**을 열고 관절(사람형은 `rightHand` 같은 신체 부위 이름도 함께 보인다)과 모델을 고른 뒤 재생하거나 눈금자를 끈다. **Offset**과 **Rotation**으로 관절에서의 위치를 정한다. 이름을 입력하고 **Save attach point**를 누르면 관절, 간격, 회전을 모델의 `.import` 파일에 저장한다. 게임 코드는 이름으로 지점을 찾아 `asset::attachPlace`로 물건을 놓는다. 창에서 든 모델은 미리보기일 뿐이다."
+msgid "To see a character holding something, open **Hold a model at a joint** below the timeline, then pick a joint (a humanoid's are also listed by body part, such as `rightHand`) and a model, and play or drag along the ruler. Drag the handle in the view to place it, with **Move** or **Rotate** (or the W and E keys), or type numbers under **Offset** and **Rotation**. Type a name and press **Save attach point** to keep the joint, offset and rotation in the model's `.import` file. Changes to a saved point are then saved at once, and **Undo import change** takes the last one back. Game code asks for the point by name and places things there with `asset::attachPlace`. The model held in the window is only a preview."
+msgstr "캐릭터가 물건을 든 모습을 보려면 타임라인 아래의 **Hold a model at a joint**을 열고 관절(사람형은 `rightHand` 같은 신체 부위 이름도 함께 보인다)과 모델을 고른 뒤 재생하거나 눈금자를 끈다. 뷰의 핸들을 끌어 위치를 정한다. **Move**와 **Rotate**(또는 W, E 키)로 이동과 회전을 바꾸며, **Offset**과 **Rotation**에 숫자를 적어도 된다. 이름을 입력하고 **Save attach point**를 누르면 관절, 간격, 회전을 모델의 `.import` 파일에 저장한다. 그 뒤로 저장된 지점을 바꾸면 바로 저장되고, **Undo import change**로 마지막 변경을 되돌린다. 게임 코드는 이름으로 지점을 찾아 `asset::attachPlace`로 물건을 놓는다. 창에서 든 모델은 미리보기일 뿐이다."
+
+msgid "**Weapon trails.** With the weapon held, press **Add weapon trail**. It saves an attach point at the weapon's base and one at its tip, along its longest side, and adds a trail between them. Where they don't fit, pick one under **Attach point** and drag it in the view: **Keep the held model in place** is on then, so the weapon stays while the point moves."
+msgstr "**무기 궤적.** 무기를 쥐여 놓고 **Add weapon trail**을 누른다. 무기의 가장 긴 방향을 따라 밑동과 끝에 부착 지점을 하나씩 저장하고 그 사이에 궤적을 만든다. 맞지 않으면 **Attach point**에서 지점을 골라 뷰에서 끈다. 이때 **Keep the held model in place**가 켜져 있어, 지점을 옮겨도 무기는 그대로 있다."
 
 #, python-brace-format
-msgid "**Effects and trails** puts particle effects and weapon trails at the saved attach points, without game code. Press **Add effect** or **Add trail**, pick the attach points, and choose the events that start and end it under **Starts on event** and **Ends on event**. A trail runs between two attach points, usually the grip and the tip of the weapon, so save both. It shows on the character while you play or drag along the ruler. A particle effect is only marked where it plays. The lines are kept in the model's `.import` file and explained under {ref}`Effects and weapon trails <effects-at-attach-points>`."
-msgstr "**Effects and trails**에서는 게임 코드 없이 저장한 부착 지점에 파티클 이펙트와 무기 궤적을 붙인다. **Add effect**나 **Add trail**을 누르고 부착 지점을 고른 뒤, **Starts on event**와 **Ends on event**에서 시작하고 끝낼 이벤트를 고른다. 궤적은 두 부착 지점(보통 무기의 손잡이와 끝) 사이에 그려지므로 둘 다 저장한다. 궤적은 재생하거나 눈금자를 끄는 동안 캐릭터에 보인다. 파티클 이펙트는 재생되는 위치만 표시된다. 이 줄들은 모델의 `.import` 파일에 저장되며, 쓰는 법은 {ref}`이펙트와 무기 궤적 <effects-at-attach-points>`에 있다."
+msgid "**Effects and trails** puts particle effects and weapon trails at the saved attach points, without game code. Press **Add effect** or **Add trail**, pick the attach points, and choose the events that start and end it under **Starts on event** and **Ends on event**. A trail runs between two attach points, usually the grip and the tip of the weapon. It shows on the character while you play or drag along the ruler. A particle effect is only marked where it plays. The lines are kept in the model's `.import` file and explained under {ref}`Effects and weapon trails <effects-at-attach-points>`."
+msgstr "**Effects and trails**에서는 게임 코드 없이 저장한 부착 지점에 파티클 이펙트와 무기 궤적을 붙인다. **Add effect**나 **Add trail**을 누르고 부착 지점을 고른 뒤, **Starts on event**와 **Ends on event**에서 시작하고 끝낼 이벤트를 고른다. 궤적은 두 부착 지점(보통 무기의 손잡이와 끝) 사이에 그려진다. 궤적은 재생하거나 눈금자를 끄는 동안 캐릭터에 보인다. 파티클 이펙트는 재생되는 위치만 표시된다. 이 줄들은 모델의 `.import` 파일에 저장되며, 쓰는 법은 {ref}`이펙트와 무기 궤적 <effects-at-attach-points>`에 있다."
 
 msgid "Animation Graph"
 msgstr "애니메이션 그래프"

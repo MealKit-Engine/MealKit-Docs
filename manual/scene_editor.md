@@ -38,7 +38,7 @@ Scenes are edited in **MkRender**, a separate program built on the engine's rend
 The object kinds come from the game (`MEALKIT_OBJECT` declarations) and appear in the **Add** menu. The example game has these:
 
 - **Solid box**: visible and collides.
-- **Decoration (no collision)**: only visible.
+- **Decoration (no collision)**: only visible. With a model it is called **Character** or **Model** in the hierarchy and the inspector, which is what a model dropped into the view becomes. To make it collide, pick **Solid model (collides)** under **Kind**.
 - **Spawn point**: where players start. Not visible in the game.
 - **Match area** and **Box spawn area**: invisible area boxes. Their edges are drawn in the viewport.
 - **Water volume**: a box whose top face is the water surface. **Buoyancy** above 1 floats bodies, below 1 sinks them; the two drag values slow them. **Flow** is a current: the water's velocity along x and z, which carries bodies and swimmers. Rotation is ignored. **Draw the water surface** (on in a new object) draws it, see **Water surface**. See {doc}`game_code` for swimming and floating.
@@ -114,7 +114,7 @@ After a crash, the next start with the project asks whether to recover the unsav
 
 **Replacing.** Select objects, then right-click a model or prefab in **Assets** and choose **Replace the selection with this**. The new objects take their places.
 
-**Import settings.** The same inspector part has **Import scale**, **Far-away versions** and **Texture size** for the object's model. A picture in the **Assets** panel has **Texture size in models** in its menu, for pictures a `.gltf` refers to by file. **Animation files** adds the clips of other models, fitted to this one if its skeleton differs ({doc}`assets`). **Single materials** changes one material of the model (see above). They are saved in the same `.import` file, and the game follows them.
+**Import settings.** The same inspector part has **Import scale**, **Far-away versions** and **Texture size** for the object's model. A picture in the **Assets** panel has **Texture size in models** in its menu, for pictures a `.gltf` refers to by file. **Animation files** adds the clips of other models, fitted to this one if its skeleton differs ({doc}`assets`). The list only offers files with animations, and under each added file you see how many clips were taken and how many bones matched, or why nothing was. **Single materials** changes one material of the model (see above). They are saved in the same `.import` file, and the game follows them.
 
 ## Comparing objects
 
@@ -348,9 +348,11 @@ To see how a state plays, choose **State preview**, then a state file and a stat
 Open **Bones** to see which joint of the model is its hips, left upper arm and so on, and which joint of an animation file moves it. Pick another joint if one was not recognized ({doc}`assets`).
 
 
-To see a character holding something, open **Hold a model at a joint** below the timeline, then pick a joint (a humanoid's are also listed by body part, such as `rightHand`) and a model, and play or drag along the ruler. **Offset** and **Rotation** place it from the joint. Type a name and press **Save attach point** to keep the joint, offset and rotation in the model's `.import` file; game code asks for the point by name and places things there with `asset::attachPlace`. The model held in the window is only a preview.
+To see a character holding something, open **Hold a model at a joint** below the timeline, then pick a joint (a humanoid's are also listed by body part, such as `rightHand`) and a model, and play or drag along the ruler. Drag the handle in the view to place it, with **Move** or **Rotate** (or the W and E keys), or type numbers under **Offset** and **Rotation**. Type a name and press **Save attach point** to keep the joint, offset and rotation in the model's `.import` file. Changes to a saved point are then saved at once, and **Undo import change** takes the last one back. Game code asks for the point by name and places things there with `asset::attachPlace`. The model held in the window is only a preview.
 
-**Effects and trails** puts particle effects and weapon trails at the saved attach points, without game code. Press **Add effect** or **Add trail**, pick the attach points, and choose the events that start and end it under **Starts on event** and **Ends on event**. A trail runs between two attach points, usually the grip and the tip of the weapon, so save both. It shows on the character while you play or drag along the ruler. A particle effect is only marked where it plays. The lines are kept in the model's `.import` file and explained under {ref}`Effects and weapon trails <effects-at-attach-points>`.
+**Weapon trails.** With the weapon held, press **Add weapon trail**. It saves an attach point at the weapon's base and one at its tip, along its longest side, and adds a trail between them. Where they don't fit, pick one under **Attach point** and drag it in the view: **Keep the held model in place** is on then, so the weapon stays while the point moves.
+
+**Effects and trails** puts particle effects and weapon trails at the saved attach points, without game code. Press **Add effect** or **Add trail**, pick the attach points, and choose the events that start and end it under **Starts on event** and **Ends on event**. A trail runs between two attach points, usually the grip and the tip of the weapon. It shows on the character while you play or drag along the ruler. A particle effect is only marked where it plays. The lines are kept in the model's `.import` file and explained under {ref}`Effects and weapon trails <effects-at-attach-points>`.
 ### Animation Graph
 
 **View > Animation Graph** (or **Graph** beside **State preview**'s state file) shows a state file as a graph: a box for each state, an arrow for each transition with its condition, and a mark at the state a character starts in. Where a state has several transitions, their numbers are the order they are checked in. A file with layers has one graph for the states under them (**Base**) and one for each layer.
