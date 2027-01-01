@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 11:31+0000\n"
+"POT-Creation-Date: 2027-01-01 12:17+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -71,6 +71,10 @@ msgstr "**방향**: 아바타는 모두 앞(+z)을 본다. VRM 1.0은 파일 안
 
 msgid "**Spring bones**: hair, tails and skirts swing as the author set them up, and stay out of the body's spheres and capsules ([swinging hair and skirts](#swinging-hair-and-skirts))."
 msgstr "**스프링 본**: 머리카락, 꼬리, 치마가 제작자가 설정한 대로 흔들리고, 몸에 붙은 구와 캡슐 안으로 들어가지 않는다([흔들리는 머리카락과 치마](#swinging-hair-and-skirts))."
+
+#, python-brace-format
+msgid "If hair looks flat black or colors look dull, press **Anime look** in MkRender's **Environment** window ({doc}`scene_editor`). New projects from the templates **Empty** and **Rules in Luau** start with that look."
+msgstr "머리카락이 새까맣게 뭉개지거나 색이 탁해 보이면 MkRender의 **Environment** 창({doc}`scene_editor`)에서 **Anime look**을 누른다. **Empty**와 **Rules in Luau** 템플릿으로 만든 새 프로젝트는 처음부터 이 룩으로 시작한다."
 
 msgid "Not read yet: expressions that change colors or move textures, and the author's license. MToon materials keep their toon shading, outlines, rim light and matcap (see [material features](#material-features)), but not their moving textures."
 msgstr "아직 읽지 않는 것: 색을 바꾸거나 텍스처를 움직이는 표정, 제작자의 라이선스. MToon 머티리얼은 툰 셰이딩, 외곽선, 림 라이트, 매트캡이 그대로 나오지만([머티리얼 기능](#material-features)) 움직이는 텍스처는 나오지 않는다."
@@ -302,6 +306,57 @@ msgstr "에디터는 파일을 고치면 바로 보여 준다. 뼈는 천처럼 
 
 msgid "Both are only drawn: they are never part of the game's rules or the content hash, and two players may see a different fold."
 msgstr "둘 다 그리기만 한다. 게임 규칙이나 콘텐츠 해시에 절대 들어가지 않으므로, 두 플레이어가 보는 주름이 서로 다를 수 있다."
+
+msgid "**Effects and weapon trails**: a sword that leaves an arc of light, a hand that sparks, a torch that burns. They stay at attach points of the model and need no game code. Add them in MkRender ([View] > Animation, **Effects and trails**) or write lines in the `.import` file next to the model:"
+msgstr "**이펙트와 무기 궤적**: 빛의 호를 남기는 검, 불꽃이 튀는 손, 타오르는 횃불 같은 것이다. 모델의 부착 지점을 따라다니며 게임 코드가 필요 없다. MkRender에서 추가하거나([View] > Animation의 **Effects and trails**) 모델 옆의 `.import` 파일에 줄을 쓴다."
+
+msgid ""
+"@format import 1\n"
+"attach blade_base 0 0.1 0 0 0 0 hand.R\n"
+"attach blade_tip 0 1.1 0 0 0 0 hand.R\n"
+"trail blade_base blade_tip 0.25 #9FE8FF add on SwordOn off SwordOff\n"
+"effect sparks blade_tip on SwordOn off SwordOff\n"
+"effect aura blade_base\n"
+msgstr ""
+"@format import 1\n"
+"attach blade_base 0 0.1 0 0 0 0 hand.R\n"
+"attach blade_tip 0 1.1 0 0 0 0 hand.R\n"
+"trail blade_base blade_tip 0.25 #9FE8FF add on SwordOn off SwordOff\n"
+"effect sparks blade_tip on SwordOn off SwordOff\n"
+"effect aura blade_base\n"
+
+msgid "`attach <name> <x y z> <rotation x y z> <joint>`: a place on the model, in meters and degrees from the joint, which MkRender writes with **Save attach point**. For a model without a skeleton, such as a sword of its own, write `-` as the joint."
+msgstr "`attach <이름> <x y z> <회전 x y z> <관절>`: 모델 위의 한 지점이다. 위치는 관절에서 잰 미터, 회전은 도 단위다. MkRender의 **Save attach point**가 이 줄을 쓴다. 따로 있는 검처럼 스켈레톤이 없는 모델이면 관절 자리에 `-`를 쓴다."
+
+msgid "`effect <effect> <attach point>`: plays `assets/effects/<effect>.fx` there, turning with the joint."
+msgstr "`effect <이펙트> <부착 지점>`: 그 자리에서 `assets/effects/<이펙트>.fx`를 재생한다. 관절과 함께 돈다."
+
+msgid "`trail <attach point> <attach point> <seconds> <color>`: a ribbon between the two points that fades within that time (up to 10 seconds). Add a second color for its end, `add` to make it glow, and `picture <file>` for a picture under `assets`: its top is the blade as it is now, its bottom the end of the trail, and its left side lies at the first attach point."
+msgstr "`trail <부착 지점> <부착 지점> <초> <색>`: 두 지점 사이에 생겨 그 시간 안에 사라지는 띠다(최대 10초). 두 번째 색을 쓰면 끝부분의 색이 되고, `add`는 빛나게 하며, `picture <파일>`은 `assets` 아래의 그림을 입힌다. 그림의 위쪽이 지금의 칼날, 아래쪽이 궤적의 끝이고, 왼쪽이 첫 번째 부착 지점이다."
+
+msgid "`on <event>` and `off <event>`: the `event` lines of the character's `.anim` file that start and end it. Without `on` it always plays. When the animation state that started it ends, it ends too, so an attack that is broken off leaves nothing behind; write `stay` at the end of the line to keep it until `off`."
+msgstr "`on <이벤트>`와 `off <이벤트>`: 시작하고 끝낼 때를 정하는, 캐릭터 `.anim` 파일의 `event` 줄이다. `on`이 없으면 항상 재생한다. 시작시킨 애니메이션 상태가 끝나면 함께 끝나므로 중간에 끊긴 공격이 아무것도 남기지 않는다. `off`까지 유지하려면 줄 끝에 `stay`를 쓴다."
+
+msgid ""
+"state slash\n"
+"  clip slash\n"
+"  loop false\n"
+"  event 0.2 SwordOn\n"
+"  event 0.6 SwordOff\n"
+"  -> idle if end\n"
+msgstr ""
+"state slash\n"
+"  clip slash\n"
+"  loop false\n"
+"  event 0.2 SwordOn\n"
+"  event 0.6 SwordOff\n"
+"  -> idle if end\n"
+
+msgid "An event at exactly 0 plays only when a clip repeats, not when the state starts: write `0.01` there. An event can switch a line and play a feedback reaction of the same name at once."
+msgstr "정확히 0에 둔 이벤트는 클립이 반복될 때만 재생되고 상태가 시작될 때는 재생되지 않는다. 그 자리에는 `0.01`을 쓴다. 이벤트 하나가 이 줄을 켜고 끄면서 같은 이름의 피드백 반응도 함께 재생할 수 있다."
+
+msgid "They play wherever a model is drawn with its `asset::DeformState`, like swinging hair, and on models in a scene. For lines with `on`, game code gives the character's animation to the draw call once: `render::addDeformed(..., floor, &anim.instance)`. A weapon drawn as a model of its own can have lines too: draw it with `addDeformed`, its own deform state and the character's animation. Effects and trails are only drawn: they never change the game's rules, replays or the content hash. The attach points themselves are part of the content hash. A mod's models must be cooked again after a change to these lines."
+msgstr "흔들리는 머리카락처럼 모델을 `asset::DeformState`와 함께 그리는 곳과 씬에 놓인 모델에서 재생된다. `on`이 있는 줄을 쓰려면 게임 코드가 캐릭터의 애니메이션을 그리기 호출에 한 번 넘겨준다: `render::addDeformed(..., floor, &anim.instance)`. 따로 그리는 무기 모델에도 줄을 쓸 수 있다. 무기 자신의 변형 상태와 캐릭터의 애니메이션을 넘겨 `addDeformed`로 그린다. 이펙트와 궤적은 그리기만 하므로 게임 규칙, 리플레이, 콘텐츠 해시를 바꾸지 않는다. 부착 지점 자체는 콘텐츠 해시에 들어간다. 이 줄들을 바꾼 뒤에는 모드의 모델을 다시 쿡해야 한다."
 
 #, python-brace-format
 msgid "**Material features** are set per material in Blender's MealKit material panel ({doc}`blender`): outline, toon shading, wind sway, rim light and dissolve. A model can mix materials with and without features. **View > View Mode > Material Features** in the editor shows which material uses which feature. Toon shading and outlines of a single material are set in MkRender ({doc}`scene_editor`)."

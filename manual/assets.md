@@ -23,6 +23,8 @@ Put a `.vrm` file (VRM 0.x or 1.0, for example from VRoid Studio) under `assets/
 - **Direction**: every avatar faces forward (+z). A VRM 1.0 looks the other way in its file and is turned while loading, and so are the animation files you add to it.
 - **Spring bones**: hair, tails and skirts swing as the author set them up, and stay out of the body's spheres and capsules ([swinging hair and skirts](#swinging-hair-and-skirts)).
 
+If hair looks flat black or colors look dull, press **Anime look** in MkRender's **Environment** window ({doc}`scene_editor`). New projects from the templates **Empty** and **Rules in Luau** start with that look.
+
 Not read yet: expressions that change colors or move textures, and the author's license. MToon materials keep their toon shading, outlines, rim light and matcap (see [material features](#material-features)), but not their moving textures.
 
 :::{note}
@@ -146,6 +148,36 @@ springcollider 0 0 0  0 0.15 0.02  0.1 head
 The editor shows a changed file at once. The bones swing wherever a model is drawn with its `asset::DeformState`, as cloth does: `render::addDeformed`, `render::addModel` with `DeformStates`, or `SceneDraw` with `options.deforms`. Check `model.deforms()` to see whether a model needs that. Without it they keep the animated pose. A character that runs fast swings its hair less than the VRM specification says, so that it doesn't fly level behind it all the time. Wind does not move spring bones. Like cloth, they are only drawn: they never change the game's rules, replays or what other players' games compute, so each player may see a strand in a slightly different place. Don't use them for anything a rule depends on.
 
 Both are only drawn: they are never part of the game's rules or the content hash, and two players may see a different fold.
+
+(effects-at-attach-points)=
+**Effects and weapon trails**: a sword that leaves an arc of light, a hand that sparks, a torch that burns. They stay at attach points of the model and need no game code. Add them in MkRender ([View] > Animation, **Effects and trails**) or write lines in the `.import` file next to the model:
+
+```
+@format import 1
+attach blade_base 0 0.1 0 0 0 0 hand.R
+attach blade_tip 0 1.1 0 0 0 0 hand.R
+trail blade_base blade_tip 0.25 #9FE8FF add on SwordOn off SwordOff
+effect sparks blade_tip on SwordOn off SwordOff
+effect aura blade_base
+```
+
+- `attach <name> <x y z> <rotation x y z> <joint>`: a place on the model, in meters and degrees from the joint, which MkRender writes with **Save attach point**. For a model without a skeleton, such as a sword of its own, write `-` as the joint.
+- `effect <effect> <attach point>`: plays `assets/effects/<effect>.fx` there, turning with the joint.
+- `trail <attach point> <attach point> <seconds> <color>`: a ribbon between the two points that fades within that time (up to 10 seconds). Add a second color for its end, `add` to make it glow, and `picture <file>` for a picture under `assets`: its top is the blade as it is now, its bottom the end of the trail, and its left side lies at the first attach point.
+- `on <event>` and `off <event>`: the `event` lines of the character's `.anim` file that start and end it. Without `on` it always plays. When the animation state that started it ends, it ends too, so an attack that is broken off leaves nothing behind; write `stay` at the end of the line to keep it until `off`.
+
+```text
+state slash
+  clip slash
+  loop false
+  event 0.2 SwordOn
+  event 0.6 SwordOff
+  -> idle if end
+```
+
+An event at exactly 0 plays only when a clip repeats, not when the state starts: write `0.01` there. An event can switch a line and play a feedback reaction of the same name at once.
+
+They play wherever a model is drawn with its `asset::DeformState`, like swinging hair, and on models in a scene. For lines with `on`, game code gives the character's animation to the draw call once: `render::addDeformed(..., floor, &anim.instance)`. A weapon drawn as a model of its own can have lines too: draw it with `addDeformed`, its own deform state and the character's animation. Effects and trails are only drawn: they never change the game's rules, replays or the content hash. The attach points themselves are part of the content hash. A mod's models must be cooked again after a change to these lines.
 
 (material-features)=
 **Material features** are set per material in Blender's MealKit material panel ({doc}`blender`): outline, toon shading, wind sway, rim light and dissolve. A model can mix materials with and without features. **View > View Mode > Material Features** in the editor shows which material uses which feature. Toon shading and outlines of a single material are set in MkRender ({doc}`scene_editor`).
