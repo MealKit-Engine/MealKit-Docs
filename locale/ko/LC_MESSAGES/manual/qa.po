@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 04:32+0000\n"
+"POT-Creation-Date: 2027-01-01 13:53+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -35,8 +35,8 @@ msgstr "**테스트**를 열고 **새 테스트...**를 눌러 종류는 **게�
 msgid "Under **Checks**, say what must be true: a time, a field of the game's state (**...** lists them with their values) and the value it must have. Press **+**."
 msgstr "**검사**에 참이어야 할 것을 적는다: 시점, 게임 상태의 필드(**...**가 값과 함께 나열한다), 가져야 할 값. **+**를 누른다."
 
-msgid "Press **Run**. When the game isn't built yet, MkQA asks to **Build and Run**. **Build Log** shows what the build prints; when a build fails, it opens by itself."
-msgstr "**실행**을 누른다. 게임이 아직 빌드되지 않았으면 MkQA가 **빌드 후 실행**을 묻는다. **빌드 로그**에 빌드가 출력하는 내용이 나오고, 빌드가 실패하면 저절로 열린다."
+msgid "Press **Run**. When the game isn't built yet, MkQA asks to **Build and Run**. **Build Log** shows what the build prints; when a build fails, it opens by itself. Screen checks and scene pictures don't need the game built, so a run of only those doesn't ask."
+msgstr "**실행**을 누른다. 게임이 아직 빌드되지 않았으면 MkQA가 **빌드 후 실행**을 묻는다. **빌드 로그**에 빌드가 출력하는 내용이 나오고, 빌드가 실패하면 저절로 열린다. 화면 검사와 씬 사진은 게임을 빌드하지 않아도 되므로, 이것들만 실행할 때는 묻지 않는다."
 
 #, python-brace-format
 msgid "The format of the file behind it, `tests/<name>.scenario`, is in {doc}`game_code`."

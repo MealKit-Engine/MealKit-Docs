@@ -6,7 +6,7 @@ MkQA is the testing tool: it shows a game's bug reports, crash reports and repla
 
 1. Open **Tests**, press **New Test...** and keep the kind **Gameplay test**. Give it a name and a length (`5s` or a number of ticks). The bot plays, unless you name an input recording in `tests/`.
 2. Under **Checks**, say what must be true: a time, a field of the game's state (**...** lists them with their values) and the value it must have. Press **+**.
-3. Press **Run**. When the game isn't built yet, MkQA asks to **Build and Run**. **Build Log** shows what the build prints; when a build fails, it opens by itself.
+3. Press **Run**. When the game isn't built yet, MkQA asks to **Build and Run**. **Build Log** shows what the build prints; when a build fails, it opens by itself. Screen checks and scene pictures don't need the game built, so a run of only those doesn't ask.
 
 The format of the file behind it, `tests/<name>.scenario`, is in {doc}`game_code`.
 
