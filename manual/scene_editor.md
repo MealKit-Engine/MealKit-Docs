@@ -27,7 +27,8 @@ Scenes are edited in **MkRender**, a separate program built on the engine's rend
 | `Ctrl+S` / `Ctrl+O` / `Ctrl+N` | Save / open / new scene |
 | `H` / `Shift+H` | Hide the selection / show everything |
 | `G` | Floor grid |
-| `B` | Brush of the selected terrain or scatter layer |
+| `B` | Brush of the selected terrain or scatter layer (`Esc` puts it down) |
+| `F2` / `Ctrl+G` | Rename the selected object / group the selection into a folder |
 | `End` | Drop the selection to the floor |
 | `Ctrl+1` to `Ctrl+9` / `1` to `9` | Save / go to a camera bookmark (shared with MkEditor) |
 | `F5` / `Shift+F5` | Play in MkEditor / play from here (below) |
@@ -58,6 +59,8 @@ Objects can carry a **model** (glTF): drag one from **Assets** into the viewport
 
 Scenes are saved as human-readable `.scene` text: each object is its kind name plus field text. Values of child objects are relative to their parent. Drag an object onto another in the hierarchy to make it a child, and give objects a folder to group them.
 
+**Order and folders.** Drag a row onto the upper or lower edge of another to put it beside that object instead of inside it. `F2` (or **Rename** in the row's menu) changes a name in place. `Ctrl+G` (**Group into a folder**) puts the selected top-level objects into a new folder and lets you name it; right-click a folder to rename it or to **Ungroup** it. A folder only groups objects in the list: to move several objects together as one, make them children of one of them.
+
 After a crash, the next start with the project asks whether to recover the unsaved work ({doc}`projects`): the scene, and painted terrain, splat maps and scatter layers. It comes back unsaved. `Ctrl+Z` then returns the scene to the saved file, but not the painted files.
 
 **Edit > Arrange** lines up several selected objects (minimum, center or maximum on an axis) or spaces them evenly. Hidden and locked objects and camera bookmarks are kept per project in `build/editor`, not in the scene file.
@@ -68,7 +71,7 @@ After a crash, the next start with the project asks whether to recover the unsav
 
 **Measuring.** Press `M` and click two points. The view shows the distance. Hold `V` to catch corners, and press `Esc` to stop.
 
-**GPU time and pictures.** Open **Stats** and expand **GPU time graph** to see the times of the frame and of each pass over recent frames; click a pass name to hide its line. **File > Capture pictures...** saves the current view at twice or four times its size, or at a width you type (up to four times). To make a turntable, select objects, frame the shot, set the number of frames and press **Save turntable**: MkRender circles the selection and writes numbered PNGs. Pictures are taken in the lit view and saved in the project's `art/captures` folder.
+**GPU time and pictures.** Open **Stats** (**View > Panels > Stats**) and expand **GPU time graph** to see the times of the frame and of each pass over recent frames; click a pass name to hide its line. **File > Capture pictures...** saves the current view at twice or four times its size, or at a width you type (up to four times). To make a turntable, select objects, frame the shot, set the number of frames and press **Save turntable**: MkRender circles the selection and writes numbered PNGs. Pictures are taken in the lit view and saved in the project's `art/captures` folder.
 
 **Replacing.** Select objects, then right-click a model or prefab in **Assets** and choose **Replace the selection with this**. The new objects take their places.
 
@@ -84,9 +87,13 @@ The **Layers** panel puts objects into named layers, such as "Props" or "Collisi
 
 The hierarchy draws lines from folders and parents to their children and shades every other row. Point at a row to outline its object in the view, or point at an object in the view to outline its row.
 
-**Navigation mesh.** **View > Bake navmesh** works out where characters can walk in the saved scene (the game needs a Release build), and **View > Navigation mesh** shows the result. While it bakes, click the message in the status bar to cancel.
+**Navigation mesh.** **View > Bake navmesh** works out where characters can walk in the saved scene, and **View > Navigation mesh** shows the result. While it bakes, click the message in the status bar to cancel.
+
+The game doesn't have to be built for this. Without a Release build, MkRender bakes the scene's solid objects, tilemaps and terrains. It can't know what the game's code adds, such as walls that can break, so the message names the objects of the game's own kinds. If some of them block the way, build the game's Release and bake again: with a Release build there, MkRender bakes with the game itself.
 
 ## The view
+
+The buttons at the top left of the view pick the view mode, snapping, **Move**, **Rotate** or **Scale**, world or local axes, the pivot, and the snap step of the tool in hand. A new layout has **Assets** and the **Log** under the view; **View > Reset layout** brings an older saved layout up to it.
 
 The view shows what the game shows: shadows, ambient occlusion, reflections, fog, outlines and draw distances come from the project settings, and models change their detail level with distance. **View > Game look** switches this off for a plain and faster view. **Depth of field and motion blur** has a switch of its own, because its focus is meant for the game's camera. Decals and playing particles are not drawn.
 
@@ -113,6 +120,27 @@ In a co-edit session only the window that hosts changes prefabs.
 
 Objects placed by MkRender versions before 0.26 are plain copies without a link.
 
+## Scenes in scenes
+
+Build a large level from smaller scenes: a town from houses, a house from rooms. Several people can then work on one level, each in a file of their own.
+
+- **Place**: in **Assets > Scenes**, drag a scene into the viewport. To place one exactly where it was built, right-click it and choose **Place at the origin**. The placed scene is one **group** object with the scene's objects under it, so you move, turn, copy or delete it as one thing.
+- **Select**: a click in the viewport selects the whole placed scene. Click again to select the object under the mouse.
+- **Change the smaller scene**: select the placed scene and press **Open the placed scene** in the inspector, or double-click the file in **Assets**. When you save it, every scene that holds it is updated, also through another scene. In version control those files change too.
+- **Change one place only**: a value you change in the larger scene stays there, as with prefabs. **Apply to the placed scene** writes it to the smaller file, and **Revert to the scene's value** takes it back.
+- **Unpack scene** ends the link. The objects stay.
+
+The larger scene's file holds every object, so the game loads one file and needs no code for this. The smaller scene's environment (sky, fog, post processing) isn't used in the larger one. Its spawn points and cameras come along; delete those you don't want in the larger scene, and they stay deleted.
+
+Some things to know:
+
+- A scene can't hold itself, straight or through another scene.
+- Painted scatter layers stay where they were painted when you move the placed scene. Terrain and water boxes don't turn with it.
+- Joints, cameras and other fields that name an object find the first one with that name. If you place the same scene twice, rename the objects they use.
+- After a change made outside MkRender, such as a Git pull, run `--update-prefabs`. It updates placed scenes too.
+
+This needs MkRender 0.59.0 or newer, and the game needs an engine with scene module 0.11.0 or newer. An older engine draws a box where the group is.
+
 ## Terrain
 
 A terrain is a heightmap stretched over its object's box: black is the bottom of the box, white the top. Players stand and collide on it, and it goes into the multiplayer content check like models.
@@ -120,19 +148,19 @@ A terrain is a heightmap stretched over its object's box: black is the bottom of
 - **Add**: **Add > Terrain**, then **New flat heightmap** in the inspector. The heightmap is saved to `assets/terrain/<scene>_<id>.png` when you save the scene.
 - **Import**: make a heightmap in an external terrain tool (Gaea, World Machine, etc.), export a square 16-bit grayscale PNG into `assets/terrain/` and set it as the **Heightmap** field. The top of the image is the +z side.
 - **Size**: the object's scale is the terrain size: x and z are the width and depth, y the height range. Rotation is ignored.
-- **Brushes**: select the terrain, press `B` (or tick **Brush** in the inspector) and drag with the left mouse button. **Raise** and **Lower** push the ground, **Flatten** levels it to the height where the stroke started, **Smooth** softens it. **Radius** and **Strength** set the size and speed. Each stroke is one undo step; saving the scene writes the heightmap file.
+- **Brushes**: select the terrain, click a tool under **Terrain brush** in the inspector (or press `B` for the last one) and drag with the left mouse button. Click the tool again or press `Esc` to put it down. While you brush, the ground is shown without the selection tint and the grid. **Raise** and **Lower** push the ground, **Flatten** levels it to the height where the stroke started, **Smooth** softens it. **Radius** and **Strength** set the size and speed. Each stroke is one undo step; saving the scene writes the heightmap file.
 
 - **Erode** and **Stamp**: drag with **Erode** to let rain cut gullies into slopes. With **Stamp**, choose Hill, Mountain, Mesa or Crater with its height and radius and click to place it (Shift turns it upside down).
 - **Holes**: pick the **Hole** brush on a terrain and drag to cut through the ground; hold Shift to fill it again. Holes cannot be cut during a co-edit session.
 
-**Up to eight ground layers**: the materials of the glTF file in the **Layer material** field are the ground layers, painted with the **Paint layer** brush. A file with more than four materials can use up to eight: pick **Paint layer**, then **New weights for layers 5 to 8**, which adds a second weight image (the **splatmap2** field, the same size as the first). The fields **tiling4** to **tiling7** set how many meters one repeat of layers 5 to 8 covers. The steep-slope and wet-ground rules still use layers 4 and 3. A terrain without the second image looks as before. This needs MkRender 0.52.0 or newer and an engine that has the matching asset and scene modules.
+**Up to eight ground layers**: the materials of the glTF file in the **Layer material** field are the ground layers, painted with the **Paint** brush, which shows each layer as a picture with its material's name. A file with more than four materials can use up to eight: pick **Paint**, then **New weights for layers 5 to 8**, which adds a second weight image (the **splatmap2** field, the same size as the first). The fields **tiling4** to **tiling7** set how many meters one repeat of layers 5 to 8 covers. The steep-slope and wet-ground rules still use layers 4 and 3. A terrain without the second image looks as before. This needs MkRender 0.52.0 or newer and an engine that has the matching asset and scene modules.
 
 ### Scatter layers
 
 A scatter layer paints thousands of copies of one model, such as grass, rocks or small props, onto terrain and floors. They are only for looks: players walk through them, and they are not part of the multiplayer content check.
 
 - **Add**: **Add > Scatter layer**, then **New instance file** in the inspector. Set its **Model**, **Density** and size range.
-- **Paint**: with the layer selected and the brush on, drag with the left mouse button. Copies land on whatever is below. Hold Shift (or pick **Erase**) to remove them. Each stroke is one undo step.
+- **Paint**: with the layer selected, click **Paint** in the inspector and drag with the left mouse button. Copies land on whatever is below. Hold Shift (or click **Erase**) to remove them. Each stroke is one undo step.
 - The copies are saved to `assets/terrain/<scene>_<id>.scatter` when you save the scene. Make one layer per model.
 
 - **Limit slope** and **Limit height** keep new copies on ground within those ranges; the readout beside the cursor shows what is under the brush. **Sink** pushes new copies a little into the ground so they don't float on slopes. They always stand upright.
@@ -209,7 +237,7 @@ The **Environment** window edits the open scene's sun, sky, fog, sky HDRI and po
 ## Lights
 
 - **Spot lights**: **Add > Spot light** places a lamp that shines along its blue axis. Drag the handle on the cone's edge to change the angle. **Cookie** is a picture the light shines through, such as window bars or leaves.
-- **Area lights**: **Add > Area light** places a glowing rectangle, such as a window, a lit panel or a screen. It shines along its blue axis, and its width runs along the red one. Set **Width** and **Height** in the **Lights** panel or the inspector. While both are above 0, the cone angle and the cookie are ignored. The rectangle itself is not drawn: put a glowing object there if players should see it.
+- **Area lights**: **Add > Area light** places a glowing rectangle, such as a window, a lit panel or a screen. It shines along its blue axis, and its width runs along the red one. Set **Width** and **Height** in the **Lights** panel or the inspector. **Light type** in the inspector turns a light into a point, spot or area light, and only the settings of that type are shown. While both are above 0, the cone angle and the cookie are ignored. The rectangle itself is not drawn: put a glowing object there if players should see it.
 - **Shadows**: tick **Shadow** on a light. The project setting `shadowLocalSlots` says how many shadow tiles there are. A spot light needs one, a point light or an area light six, and the nearest lights get them.
 - **Lights panel**: every light of the scene in one list, with its color, intensity, range, cone, shadow and cookie. It says when there are more lights or shadows than the project draws.
 
@@ -302,7 +330,9 @@ A cutscene plays when the game asks for it. In the sample games and projects cop
 
 ## Assets
 
-The **Assets** window lists models, prefabs, images and scenes, with pictures of models and images (**Pictures**). Drag a file into the viewport to place it on the surface under the mouse; right-click it for **Find uses in this scene**. Files are grouped by folder; a search shows one flat list.
+The **Assets** window lists models, prefabs, images and scenes, with pictures of models and images (**Pictures**). **Import** copies files from elsewhere into the project: press **+** (**Import assets...**, also in the **File** menu), or drop files from your file manager on the window. A `.gltf` brings the buffers and pictures it names. Files go into the folder they are dropped on, else into `models`, `textures`, `prefabs`, `sky` or `lut` by their type; a file dropped on the view is also placed there. If a name is taken you choose **Keep both**, **Replace** or **Skip**. To only look at a model, use **File > Open scene**. Pictures inside a `.gltf` as data URIs are shown here with a warning in the **Log**, but the game does not read them.
+
+Drag a file into the viewport to place it on the surface under the mouse; right-click it for **Find uses in this scene**. Files are grouped by folder; a search shows one flat list.
 
 Right-click a folder or the empty part of the list to make a new folder, and drag an asset onto a folder name to move it; every place that names it is updated. **Delete** lists the places that use the asset and then moves it to the project's `build/trash` folder without erasing it. **Edit > Undo asset delete** brings back the most recently deleted one.
 
@@ -312,7 +342,7 @@ Right-click a folder or the empty part of the list to make a new folder, and dra
 
 ## Playing
 
-MkRender finds the project's running MkEditor and uses its play view: **Editor > Play in editor** (`F5`) saves the scene and plays it there, **Play from here** (`Shift+F5`) starts a solo game from MkRender's camera (or at the selected spawn point), and **Stop** (`F5`) ends it. **Look through selected camera** shows a virtual camera's view in the editor, and **Preview** plays a cutscene there.
+**Play** and **Stop** are at the top of the view. MkRender uses the play view of the project's running MkEditor; if none is running, **Play** starts the MkEditor of the project's engine and plays when it is ready, or says why it can't (the engine isn't found or its editor isn't built). **Play** (or **Editor > Play in editor**, `F5`) saves the scene and plays it there, **Play from here** (`Shift+F5`) starts a solo game from MkRender's camera (or at the selected spawn point), and **Stop** (`F5`) ends it. **Look through selected camera** shows a virtual camera's view in the editor, and **Preview** plays a cutscene there.
 
 ## Working together
 
@@ -367,7 +397,7 @@ In the Stats window, **RenderDoc capture** takes a frame when MkRender was start
 | `--select <id>[,<id>...]` | Select objects |
 | `--frames <n>`, `--capture <png>` | Exit after n frames, saving a screenshot |
 | `--check-scene <file>` | Read and write a scene in memory and report whether it comes back the same |
-| `--check-prefabs <project>` | List broken prefab links, and scenes and prefabs that are behind. The exit code is 1 if there are any |
+| `--check-prefabs <project>` | List broken links to prefabs and placed scenes, and scenes and prefabs that are behind. The exit code is 1 if there are any |
 | `--update-prefabs <project>` | Bring those scenes and prefabs up to date without a window |
 | `--merge <base> <ours> <theirs>` | Merge two people's changes to a scene into the second file (above) |
 | `--check-terrain <png\|scatter>` | The same for a heightmap or scatter file |
