@@ -1,0 +1,177 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit Engine package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit Engine 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 15:33+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Your first gameplay change"
+msgstr "はじめてのゲームプレイ変更"
+
+#, python-brace-format
+msgid "This tutorial adds a **double jump** to a project made from the example ({doc}`first_project`). It goes through every place a rule touches: a tuning value, state fields, a system function, the editor, and the determinism checks. How these parts fit together is explained in {doc}`../manual/game_code`."
+msgstr "このチュートリアルでは、サンプルから作ったプロジェクト({doc}`first_project`)に**2段ジャンプ**を追加します。調整値、状態フィールド、システム関数、エディター、決定性チェックと、ルールが関わるすべての場所を一通り扱います。これらの要素がどう組み合わさるかは{doc}`../manual/game_code`で説明しています。"
+
+#, python-brace-format
+msgid "Open the project in the editor (`editor.bat` in the project folder) and the project folder in VS Code ({doc}`workflow`)."
+msgstr "エディターでプロジェクトを開き(プロジェクトフォルダーの`editor.bat`)、VS Codeでプロジェクトフォルダーを開きます({doc}`workflow`)。"
+
+msgid "1. Add a tuning value"
+msgstr "1. 調整値を追加する"
+
+#, python-brace-format
+msgid "How many extra jumps a character gets in the air is a game rule, so it goes in the tuning, not in code ({doc}`../manual/assets`, \"Where numbers go\"). In `source/sim/Tuning.h`, add a field next to the other movement values:"
+msgstr "キャラクターが空中で何回追加ジャンプできるかはゲームのルールなので、コードではなくチューニングに置きます({doc}`../manual/assets`の「数値の置き場所」)。`source/sim/Tuning.h`で、ほかの移動関連の値の隣にフィールドを追加します:"
+
+#, python-brace-format
+msgid ""
+"MEALKIT_FIELD(mealkit::sim::MoveTuning, move, {}, \"Movement\");\n"
+"MEALKIT_FIELD(mealkit::u32, airJumps, 1, \"Air jumps\");\n"
+msgstr ""
+"MEALKIT_FIELD(mealkit::sim::MoveTuning, move, {}, \"Movement\");\n"
+"MEALKIT_FIELD(mealkit::u32, airJumps, 1, \"Air jumps\");\n"
+
+msgid "The last argument is the label the editor shows. `assets/game.tuning` does not need to change: a value missing from the file uses the default in the declaration."
+msgstr "最後の引数はエディターに表示されるラベルです。`assets/game.tuning`を変更する必要はありません。ファイルにない値には、宣言のデフォルト値が使われます。"
+
+msgid "2. Add state fields"
+msgstr "2. 状態フィールドを追加する"
+
+msgid "The simulation must remember two things from one tick to the next: how many air jumps are left, and whether jump was already held on the last tick (so holding the key does not spend every air jump at once). Values that live across ticks are state, so they are declared with `MEALKIT_FIELD` in the pawn, in `source/sim/World.h`:"
+msgstr "シミュレーションは、ティックをまたいで2つのことを覚えておく必要があります。空中ジャンプの残り回数と、直前のティックでジャンプがすでに押されていたかどうかです(キーを押しっぱなしにしても空中ジャンプを一度に使い切らないようにするため)。ティックをまたいで残る値は状態なので、`source/sim/World.h`のポーンに`MEALKIT_FIELD`で宣言します:"
+
+#, python-brace-format
+msgid ""
+"MEALKIT_STRUCT(Pawn) {\n"
+"    // ...\n"
+"    MEALKIT_FIELD(mealkit::sim::Mover, mover, {}, \"Movement\");\n"
+"    MEALKIT_FIELD(u32, airJumpsLeft, 0, \"Air jumps left\");\n"
+"    MEALKIT_FIELD(bool, jumpHeld, false, \"Jump held\");\n"
+"    // ...\n"
+"};\n"
+msgstr ""
+"MEALKIT_STRUCT(Pawn) {\n"
+"    // ...\n"
+"    MEALKIT_FIELD(mealkit::sim::Mover, mover, {}, \"Movement\");\n"
+"    MEALKIT_FIELD(u32, airJumpsLeft, 0, \"Air jumps left\");\n"
+"    MEALKIT_FIELD(bool, jumpHeld, false, \"Jump held\");\n"
+"    // ...\n"
+"};\n"
+
+msgid "A plain member without `MEALKIT_FIELD` would compile and even seem to work, but it would be missing from the state hash, rewind and the shadow simulation, so desyncs it causes could not be found."
+msgstr "`MEALKIT_FIELD`を付けない普通のメンバーでもコンパイルは通り、動いているようにさえ見えます。しかし状態ハッシュ、巻き戻し、シャドウシミュレーションから漏れるため、それが原因の同期ずれを見つけられなくなります。"
+
+msgid "3. Change the system function"
+msgstr "3. システム関数を変更する"
+
+#, python-brace-format
+msgid "Moving is in `movePawn` in `source/sim/Pawns.cpp`: it hands the intent to the engine's `move()`, which does the ground jump for every movement mode ({doc}`../manual/game_code`, \"Character movement modes\"). Add the air jump just before that call:"
+msgstr "移動は`source/sim/Pawns.cpp`の`movePawn`にあります。ここでは入力の意図をエンジンの`move()`に渡し、`move()`がすべての移動モードで地上ジャンプを処理します({doc}`../manual/game_code`の「キャラクターの移動モード」)。この呼び出しの直前に空中ジャンプを追加します:"
+
+#, python-brace-format
+msgid ""
+"const bool jumpPressed = intent.move.jump && !p.jumpHeld; // pressed this tick, not held from the last one\n"
+"p.jumpHeld = intent.move.jump;\n"
+"if (p.mover.grounded) {\n"
+"    p.airJumpsLeft = t.airJumps;\n"
+"} else if (jumpPressed && p.airJumpsLeft > 0) {\n"
+"    --p.airJumpsLeft;\n"
+"    Vec3 v = mealkit::sim::moverVelocity(world.physics, p.mover);\n"
+"    v.y = t.move.jumpSpeed;\n"
+"    mealkit::sim::setMoverVelocity(world.physics, p.mover, v);\n"
+"    world.events.push(makeEvent(EventKind::Jump, player, p.position, 0.0f));\n"
+"}\n"
+msgstr ""
+"const bool jumpPressed = intent.move.jump && !p.jumpHeld; // このティックで押された(前のティックから押しっぱなしではない)\n"
+"p.jumpHeld = intent.move.jump;\n"
+"if (p.mover.grounded) {\n"
+"    p.airJumpsLeft = t.airJumps;\n"
+"} else if (jumpPressed && p.airJumpsLeft > 0) {\n"
+"    --p.airJumpsLeft;\n"
+"    Vec3 v = mealkit::sim::moverVelocity(world.physics, p.mover);\n"
+"    v.y = t.move.jumpSpeed;\n"
+"    mealkit::sim::setMoverVelocity(world.physics, p.mover, v);\n"
+"    world.events.push(makeEvent(EventKind::Jump, player, p.position, 0.0f));\n"
+"}\n"
+
+msgid "The rule reads only the state, the tuning and this tick's input (`intent`), so every peer computes the same result. `setMoverVelocity` works the same whichever movement mode the body uses."
+msgstr "このルールは状態、チューニング、このティックの入力(`intent`)だけを読むので、すべてのピアが同じ結果を計算します。`setMoverVelocity`は、ボディがどの移動モードを使っていても同じように動作します。"
+
+#, python-brace-format
+msgid "The air jump pushes the same `Jump` tick event as a ground jump, so the jump sound and effects from the feedback file play with no view code. To give it its own sound, add a kind to `MEALKIT_ENUM(EventKind, ...)` and a reaction for it in the Feedback panel ({doc}`../manual/sound`)."
+msgstr "空中ジャンプは地上ジャンプと同じ`Jump`ティックイベントをプッシュするので、ビュー側のコードなしで、フィードバックファイルのジャンプ音とエフェクトが再生されます。専用の音を付けるには、`MEALKIT_ENUM(EventKind, ...)`に種類を追加し、フィードバックパネルでその反応を追加します({doc}`../manual/sound`)。"
+
+msgid "AI characters go through the same `movePawn`, so they follow the new rule too."
+msgstr "AIキャラクターも同じ`movePawn`を通るので、新しいルールに従います。"
+
+msgid "4. Build and try it in the editor"
+msgstr "4. ビルドしてエディターで試す"
+
+msgid "Press `Ctrl+R` in the editor (or `Ctrl+Shift+B` in VS Code). The game code is rebuilt and swapped in without closing the editor. Before the build, **SimCheck** checks `sim/`; if a rule is broken, the build stops with `error SIMnnn` and the line."
+msgstr "エディターで`Ctrl+R`(またはVS Codeで`Ctrl+Shift+B`)を押します。エディターを閉じずにゲームコードが再ビルドされ、差し替えられます。ビルドの前に**SimCheck**が`sim/`を検査し、ルール違反があるとビルドは`error SIMnnn`と該当行を表示して停止します。"
+
+msgid "Open the Tuning panel: \"Air jumps\" is on the Game page (open Tuning from **Assets > Data**)."
+msgstr "チューニングパネルを開きます。「Air jumps」は「ゲーム」ページにあります(チューニングは**アセット > データ**から開きます)。"
+
+msgid "Press `F5` to play and press `Space` twice: the second jump happens in the air."
+msgstr "`F5`を押して再生し、`Space`を2回押します。2回目のジャンプは空中で行われます。"
+
+msgid "Open **Window > Simulation State** and look at a pawn: `Air jumps left` counts down in the air and comes back on landing. Pause play mode and step one tick at a time to watch it change."
+msgstr "**ウィンドウ > シミュレーション状態**を開いてポーンを確認します。`Air jumps left`は空中で減り、着地すると戻ります。再生モードを一時停止し、1ティックずつ進めると変化を確認できます。"
+
+msgid "Change \"Air jumps\" to 2 in the Tuning panel. During solo play the change applies at once; the panel's Save button writes it to `assets/game.tuning`."
+msgstr "チューニングパネルで「Air jumps」を2に変更します。ソロプレイ中は変更がすぐに反映されます。パネルの保存ボタンを押すと`assets/game.tuning`に書き込まれます。"
+
+msgid "5. Check determinism"
+msgstr "5. 決定性を確認する"
+
+msgid "Build the release game (`build.bat` in the project folder) and run the one-process check:"
+msgstr "リリース版のゲームをビルドし(プロジェクトフォルダーの`build.bat`)、1プロセスのチェックを実行します:"
+
+msgid "build\\windows\\Release\\bin\\<name>.exe --bot --exit-tick 900 --shadow --rewind-test --vsync 0\n"
+msgstr "build\\windows\\Release\\bin\\<name>.exe --bot --exit-tick 900 --shadow --rewind-test --vsync 0\n"
+
+msgid "It must print `SHADOW ok` and `REWIND ok`. Then run the multiplayer test with several peers from the engine folder:"
+msgstr "`SHADOW ok`と`REWIND ok`が出力されるはずです。次に、エンジンフォルダーから複数のピアでマルチプレイテストを実行します:"
+
+msgid "powershell -ExecutionPolicy Bypass -File tools\\mp_test.ps1 -Exe <project>\\build\\windows\\Release\\bin\\<name>.exe -Clients 3 -Ticks 900\n"
+msgstr "powershell -ExecutionPolicy Bypass -File tools\\mp_test.ps1 -Exe <project>\\build\\windows\\Release\\bin\\<name>.exe -Clients 3 -Ticks 900\n"
+
+msgid "It must print `PASS`."
+msgstr "`PASS`が出力されるはずです。"
+
+msgid "What changed for players"
+msgstr "プレイヤーにとっての変化"
+
+#, python-brace-format
+msgid "The new tuning value is part of the **content hash**, and the changed `sim/` code changes the **simulation version**. A player with an older build or older data is refused when joining, with the reason (see {doc}`../manual/multiplayer`)."
+msgstr "新しい調整値は**コンテンツハッシュ**に含まれ、変更した`sim/`のコードは**シミュレーションバージョン**を変えます。古いビルドや古いデータを持つプレイヤーは、参加時に理由を示されて拒否されます({doc}`../manual/multiplayer`を参照)。"
+
+msgid "Input recordings made before the change no longer replay the same match. If the project keeps recordings for checks, record them again."
+msgstr "変更前に記録した入力データは、同じ試合を再現しなくなります。プロジェクトでチェック用に記録を保管している場合は、記録し直してください。"
+
+msgid "Next steps"
+msgstr "次のステップ"
+
+#, python-brace-format
+msgid "Show the remaining air jumps on the HUD: add a field to the HUD view model and bind it in `assets/ui/hud.ui` ({doc}`../manual/ui`)."
+msgstr "空中ジャンプの残り回数をHUDに表示します。HUDのビューモデルにフィールドを追加し、`assets/ui/hud.ui`でバインドします({doc}`../manual/ui`)。"
+
+#, python-brace-format
+msgid "Give each character body its own number of air jumps: add a column to the bodies table and read it with `bodyOf(world, player)` instead of the tuning value ({doc}`../manual/assets`, \"Definition tables\")."
+msgstr "キャラクターのボディごとに空中ジャンプ回数を設定します。bodiesテーブルに列を追加し、調整値の代わりに`bodyOf(world, player)`で読み取ります({doc}`../manual/assets`の「定義テーブル」)。"
+

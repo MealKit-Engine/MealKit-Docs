@@ -1,0 +1,50 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit Engine package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit Engine 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 15:33+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "About"
+msgstr "概要"
+
+msgid "Game developer guide"
+msgstr "ゲーム開発者ガイド"
+
+msgid "Engine developer guide"
+msgstr "エンジン開発者ガイド"
+
+msgid "MealKit Engine documentation"
+msgstr "MealKit Engineドキュメント"
+
+msgid "MealKit Engine is a lightweight **3D multiplayer game engine** with a light default that runs fast even on integrated graphics, and heavier features you turn on per project. It runs on Windows (DirectX 12 or Vulkan), Linux (Vulkan or WebGPU), Android (Vulkan) and the browser (WebGPU); macOS and consoles come in stage 5 of the roadmap."
+msgstr "MealKit Engineは、軽量な**3Dマルチプレイゲームエンジン**です。デフォルトは軽く、内蔵グラフィックスでも高速に動作し、より重い機能はプロジェクトごとに有効にします。Windows(DirectX 12またはVulkan)、Linux(VulkanまたはWebGPU)、Android(Vulkan)、ブラウザー(WebGPU)で動作します。macOSとコンソールはロードマップのステージ5で対応予定です。"
+
+msgid "This documentation is written in English and translated into Korean. Rules that change together with engine code (the coding model, the determinism rules, the external library table) live in the engine repository, and these pages link to them."
+msgstr "このドキュメントは英語で書かれ、韓国語に翻訳されています。エンジンのコードと一緒に変わるルール(コーディングモデル、決定性ルール、外部ライブラリの表)はエンジンリポジトリにあり、各ページからリンクしています。"
+
+msgid "The documentation has two parts:"
+msgstr "ドキュメントは2つの部分で構成されています:"
+
+#, python-brace-format
+msgid "**Game developer guide**: making a game with MealKit. Start with {doc}`getting_started/index`, then look up topics in the {doc}`manual/index`."
+msgstr "**ゲーム開発者ガイド**: MealKitでゲームを作る方法です。まず{doc}`getting_started/index`を読み、その後は{doc}`manual/index`で項目を調べてください。"
+
+#, python-brace-format
+msgid "**Engine developer guide**: working on the engine and the editor themselves. Start with {doc}`engine_dev/index`, then read {doc}`engine_dev/internals/index` folder by folder."
+msgstr "**エンジン開発者ガイド**: エンジンとエディター自体の開発を行います。まず{doc}`engine_dev/index`を読み、次に{doc}`engine_dev/internals/index`をフォルダーごとに読んでください。"
+

@@ -21,6 +21,14 @@ python -m venv .venv
   and compares `ENGINE_VERSION` with the engine's `VERSION` (MAJOR.MINOR).
 - `tools\build.py linkcheck` checks external links.
 
+## Partly translated languages
+
+Japanese, Simplified and Traditional Chinese, Spanish, French, German and Brazilian Portuguese have the front page and
+"Getting started" (machine translated, not yet checked by native speakers); every other page is English in those builds.
+`check` builds them but doesn't require them to be up to date: after `update`, `tools/build.py status` lists the messages
+that are missing or outdated (they show in English meanwhile). To translate more pages, add them to `STARTED` in
+`tools/build.py` and run `update`. The pages are published only once each language has a Read the Docs project.
+
 ## Branches
 
 There is only `main`, which describes the current engine (`ENGINE_VERSION` = the engine's current MINOR).

@@ -1,0 +1,41 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit Engine package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit Engine 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 15:33+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Editor quick start"
+msgstr "Schnelleinstieg in den Editor"
+
+#, python-brace-format
+msgid "**Edit the scene in MkRender**: **Tools > MkRender** (or **Open in MkRender** on a scene) opens it; click an object, drag the gizmo or type values in the inspector, and save with Ctrl+S ({doc}`../manual/scene_editor`)."
+msgstr "**Die Szene in MkRender bearbeiten**: **Werkzeuge > MkRender** (oder **In MkRender öffnen** bei einer Szene) öffnet sie; klicken Sie ein Objekt an, ziehen Sie das Gizmo oder geben Sie Werte im Inspektor ein, und speichern Sie mit Ctrl+S ({doc}`../manual/scene_editor`)."
+
+msgid "**▶ Play (F5)**: runs the game right away with the open scene as saved (in MkRender, F5 asks the editor to play). `F5` again returns to editing (the scene is not changed); `Esc` goes to the game (its pause menu). Disabled until the game code is loaded."
+msgstr "**▶ Abspielen (F5)**: startet das Spiel sofort mit der geöffneten Szene im gespeicherten Stand (in MkRender bittet F5 den Editor, abzuspielen). Erneutes `F5` kehrt zum Bearbeiten zurück (die Szene wird nicht verändert); `Esc` geht an das Spiel (dessen Pausenmenü). Deaktiviert, bis der Spielcode geladen ist."
+
+msgid "**Start scene**: the game and multiplayer use the project's start scene, `assets/scenes/arena.scene` in the example (`scene` in `mealkit.project`, editor Project > Settings)."
+msgstr "**Startszene**: Spiel und Mehrspielermodus verwenden die Startszene des Projekts, im Beispiel `assets/scenes/arena.scene` (`scene` in `mealkit.project`, im Editor Projekt > Einstellungen)."
+
+msgid "**Ctrl+R**: build the game code (hot reload). **Ctrl+B**: build the active build profile (an export into `export/<os>/<game>/` when the project has no profiles). The Build menu can also open the release folder, and **Project > Open Project Folder** the project's."
+msgstr "**Ctrl+R**: den Spielcode bauen (Hot Reload). **Ctrl+B**: das aktive Build-Profil bauen (ein Export nach `export/<os>/<game>/`, wenn das Projekt keine Profile hat). Über das Build-Menü lässt sich auch der Release-Ordner öffnen, über **Projekt > Projektordner öffnen** der Projektordner."
+
+#, python-brace-format
+msgid "The editor controls are in {doc}`../manual/editor`, the scene editor's in {doc}`../manual/scene_editor`."
+msgstr "Die Bedienung des Editors ist unter {doc}`../manual/editor` beschrieben, die des Szeneneditors unter {doc}`../manual/scene_editor`."
+

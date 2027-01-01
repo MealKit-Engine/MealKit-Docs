@@ -1,0 +1,27 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit Engine package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit Engine 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 15:33+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Getting started"
+msgstr "Erste Schritte"
+
+msgid "Install MealKit Engine, make your first project and add your first piece of gameplay. Read these pages in order; building the engine yourself is only for working on the engine."
+msgstr "Installieren Sie MealKit Engine, erstellen Sie Ihr erstes Projekt und fügen Sie Ihr erstes Stück Gameplay hinzu. Lesen Sie diese Seiten der Reihe nach; die Engine selbst zu bauen ist nur nötig, wenn Sie an der Engine arbeiten."
+
