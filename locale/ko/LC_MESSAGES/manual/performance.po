@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 23:03+0000\n"
+"POT-Creation-Date: 2027-01-01 19:55+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -190,6 +190,10 @@ msgid "The console gets one line for scripts: `BENCHMARK frames=... avg=...ms p9
 msgstr "콘솔에는 스크립트용 한 줄이 나온다: `BENCHMARK frames=... avg=...ms p99=...ms worst=...ms sim=...ms gpu=...ms ... load=...ms ... cpu=...ms`."
 
 #, python-brace-format
+msgid "Beside the report it writes `<report>.frames`, the time of every measured frame, and `<report>.zones`, what each part of the game took of each one. MkQA reads them to name the part a hitch went into (\"Performance tests\" in {doc}`game_code`)."
+msgstr "보고서 옆에 측정한 모든 프레임의 시간인 `<report>.frames`와, 프레임마다 게임의 각 부분이 쓴 시간인 `<report>.zones`를 써요. MkQA는 이 파일로 끊김이 어느 부분 때문인지 알려 줘요({doc}`game_code`의 \"성능 테스트\")."
+
+#, python-brace-format
 msgid "To check every build against budgets and against the builds before, let MkQA run it: \"Performance tests\" in {doc}`game_code`."
 msgstr "빌드마다 예산과 지난 빌드에 비교하려면 MkQA에 맡긴다: {doc}`game_code`의 \"성능 테스트\"."
 
@@ -353,8 +357,8 @@ msgstr "Tracy 프로파일러 앱(v0.14.1, https://github.com/wolfpld/tracy/rele
 msgid "You see CPU zones per frame (`Simulation`, `Physics step`, `Network`, `Render`, `Editor UI`) and the **GPU frame time**."
 msgstr "프레임별 CPU 구간(`Simulation`, `Physics step`, `Network`, `Render`, `Editor UI`)과 **GPU 프레임 시간**이 보인다."
 
-msgid "In normal builds the `MEALKIT_ZONE(\"name\")` markers produce no code at all, so add them to any function you want to measure."
-msgstr "일반 빌드에서는 `MEALKIT_ZONE(\"이름\")` 마커가 아무 코드도 만들지 않는다. 측정하고 싶은 함수에 마음껏 넣어도 된다."
+msgid "Add `MEALKIT_ZONE(\"name\")` to any function you want to measure. In normal builds a marker only tests a flag; `--benchmark` turns the flag on and adds up each marker's time, so a slow function also shows up by its name among MkQA's hitches. No Tracy is needed for that."
+msgstr "재고 싶은 함수에는 `MEALKIT_ZONE(\"name\")`을 넣어요. 일반 빌드에서 마커는 플래그 하나만 확인해요. `--benchmark`는 이 플래그를 켜고 마커마다 시간을 더하므로, 느린 함수는 MkQA의 끊김 목록에도 이름이 나와요. 여기에는 Tracy가 필요 없어요."
 
 msgid "Profile builds collect data only while a profiler is connected (`TRACY_ON_DEMAND`) and accept connections only from 127.0.0.1."
 msgstr "프로파일 빌드는 프로파일러가 붙었을 때만 수집하고(`TRACY_ON_DEMAND`), 127.0.0.1에서만 접속을 받는다."
