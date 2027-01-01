@@ -8,7 +8,7 @@ Every game gets the same settings without writing them: display, audio, controls
 |---|---|
 | Display | Window mode (windowed, borderless window, fullscreen), resolution of the window, vertical sync, frame limit, render scale, graphics quality, field of view, brightness, bloom, anti-aliasing, film grain, chromatic aberration. HDR while the screen under the window has it on |
 | Audio | Master, music, effects, interface and voice volume (the audio buses), mute when the window is in the background, the output preset (headphones, TV, night) when the game's sound file has any ({doc}`sound`). Surround speakers, and 3D sound for headphones when the game has it |
-| Controls | Mouse and gamepad sensitivity, invert Y |
+| Controls | Mouse and gamepad sensitivity, invert Y, gamepad rumble strength (0 turns it off; in games that have it) |
 | Keys | One row per button action: press it, then press the new key (Esc cancels). A key used by another action is marked. Reset restores the project's keys |
 | Game | Language, voice language (when the game has recordings in two languages or more), interface size, text size, less motion in menus, high contrast, reading menus aloud and the speed of the voice, hiding bad words in chat and names, subtitles, network status (ping and the player a match is waiting for), screen shake, flashing lights, hit stop, color blindness correction |
 

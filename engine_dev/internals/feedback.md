@@ -27,6 +27,7 @@ reaction Push
 | `shake`, `shakeSeconds`, `shakeFrequency`, `shakeRange` | Camera shake size at full strength (m), time, frequency and the distance where it fades out |
 | `flash`, `flashSeconds`, `flashColor` | Screen flash amount at full strength, time and color |
 | `hitStop` | Seconds the view freezes |
+| `rumble`, `rumbleHigh`, `rumbleSeconds`, `rumbleFrom` | Gamepad rumble: heavy and light motor at full strength, time, and the event field with the player (`all` is every gamepad) |
 
 The file is view-only, outside the content hash. `Player::update` checks its write time every 0.25 seconds and reads it again when it changed, so an edit shows during play.
 
@@ -66,6 +67,10 @@ The flash color is turned into linear color by squaring, the same gamma 2.0 appr
 **The simulation does not stop.** Lockstep peers must keep running the same ticks, so a pause in the simulation would desync. Only the picture freezes for a moment.
 
 `setAccessibility(shake, flash, hitStop)` comes from the player settings (the settings service calls it): the shake offset and the flash amount are multiplied by 0..1, and `hitStop()` stays false when hit stop is off. The file itself is not changed.
+
+## Gamepad rumble
+
+`trigger` and `play` keep one record per rumbling reaction: start, length, the two levels and a player number (-1: everyone). `rumble(player)` returns the strongest levels of the records that are running and are for that player, times the player's setting (`setRumbleScale`), and zero after an `update` with no time in it (paused). `game::Frontend` asks it every frame for each local player and hands the levels to `Gamepads::rumble` of the platform layer, which writes the device only on a change: `XInputSetState` on Windows, an evdev `FF_RUMBLE` effect of 500 ms, played again while it goes on, on Linux.
 
 ## Editor support
 
