@@ -1,10 +1,11 @@
 # MealKit docs build/checks (shared by Windows/Linux, local and CI).
 #
-#   python tools/build.py html                 English/Korean HTML (_build/html/en, _build/html/ko), warnings = errors
+#   python tools/build.py html                 HTML of every language (_build/html/<language>), warnings = errors
 #   python tools/build.py update               updates translation files (.po) after the source changes (new sentences blank, changed sentences fuzzy)
 #   python tools/build.py check [--engine DIR] html + translation checks (0 untranslated/fuzzy/leftover) + engine version comparison
 #                                              + cookbook code compared with the sample files it comes from
 #                                              + every {engine}`path` link names a file or folder that exists in the engine
+#   python tools/build.py status               what the partly translated languages lack
 #   python tools/build.py linkcheck            external link checks (network)
 
 import argparse
@@ -17,7 +18,11 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(ROOT, "_build")
-LANGUAGES = ["ko"]
+LANGUAGES = ["ko"]  # complete: every message of every page
+# Partly translated: only the pages in STARTED. Missing and outdated messages show in English and don't fail the check;
+# "build.py status" lists them
+PARTIAL = ["ja", "zh_CN", "zh_TW", "es", "fr", "de", "pt_BR"]
+STARTED = ["index", "getting_started/"]
 
 
 def sphinx(builder, out, *extra):
@@ -36,19 +41,54 @@ def gettext():
 
 def html():
     sphinx("html", os.path.join(BUILD, "html", "en"))
-    for lang in LANGUAGES:
+    for lang in LANGUAGES + PARTIAL:
         sphinx("html", os.path.join(BUILD, "html", lang), "-D", f"language={lang}")
-    print("html: _build/html/en/index.html, " + ", ".join(f"_build/html/{l}/index.html" for l in LANGUAGES))
+    print("html: _build/html/en/index.html, " + ", ".join(f"_build/html/{l}/index.html" for l in LANGUAGES + PARTIAL))
 
 
 def update():
     pot = gettext()
     cmd = [sys.executable, "-m", "sphinx_intl", "update", "-p", pot, "-d", os.path.join(ROOT, "locale"),
-           "--line-width", "-1", "--no-obsolete"]
+           "--line-width", "-1", "--no-obsolete", "--jobs", "1"]
     for lang in LANGUAGES:
         cmd += ["-l", lang]
     if subprocess.call(cmd) != 0:
         sys.exit("FAIL: sphinx-intl update")
+    docs = [os.path.relpath(p, pot)[:-4].replace(os.sep, "/") for p in glob.glob(os.path.join(pot, "**", "*.pot"), recursive=True)]
+    for lang in PARTIAL:
+        base = os.path.join(ROOT, "locale", lang, "LC_MESSAGES")
+        keep = {d for d in docs if any(d == s or (s.endswith("/") and d.startswith(s)) for s in STARTED)}
+        keep |= {os.path.relpath(p, base)[:-3].replace(os.sep, "/") for p in glob.glob(os.path.join(base, "**", "*.po"), recursive=True)}
+        if subprocess.call(cmd[:cmd.index("-l")] + ["-l", lang]) != 0:
+            sys.exit("FAIL: sphinx-intl update")
+        # sphinx-intl makes a catalog for every page: keep the ones of translated pages
+        for p in glob.glob(os.path.join(base, "**", "*.po"), recursive=True):
+            if os.path.relpath(p, base)[:-3].replace(os.sep, "/") not in keep:
+                os.remove(p)
+
+
+def status():
+    """Per partly translated language: the messages to translate or redo in its catalogs."""
+    pot_dir = gettext()
+    pots = sorted(glob.glob(os.path.join(pot_dir, "**", "*.pot"), recursive=True))
+    for lang in PARTIAL:
+        pages = behind = 0
+        for pot_path in pots:
+            rel = os.path.relpath(pot_path, pot_dir)[:-4]
+            po_path = os.path.join(ROOT, "locale", lang, "LC_MESSAGES", rel + ".po")
+            if not os.path.exists(po_path):
+                continue
+            pages += 1
+            po = read_catalog(po_path)
+            todo = 0
+            for msg in read_catalog(pot_path):
+                tr = po.get(msg.id) if msg.id else None
+                if msg.id and (tr is None or not tr.string or tr.fuzzy):
+                    todo += 1
+            if todo:
+                print(f"{lang}/{rel}: {todo} message(s) missing or outdated")
+                behind += todo
+        print(f"{lang}: {pages} of {len(pots)} pages translated, {behind} message(s) behind")
 
 
 def read_catalog(path):
@@ -200,7 +240,7 @@ def check_engine_links(engine_dir):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=["html", "update", "check", "linkcheck", "gettext"])
+    ap.add_argument("command", choices=["html", "update", "check", "linkcheck", "gettext", "status"])
     ap.add_argument("--engine", help="engine repository folder (compares VERSION MINOR)")
     args = ap.parse_args()
     os.chdir(ROOT)
@@ -208,6 +248,8 @@ def main():
         html()
     elif args.command == "update":
         update()
+    elif args.command == "status":
+        status()
     elif args.command == "gettext":
         gettext()
     elif args.command == "linkcheck":

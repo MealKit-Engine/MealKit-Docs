@@ -1,0 +1,41 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit Engine package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit Engine 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 15:33+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Editor quick start"
+msgstr "エディタークイックスタート"
+
+#, python-brace-format
+msgid "**Edit the scene in MkRender**: **Tools > MkRender** (or **Open in MkRender** on a scene) opens it; click an object, drag the gizmo or type values in the inspector, and save with Ctrl+S ({doc}`../manual/scene_editor`)."
+msgstr "**MkRenderでシーンを編集**: **ツール > MkRender**(またはシーンの**MkRenderで開く**)で開きます。オブジェクトをクリックし、ギズモをドラッグするかインスペクターに値を入力して、Ctrl+Sで保存します({doc}`../manual/scene_editor`)。"
+
+msgid "**▶ Play (F5)**: runs the game right away with the open scene as saved (in MkRender, F5 asks the editor to play). `F5` again returns to editing (the scene is not changed); `Esc` goes to the game (its pause menu). Disabled until the game code is loaded."
+msgstr "**▶ 再生 (F5)**: 開いているシーンを保存された状態で、すぐにゲームを実行します(MkRenderでF5を押すと、エディターに再生を依頼します)。もう一度`F5`を押すと編集に戻ります(シーンは変更されません)。`Esc`はゲームに渡されます(ゲームのポーズメニュー)。ゲームコードが読み込まれるまでは無効です。"
+
+msgid "**Start scene**: the game and multiplayer use the project's start scene, `assets/scenes/arena.scene` in the example (`scene` in `mealkit.project`, editor Project > Settings)."
+msgstr "**開始シーン**: ゲームとマルチプレイはプロジェクトの開始シーンを使います。サンプルでは`assets/scenes/arena.scene`です(`mealkit.project`の`scene`、エディターのプロジェクト > 設定)。"
+
+msgid "**Ctrl+R**: build the game code (hot reload). **Ctrl+B**: build the active build profile (an export into `export/<os>/<game>/` when the project has no profiles). The Build menu can also open the release folder, and **Project > Open Project Folder** the project's."
+msgstr "**Ctrl+R**: ゲームコードをビルドします(ホットリロード)。**Ctrl+B**: 有効なビルドプロファイルをビルドします(プロジェクトにプロファイルがない場合は`export/<os>/<game>/`に書き出します)。ビルドメニューからはReleaseフォルダーを、**プロジェクト > プロジェクトフォルダーを開く**からはプロジェクトのフォルダーを開くこともできます。"
+
+#, python-brace-format
+msgid "The editor controls are in {doc}`../manual/editor`, the scene editor's in {doc}`../manual/scene_editor`."
+msgstr "エディターの操作は{doc}`../manual/editor`、シーンエディターの操作は{doc}`../manual/scene_editor`にあります。"
+

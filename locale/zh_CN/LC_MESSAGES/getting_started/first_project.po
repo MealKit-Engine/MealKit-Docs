@@ -1,0 +1,91 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit Engine package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit Engine 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 15:33+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Your first project"
+msgstr "第一个项目"
+
+#, python-brace-format
+msgid "Like Godot, MealKit has **one general-purpose editor** that opens many **game project folders**. See {doc}`../manual/projects` for what a project folder contains."
+msgstr "与 Godot 一样，MealKit 有 **一个通用编辑器** ，可以打开多个 **游戏项目文件夹** 。项目文件夹包含哪些内容，请参阅 {doc}`../manual/projects`。"
+
+msgid "Opening a project"
+msgstr "打开项目"
+
+#, python-brace-format
+msgid "**MkEditor** starts on your recent projects and **Open folder...**. New projects are made in **MkManager**, a separate program that also installs engines and tools ({doc}`../manual/projects`); the editor's **File > New project...** opens it."
+msgstr "**MkEditor** 启动时显示最近的项目和 **打开文件夹...** 。新项目在 **MkManager** 中创建，它是一个独立程序，还负责安装引擎和工具（{doc}`../manual/projects`）；编辑器的 **文件 > 新建项目...** 会打开它。"
+
+msgid "Run `editor.bat` in the engine folder (Linux: `./editor.sh`; it builds the editor first if needed), or run `build\\windows\\Editor\\bin\\MkEditor.exe` (`build/linux/Editor/bin/MkEditor`) directly. Started without `--project`, the editor shows the start screen."
+msgstr "运行引擎文件夹中的 `editor.bat`（Linux：`./editor.sh`；需要时会先构建编辑器），或直接运行 `build\\windows\\Editor\\bin\\MkEditor.exe`（`build/linux/Editor/bin/MkEditor`）。不带 `--project` 启动时，编辑器显示开始界面。"
+
+msgid "The Manager offers New Project, Import, search and the language (Korean/English). New Project shows the templates with a picture and, for the example games, their version. Pick a genre above the example games to see only those. It takes the git address or folder of another sample repo (see below) and lists source modules to add. In the list you can star a project (favorites), click the icon, the name (= the exe name, `tools\\rename_project.ps1`) or the folder path (moves the folder) to change it, and double-click to open the project."
+msgstr "Manager 提供“新建项目”、“导入”、搜索以及语言选择（韩语/英语）。“新建项目”会显示带图片的模板，示例游戏还会显示版本。在示例游戏上方选择类型，可以只看该类型。它还接受其他示例仓库的 git 地址或文件夹（见下文），并列出可添加的源码模块。在列表中，你可以给项目加星标（收藏），点击图标、名称（即 exe 名称，`tools\\rename_project.ps1`）或文件夹路径（会移动文件夹）进行修改，双击即可打开项目。"
+
+msgid "The icon you pick (`icon.png`, project setting `icon`) becomes the game exe icon in release builds. Without one, the MealKit icon is used."
+msgstr "你选择的图标（`icon.png`，项目设置 `icon`）会在发布版构建中成为游戏 exe 的图标。如果没有选择，则使用 MealKit 图标。"
+
+msgid "A project folder's `editor.bat` runs `MkEditor.exe --project <that folder>`. The engine repository's reference sample `samples/sandbox` opens with `editor.bat sample [scene]` (`./editor.sh sample [scene]` on Linux; open `samples/coop` the same way with `--project`)."
+msgstr "项目文件夹中的 `editor.bat` 运行 `MkEditor.exe --project <that folder>`。引擎仓库的参考示例 `samples/sandbox` 用 `editor.bat sample [scene]` 打开（Linux 上为 `./editor.sh sample [scene]`；`samples/coop` 同样可以用 `--project` 打开）。"
+
+msgid "Creating a project from the command line"
+msgstr "通过命令行创建项目"
+
+msgid ""
+"powershell -ExecutionPolicy Bypass -File tools\\new_project.ps1 -Name MyGame          # → <workspace>\\games\\MyGame (the `games` folder beside the engine folder)\n"
+"powershell -ExecutionPolicy Bypass -File tools\\new_project.ps1 -Name MyGame -Path E:\\Games\n"
+"powershell -ExecutionPolicy Bypass -File tools\\new_project.ps1 -Name MyGame -Template empty\n"
+msgstr ""
+"powershell -ExecutionPolicy Bypass -File tools\\new_project.ps1 -Name MyGame          # → <workspace>\\games\\MyGame（引擎文件夹旁边的 `games` 文件夹）\n"
+"powershell -ExecutionPolicy Bypass -File tools\\new_project.ps1 -Name MyGame -Path E:\\Games\n"
+"powershell -ExecutionPolicy Bypass -File tools\\new_project.ps1 -Name MyGame -Template empty\n"
+
+msgid "`-Template` picks the starting point (the editor's Create New Project window has the same choice):"
+msgstr "`-Template` 用于选择起点（编辑器的“新建项目”窗口提供同样的选择）："
+
+msgid "`arena` (default) copies the example game's code and `assets/`: a physics party versus game with AI, boxes, jump pads and cutscenes."
+msgstr "`arena`（默认）复制示例游戏的代码和 `assets/`：一款物理派对对战游戏，带有 AI、箱子、弹跳板和过场动画。"
+
+msgid "`coop` copies the co-op third person example the same way."
+msgstr "`coop` 以同样方式复制合作第三人称示例。"
+
+msgid "`racing` copies the racing example: laps on a track drawn from a scene path, two cars and a motorbike, computer drivers and boost pads."
+msgstr "`racing` 复制赛车示例：在由场景路径绘制的赛道上跑圈，有两辆汽车和一辆摩托车、电脑车手和加速板。"
+
+msgid "A git address or folder of another sample repo (for example `-Template https://github.com/MealKit-Engine/sample-coop`) copies that sample like `arena`. A git address uses the repo's newest `v*` tag."
+msgstr "其他示例仓库的 git 地址或文件夹（例如 `-Template https://github.com/MealKit-Engine/sample-coop`）会像 `arena` 一样复制该示例。使用 git 地址时取该仓库最新的 `v*` 标签。"
+
+#, python-brace-format
+msgid "`empty` starts with one character per player on a floor and goes straight into the match: no menus, no countdown, no rounds. `empty2d` is the same as a side view on a plane, drawn with pixel-art sprites (a character that idles and runs, platforms) with pixel snapping on. `empty` and `rules` start with the anime look: neutral tone mapping, so toon and VRM models keep their painted colors. For a realistic game, set **Tone mapping** to **AgX** in MkRender's **Environment** window ({doc}`../manual/scene_editor`)."
+msgstr "`empty` 开局时地板上每位玩家各有一个角色，直接进入对局：没有菜单、倒计时和回合。`empty2d` 与之相同，但为平面上的横版视角，使用像素画精灵绘制（会待机和奔跑的角色、平台），并启用像素对齐。`empty` 和 `rules` 默认采用动画风格外观：中性色调映射，让卡通和 VRM 模型保持原本绘制的颜色。如果要做写实风格的游戏，请在 MkRender 的 **环境** 窗口中把 **色调映射** 设为 **AgX** （{doc}`../manual/scene_editor`）。"
+
+#, python-brace-format
+msgid "`-Modules` adds source modules at once ({doc}`../manual/modules`): `screens` (title, menu, lobby, pause and results screens), `matchflow` (waiting, start countdown, rounds and results) and `camrig` (orbit and zoom, a 2D follow camera), for example `-Modules screens,matchflow`. Each module's `docs/index.md` shows the few lines that connect it to your game. The example games already use all three."
+msgstr "`-Modules` 可一次添加多个源码模块（{doc}`../manual/modules`）：`screens`（标题、菜单、大厅、暂停和结算界面）、`matchflow`（等待、开局倒计时、回合和结果）和 `camrig`（环绕与缩放、2D 跟随摄像机），例如 `-Modules screens,matchflow`。每个模块的 `docs/index.md` 都给出了将其接入游戏所需的几行代码。示例游戏已经用到了全部三个模块。"
+
+msgid "Both fill in the files from `templates/project` (`mealkit.project`, `CMakeLists.txt`, `build.bat`, `build.ps1`, `editor.bat`, `README.md`, `CLAUDE.md`, `AGENTS.md`, `docs/AGENT_NOTES.md`), and `mealkit.project` records the template in `templateName`. `tools/ide.ps1` then writes `.vscode/` and `.clangd` for your OS. `CLAUDE.md` (and `AGENTS.md`, for agents other than Claude Code, which points to it) holds the commands, ten core rules and a \"when doing X, read Y\" table; the detailed rules are in `docs/AGENT_NOTES.md`. For a project made from an example game, `.mealkit-template` also records which sample, version and commit it came from, and `upgrade_project.ps1 -Source` shows the old and the new version. The example games `arena`, `coop` and `racing` live in their own repos (`sample-sandbox`, `sample-coop`, `sample-racing`). If the engine's `samples/` folder does not have them yet, `new_project.ps1` fetches the version the engine pins (`tools\\sample.ps1 sync`). The engine location is the `engine` line in the project's `mealkit.project`, and the engine's `tools\\build.ps1` does the actual build (`build.bat` on Windows, `pwsh build.ps1` on Linux and macOS). The project's `CMakeLists.txt` includes `cmake/MealKit.cmake` and creates the game exe, the game DLL and the release target with a single `mealkit_add_game(...)`."
+msgstr "两种方式都会根据 `templates/project` 填充文件（`mealkit.project`、`CMakeLists.txt`、`build.bat`、`build.ps1`、`editor.bat`、`README.md`、`CLAUDE.md`、`AGENTS.md`、`docs/AGENT_NOTES.md`），`mealkit.project` 在 `templateName` 中记录所用模板。随后 `tools/ide.ps1` 会为你的操作系统写入 `.vscode/` 和 `.clangd`。`CLAUDE.md`（以及供 Claude Code 以外的代理使用、并指向它的 `AGENTS.md`）包含各种命令、十条核心规则和一张“做 X 时请阅读 Y”的表格；详细规则位于 `docs/AGENT_NOTES.md`。对于由示例游戏创建的项目，`.mealkit-template` 还会记录其来源示例、版本和提交，`upgrade_project.ps1 -Source` 会显示旧版本和新版本。示例游戏 `arena`、`coop` 和 `racing` 位于各自的仓库中（`sample-sandbox`、`sample-coop`、`sample-racing`）。如果引擎的 `samples/` 文件夹中还没有它们，`new_project.ps1` 会获取引擎锁定的版本（`tools\\sample.ps1 sync`）。引擎位置由项目 `mealkit.project` 中的 `engine` 行指定，实际构建由引擎的 `tools\\build.ps1` 完成（Windows 上为 `build.bat`，Linux 和 macOS 上为 `pwsh build.ps1`）。项目的 `CMakeLists.txt` 包含 `cmake/MealKit.cmake`，只需一个 `mealkit_add_game(...)` 即可创建游戏 exe、游戏 DLL 和发布目标。"
+
+msgid "Upgrading a project"
+msgstr "升级项目"
+
+msgid "The engine version is in the engine's `VERSION` file. When the project template changes, the version goes up, and the editor suggests upgrading a project when it opens one. `tools\\upgrade_project.ps1 -Project <folder>` replaces only template files you have not changed (tracked by hashes in `.mealkit-template`) and leaves your changed files next to the new version as `.new`."
+msgstr "引擎版本记录在引擎的 `VERSION` 文件中。当项目模板发生变化时，版本号会提高，编辑器在打开项目时会建议升级。`tools\\upgrade_project.ps1 -Project <folder>` 只替换你未修改过的模板文件（通过 `.mealkit-template` 中的哈希跟踪），你修改过的文件保持不变，新版本以 `.new` 形式放在旁边。"
+

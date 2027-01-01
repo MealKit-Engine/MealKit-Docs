@@ -1,0 +1,50 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit Engine package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit Engine 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 15:33+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "About"
+msgstr "Über"
+
+msgid "Game developer guide"
+msgstr "Leitfaden für Spieleentwickler"
+
+msgid "Engine developer guide"
+msgstr "Leitfaden für Engine-Entwickler"
+
+msgid "MealKit Engine documentation"
+msgstr "Dokumentation zur MealKit Engine"
+
+msgid "MealKit Engine is a lightweight **3D multiplayer game engine** with a light default that runs fast even on integrated graphics, and heavier features you turn on per project. It runs on Windows (DirectX 12 or Vulkan), Linux (Vulkan or WebGPU), Android (Vulkan) and the browser (WebGPU); macOS and consoles come in stage 5 of the roadmap."
+msgstr "MealKit Engine ist eine leichtgewichtige **3D-Multiplayer-Spiel-Engine** mit einer schlanken Standardkonfiguration, die selbst auf integrierter Grafik schnell läuft, und anspruchsvolleren Funktionen, die Sie pro Projekt aktivieren. Sie läuft unter Windows (DirectX 12 oder Vulkan), Linux (Vulkan oder WebGPU), Android (Vulkan) und im Browser (WebGPU); macOS und Konsolen folgen in Stufe 5 der Roadmap."
+
+msgid "This documentation is written in English and translated into Korean. Rules that change together with engine code (the coding model, the determinism rules, the external library table) live in the engine repository, and these pages link to them."
+msgstr "Diese Dokumentation ist auf Englisch geschrieben und ins Koreanische übersetzt. Regeln, die sich zusammen mit dem Engine-Code ändern (das Programmiermodell, die Determinismusregeln, die Tabelle der externen Bibliotheken), liegen im Engine-Repository, und diese Seiten verlinken darauf."
+
+msgid "The documentation has two parts:"
+msgstr "Die Dokumentation besteht aus zwei Teilen:"
+
+#, python-brace-format
+msgid "**Game developer guide**: making a game with MealKit. Start with {doc}`getting_started/index`, then look up topics in the {doc}`manual/index`."
+msgstr "**Leitfaden für Spieleentwickler**: ein Spiel mit MealKit entwickeln. Beginnen Sie mit {doc}`getting_started/index` und schlagen Sie dann Themen unter {doc}`manual/index` nach."
+
+#, python-brace-format
+msgid "**Engine developer guide**: working on the engine and the editor themselves. Start with {doc}`engine_dev/index`, then read {doc}`engine_dev/internals/index` folder by folder."
+msgstr "**Leitfaden für Engine-Entwickler**: Arbeit an der Engine und am Editor selbst. Beginnen Sie mit {doc}`engine_dev/index` und lesen Sie dann {doc}`engine_dev/internals/index` Ordner für Ordner."
+

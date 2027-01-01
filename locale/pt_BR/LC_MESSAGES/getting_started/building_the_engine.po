@@ -1,0 +1,62 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit Engine package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit Engine 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 15:33+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: pt_BR\n"
+"Language-Team: pt_BR <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Building the engine"
+msgstr "Compilando a engine"
+
+msgid "Run these from the engine folder (the engine repository):"
+msgstr "Execute estes comandos a partir da pasta da engine (o repositório da engine):"
+
+msgid ""
+"build.bat Editor     :: general-purpose editor: build\\windows\\Editor\\bin\\MkEditor.exe + mealkit.dll + sandbox_game.dll\n"
+"build.bat            :: Release: build\\windows\\Release\\bin\\sandbox.exe (shipped game, engine linked statically) + sandbox_headless.exe (simulation without a window)\n"
+"build.bat Debug      :: Debug (the D3D12 debug layer is turned on automatically)\n"
+"build.bat Profile    :: Release + Tracy profiling\n"
+"build.bat Export     :: release folder of each reference sample: samples\\sandbox\\export\\windows\\sandbox\\ (and samples\\coop\\...)\n"
+"build.bat ClangCL    :: clang-cl Release: build\\windows\\ClangCL\\bin (to compare determinism with the MSVC build, not shipped)\n"
+"build.bat Vulkan     :: Release with the Vulkan graphics backend: build\\windows\\Vulkan\\bin (to compare with Direct3D 12, not shipped on Windows)\n"
+"build.bat VulkanEditor :: the editor with the Vulkan backend: build\\windows\\VulkanEditor\\bin\n"
+"build.bat EOS        :: Release with the EOS online backend: build\\windows\\EOS (needs third_party\\eos)\n"
+msgstr ""
+"build.bat Editor     :: editor de uso geral: build\\windows\\Editor\\bin\\MkEditor.exe + mealkit.dll + sandbox_game.dll\n"
+"build.bat            :: Release: build\\windows\\Release\\bin\\sandbox.exe (jogo distribuído, engine linkada estaticamente) + sandbox_headless.exe (simulação sem janela)\n"
+"build.bat Debug      :: Debug (a camada de depuração do D3D12 é ativada automaticamente)\n"
+"build.bat Profile    :: Release + profiling com Tracy\n"
+"build.bat Export     :: pasta de release de cada amostra de referência: samples\\sandbox\\export\\windows\\sandbox\\ (e samples\\coop\\...)\n"
+"build.bat ClangCL    :: clang-cl Release: build\\windows\\ClangCL\\bin (para comparar o determinismo com o build MSVC, não distribuído)\n"
+"build.bat Vulkan     :: Release com o backend gráfico Vulkan: build\\windows\\Vulkan\\bin (para comparar com o Direct3D 12, não distribuído no Windows)\n"
+"build.bat VulkanEditor :: o editor com o backend Vulkan: build\\windows\\VulkanEditor\\bin\n"
+"build.bat EOS        :: Release com o backend online EOS: build\\windows\\EOS (requer third_party\\eos)\n"
+
+#, python-brace-format
+msgid "`build.bat` calls `tools\\build_project.bat`, which runs the shared build script `tools\\build.ps1`: it loads the Visual Studio environment (vcvars64) and builds with Ninja into `build\\<os>\\<Config>`. On Linux and macOS the same script runs with PowerShell 7 and clang: `pwsh build.ps1 Editor` and `pwsh build.ps1` (Release) build the X11 front end with the Vulkan backend on Linux (editor, game and `sandbox_headless`), and `pwsh build.ps1 Headless` builds only the headless game and the tests (what CI compiles on Linux and macOS). On macOS the front end is the game only for now, without the editor. Other configurations (`WebGPU`, `WebExport`, `AndroidExport`, `IosSimulator`, `WindowsExport`, ...) are listed in the header of `tools/build.ps1` ({doc}`../manual/building_and_shipping`). `ClangCL` needs the Visual Studio component \"C++ Clang tools for Windows\" (clang-cl on PATH; otherwise it is looked up in Visual Studio installations, preview versions included)."
+msgstr "`build.bat` chama `tools\\build_project.bat`, que executa o script de build compartilhado `tools\\build.ps1`: ele carrega o ambiente do Visual Studio (vcvars64) e compila com Ninja em `build\\<os>\\<Config>`. No Linux e no macOS, o mesmo script roda com PowerShell 7 e clang: `pwsh build.ps1 Editor` e `pwsh build.ps1` (Release) compilam o front end X11 com o backend Vulkan no Linux (editor, jogo e `sandbox_headless`), e `pwsh build.ps1 Headless` compila somente o jogo headless e os testes (o que o CI compila no Linux e no macOS). No macOS, o front end por enquanto é só o jogo, sem o editor. As outras configurações (`WebGPU`, `WebExport`, `AndroidExport`, `IosSimulator`, `WindowsExport`, ...) estão listadas no cabeçalho de `tools/build.ps1` ({doc}`../manual/building_and_shipping`). `ClangCL` precisa do componente do Visual Studio \"C++ Clang tools for Windows\" (clang-cl no PATH; caso contrário, ele é procurado nas instalações do Visual Studio, incluindo versões prévias)."
+
+msgid "The first build downloads a pinned version of the DXC shader compiler (about 32 MB, checked against a SHA-256 hash) into `%LOCALAPPDATA%\\MealKit\\tools` (on Linux `~/.local/share/MealKit/tools`); later builds reuse it. The DXC in the Windows SDK cannot make Vulkan shaders, so it is not used. Every build compiles each shader for both Direct3D 12 (DXIL) and Vulkan (SPIR-V), so a shader that breaks either backend fails the build. To use another DXC with SPIR-V support, pass `-DMEALKIT_SHADER_DXC=<path to dxc.exe>` to CMake. The `Vulkan` builds need no Vulkan SDK: the headers are in `third_party`, and the Vulkan loader comes with the GPU driver."
+msgstr "O primeiro build baixa uma versão fixada do compilador de shaders DXC (cerca de 32 MB, verificada com um hash SHA-256) para `%LOCALAPPDATA%\\MealKit\\tools` (no Linux, `~/.local/share/MealKit/tools`); os builds seguintes a reutilizam. O DXC do Windows SDK não consegue gerar shaders Vulkan, por isso não é usado. Todo build compila cada shader tanto para Direct3D 12 (DXIL) quanto para Vulkan (SPIR-V), então um shader que quebre qualquer um dos backends faz o build falhar. Para usar outro DXC com suporte a SPIR-V, passe `-DMEALKIT_SHADER_DXC=<path to dxc.exe>` ao CMake. Os builds `Vulkan` não precisam do Vulkan SDK: os cabeçalhos estão em `third_party`, e o loader do Vulkan vem com o driver da GPU."
+
+msgid "Each game project has its own `build.bat` that takes the same arguments (its build folder is `build\\` inside the project). A project's `build.bat Editor` builds only the game DLL, and builds the engine editor first if it is out of date. Close the editor before rebuilding the engine (`mealkit.dll`): while it runs, the file is locked and linking fails. The game DLL can be rebuilt with the editor open."
+msgstr "Cada projeto de jogo tem seu próprio `build.bat`, que aceita os mesmos argumentos (a pasta de build é `build\\` dentro do projeto). O `build.bat Editor` de um projeto compila apenas a DLL do jogo e, antes, compila o editor da engine se ele estiver desatualizado. Feche o editor antes de recompilar a engine (`mealkit.dll`): enquanto ele está em execução, o arquivo fica bloqueado e a linkagem falha. A DLL do jogo pode ser recompilada com o editor aberto."
+
+#, python-brace-format
+msgid "To open the editor after building, see {doc}`first_project`."
+msgstr "Para abrir o editor depois de compilar, consulte {doc}`first_project`."
+
