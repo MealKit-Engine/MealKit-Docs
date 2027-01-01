@@ -64,12 +64,24 @@ Objects can carry a **model** (glTF): drag one from **Assets** into the viewport
 | **Ramp picture** | The steps from shade (left) to light (right): how much of the lit color shows, per channel. Without one the two colors blend evenly |
 | **Received shadows** | 0 keeps shadows off it, for example the hair's shadow on a face |
 | **Even ambient light** | 1 makes the ambient light the same from every side, so the face stays flat |
+| **Face shadow picture**, **Middle of the face** | The shade of a face, painted by hand (see below) |
+| **Matcap picture**, **Matcap color** | A picture of a shiny ball as seen from the camera, whose light is added: for hair, metal and eyes |
+| **Rim light color**, **Rim narrowness**, **Rim reach** | Light on the edges of the shape; black is none. A higher reach brings it further into the middle |
+| **Rim mask picture** | Multiplied with matcap and rim light: no light where it is black |
+| **Rim takes the light** | 1 makes matcap and rim as bright as the light that falls there, 0 lets them shine in the dark too |
+| **Highlight color**, **Height**, **Width**, **Soft edge** | A ring of light around the hair that turns with the head; black is none. Height 1 is the top of the head, 0 is where the hair hangs straight |
+| **Highlight picture** | Multiplied with the highlight color |
+| **Strand picture**, **Strand picture strength** | The red channel moves the ring up, so its line is jagged from strand to strand |
 
-Toon materials have no highlight and no reflections; rim light and emissive still work. The `Unlit` lighting model ignores the toon values.
+**A face shadow picture** replaces the shade that the shape of the nose and cheeks would give with one you paint. Each gray value says how far the sun may turn from the front of the face before that spot goes dark: white stays lit, black is always dark, middle gray goes dark when the sun is at the side. Paint it over the face's UVs for a sun on the right of the picture. For a sun on the left it is mirrored around **Middle of the face**, which is 0.5 when the face is in the middle of the picture. The model has to look forward (+z) at rest; the shade follows when the head turns. Only the sun uses the picture, other lights shade the face by its shape.
+
+A material instance replaces every material of the object's model. To give only the face a face shadow picture, or only the hair a highlight, make the face and the hair models and objects of their own. A hair highlight without pictures can also be set per material in Blender.
+
+Toon materials have no reflections and no highlight besides matcap and the hair highlight; emissive still works. The `Unlit` lighting model ignores the toon values.
 
 Under **Outline**, **Line** chooses a **Width in meters**, or the **Same width on screen** however far the object is (a part of the picture's height: 0.002 is about 2 pixels at 1080). The green channel of **Width picture** thins the line or removes it where it is black, for example around the mouth. **Closed corners** keeps the line whole at hard edges. **Takes the surface's light** tints the line with the lit surface's color (toon materials only).
 
-Pictures are `.png` files under `assets`. This needs MkRender 0.62.0 or newer, and the game needs an engine with asset module 0.29.0 or newer: an older one reports the `.material` file as broken and doesn't use it.
+Pictures are `.png` files under `assets`. This needs MkRender 0.62.0 or newer, and the game needs an engine with asset module 0.29.0 or newer: an older one reports the `.material` file as broken and doesn't use it. Face shadow, matcap, rim light and hair highlight need MkRender 0.64.0 and asset module 0.31.0.
 
 **Collision shapes.** Select an object with a model and choose **Collision** in the inspector: convex hull (the default), box, sphere, capsule, triangle mesh, none, or shapes you place by hand with numbers. The choice is saved in `<model file>.import` next to the model and applies to every object that uses it, and **View > Collision shapes** shows the result. The game follows it where its code creates bodies with `asset::createModelBody`, as projects made from the current templates do.
 
@@ -93,7 +105,7 @@ After a crash, the next start with the project asks whether to recover the unsav
 
 **Replacing.** Select objects, then right-click a model or prefab in **Assets** and choose **Replace the selection with this**. The new objects take their places.
 
-**Import settings.** The same inspector part has **Import scale**, **Far-away versions** and **Texture size** for the object's model. A picture in the **Assets** panel has **Texture size in models** in its menu, for pictures a `.gltf` refers to by file. **Animation files** adds the clips of other models with the same skeleton ({doc}`assets`). They are saved in the same `.import` file, and the game follows them.
+**Import settings.** The same inspector part has **Import scale**, **Far-away versions** and **Texture size** for the object's model. A picture in the **Assets** panel has **Texture size in models** in its menu, for pictures a `.gltf` refers to by file. **Animation files** adds the clips of other models, fitted to this one if its skeleton differs ({doc}`assets`). They are saved in the same `.import` file, and the game follows them.
 
 ## Comparing objects
 
@@ -320,6 +332,8 @@ Under the ruler are the events that the animation state files (`assets/animation
 A change is written to the file at once, and **Undo event change** takes it back. During a shared editing session events are read only.
 
 To see how a state plays, choose **State preview**, then a state file and a state. For a blend state, drag the parameter sliders (or the point in the square) to see how the clips mix. The transition buttons fade to the next state as the game would, without checking their conditions. Each layer of the file ({doc}`assets`) has its own state box and sliders below; choose the same state again to replay it. A line in the warning color names a clip or joint this model doesn't have. Tick **Joints** to see the name and position of each joint on the posed character.
+
+Open **Bones** to see which joint of the model is its hips, left upper arm and so on, and which joint of an animation file moves it. Pick another joint if one was not recognized ({doc}`assets`).
 
 
 To see a character holding something, open **Hold a model at a joint**, then pick a joint and a model, and play or drag along the ruler. **Offset** and **Rotation** place it from the joint. Type a name and press **Save attach point** to keep the joint, offset and rotation in the model's `.import` file; game code asks for the point by name and places things there with `asset::attachPlace`. The model held in the window is only a preview.

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 07:02+0000\n"
+"POT-Creation-Date: 2027-01-01 11:31+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -257,14 +257,68 @@ msgstr "**Even ambient light**"
 msgid "1 makes the ambient light the same from every side, so the face stays flat"
 msgstr "1이면 환경광이 모든 쪽에서 같아 얼굴이 평평해 보인다"
 
-msgid "Toon materials have no highlight and no reflections; rim light and emissive still work. The `Unlit` lighting model ignores the toon values."
-msgstr "툰 재질에는 하이라이트와 반사가 없다. 림 라이트와 발광은 그대로 쓸 수 있다. `Unlit` 조명 모델은 툰 값을 무시한다."
+msgid "**Face shadow picture**, **Middle of the face**"
+msgstr "**Face shadow picture**, **Middle of the face**"
+
+msgid "The shade of a face, painted by hand (see below)"
+msgstr "손으로 그린 얼굴의 그늘(아래 설명)"
+
+msgid "**Matcap picture**, **Matcap color**"
+msgstr "**Matcap picture**, **Matcap color**"
+
+msgid "A picture of a shiny ball as seen from the camera, whose light is added: for hair, metal and eyes"
+msgstr "카메라에서 본 빛나는 공의 그림. 그 빛을 더한다. 머리카락, 금속, 눈에 쓴다"
+
+msgid "**Rim light color**, **Rim narrowness**, **Rim reach**"
+msgstr "**Rim light color**, **Rim narrowness**, **Rim reach**"
+
+msgid "Light on the edges of the shape; black is none. A higher reach brings it further into the middle"
+msgstr "형태의 가장자리를 밝히는 빛. 검은색이면 없다. 범위를 높이면 가운데 쪽으로 더 들어온다"
+
+msgid "**Rim mask picture**"
+msgstr "**Rim mask picture**"
+
+msgid "Multiplied with matcap and rim light: no light where it is black"
+msgstr "매트캡과 림 라이트에 곱한다. 검은 곳에는 빛이 없다"
+
+msgid "**Rim takes the light**"
+msgstr "**Rim takes the light**"
+
+msgid "1 makes matcap and rim as bright as the light that falls there, 0 lets them shine in the dark too"
+msgstr "1이면 매트캡과 림 라이트가 그곳에 닿는 빛만큼만 밝고, 0이면 어두운 곳에서도 빛난다"
+
+msgid "**Highlight color**, **Height**, **Width**, **Soft edge**"
+msgstr "**Highlight color**, **Height**, **Width**, **Soft edge**"
+
+msgid "A ring of light around the hair that turns with the head; black is none. Height 1 is the top of the head, 0 is where the hair hangs straight"
+msgstr "머리를 따라 도는 머리카락의 고리 모양 빛. 검은색이면 없다. 높이 1은 정수리, 0은 머리카락이 곧게 내려오는 곳이다"
+
+msgid "**Highlight picture**"
+msgstr "**Highlight picture**"
+
+msgid "Multiplied with the highlight color"
+msgstr "하이라이트 색에 곱한다"
+
+msgid "**Strand picture**, **Strand picture strength**"
+msgstr "**Strand picture**, **Strand picture strength**"
+
+msgid "The red channel moves the ring up, so its line is jagged from strand to strand"
+msgstr "빨강 채널만큼 고리를 위로 옮겨, 머리카락 가닥마다 선이 들쭉날쭉해진다"
+
+msgid "**A face shadow picture** replaces the shade that the shape of the nose and cheeks would give with one you paint. Each gray value says how far the sun may turn from the front of the face before that spot goes dark: white stays lit, black is always dark, middle gray goes dark when the sun is at the side. Paint it over the face's UVs for a sun on the right of the picture. For a sun on the left it is mirrored around **Middle of the face**, which is 0.5 when the face is in the middle of the picture. The model has to look forward (+z) at rest; the shade follows when the head turns. Only the sun uses the picture, other lights shade the face by its shape."
+msgstr "**얼굴 그림자 그림**은 코와 볼의 형태로 생기는 그늘을 직접 그린 그늘로 바꾼다. 회색의 밝기는 해가 얼굴 정면에서 얼마나 돌아가야 그곳이 어두워지는지를 뜻한다. 흰색은 늘 밝고, 검은색은 늘 어둡고, 중간 회색은 해가 옆에 왔을 때 어두워진다. 얼굴의 UV에 맞춰, 해가 그림의 오른쪽에 있을 때를 그린다. 해가 왼쪽에 있으면 **Middle of the face**를 기준으로 좌우를 뒤집는다. 얼굴이 그림 가운데에 있으면 이 값은 0.5다. 기본 자세의 모델이 앞(+z)을 보아야 하며, 머리를 돌리면 그늘도 따라 돈다. 해만 이 그림을 쓰고, 다른 빛은 얼굴의 형태대로 그늘을 만든다."
+
+msgid "A material instance replaces every material of the object's model. To give only the face a face shadow picture, or only the hair a highlight, make the face and the hair models and objects of their own. A hair highlight without pictures can also be set per material in Blender."
+msgstr "재질 인스턴스는 오브젝트 모델의 모든 재질을 바꾼다. 얼굴에만 얼굴 그림자 그림을 쓰거나 머리카락에만 하이라이트를 넣으려면 얼굴과 머리카락을 따로 모델과 오브젝트로 만든다. 그림이 없는 머리카락 하이라이트는 Blender에서 재질마다 정할 수도 있다."
+
+msgid "Toon materials have no reflections and no highlight besides matcap and the hair highlight; emissive still works. The `Unlit` lighting model ignores the toon values."
+msgstr "툰 재질에는 반사가 없고, 하이라이트는 매트캡과 머리카락 하이라이트뿐이다. 발광은 그대로 쓸 수 있다. `Unlit` 조명 모델은 툰 값을 무시한다."
 
 msgid "Under **Outline**, **Line** chooses a **Width in meters**, or the **Same width on screen** however far the object is (a part of the picture's height: 0.002 is about 2 pixels at 1080). The green channel of **Width picture** thins the line or removes it where it is black, for example around the mouth. **Closed corners** keeps the line whole at hard edges. **Takes the surface's light** tints the line with the lit surface's color (toon materials only)."
 msgstr "**Outline**의 **Line**에서 미터 단위 너비(**Width in meters**)나, 물체가 아무리 멀어도 화면에서 같은 너비(**Same width on screen**, 화면 높이에 대한 비율이며 0.002면 1080에서 2픽셀쯤)를 고른다. **Width picture**의 초록 채널은 선을 가늘게 하고, 검은 곳에서는 선을 없앤다. 입 주변 같은 곳에 쓴다. **Closed corners**는 각진 모서리에서 선이 끊기지 않게 한다. **Takes the surface's light**는 선에 빛을 받은 표면 색을 입힌다(툰 재질만)."
 
-msgid "Pictures are `.png` files under `assets`. This needs MkRender 0.62.0 or newer, and the game needs an engine with asset module 0.29.0 or newer: an older one reports the `.material` file as broken and doesn't use it."
-msgstr "그림은 `assets` 아래의 `.png` 파일이다. MkRender 0.62.0 이상이 필요하고, 게임에는 asset 모듈 0.29.0 이상이 든 엔진이 필요하다. 오래된 엔진은 `.material` 파일이 잘못되었다고 알리고 쓰지 않는다."
+msgid "Pictures are `.png` files under `assets`. This needs MkRender 0.62.0 or newer, and the game needs an engine with asset module 0.29.0 or newer: an older one reports the `.material` file as broken and doesn't use it. Face shadow, matcap, rim light and hair highlight need MkRender 0.64.0 and asset module 0.31.0."
+msgstr "그림은 `assets` 아래의 `.png` 파일이다. MkRender 0.62.0 이상이 필요하고, 게임에는 asset 모듈 0.29.0 이상이 든 엔진이 필요하다. 오래된 엔진은 `.material` 파일이 잘못되었다고 알리고 쓰지 않는다. 얼굴 그림자, 매트캡, 림 라이트, 머리카락 하이라이트에는 MkRender 0.64.0과 asset 모듈 0.31.0이 필요하다."
 
 msgid "**Collision shapes.** Select an object with a model and choose **Collision** in the inspector: convex hull (the default), box, sphere, capsule, triangle mesh, none, or shapes you place by hand with numbers. The choice is saved in `<model file>.import` next to the model and applies to every object that uses it, and **View > Collision shapes** shows the result. The game follows it where its code creates bodies with `asset::createModelBody`, as projects made from the current templates do."
 msgstr "**충돌 모양.** 모델이 있는 물체를 고르고 인스펙터의 **Collision**에서 볼록 껍질(기본), 상자, 구, 캡슐, 삼각형 메시, 없음, 또는 숫자로 직접 놓는 모양 중에서 고른다. 선택은 모델 옆의 `<모델 파일>.import`에 저장되고 그 모델을 쓰는 모든 물체에 적용되며, **View > Collision shapes**로 결과를 본다. 게임은 `asset::createModelBody`로 바디를 만드는 곳에서 이를 따른다(지금 템플릿으로 만든 프로젝트가 그렇다)."
@@ -301,8 +355,8 @@ msgid "**Replacing.** Select objects, then right-click a model or prefab in **As
 msgstr "**바꾸기.** 물체를 선택하고 **Assets**에서 모델이나 프리팹을 오른쪽 클릭해 **Replace the selection with this**를 고른다. 새 물체가 그 자리에 들어간다."
 
 #, python-brace-format
-msgid "**Import settings.** The same inspector part has **Import scale**, **Far-away versions** and **Texture size** for the object's model. A picture in the **Assets** panel has **Texture size in models** in its menu, for pictures a `.gltf` refers to by file. **Animation files** adds the clips of other models with the same skeleton ({doc}`assets`). They are saved in the same `.import` file, and the game follows them."
-msgstr "**가져오기 설정.** 인스펙터의 같은 곳에 물체 모델의 **Import scale**, **Far-away versions**, **Texture size**가 있다. **Assets** 패널의 그림 메뉴에는 **Texture size in models**가 있고, `.gltf`가 파일로 참조하는 그림에 쓴다. **Animation files**는 스켈레톤이 같은 다른 모델의 클립을 추가한다({doc}`assets`). 같은 `.import` 파일에 저장하며 게임도 그대로 따른다."
+msgid "**Import settings.** The same inspector part has **Import scale**, **Far-away versions** and **Texture size** for the object's model. A picture in the **Assets** panel has **Texture size in models** in its menu, for pictures a `.gltf` refers to by file. **Animation files** adds the clips of other models, fitted to this one if its skeleton differs ({doc}`assets`). They are saved in the same `.import` file, and the game follows them."
+msgstr "**가져오기 설정.** 인스펙터의 같은 곳에 물체 모델의 **Import scale**, **Far-away versions**, **Texture size**가 있다. **Assets** 패널의 그림 메뉴에는 **Texture size in models**가 있고, `.gltf`가 파일로 참조하는 그림에 쓴다. **Animation files**는 다른 모델의 클립을 추가하고, 스켈레톤이 다르면 이 모델에 맞춘다({doc}`assets`). 같은 `.import` 파일에 저장하며 게임도 그대로 따른다."
 
 msgid "Comparing objects"
 msgstr "물체 비교"
@@ -733,6 +787,10 @@ msgstr "바꾼 내용은 바로 파일에 쓰이고, **Undo event change**로 �
 #, python-brace-format
 msgid "To see how a state plays, choose **State preview**, then a state file and a state. For a blend state, drag the parameter sliders (or the point in the square) to see how the clips mix. The transition buttons fade to the next state as the game would, without checking their conditions. Each layer of the file ({doc}`assets`) has its own state box and sliders below; choose the same state again to replay it. A line in the warning color names a clip or joint this model doesn't have. Tick **Joints** to see the name and position of each joint on the posed character."
 msgstr "상태가 어떻게 재생되는지 보려면 **State preview**를 고른 뒤 상태 파일과 상태를 고른다. 블렌드 상태는 파라미터 슬라이더(또는 사각형 안의 점)를 끌어 클립이 섞이는 모습을 본다. 전환 버튼은 조건을 검사하지 않고 게임처럼 다음 상태로 넘어간다. 파일의 레이어({doc}`assets`)마다 상태 상자와 슬라이더가 아래에 따로 있다. 같은 상태를 다시 고르면 처음부터 재생된다. 경고 색으로 표시된 줄은 이 모델에 없는 클립이나 관절의 이름이다. **Joints**를 켜면 자세를 잡은 캐릭터에 관절 이름과 위치가 보인다."
+
+#, python-brace-format
+msgid "Open **Bones** to see which joint of the model is its hips, left upper arm and so on, and which joint of an animation file moves it. Pick another joint if one was not recognized ({doc}`assets`)."
+msgstr "**Bones**를 펼치면 모델의 어느 관절이 골반이나 왼쪽 위팔인지, 애니메이션 파일의 어느 관절이 그것을 움직이는지 보인다. 알아보지 못한 뼈는 관절을 직접 고른다({doc}`assets`)."
 
 msgid "To see a character holding something, open **Hold a model at a joint**, then pick a joint and a model, and play or drag along the ruler. **Offset** and **Rotation** place it from the joint. Type a name and press **Save attach point** to keep the joint, offset and rotation in the model's `.import` file; game code asks for the point by name and places things there with `asset::attachPlace`. The model held in the window is only a preview."
 msgstr "캐릭터가 물건을 든 모습을 보려면 **Hold a model at a joint**을 열고 관절과 모델을 고른 뒤 재생하거나 눈금자를 끈다. **Offset**과 **Rotation**으로 관절에서의 위치를 정한다. 이름을 입력하고 **Save attach point**를 누르면 관절, 간격, 회전을 모델의 `.import` 파일에 저장한다. 게임 코드는 이름으로 지점을 찾아 `asset::attachPlace`로 물건을 놓는다. 창에서 든 모델은 미리보기일 뿐이다."
