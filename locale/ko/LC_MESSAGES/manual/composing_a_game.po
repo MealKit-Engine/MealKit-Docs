@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 08:10+0000\n"
+"POT-Creation-Date: 2027-01-01 22:53+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -187,8 +187,9 @@ msgstr "`with`는 `===` 뒤의 이름이고, `from`은 `<<event ...>>` 안의 �
 msgid "With several players everyone sees the same conversation. Any of them can go on or choose, and the first press counts. `lineTime` and `choiceTime` under `use dialogue` let it go on by itself, so a match never waits for a player who is away."
 msgstr "플레이어가 여럿이면 모두 같은 대화를 봅니다. 누구나 넘기거나 고를 수 있고, 먼저 누른 것이 적용됩니다. `use dialogue` 아래의 `lineTime`과 `choiceTime`을 쓰면 대화가 저절로 넘어가므로, 자리를 비운 플레이어를 매치가 기다리지 않습니다."
 
-msgid "From module `dialogue` 0.7.0 the speakers can have pictures. Declare them before the first `===` (`portrait Guard = textures/portraits/guard.png`, another for a look: `portrait Guard [angry] = ...`) and pick one on a line with `<<face angry>>` or `<<pose wave>>`. The box also has a **Log** of what was said and a **Skip** button that goes to the next choice. The module's own documentation has the rules."
-msgstr "모듈 `dialogue` 0.7.0부터 말하는 사람에게 그림을 붙일 수 있다. 첫 `===` 앞에 선언하고(`portrait Guard = textures/portraits/guard.png`, 다른 모습은 `portrait Guard [angry] = ...`), 대사에서 `<<face angry>>`나 `<<pose wave>>`로 고른다. 대화 상자에는 지난 대사를 보는 **기록**과 다음 선택지까지 넘기는 **건너뛰기** 버튼도 있다. 규칙은 모듈의 문서에 있다."
+#, python-brace-format
+msgid "From module `dialogue` 0.7.0 the speakers can have pictures. Declare them before the first `===` (`portrait Guard = textures/portraits/guard.png`, another for a look: `portrait Guard [angry] = ...`) and pick one on a line with `<<face angry>>` or `<<pose wave>>`. The pictures stand above the box, and from `dialogue` 0.7.4 they leave the top corners of the screen to the HUD. A picture with a transparent background can be made from a 3D model with {doc}`MkEditor --portrait <../reference/command_line>` (engine 0.9.117). The box also has a **Log** of what was said and a **Skip** button that goes to the next choice. The module's own documentation has the rules."
+msgstr "모듈 `dialogue` 0.7.0부터 말하는 사람에게 그림을 붙일 수 있다. 첫 `===` 앞에 선언하고(`portrait Guard = textures/portraits/guard.png`, 다른 모습은 `portrait Guard [angry] = ...`), 대사에서 `<<face angry>>`나 `<<pose wave>>`로 고른다. 그림은 상자 위에 서며, `dialogue` 0.7.4부터는 화면 위쪽 구석을 HUD에 남겨 둔다. 배경이 투명한 그림은 {doc}`MkEditor --portrait <../reference/command_line>`로 3D 모델에서 만들 수 있다(엔진 0.9.117). 대화 상자에는 지난 대사를 보는 **기록**과 다음 선택지까지 넘기는 **건너뛰기** 버튼도 있다. 규칙은 모듈의 문서에 있다."
 
 msgid "Quests"
 msgstr "퀘스트"

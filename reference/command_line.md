@@ -114,6 +114,9 @@ Window options (`--bot`, `--vsync`, `--fps`, `--size`, `--debug`, `--mute`, `--d
 | `--ui` | Start with the UI tab in front (the screen list; screens are edited in the MkUI Designer) |
 | `--ui-check` | Compare the screens exported from Penpot with Penpot's layout boxes, print `UI-CHECK` lines and exit (exit code 2 on a difference; with `--lang` for the text language) |
 | `--ui-render <ui/x.ui> <png>` | Draw one screen at half its board size, save it and exit (pixel comparison with the Penpot preview) |
+| `--portrait <model> <png>` | Draw a model (path under `assets`) from the front on a transparent background, save it and exit (engine 0.9.117). For dialogue portraits |
+| `--portrait-size <W>x<H>`, `--portrait-frame bust\|half\|full` | With `--portrait`: size of the picture (768x1024) and how much of the model is in it (`bust`) |
+| `--portrait-yaw <degrees>`, `--portrait-clip "<clip> <seconds>"` | With `--portrait`: turn the camera around the model, and pose it with a moment of one of its clips |
 | `--lookdev`, `--lookdev-model <model>` | Open the look dev preview at start, showing that model, for automated captures (the preview is not in the Window menu; look dev is in MkRender, {doc}`../manual/scene_editor`) |
 | `--look-through <id>` | Look through that virtual camera at start |
 | `--tool-path <folder>` | Also look for MealKit tools in this folder (repeatable; a tool you are building) ({doc}`../manual/tools`) |

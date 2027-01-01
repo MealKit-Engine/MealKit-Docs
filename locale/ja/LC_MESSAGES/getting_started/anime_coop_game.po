@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit Engine 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 16:20+0000\n"
+"POT-Creation-Date: 2027-01-01 22:53+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -617,8 +617,8 @@ msgstr ""
 msgid "`matchflow` runs the rounds, `dialogue` the conversations, `quest` the list of things to do, and `objects.trigger` the zones. {doc}`../manual/composing_a_game` explains the file."
 msgstr "`matchflow`はラウンド、`dialogue`は会話、`quest`はやることの一覧、`objects.trigger`はゾーンを受け持ちます。このファイルの詳細は{doc}`../manual/composing_a_game`を参照してください。"
 
-#, python-brace-format
-msgid "**The keeper.** Save a picture of the keeper, such as {download}`this one <../_static/tutorial/keeper.png>` (Seed-san by VirtualCast, Inc.), as `assets/textures/portraits/keeper.png`. Make the file `assets/dialogue/shrine.dialogue`:"
+#, fuzzy, python-brace-format
+msgid "**The keeper.** Save a picture of the keeper, such as {download}`this one <../_static/tutorial/keeper.png>` (Seed-san by VirtualCast, Inc.), as `assets/textures/portraits/keeper.png`. From engine 0.9.117 the editor can make such a picture from your own character: `MkEditor --project <folder> --portrait models/characters/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. Make the file `assets/dialogue/shrine.dialogue`:"
 msgstr "**番人。** 番人の画像、たとえば{download}`この画像 <../_static/tutorial/keeper.png>` (VirtualCast, Inc.のSeed-san)を、`assets/textures/portraits/keeper.png`として保存します。ファイル`assets/dialogue/shrine.dialogue`を作ります。"
 
 msgid ""

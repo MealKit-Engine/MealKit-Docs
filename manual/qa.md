@@ -1,6 +1,6 @@
 # Testing with MkQA
 
-MkQA is the testing tool: it shows a game's bug reports, crash reports and replays, runs its tests and keeps what each build did. Install it on MkManager's **Tools** page ({doc}`projects`), then open it from there, from a project's **More > Open with Tool**, or from the editor's **Tools** menu. **Help > Manual** (`Shift+F1`) in MkQA opens this page.
+MkQA is the testing tool: it shows a game's bug reports, crash reports and replays, runs its tests and keeps what each build did. Install it on MkManager's **Tools** page ({doc}`manager`), then open it from there, from a project's **More > Open with Tool**, or from the editor's **Tools** menu. **Help > Manual** (`Shift+F1`) in MkQA opens this page.
 
 ## Your first test
 
@@ -18,6 +18,7 @@ The list keeps each test's last outcome when you close MkQA. A result from befor
 
 A screen check or a scene picture needs another tool (MkUI or MkRender). Without it the test **can't run**, which is not counted as a failure in the window, and **Install** on the test gets the tool through MkManager. On the command line it still fails the run.
 
+(mkqa-reports)=
 ## Bug reports, crashes and replays
 
 Press `F9` in the game to save a bug report. **Reports** lists them with crashes and finished matches. **Open in Editor** plays the report's recording and pauses where it was made, and **Save as Scenario** turns it into a test. See {ref}`Working on reports as a team <reports-as-a-team>`. Crash reports of shipped games: {doc}`building_and_shipping`.
