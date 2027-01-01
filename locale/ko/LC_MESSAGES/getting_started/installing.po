@@ -16,8 +16,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-msgid "Installing MealKit"
-msgstr "MealKit 설치"
+msgid "Installing MealKit Engine"
+msgstr "MealKit Engine 설치"
 
 msgid "MealKit comes ready-made for Windows x64 and Linux x64. You don't need to build the engine to make a game; {doc}`building_the_engine` is for working on the engine itself."
 msgstr "MealKit은 Windows x64와 Linux x64용으로 미리 빌드되어 나온다. 게임을 만들 때 엔진을 빌드할 필요는 없다. {doc}`building_the_engine`은 엔진 자체를 고칠 때 본다."

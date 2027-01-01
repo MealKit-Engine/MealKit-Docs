@@ -1,6 +1,6 @@
 # Getting started
 
-Install MealKit, make your first project and add your first piece of gameplay. Read these pages in order; building the engine yourself is only for working on the engine.
+Install MealKit Engine, make your first project and add your first piece of gameplay. Read these pages in order; building the engine yourself is only for working on the engine.
 
 ```{toctree}
 :maxdepth: 2

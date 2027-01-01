@@ -3,7 +3,7 @@
 
 import os
 
-project = "MealKit"
+project = "MealKit Engine"
 author = "KingProtea99"
 copyright = "2026, KingProtea99 and MealKit contributors. CC BY 4.0"
 
@@ -44,7 +44,7 @@ gettext_additional_targets = []
 # Same look as the main site (mealkit-engine.github.io): dark only, its header, colors in _static/custom.css.
 # _templates replaces the theme's header and web fonts.
 html_theme = "shibuya"
-html_title = f"MealKit {version} documentation"
+html_title = f"MealKit Engine {version} documentation"
 html_static_path = ["_static"]
 html_favicon = "_static/logo.svg"
 templates_path = ["_templates"]
