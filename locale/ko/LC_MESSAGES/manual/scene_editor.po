@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 14:33+0000\n"
+"POT-Creation-Date: 2027-01-01 16:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -814,8 +814,11 @@ msgstr "상태가 어떻게 재생되는지 보려면 **State preview**를 고�
 msgid "Open **Bones** to see which joint of the model is its hips, left upper arm and so on, and which joint of an animation file moves it. Pick another joint if one was not recognized ({doc}`assets`)."
 msgstr "**Bones**를 펼치면 모델의 어느 관절이 골반이나 왼쪽 위팔인지, 애니메이션 파일의 어느 관절이 그것을 움직이는지 보인다. 알아보지 못한 뼈는 관절을 직접 고른다({doc}`assets`)."
 
-msgid "To see a character holding something, open **Hold a model at a joint** below the timeline, then pick a joint (a humanoid's are also listed by body part, such as `rightHand`) and a model, and play or drag along the ruler. Drag the handle in the view to place it, with **Move** or **Rotate** (or the W and E keys), or type numbers under **Offset** and **Rotation**. Type a name and press **Save attach point** to keep the joint, offset and rotation in the model's `.import` file. Changes to a saved point are then saved at once, and **Undo import change** takes the last one back. Game code asks for the point by name and places things there with `asset::attachPlace`. The model held in the window is only a preview."
-msgstr "캐릭터가 물건을 든 모습을 보려면 타임라인 아래의 **Hold a model at a joint**을 열고 관절(사람형은 `rightHand` 같은 신체 부위 이름도 함께 보인다)과 모델을 고른 뒤 재생하거나 눈금자를 끈다. 뷰의 핸들을 끌어 위치를 정한다. **Move**와 **Rotate**(또는 W, E 키)로 이동과 회전을 바꾸며, **Offset**과 **Rotation**에 숫자를 적어도 된다. 이름을 입력하고 **Save attach point**를 누르면 관절, 간격, 회전을 모델의 `.import` 파일에 저장한다. 그 뒤로 저장된 지점을 바꾸면 바로 저장되고, **Undo import change**로 마지막 변경을 되돌린다. 게임 코드는 이름으로 지점을 찾아 `asset::attachPlace`로 물건을 놓는다. 창에서 든 모델은 미리보기일 뿐이다."
+msgid "To see a character holding something, open **Hold a model at a joint** below the timeline, then pick a joint (a humanoid's are also listed by body part, such as `rightHand`) and a model, and play or drag along the ruler. Drag the handle in the view to place it, with **Move** or **Rotate** (or the W and E keys), or type numbers under **Offset** and **Rotation**. Type a name and press **Save attach point** to keep the joint, offset and rotation in the model's `.import` file. Changes to a saved point are then saved at once, and **Undo import change** takes the last one back. Game code asks for the point by name and places things there with `asset::attachPlace`. The model held in the window is only a preview until you press **Hold it in the game**."
+msgstr "캐릭터가 물건을 든 모습을 보려면 타임라인 아래의 **Hold a model at a joint**을 열고 관절(사람형은 `rightHand` 같은 신체 부위 이름도 함께 보인다)과 모델을 고른 뒤 재생하거나 눈금자를 끈다. 뷰의 핸들을 끌어 위치를 정한다. **Move**와 **Rotate**(또는 W, E 키)로 이동과 회전을 바꾸며, **Offset**과 **Rotation**에 숫자를 적어도 된다. 이름을 입력하고 **Save attach point**를 누르면 관절, 간격, 회전을 모델의 `.import` 파일에 저장한다. 그 뒤로 저장된 지점을 바꾸면 바로 저장되고, **Undo import change**로 마지막 변경을 되돌린다. 게임 코드는 이름으로 지점을 찾아 `asset::attachPlace`로 물건을 놓는다. 창에서 든 모델은 **Hold it in the game**을 누르기 전까지 미리보기일 뿐이다."
+
+msgid "**Hold it in the game** makes the character hold the model in the game and in scenes too, without game code. It saves the attach point if you haven't, and a `hold` line in the model's `.import` file. Each held model is listed below, where you can change the model and its attach point, and choose the events that show and hide it under **Starts on event** and **Ends on event**: without them it is always held. Take out the line with **Remove**."
+msgstr "**Hold it in the game**을 누르면 게임과 씬에서도 게임 코드 없이 캐릭터가 그 모델을 든다. 부착 지점을 아직 저장하지 않았으면 저장하고, 모델의 `.import` 파일에 `hold` 줄을 쓴다. 든 모델은 아래에 하나씩 나온다. 여기서 모델과 부착 지점을 바꾸고, **Starts on event**와 **Ends on event**에서 모델을 보이고 숨길 이벤트를 고른다. 이벤트가 없으면 언제나 들고 있다. **Remove**를 누르면 줄을 지운다."
 
 msgid "**Weapon trails.** With the weapon held, press **Add weapon trail**. It saves an attach point at the weapon's base and one at its tip, along its longest side, and adds a trail between them. Where they don't fit, pick one under **Attach point** and drag it in the view: **Keep the held model in place** is on then, so the weapon stays while the point moves."
 msgstr "**무기 궤적.** 무기를 쥐여 놓고 **Add weapon trail**을 누른다. 무기의 가장 긴 방향을 따라 밑동과 끝에 부착 지점을 하나씩 저장하고 그 사이에 궤적을 만든다. 맞지 않으면 **Attach point**에서 지점을 골라 뷰에서 끈다. 이때 **Keep the held model in place**가 켜져 있어, 지점을 옮겨도 무기는 그대로 있다."
@@ -1066,4 +1069,3 @@ msgstr "`--script <file>`, `--check-edits`, `--debug-layer`, `--version`"
 
 msgid "Test script (one line per frame), compare the scene with its recorded edit operations every frame, graphics debug layer, print the version"
 msgstr "시험 스크립트(프레임당 한 줄), 매 프레임 씬을 기록된 편집 작업과 비교, 그래픽 디버그 레이어, 버전 출력"
-

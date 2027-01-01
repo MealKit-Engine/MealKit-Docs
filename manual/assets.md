@@ -156,14 +156,17 @@ Both are only drawn: they are never part of the game's rules or the content hash
 @format import 1
 attach blade_base 0 0.1 0 0 0 0 hand.R
 attach blade_tip 0 1.1 0 0 0 0 hand.R
+attach grip 0 0.05 0 0 0 0 hand.R
 trail blade_base blade_tip 0.25 #9FE8FF add on SwordOn off SwordOff
 effect sparks blade_tip on SwordOn off SwordOff
 effect aura blade_base
+hold models/weapons/sword.glb grip on Draw off Sheathe stay
 ```
 
 - `attach <name> <x y z> <rotation x y z> <joint>`: a place on the model, in meters and degrees from the joint, which MkRender writes with **Save attach point**. For a model without a skeleton, such as a sword of its own, write `-` as the joint.
 - `effect <effect> <attach point>`: plays `assets/effects/<effect>.fx` there, turning with the joint.
 - `trail <attach point> <attach point> <seconds> <color>`: a ribbon between the two points that fades within that time (up to 10 seconds). Add a second color for its end, `add` to make it glow, and `picture <file>` for a picture under `assets`: its top is the blade as it is now, its bottom the end of the trail, and its left side lies at the first attach point.
+- `hold <model> <attach point>`: keeps another model there, such as a sword in the hand, turned with the point and at the character's size. Its own effects and trails play with the character's events. What the held model itself holds is left out. MkRender writes the line with **Hold it in the game** ({doc}`scene_editor`), and an exported game packs the model.
 - `on <event>` and `off <event>`: the `event` lines of the character's `.anim` file that start and end it. Without `on` it always plays. When the animation state that started it ends, it ends too, so an attack that is broken off leaves nothing behind; write `stay` at the end of the line to keep it until `off`.
 
 ```text
