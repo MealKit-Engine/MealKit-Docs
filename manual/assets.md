@@ -21,8 +21,9 @@ Put a `.vrm` file (VRM 0.x or 1.0, for example from VRoid Studio) under `assets/
 - **Bones** have their standard names: `asset::humanJoint(model.vrm, "head")` gives the joint, whatever the author called it.
 - **Eyes**: `asset::lookAt(model, target, pose, weights)` turns them to a place, by as much as the author allows. Call it on the pose before drawing, like IK. The target is in the model's skeleton space.
 - **Direction**: every avatar faces forward (+z). A VRM 1.0 looks the other way in its file and is turned while loading, and so are the animation files you add to it.
+- **Spring bones**: hair, tails and skirts swing as the author set them up, and stay out of the body's spheres and capsules ([swinging hair and skirts](#swinging-hair-and-skirts)).
 
-Not read yet: spring bones (hair and skirts that swing), expressions that change colors or move textures, and the author's license. MToon materials keep their toon shading and outlines (see [material features](#material-features)), but not their rim light, matcap or moving textures.
+Not read yet: expressions that change colors or move textures, and the author's license. MToon materials keep their toon shading and outlines (see [material features](#material-features)), but not their rim light, matcap or moving textures.
 
 :::{note}
 A VRM file names its author and license. The engine doesn't check them. Read them in the program the avatar comes from or on the page you got it from before you put an avatar in a game: some forbid sharing the file, violent scenes or commercial use.
@@ -85,6 +86,34 @@ state move
 
 `clip` plays one clip; `blend <parameter>` followed by indented `clip value` lines blends clips by a parameter (for example `speed`). `->` lines are transitions, checked in order, and the first one that holds wins: compare a parameter with `> < >= <= == !=`, `grounded` / `!grounded` for on and off, `end` when a non-looping clip has finished, join conditions with `and`, or `on <trigger>` for one-off triggers. `blendIn` cross-fades into the state, `loop false` plays a clip once, `speed` changes the playback speed. `event <point> <reaction>` plays a feedback reaction at the character at that point of the clip's cycle (0 to below 1): the reaction's sound and effect. Game view code sets the parameters every frame and calls `asset::updateAnim` and `asset::animPose` (`AnimParams::set("speed", ...)`, `AnimParams::trigger("attack")`); the sandbox pawns use the `pawn` set with `speed`, `grounded` and a `push` trigger. Changes to the files apply while the game runs. Like clips, states are only drawn and never change the game's rules.
 
+**Animation layers**: a layer plays on top of the states, for example an attack with the upper body while the legs keep running. Write it in the same `.anim` file, after the character's own states:
+
+```text
+layer upper
+  mask spine
+state none
+  empty
+  -> shoot on fire
+state shoot
+  clip shoot
+  loop false
+  -> none if end
+
+layer breath
+  additive
+state breathe
+  clip breathe
+```
+
+- The states after a `layer` line belong to that layer, up to the next one, and work like the others: clips, blends, transitions and events. The first is the layer's entry state. Transitions stay inside the layer. Layers apply from top to bottom.
+- `mask <joint>` limits the layer to that joint and everything under it. `mask <joint> 0.5` does so by half. Write several lines to add joints or to leave some out (`mask head 0`); the nearest named joint above a bone counts. Without a mask the layer moves the whole body.
+- `empty` in place of a clip: the state shows what is under the layer. `blendIn` fades the layer in and out.
+- `weight <parameter>` sets how strongly the layer shows, from 0 to 1. A number works too. At 0 its events don't play.
+- `additive` adds the clip's movement to the pose under it instead of replacing it, for breathing, recoil or a flinch. The movement is counted from the clip's first frame. `additive <clip>` counts from the first frame of another clip: for aiming up and down, use `additive aim_center` and a state that blends `aim_down`, `aim_center` and `aim_up` by a `pitch` parameter.
+- Shape keys follow a layer whose clips move any, whatever its mask. `rootMotion` works only in the states before the first layer.
+
+The game code stays the same: every layer sees the same parameters and triggers. In multiplayer, set both from the simulation (the pawn's state and tick events), as for the other states, so every player sees the attack. A trigger is missed by someone who joins late; for something that lasts, such as aiming, use a parameter (`-> aim if aiming`). Hit boxes don't follow layers.
+
 **Blend spaces, IK and root motion**: `blend <x> <y>` with two parameters makes a 2D blend space: the indented lines are `clip x y` (`idle 0 0`, `walk 0 1`, `left -1 1`) and the clips are mixed by how close the two parameters are to each point. `rootMotion <joint>` names a root joint (`hips`) in a state: the clip's horizontal travel is taken out of the pose, so the character stays where the game put it, and `asset::animRootDelta` gives the travel of the last update. Add it to an `asset::RootOffset` (it eases back to zero) and draw the model displaced by it; the game's own movement never reads it. `asset::MotionWarp::make(clipTravel, wantedTravel)` turns and stretches that travel so a melee swing lands on its target. **Two-bone IK** (feet on terrain, hands on objects, aiming) is set up in `assets/tables/ik.table`: row id `<set>.<chain>` and the joint names **Root**, **Mid**, **Tip** (thigh, knee, ankle), an optional **Pole** direction the knee bends towards, a default **Weight** and the **Ankle** height above the sole. Game view code finds the chain with `asset::IkChains::find`, picks a target (`asset::groundTarget` for a foot, with the terrain height under it) and calls `asset::solveTwoBone` on the pose before drawing. All three are view side only and never change the game's rules.
 
 When the game itself should move the character as far as the clip does, write `rootMotion <joint> sim`. The travel is taken out of the pose and nothing is added when drawing, because the simulation plays the same clip's movement from `assets/tables/motion.table` ({doc}`game_code`). `rootMotion <joint> sim y` takes the up and down travel out too, for rows with **Vertical**.
@@ -95,6 +124,22 @@ When the game itself should move the character as far as the clip does, write `r
 **Mouth shapes**: for a sound event with `mouth true` ({doc}`sound`), `audio.mouthShapeOf("guard")` gives the shape of the lips while the character guard says a line: how much of **a, i, u, e, o** is heard in the recording. It works in any language, and there is nothing to prepare. `asset::setMouth(model.morphs, weights, shape)` puts it on the face. It finds the shape keys by the names that VRM, Oculus, VRChat, VRoid, MMD and ARKit faces use, or moves a single key called `mouthOpen`. `asset::talkShape(seconds, seed)` makes up a talking mouth when there is no recording. The `dialogue` module does this for the lines of its scripts.
 
 **Cloth**: a material with the **Cloth reach** feature in Blender swings: a character's cape follows the body and slides over it, a flag on a scene object moves in the wind. For scene objects, keep one `asset::DeformStates` in the view, call `begin(viewTime, wind)` once per frame and pass it to `render::addModel` with the object's id. The scene view of the editor moves cloth too. Cloth touches the body it hangs on and the floor height you give it, not the walls or other characters.
+
+(swinging-hair-and-skirts)=
+**Swinging hair, tails and skirts**: bones of a model can swing after the character. A VRM avatar brings them along. For any other model with a skeleton, or to change an avatar's, write lines in the `.import` file next to the model (`models/hero.glb.import`, the file MkRender also keeps its import settings in):
+
+```
+@format import 1
+spring 1.5 0.4 0.1 0.02 hair_root
+spring 0.8 0.3 0.3 0.03 skirt front
+springcollider 0 0 0  0 0.15 0.02  0.1 head
+```
+
+- `spring <stiffness> <drag> <gravity> <radius> <bone>`: this bone and all bones below it swing. Stiffness pulls them back to the animated pose (0.5 is loose, 4 is stiff), drag from 0 to 1 stops them sooner, gravity from 0 to about 1 makes them hang, and the radius in meters is how thick they are against the colliders. When two lines cover the same bone, the later one counts.
+- `springcollider <x y z> <x y z> <radius> <bone>`: a capsule between two points that moves with the bone and keeps the swinging bones out. Give the same point twice for a sphere. The points are in meters from the bone, along its own axes.
+- `springs off`: leaves out the spring bones of a VRM file.
+
+The editor shows a changed file at once. The bones swing wherever a model is drawn with its `asset::DeformState`, as cloth does: `render::addDeformed`, `render::addModel` with `DeformStates`, or `SceneDraw` with `options.deforms`. Check `model.deforms()` to see whether a model needs that. Without it they keep the animated pose. A character that runs fast swings its hair less than the VRM specification says, so that it doesn't fly level behind it all the time. Wind does not move spring bones. Like cloth, they are only drawn: they never change the game's rules, replays or what other players' games compute, so each player may see a strand in a slightly different place. Don't use them for anything a rule depends on.
 
 Both are only drawn: they are never part of the game's rules or the content hash, and two players may see a different fold.
 

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 06:27+0000\n"
+"POT-Creation-Date: 2027-01-01 07:16+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -69,8 +69,11 @@ msgstr "**눈**: `asset::lookAt(model, target, pose, weights)`는 제작자가 �
 msgid "**Direction**: every avatar faces forward (+z). A VRM 1.0 looks the other way in its file and is turned while loading, and so are the animation files you add to it."
 msgstr "**방향**: 아바타는 모두 앞(+z)을 본다. VRM 1.0은 파일 안에서 반대쪽을 보므로 불러올 때 돌리고, 그 아바타에 더한 애니메이션 파일도 함께 돌린다."
 
-msgid "Not read yet: spring bones (hair and skirts that swing), expressions that change colors or move textures, and the author's license. MToon materials keep their toon shading and outlines (see [material features](#material-features)), but not their rim light, matcap or moving textures."
-msgstr "아직 읽지 않는 것: 스프링 본(흔들리는 머리카락과 치마), 색을 바꾸거나 텍스처를 움직이는 표정, 제작자의 라이선스. MToon 머티리얼은 툰 셰이딩과 외곽선을 그대로 쓰지만([머티리얼 기능](#material-features) 참고), 림 라이트, 매트캡, 움직이는 텍스처는 쓰지 않는다."
+msgid "**Spring bones**: hair, tails and skirts swing as the author set them up, and stay out of the body's spheres and capsules ([swinging hair and skirts](#swinging-hair-and-skirts))."
+msgstr "**스프링 본**: 머리카락, 꼬리, 치마가 제작자가 설정한 대로 흔들리고, 몸에 붙은 구와 캡슐 안으로 들어가지 않는다([흔들리는 머리카락과 치마](#swinging-hair-and-skirts))."
+
+msgid "Not read yet: expressions that change colors or move textures, and the author's license. MToon materials keep their toon shading and outlines (see [material features](#material-features)), but not their rim light, matcap or moving textures."
+msgstr "아직 읽지 않는 것: 색을 바꾸거나 텍스처를 움직이는 표정, 제작자의 라이선스. MToon 머티리얼은 툰 셰이딩과 외곽선은 그대로 나오지만([머티리얼 기능](#material-features)) 림 라이트, 매트캡, 움직이는 텍스처는 나오지 않는다."
 
 msgid "A VRM file names its author and license. The engine doesn't check them. Read them in the program the avatar comes from or on the page you got it from before you put an avatar in a game: some forbid sharing the file, violent scenes or commercial use."
 msgstr "VRM 파일에는 제작자와 라이선스가 적혀 있지만 엔진은 확인하지 않는다. 아바타를 게임에 넣기 전에 아바타를 만든 프로그램이나 내려받은 페이지에서 직접 읽어 본다. 파일 공유, 폭력적인 장면, 상업적 이용을 금지하는 것도 있다."
@@ -192,6 +195,61 @@ msgstr ""
 msgid "`clip` plays one clip; `blend <parameter>` followed by indented `clip value` lines blends clips by a parameter (for example `speed`). `->` lines are transitions, checked in order, and the first one that holds wins: compare a parameter with `> < >= <= == !=`, `grounded` / `!grounded` for on and off, `end` when a non-looping clip has finished, join conditions with `and`, or `on <trigger>` for one-off triggers. `blendIn` cross-fades into the state, `loop false` plays a clip once, `speed` changes the playback speed. `event <point> <reaction>` plays a feedback reaction at the character at that point of the clip's cycle (0 to below 1): the reaction's sound and effect. Game view code sets the parameters every frame and calls `asset::updateAnim` and `asset::animPose` (`AnimParams::set(\"speed\", ...)`, `AnimParams::trigger(\"attack\")`); the sandbox pawns use the `pawn` set with `speed`, `grounded` and a `push` trigger. Changes to the files apply while the game runs. Like clips, states are only drawn and never change the game's rules."
 msgstr "`clip`은 클립 하나를 재생한다. `blend <파라미터>` 아래에 `클립 값` 줄을 들여 쓰면 파라미터(예: `speed`)로 클립을 섞는다. `->` 줄은 전환이고 순서대로 검사해 처음 맞는 것이 이긴다: 파라미터를 `> < >= <= == !=`로 비교, 켜고 끄는 값은 `grounded` / `!grounded`, 반복하지 않는 클립이 끝나면 `end`, 조건은 `and`로 잇고, 한 번짜리 트리거는 `on <트리거>`. `blendIn`은 상태로 들어갈 때 섞는 시간, `loop false`는 클립을 한 번만 재생, `speed`는 재생 속도다. `event <위치> <연출>`은 클립 주기의 그 위치(0 이상 1 미만)에서 캐릭터 위치에 연출을 낸다: 그 연출의 소리와 효과. 게임 화면 코드는 매 프레임 파라미터를 넣고 `asset::updateAnim`과 `asset::animPose`를 부른다(`AnimParams::set(\"speed\", ...)`, `AnimParams::trigger(\"attack\")`). sandbox의 Pawn은 `speed`, `grounded`, `push` 트리거로 `pawn` 세트를 쓴다. 파일을 고치면 게임이 도는 중에도 바로 반영된다. 클립처럼 상태도 보이기만 하고 게임 규칙은 바꾸지 않는다."
 
+msgid "**Animation layers**: a layer plays on top of the states, for example an attack with the upper body while the legs keep running. Write it in the same `.anim` file, after the character's own states:"
+msgstr "**애니메이션 레이어**: 레이어는 상태 위에서 재생된다. 예를 들어 다리는 계속 달리면서 상체로 공격할 수 있다. 같은 `.anim` 파일에서 캐릭터의 상태들 뒤에 적는다."
+
+msgid ""
+"layer upper\n"
+"  mask spine\n"
+"state none\n"
+"  empty\n"
+"  -> shoot on fire\n"
+"state shoot\n"
+"  clip shoot\n"
+"  loop false\n"
+"  -> none if end\n"
+"\n"
+"layer breath\n"
+"  additive\n"
+"state breathe\n"
+"  clip breathe\n"
+msgstr ""
+"layer upper\n"
+"  mask spine\n"
+"state none\n"
+"  empty\n"
+"  -> shoot on fire\n"
+"state shoot\n"
+"  clip shoot\n"
+"  loop false\n"
+"  -> none if end\n"
+"\n"
+"layer breath\n"
+"  additive\n"
+"state breathe\n"
+"  clip breathe\n"
+
+msgid "The states after a `layer` line belong to that layer, up to the next one, and work like the others: clips, blends, transitions and events. The first is the layer's entry state. Transitions stay inside the layer. Layers apply from top to bottom."
+msgstr "`layer` 줄 뒤의 상태는 다음 `layer` 줄까지 그 레이어에 속하고, 클립, 블렌드, 전환, 이벤트를 다른 상태와 똑같이 쓴다. 첫 상태가 레이어의 시작 상태다. 전환은 레이어 안에서만 일어난다. 레이어는 위에서 아래 순서로 적용된다."
+
+msgid "`mask <joint>` limits the layer to that joint and everything under it. `mask <joint> 0.5` does so by half. Write several lines to add joints or to leave some out (`mask head 0`); the nearest named joint above a bone counts. Without a mask the layer moves the whole body."
+msgstr "`mask <관절>`은 레이어를 그 관절과 그 아래 전체로 제한한다. `mask <관절> 0.5`는 절반만 적용한다. 여러 줄을 써서 관절을 더하거나 뺄 수 있다(`mask head 0`). 뼈에서 위로 올라가며 가장 가까운, 이름이 적힌 관절의 값을 따른다. 마스크가 없으면 레이어가 몸 전체를 움직인다."
+
+msgid "`empty` in place of a clip: the state shows what is under the layer. `blendIn` fades the layer in and out."
+msgstr "클립 대신 `empty`를 쓰면 그 상태에서는 레이어 아래의 자세가 그대로 보인다. `blendIn`으로 레이어가 서서히 나타나고 사라진다."
+
+msgid "`weight <parameter>` sets how strongly the layer shows, from 0 to 1. A number works too. At 0 its events don't play."
+msgstr "`weight <파라미터>`는 레이어가 얼마나 강하게 보이는지를 0에서 1까지로 정한다. 숫자를 바로 써도 된다. 0이면 레이어의 이벤트도 재생되지 않는다."
+
+msgid "`additive` adds the clip's movement to the pose under it instead of replacing it, for breathing, recoil or a flinch. The movement is counted from the clip's first frame. `additive <clip>` counts from the first frame of another clip: for aiming up and down, use `additive aim_center` and a state that blends `aim_down`, `aim_center` and `aim_up` by a `pitch` parameter."
+msgstr "`additive`는 아래 자세를 바꿔치기하지 않고 클립의 움직임을 더한다. 숨쉬기, 반동, 움찔하는 동작에 쓴다. 움직임은 클립의 첫 프레임을 기준으로 잰다. `additive <클립>`은 다른 클립의 첫 프레임을 기준으로 잰다. 위아래로 조준하려면 `additive aim_center`를 쓰고, `aim_down`, `aim_center`, `aim_up`을 `pitch` 파라미터로 블렌드하는 상태를 둔다."
+
+msgid "Shape keys follow a layer whose clips move any, whatever its mask. `rootMotion` works only in the states before the first layer."
+msgstr "셰이프 키를 움직이는 클립이 있는 레이어는 마스크와 관계없이 셰이프 키도 움직인다. `rootMotion`은 첫 레이어보다 앞에 있는 상태에서만 쓸 수 있다."
+
+msgid "The game code stays the same: every layer sees the same parameters and triggers. In multiplayer, set both from the simulation (the pawn's state and tick events), as for the other states, so every player sees the attack. A trigger is missed by someone who joins late; for something that lasts, such as aiming, use a parameter (`-> aim if aiming`). Hit boxes don't follow layers."
+msgstr "게임 코드는 바꾸지 않아도 된다. 모든 레이어가 같은 파라미터와 트리거를 본다. 멀티플레이에서는 다른 상태와 마찬가지로 둘 다 시뮬레이션의 값(폰의 상태와 틱 이벤트)으로 정해야 모든 플레이어에게 공격이 보인다. 늦게 들어온 플레이어는 지나간 트리거를 받지 못하므로, 조준처럼 계속되는 동작에는 파라미터를 쓴다(`-> aim if aiming`). 히트 박스는 레이어를 따라 움직이지 않는다."
+
 msgid "**Blend spaces, IK and root motion**: `blend <x> <y>` with two parameters makes a 2D blend space: the indented lines are `clip x y` (`idle 0 0`, `walk 0 1`, `left -1 1`) and the clips are mixed by how close the two parameters are to each point. `rootMotion <joint>` names a root joint (`hips`) in a state: the clip's horizontal travel is taken out of the pose, so the character stays where the game put it, and `asset::animRootDelta` gives the travel of the last update. Add it to an `asset::RootOffset` (it eases back to zero) and draw the model displaced by it; the game's own movement never reads it. `asset::MotionWarp::make(clipTravel, wantedTravel)` turns and stretches that travel so a melee swing lands on its target. **Two-bone IK** (feet on terrain, hands on objects, aiming) is set up in `assets/tables/ik.table`: row id `<set>.<chain>` and the joint names **Root**, **Mid**, **Tip** (thigh, knee, ankle), an optional **Pole** direction the knee bends towards, a default **Weight** and the **Ankle** height above the sole. Game view code finds the chain with `asset::IkChains::find`, picks a target (`asset::groundTarget` for a foot, with the terrain height under it) and calls `asset::solveTwoBone` on the pose before drawing. All three are view side only and never change the game's rules."
 msgstr "**블렌드 공간, IK, 루트 모션**: 파라미터 둘로 `blend <x> <y>`를 쓰면 2D 블렌드 공간이다. 들여 쓴 줄은 `클립 x y`(`idle 0 0`, `walk 0 1`, `left -1 1`)이고, 두 파라미터가 각 점에 가까운 정도로 클립을 섞는다. 상태에 `rootMotion <관절>`로 루트 관절(`hips`)을 적으면 클립의 수평 이동이 포즈에서 빠져서 캐릭터는 게임이 놓은 자리에 머물고, `asset::animRootDelta`가 마지막 갱신의 이동량을 준다. 이 값을 `asset::RootOffset`에 더하고(0으로 서서히 돌아온다) 모델을 그만큼 옮겨 그린다. 게임의 실제 이동은 이 값을 읽지 않는다. `asset::MotionWarp::make(클립이동, 원하는이동)`은 그 이동을 돌리고 늘려서 근접 공격이 목표에 닿게 한다. **투 본 IK**(지형 위의 발, 물건 위의 손, 조준)는 `assets/tables/ik.table`에서 정한다: 행 id는 `<세트>.<체인>`, 관절 이름 **Root**, **Mid**, **Tip**(허벅지, 무릎, 발목), 무릎이 굽는 쪽 **Pole** 방향(선택), 기본 **Weight**, 발바닥 위 **Ankle** 높이. 게임 뷰 코드가 `asset::IkChains::find`로 체인을 찾고, 목표를 정하고(발은 그 아래 지형 높이로 `asset::groundTarget`), 그리기 전에 포즈에 `asset::solveTwoBone`을 부른다. 셋 다 뷰 쪽에서만 쓰이고 게임 규칙은 바꾸지 않는다."
 
@@ -209,6 +267,32 @@ msgstr "**입 모양**: `mouth true`인 사운드 이벤트({doc}`sound`)에서�
 
 msgid "**Cloth**: a material with the **Cloth reach** feature in Blender swings: a character's cape follows the body and slides over it, a flag on a scene object moves in the wind. For scene objects, keep one `asset::DeformStates` in the view, call `begin(viewTime, wind)` once per frame and pass it to `render::addModel` with the object's id. The scene view of the editor moves cloth too. Cloth touches the body it hangs on and the floor height you give it, not the walls or other characters."
 msgstr "**천**: Blender에서 **Cloth reach** 기능을 준 재질은 흔들린다. 캐릭터의 망토는 몸을 따라가며 몸 위로 미끄러지고, 씬 물체의 깃발은 바람에 움직인다. 씬 물체에는 뷰에 `asset::DeformStates` 하나를 두고, 프레임마다 `begin(viewTime, wind)`를 한 번 부른 뒤 물체의 id와 함께 `render::addModel`에 넘긴다. 에디터의 씬 뷰도 천을 움직인다. 천은 자기가 달린 몸과 넘겨준 바닥 높이에만 닿고, 벽이나 다른 캐릭터에는 닿지 않는다."
+
+msgid "**Swinging hair, tails and skirts**: bones of a model can swing after the character. A VRM avatar brings them along. For any other model with a skeleton, or to change an avatar's, write lines in the `.import` file next to the model (`models/hero.glb.import`, the file MkRender also keeps its import settings in):"
+msgstr "**흔들리는 머리카락, 꼬리, 치마**: 모델의 뼈가 캐릭터의 움직임을 뒤따라 흔들리게 할 수 있다. VRM 아바타에는 이 설정이 들어 있다. 스켈레톤이 있는 다른 모델에 쓰거나 아바타의 설정을 바꾸려면 모델 옆의 `.import` 파일에 줄을 쓴다(`models/hero.glb.import`. MkRender가 임포트 설정을 저장하는 그 파일이다)."
+
+msgid ""
+"@format import 1\n"
+"spring 1.5 0.4 0.1 0.02 hair_root\n"
+"spring 0.8 0.3 0.3 0.03 skirt front\n"
+"springcollider 0 0 0  0 0.15 0.02  0.1 head\n"
+msgstr ""
+"@format import 1\n"
+"spring 1.5 0.4 0.1 0.02 hair_root\n"
+"spring 0.8 0.3 0.3 0.03 skirt front\n"
+"springcollider 0 0 0  0 0.15 0.02  0.1 head\n"
+
+msgid "`spring <stiffness> <drag> <gravity> <radius> <bone>`: this bone and all bones below it swing. Stiffness pulls them back to the animated pose (0.5 is loose, 4 is stiff), drag from 0 to 1 stops them sooner, gravity from 0 to about 1 makes them hang, and the radius in meters is how thick they are against the colliders. When two lines cover the same bone, the later one counts."
+msgstr "`spring <강성> <감쇠> <중력> <반지름> <뼈>`: 이 뼈와 그 아래의 모든 뼈가 흔들린다. 강성은 애니메이션된 자세로 되돌리는 힘이고(0.5는 느슨하고 4는 뻣뻣하다), 0에서 1 사이의 감쇠는 클수록 빨리 멈추게 하며, 0에서 1 정도의 중력은 아래로 처지게 한다. 미터 단위의 반지름은 콜라이더에 닿을 때의 굵기다. 두 줄이 같은 뼈에 해당하면 나중 줄을 따른다."
+
+msgid "`springcollider <x y z> <x y z> <radius> <bone>`: a capsule between two points that moves with the bone and keeps the swinging bones out. Give the same point twice for a sphere. The points are in meters from the bone, along its own axes."
+msgstr "`springcollider <x y z> <x y z> <반지름> <뼈>`: 두 점 사이의 캡슐로, 뼈와 함께 움직이며 흔들리는 뼈를 밀어낸다. 같은 점을 두 번 쓰면 구가 된다. 점은 뼈에서 잰 미터 단위 위치이고, 뼈 자신의 축을 따른다."
+
+msgid "`springs off`: leaves out the spring bones of a VRM file."
+msgstr "`springs off`: VRM 파일의 스프링 본을 쓰지 않는다."
+
+msgid "The editor shows a changed file at once. The bones swing wherever a model is drawn with its `asset::DeformState`, as cloth does: `render::addDeformed`, `render::addModel` with `DeformStates`, or `SceneDraw` with `options.deforms`. Check `model.deforms()` to see whether a model needs that. Without it they keep the animated pose. A character that runs fast swings its hair less than the VRM specification says, so that it doesn't fly level behind it all the time. Wind does not move spring bones. Like cloth, they are only drawn: they never change the game's rules, replays or what other players' games compute, so each player may see a strand in a slightly different place. Don't use them for anything a rule depends on."
+msgstr "에디터는 파일을 고치면 바로 보여 준다. 뼈는 천처럼 모델을 `asset::DeformState`와 함께 그리는 곳에서 흔들린다. `render::addDeformed`, `DeformStates`를 넘긴 `render::addModel`, `options.deforms`를 준 `SceneDraw`가 그렇다. 모델에 이것이 필요한지는 `model.deforms()`로 확인한다. 이것 없이 그리면 애니메이션된 자세 그대로다. 빨리 달리는 캐릭터의 머리카락은 VRM 사양보다 덜 흔들린다. 달리는 내내 뒤로 수평으로 날리지 않게 하기 위해서다. 바람은 스프링 본을 움직이지 않는다. 천과 마찬가지로 그리기만 하는 것이라 게임 규칙, 리플레이, 다른 플레이어의 게임이 계산하는 결과를 바꾸지 않는다. 그래서 플레이어마다 머리카락 위치가 조금 다르게 보일 수 있다. 규칙이 의존하는 것에는 쓰지 않는다."
 
 msgid "Both are only drawn: they are never part of the game's rules or the content hash, and two players may see a different fold."
 msgstr "둘 다 그리기만 한다. 게임 규칙이나 콘텐츠 해시에 절대 들어가지 않으므로, 두 플레이어가 보는 주름이 서로 다를 수 있다."
