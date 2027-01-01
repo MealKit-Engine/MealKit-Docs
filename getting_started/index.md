@@ -7,6 +7,7 @@ Install MealKit Engine, make your first project and add your first piece of game
 
 installing
 first_project
+anime_coop_game
 first_gameplay
 workflow
 editor_quick_start
