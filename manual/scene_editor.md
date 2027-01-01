@@ -118,6 +118,27 @@ In a co-edit session only the window that hosts changes prefabs.
 
 Objects placed by MkRender versions before 0.26 are plain copies without a link.
 
+## Scenes in scenes
+
+Build a large level from smaller scenes: a town from houses, a house from rooms. Several people can then work on one level, each in a file of their own.
+
+- **Place**: in **Assets > Scenes**, drag a scene into the viewport. To place one exactly where it was built, right-click it and choose **Place at the origin**. The placed scene is one **group** object with the scene's objects under it, so you move, turn, copy or delete it as one thing.
+- **Select**: a click in the viewport selects the whole placed scene. Click again to select the object under the mouse.
+- **Change the smaller scene**: select the placed scene and press **Open the placed scene** in the inspector, or double-click the file in **Assets**. When you save it, every scene that holds it is updated, also through another scene. In version control those files change too.
+- **Change one place only**: a value you change in the larger scene stays there, as with prefabs. **Apply to the placed scene** writes it to the smaller file, and **Revert to the scene's value** takes it back.
+- **Unpack scene** ends the link. The objects stay.
+
+The larger scene's file holds every object, so the game loads one file and needs no code for this. The smaller scene's environment (sky, fog, post processing) isn't used in the larger one. Its spawn points and cameras come along; delete those you don't want in the larger scene, and they stay deleted.
+
+Some things to know:
+
+- A scene can't hold itself, straight or through another scene.
+- Painted scatter layers stay where they were painted when you move the placed scene. Terrain and water boxes don't turn with it.
+- Joints, cameras and other fields that name an object find the first one with that name. If you place the same scene twice, rename the objects they use.
+- After a change made outside MkRender, such as a Git pull, run `--update-prefabs`. It updates placed scenes too.
+
+This needs MkRender 0.59.0 or newer, and the game needs an engine with scene module 0.11.0 or newer. An older engine draws a box where the group is.
+
 ## Terrain
 
 A terrain is a heightmap stretched over its object's box: black is the bottom of the box, white the top. Players stand and collide on it, and it goes into the multiplayer content check like models.
@@ -374,7 +395,7 @@ In the Stats window, **RenderDoc capture** takes a frame when MkRender was start
 | `--select <id>[,<id>...]` | Select objects |
 | `--frames <n>`, `--capture <png>` | Exit after n frames, saving a screenshot |
 | `--check-scene <file>` | Read and write a scene in memory and report whether it comes back the same |
-| `--check-prefabs <project>` | List broken prefab links, and scenes and prefabs that are behind. The exit code is 1 if there are any |
+| `--check-prefabs <project>` | List broken links to prefabs and placed scenes, and scenes and prefabs that are behind. The exit code is 1 if there are any |
 | `--update-prefabs <project>` | Bring those scenes and prefabs up to date without a window |
 | `--merge <base> <ours> <theirs>` | Merge two people's changes to a scene into the second file (above) |
 | `--check-terrain <png\|scatter>` | The same for a heightmap or scatter file |

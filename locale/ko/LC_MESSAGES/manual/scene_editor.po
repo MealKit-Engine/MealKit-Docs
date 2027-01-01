@@ -312,6 +312,48 @@ msgstr "공동 편집에서는 호스트 창만 프리팹을 바꾼다."
 msgid "Objects placed by MkRender versions before 0.26 are plain copies without a link."
 msgstr "0.26 이전의 MkRender로 배치한 물체는 연결이 없는 복사본이다."
 
+msgid "Scenes in scenes"
+msgstr "씬 안의 씬"
+
+msgid "Build a large level from smaller scenes: a town from houses, a house from rooms. Several people can then work on one level, each in a file of their own."
+msgstr "큰 레벨을 작은 씬으로 나누어 만든다. 집으로 마을을, 방으로 집을 만드는 식이다. 그러면 여러 사람이 각자의 파일에서 한 레벨을 함께 작업할 수 있다."
+
+msgid "**Place**: in **Assets > Scenes**, drag a scene into the viewport. To place one exactly where it was built, right-click it and choose **Place at the origin**. The placed scene is one **group** object with the scene's objects under it, so you move, turn, copy or delete it as one thing."
+msgstr "**놓기**: **Assets > Scenes**에서 씬을 뷰포트로 끈다. 만들었던 자리에 그대로 놓으려면 우클릭하고 **Place at the origin**을 고른다. 놓은 씬은 **group** 물체 하나이고 그 씬의 물체가 모두 그 아래에 있어서, 하나처럼 옮기고 돌리고 복사하고 지운다."
+
+msgid "**Select**: a click in the viewport selects the whole placed scene. Click again to select the object under the mouse."
+msgstr "**선택**: 뷰포트에서 클릭하면 놓은 씬 전체가 선택된다. 한 번 더 클릭하면 마우스 아래의 물체가 선택된다."
+
+msgid "**Change the smaller scene**: select the placed scene and press **Open the placed scene** in the inspector, or double-click the file in **Assets**. When you save it, every scene that holds it is updated, also through another scene. In version control those files change too."
+msgstr "**작은 씬 고치기**: 놓은 씬을 선택하고 인스펙터에서 **Open the placed scene**을 누르거나, **Assets**에서 파일을 더블클릭한다. 저장하면 그 씬이 들어 있는 모든 씬이 갱신되고, 다른 씬을 거쳐 들어 있는 경우도 마찬가지다. 버전 관리에서는 그 파일들도 함께 바뀐다."
+
+msgid "**Change one place only**: a value you change in the larger scene stays there, as with prefabs. **Apply to the placed scene** writes it to the smaller file, and **Revert to the scene's value** takes it back."
+msgstr "**한 곳만 고치기**: 프리팹처럼, 큰 씬에서 바꾼 값은 그 자리에 남는다. **Apply to the placed scene**은 그 값을 작은 씬의 파일에 쓰고, **Revert to the scene's value**는 원래 값으로 되돌린다."
+
+msgid "**Unpack scene** ends the link. The objects stay."
+msgstr "**Unpack scene**은 연결을 끊는다. 물체는 남는다."
+
+msgid "The larger scene's file holds every object, so the game loads one file and needs no code for this. The smaller scene's environment (sky, fog, post processing) isn't used in the larger one. Its spawn points and cameras come along; delete those you don't want in the larger scene, and they stay deleted."
+msgstr "큰 씬의 파일에 모든 물체가 들어 있어서 게임은 파일 하나만 읽고, 코드도 필요 없다. 작은 씬의 환경(하늘, 안개, 후처리)은 큰 씬에서 쓰이지 않는다. 시작 위치와 카메라는 함께 들어온다. 큰 씬에서 필요 없는 것은 지우면 되고, 지운 것은 다시 생기지 않는다."
+
+msgid "Some things to know:"
+msgstr "알아둘 점:"
+
+msgid "A scene can't hold itself, straight or through another scene."
+msgstr "씬은 직접이든 다른 씬을 거쳐서든 자기 자신을 담을 수 없다."
+
+msgid "Painted scatter layers stay where they were painted when you move the placed scene. Terrain and water boxes don't turn with it."
+msgstr "칠한 흩뿌리기 레이어는 놓은 씬을 옮겨도 칠한 자리에 남는다. 지형과 물 상자는 씬을 돌려도 함께 돌지 않는다."
+
+msgid "Joints, cameras and other fields that name an object find the first one with that name. If you place the same scene twice, rename the objects they use."
+msgstr "조인트, 카메라처럼 물체 이름을 적는 필드는 그 이름을 가진 첫 물체를 찾는다. 같은 씬을 두 번 놓으면 거기에 쓰이는 물체의 이름을 바꾼다."
+
+msgid "After a change made outside MkRender, such as a Git pull, run `--update-prefabs`. It updates placed scenes too."
+msgstr "Git pull처럼 MkRender 밖에서 파일이 바뀐 뒤에는 `--update-prefabs`를 실행한다. 놓은 씬도 함께 갱신한다."
+
+msgid "This needs MkRender 0.59.0 or newer, and the game needs an engine with scene module 0.11.0 or newer. An older engine draws a box where the group is."
+msgstr "MkRender 0.59.0 이상이 필요하고, 게임에는 scene 모듈 0.11.0 이상이 든 엔진이 필요하다. 그보다 오래된 엔진은 그룹 자리에 상자를 그린다."
+
 msgid "Terrain"
 msgstr "지형"
 
@@ -786,8 +828,8 @@ msgstr "씬을 메모리에서 읽고 써 보고 그대로 돌아오는지 알�
 msgid "`--check-prefabs <project>`"
 msgstr "`--check-prefabs <project>`"
 
-msgid "List broken prefab links, and scenes and prefabs that are behind. The exit code is 1 if there are any"
-msgstr "끊어진 프리팹 연결과 뒤처진 씬·프리팹을 알려 준다. 하나라도 있으면 종료 코드가 1이다"
+msgid "List broken links to prefabs and placed scenes, and scenes and prefabs that are behind. The exit code is 1 if there are any"
+msgstr "프리팹과 놓은 씬의 깨진 연결, 그리고 뒤처진 씬과 프리팹을 나열한다. 하나라도 있으면 종료 코드가 1이다"
 
 msgid "`--update-prefabs <project>`"
 msgstr "`--update-prefabs <project>`"
@@ -850,4 +892,3 @@ msgstr "`--script <file>`, `--check-edits`, `--debug-layer`, `--version`"
 
 msgid "Test script (one line per frame), compare the scene with its recorded edit operations every frame, graphics debug layer, print the version"
 msgstr "시험 스크립트(프레임당 한 줄), 매 프레임 씬을 기록된 편집 작업과 비교, 그래픽 디버그 레이어, 버전 출력"
-
