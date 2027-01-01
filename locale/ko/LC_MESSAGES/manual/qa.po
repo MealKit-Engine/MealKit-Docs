@@ -1,0 +1,70 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 04:32+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ko\n"
+"Language-Team: ko <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Testing with MkQA"
+msgstr "MkQA로 테스트하기"
+
+#, python-brace-format
+msgid "MkQA is the testing tool: it shows a game's bug reports, crash reports and replays, runs its tests and keeps what each build did. Install it on MkManager's **Tools** page ({doc}`projects`), then open it from there, from a project's **More > Open with Tool**, or from the editor's **Tools** menu. **Help > Manual** (`Shift+F1`) in MkQA opens this page."
+msgstr "MkQA는 테스트 도구다. 게임의 버그 리포트, 크래시 리포트, 리플레이를 보여 주고, 테스트를 실행하고, 빌드마다의 결과를 남긴다. MkManager의 **도구** 페이지에서 설치하고({doc}`projects`), 거기서, 프로젝트의 **더 보기 > 도구로 열기**에서, 또는 에디터의 **도구** 메뉴에서 연다. MkQA의 **도움말 > 매뉴얼**(`Shift+F1`)은 이 페이지를 연다."
+
+msgid "Your first test"
+msgstr "첫 테스트"
+
+msgid "Open **Tests**, press **New Test...** and keep the kind **Gameplay test**. Give it a name and a length (`5s` or a number of ticks). The bot plays, unless you name an input recording in `tests/`."
+msgstr "**테스트**를 열고 **새 테스트...**를 눌러 종류는 **게임플레이 테스트** 그대로 둔다. 이름과 길이(`5s` 또는 틱 수)를 준다. `tests/`의 입력 녹화를 지정하지 않으면 봇이 플레이한다."
+
+msgid "Under **Checks**, say what must be true: a time, a field of the game's state (**...** lists them with their values) and the value it must have. Press **+**."
+msgstr "**검사**에 참이어야 할 것을 적는다: 시점, 게임 상태의 필드(**...**가 값과 함께 나열한다), 가져야 할 값. **+**를 누른다."
+
+msgid "Press **Run**. When the game isn't built yet, MkQA asks to **Build and Run**. **Build Log** shows what the build prints; when a build fails, it opens by itself."
+msgstr "**실행**을 누른다. 게임이 아직 빌드되지 않았으면 MkQA가 **빌드 후 실행**을 묻는다. **빌드 로그**에 빌드가 출력하는 내용이 나오고, 빌드가 실패하면 저절로 열린다."
+
+#, python-brace-format
+msgid "The format of the file behind it, `tests/<name>.scenario`, is in {doc}`game_code`."
+msgstr "그 뒤에 있는 파일 `tests/<name>.scenario`의 형식은 {doc}`game_code`에 있다."
+
+msgid "When a test fails"
+msgstr "테스트가 실패하면"
+
+msgid "The failing check is marked in the list of checks, with the value the game had. **Open at Tick** opens the editor, plays the test up to the first failing check and pauses there (engine 0.9.75). When the bot plays the test, MkQA first runs it once more to record what the bot did."
+msgstr "검사 목록에서 실패한 검사에 표시가 되고 게임이 가졌던 값이 나온다. **틱에서 열기**는 에디터를 열어 첫 번째로 실패한 검사까지 테스트를 재생하고 멈춘다(엔진 0.9.75). 봇이 플레이하는 테스트는 MkQA가 먼저 한 번 더 실행해서 봇이 한 일을 녹화한다."
+
+msgid "The list keeps each test's last outcome when you close MkQA. A result from before the code changed says **older build**; run the test again to see how it is now."
+msgstr "목록은 MkQA를 닫아도 테스트마다 마지막 결과를 유지한다. 코드가 바뀌기 전의 결과에는 **이전 빌드**라고 나온다. 지금 어떤지 보려면 테스트를 다시 실행한다."
+
+msgid "A screen check or a scene picture needs another tool (MkUI or MkRender). Without it the test **can't run**, which is not counted as a failure in the window, and **Install** on the test gets the tool through MkManager. On the command line it still fails the run."
+msgstr "화면 검사나 씬 그림에는 다른 도구(MkUI 또는 MkRender)가 필요하다. 없으면 테스트는 **실행할 수 없음**이 되는데, 창에서는 실패로 세지 않으며, 테스트의 **설치**가 MkManager로 도구를 설치한다. 명령줄에서는 여전히 실행이 실패한다."
+
+msgid "Bug reports, crashes and replays"
+msgstr "버그 리포트, 크래시, 리플레이"
+
+#, python-brace-format
+msgid "Press `F9` in the game to save a bug report. **Reports** lists them with crashes and finished matches. **Open in Editor** plays the report's recording and pauses where it was made, and **Save as Scenario** turns it into a test. See {ref}`Working on reports as a team <reports-as-a-team>`. Crash reports of shipped games: {doc}`building_and_shipping`."
+msgstr "게임에서 `F9`를 누르면 버그 리포트가 저장된다. **리포트**에 크래시, 끝난 매치와 함께 나열된다. **에디터에서 열기**는 리포트의 녹화를 재생해 리포트를 만든 지점에서 멈추고, **시나리오로 저장**은 테스트로 만든다. {ref}`팀으로 리포트 다루기 <reports-as-a-team>`를 본다. 출시한 게임의 크래시 리포트는 {doc}`building_and_shipping`에 있다."
+
+msgid "More"
+msgstr "더 보기"
+
+#, python-brace-format
+msgid "Suites, variants, random input, the multiplayer test, finding the change that broke a test and running tests without a window are under {ref}`Scenario tests <tests-in-mkqa>`."
+msgstr "스위트, 변형, 무작위 입력, 멀티플레이 테스트, 테스트를 깨뜨린 변경 찾기, 창 없이 테스트 실행하기는 {ref}`시나리오 테스트 <tests-in-mkqa>`에 있다."
+

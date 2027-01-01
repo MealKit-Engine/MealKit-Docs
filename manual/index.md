@@ -25,5 +25,6 @@ composing_a_game
 building_and_shipping
 making_mods
 performance
+qa
 tools
 ```
