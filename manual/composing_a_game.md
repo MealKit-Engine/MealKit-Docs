@@ -87,6 +87,8 @@ amount 4
 
 With several players everyone sees the same conversation. Any of them can go on or choose, and the first press counts. `lineTime` and `choiceTime` under `use dialogue` let it go on by itself, so a match never waits for a player who is away.
 
+From module `dialogue` 0.7.0 the speakers can have pictures. Declare them before the first `===` (`portrait Guard = textures/portraits/guard.png`, another for a look: `portrait Guard [angry] = ...`) and pick one on a line with `<<face angry>>` or `<<pose wave>>`. The box also has a **Log** of what was said and a **Skip** button that goes to the next choice. The module's own documentation has the rules.
+
 ## Quests
 
 With `quest` under `kind Match`, a quest is a text file in `assets/quest`: a title, a line about it and its objectives, each with a number to reach.
