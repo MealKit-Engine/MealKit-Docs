@@ -75,7 +75,16 @@ Objects can carry a **model** (glTF): drag one from **Assets** into the viewport
 
 **A face shadow picture** replaces the shade that the shape of the nose and cheeks would give with one you paint. Each gray value says how far the sun may turn from the front of the face before that spot goes dark: white stays lit, black is always dark, middle gray goes dark when the sun is at the side. Paint it over the face's UVs for a sun on the right of the picture. For a sun on the left it is mirrored around **Middle of the face**, which is 0.5 when the face is in the middle of the picture. The model has to look forward (+z) at rest; the shade follows when the head turns. Only the sun uses the picture, other lights shade the face by its shape.
 
-A material instance replaces every material of the object's model. To give only the face a face shadow picture, or only the hair a highlight, make the face and the hair models and objects of their own. A hair highlight without pictures can also be set per material in Blender.
+**One material of a model.** A material instance put on an object replaces every material of its model. To change only one, such as the face of a VRM avatar that is a single file, select an object with the model and open **Single materials** in the inspector. It lists the materials of the model. Next to the one to change, pick a `.material` file, or **New instance...** to make one that starts from this material. The button beside it opens the file for editing, and the view follows while you edit. **(the model's own)** takes it off again. In the **Material Instance** window, **Put on its base material only** does the same for the material the file was made from.
+
+The choice belongs to the model, so every object that uses it changes. It is saved as a line in the `.import` file next to the model, and the game follows it:
+
+```text
+@format import 1
+material materials/face.material Face
+```
+
+After the file comes the name of the material in the model, which may have spaces. The path of the file may not. An object with a material of its own (**Material** in the inspector) is still drawn with that one everywhere. If a face and a body share one material, both change; split them in Blender or VRoid Studio first. This needs MkRender 0.68.0 and, in the game, asset module 0.35.0.
 
 Toon materials have no reflections and no highlight besides matcap and the hair highlight; emissive still works. The `Unlit` lighting model ignores the toon values.
 
@@ -105,7 +114,7 @@ After a crash, the next start with the project asks whether to recover the unsav
 
 **Replacing.** Select objects, then right-click a model or prefab in **Assets** and choose **Replace the selection with this**. The new objects take their places.
 
-**Import settings.** The same inspector part has **Import scale**, **Far-away versions** and **Texture size** for the object's model. A picture in the **Assets** panel has **Texture size in models** in its menu, for pictures a `.gltf` refers to by file. **Animation files** adds the clips of other models, fitted to this one if its skeleton differs ({doc}`assets`). They are saved in the same `.import` file, and the game follows them.
+**Import settings.** The same inspector part has **Import scale**, **Far-away versions** and **Texture size** for the object's model. A picture in the **Assets** panel has **Texture size in models** in its menu, for pictures a `.gltf` refers to by file. **Animation files** adds the clips of other models, fitted to this one if its skeleton differs ({doc}`assets`). **Single materials** changes one material of the model (see above). They are saved in the same `.import` file, and the game follows them.
 
 ## Comparing objects
 
