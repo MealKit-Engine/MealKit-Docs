@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 05:09+0000\n"
+"POT-Creation-Date: 2027-01-01 05:43+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -32,8 +32,11 @@ msgstr "씬에는 `models/tree.glb`처럼 **`assets/` 기준 상대 경로**로 
 msgid "On load, meshoptimizer optimizes the vertex cache, overdraw and fetch order, and builds **two more LOD levels** for models with many triangles. Distant objects use the lighter LODs automatically."
 msgstr "불러올 때 meshoptimizer가 정점 캐시·오버드로·페치 순서를 최적화하고, 삼각형이 많으면 **LOD를 2단계 더** 만든다. 멀어지면 자동으로 가벼운 LOD를 쓴다."
 
-msgid "Materials are glTF PBR metallic-roughness, which is what Blender's Principled BSDF exports: base color, normal, metallic-roughness and emissive **textures and factors**, the vertex color (multiplied with the base color), **alpha clip** (glTF alpha mode `MASK`), **alpha blend** (`BLEND`) and **double-sided**. Other material features (clearcoat, transmission, sheen, occlusion, a second UV set or texture transform) are ignored with a warning in the log."
-msgstr "머티리얼은 Blender의 Principled BSDF가 내보내는 glTF PBR metallic-roughness다: 기본 색·법선·금속/거칠기·발광 **텍스처와 계수**, 정점 색(기본 색과 곱한다), **알파 클립**(glTF 알파 모드 `MASK`), **알파 블렌드**(`BLEND`), **양면**. 그 밖의 머티리얼 기능(클리어코트, 투과, 쉰, 오클루전, 두 번째 UV, 텍스처 변환)은 로그에 경고하고 무시한다."
+msgid "Materials are glTF PBR metallic-roughness, which is what Blender's Principled BSDF exports: base color, normal, metallic-roughness and emissive **textures and factors**, the vertex color (multiplied with the base color), **alpha clip** (glTF alpha mode `MASK`), **alpha blend** (`BLEND`) and **double-sided**. **Unlit** materials (`KHR_materials_unlit`) show their base color whatever the light. Other material features (clearcoat, transmission, sheen, occlusion) are ignored with a warning in the log."
+msgstr "머티리얼은 Blender의 Principled BSDF가 내보내는 glTF PBR metallic-roughness다: 기본 색·법선·금속/거칠기·발광 **텍스처와 계수**, 정점 색(기본 색과 곱한다), **알파 클립**(glTF 알파 모드 `MASK`), **알파 블렌드**(`BLEND`), **양면**. **언릿** 머티리얼(`KHR_materials_unlit`)은 조명과 관계없이 기본 색 그대로 보인다. 그 밖의 머티리얼 기능(클리어코트, 투과, 쉰, 오클루전)은 로그에 경고하고 무시한다."
+
+msgid "A material may use the second UV set or a texture transform (moved, scaled or turned). All its textures have to use the same one: a texture that stands elsewhere than the base color is left out with a warning."
+msgstr "머티리얼은 두 번째 UV나 텍스처 변환(이동·배율·회전)을 쓸 수 있다. 한 머티리얼의 텍스처는 모두 같은 것을 써야 한다. 기본 색과 다른 자리에 놓인 텍스처는 경고를 남기고 뺀다."
 
 msgid "See-through (`BLEND`) parts are lit like the rest and drawn after everything solid, far to near. Inside one model the layers are drawn in material order, so put the top layer (eyelashes over a brow) last. A `BLEND` material with an emissive color on a model without a skeleton keeps the glowing magic look."
 msgstr "반투명(`BLEND`) 부분은 다른 부분처럼 조명을 받고, 불투명한 것을 모두 그린 뒤 먼 것부터 그린다. 한 모델 안에서는 머티리얼 순서대로 겹쳐 그리므로 맨 위에 올 층(눈썹 위의 속눈썹)을 마지막에 둔다. 스켈레톤이 없는 모델의 발광 색이 있는 `BLEND` 머티리얼은 빛나는 마법 효과 모습을 그대로 유지한다."
@@ -47,6 +50,30 @@ msgstr "충돌 상자에 붙인 모델은 **모델 정점의 볼록 껍질**로 
 
 msgid "The sample models (tree, rock, ring, the textured `props/crate` and alpha-clipped `props/fence` used by `scenes/materials.scene`, and the `props/style_*` models of `scenes/styles.scene`) can be regenerated with `python tools/make_sample_models.py`."
 msgstr "예제 모델(tree, rock, ring, `scenes/materials.scene`이 쓰는 텍스처 `props/crate`와 알파 클립 `props/fence`, `scenes/styles.scene`의 `props/style_*`)은 `python tools/make_sample_models.py`로 다시 만들 수 있다."
+
+msgid "VRM avatars"
+msgstr "VRM 아바타"
+
+msgid "Put a `.vrm` file (VRM 0.x or 1.0, for example from VRoid Studio) under `assets/models/` and use it like a `.glb`, in scenes and in code. The engine reads more from it than from other models:"
+msgstr "`.vrm` 파일(VRM 0.x 또는 1.0, 예: VRoid Studio에서 만든 것)을 `assets/models/` 아래에 두고 씬과 코드에서 `.glb`처럼 쓴다. 엔진은 다른 모델보다 더 많은 것을 읽는다."
+
+msgid "**Expressions** are shape keys with the names of VRM 1.0: `happy`, `angry`, `sad`, `relaxed`, `surprised`, `blink`, and `aa`, `ih`, `ou`, `ee`, `oh` for the mouth. So `asset::setMorph(model.morphs, weights, \"happy\", 1.0f)` works, and [mouth shapes](#mouth-shapes) fit without setup. Names of VRM 0.x are translated (`joy` becomes `happy`). Rules the author set, such as a smile that stops the blinking, apply when the character is drawn. Try the expressions with the sliders under **Shape keys** in MkRender's **Look Dev** window; the rules don't apply there."
+msgstr "**표정**은 VRM 1.0 이름의 셰이프 키가 된다: `happy`, `angry`, `sad`, `relaxed`, `surprised`, `blink`, 그리고 입 모양 `aa`, `ih`, `ou`, `ee`, `oh`. 그래서 `asset::setMorph(model.morphs, weights, \"happy\", 1.0f)`가 통하고, [입 모양](#mouth-shapes)도 따로 설정할 것 없이 맞는다. VRM 0.x의 이름은 바꿔서 읽는다(`joy`는 `happy`가 된다). 웃는 동안 눈을 깜빡이지 않는 것처럼 제작자가 정한 규칙은 캐릭터를 그릴 때 적용된다. MkRender의 **룩데브** 창에 있는 **셰이프 키** 슬라이더로 표정을 시험해 볼 수 있다. 거기서는 이 규칙이 적용되지 않는다."
+
+msgid "**Bones** have their standard names: `asset::humanJoint(model.vrm, \"head\")` gives the joint, whatever the author called it."
+msgstr "**뼈**에는 표준 이름이 있다. `asset::humanJoint(model.vrm, \"head\")`는 제작자가 뼈를 뭐라고 불렀든 그 관절을 준다."
+
+msgid "**Eyes**: `asset::lookAt(model, target, pose, weights)` turns them to a place, by as much as the author allows. Call it on the pose before drawing, like IK. The target is in the model's skeleton space."
+msgstr "**눈**: `asset::lookAt(model, target, pose, weights)`는 제작자가 허용한 만큼 눈을 어떤 곳으로 돌린다. IK처럼 그리기 전에 자세에 대해 부른다. 목표는 모델의 스켈레톤 공간 좌표다."
+
+msgid "**Direction**: every avatar faces forward (+z). A VRM 1.0 looks the other way in its file and is turned while loading, and so are the animation files you add to it."
+msgstr "**방향**: 아바타는 모두 앞(+z)을 본다. VRM 1.0은 파일 안에서 반대쪽을 보므로 불러올 때 돌리고, 그 아바타에 더한 애니메이션 파일도 함께 돌린다."
+
+msgid "Not read yet: spring bones (hair and skirts that swing), expressions that change colors or move textures, and the author's license. MToon materials are drawn like other materials, with their base color, for now."
+msgstr "아직 읽지 않는 것: 스프링 본(흔들리는 머리카락과 치마), 색을 바꾸거나 텍스처를 움직이는 표정, 제작자의 라이선스. MToon 머티리얼은 지금은 다른 머티리얼처럼 기본 색으로 그린다."
+
+msgid "A VRM file names its author and license. The engine doesn't check them. Read them in the program the avatar comes from or on the page you got it from before you put an avatar in a game: some forbid sharing the file, violent scenes or commercial use."
+msgstr "VRM 파일에는 제작자와 라이선스가 적혀 있지만 엔진은 확인하지 않는다. 아바타를 게임에 넣기 전에 아바타를 만든 프로그램이나 내려받은 페이지에서 직접 읽어 본다. 파일 공유, 폭력적인 장면, 상업적 이용을 금지하는 것도 있다."
 
 msgid "Art style: lighting model and material features"
 msgstr "아트 스타일: 조명 모델과 머티리얼 기능"

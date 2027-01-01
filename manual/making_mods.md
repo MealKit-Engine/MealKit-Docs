@@ -20,7 +20,7 @@ A file in your mod replaces the game's file with the same path, as a whole: a st
 | Images and skins | `.png` | An image editor |
 | Scenes and levels | `assets/**/*.scene` | A text editor, or MkRender |
 
-3D models (`.glb`), camera files and HDR images need one more step, described below. A mod can carry view scripts (see "Scripts" below), but it can't change the rules of a match: that needs simulation scripting, which the engine doesn't have yet.
+3D models (`.glb`, `.vrm`), camera files and HDR images need one more step, described below. A mod can carry view scripts (see "Scripts" below), but it can't change the rules of a match: that needs simulation scripting, which the engine doesn't have yet.
 
 ## 1. Start a mod folder
 
@@ -67,7 +67,7 @@ Nothing outside `assets/` is allowed (`mod.info` is the one exception): the proj
 
 ### 3D models, cameras and HDR images
 
-A shipped game can't read `.glb`, camera files and `.hdr` images as they are, so convert them first with the cook tool `mealkit_modcook`, which comes with the engine's development build:
+A shipped game can't read `.glb`, `.vrm`, camera files and `.hdr` images as they are, so convert them first with the cook tool `mealkit_modcook`, which comes with the engine's development build:
 
 ```bash
 mealkit_modcook my-mod
