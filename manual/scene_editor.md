@@ -254,6 +254,8 @@ The **Materials** page of the Look Dev tab lists the shown model's materials, re
 
 The **Environment** window edits the open scene's sun, sky, fog, sky HDRI and post processing ({doc}`assets`).
 
+- **Anime look** is for toon and VRM models. It turns tone mapping off and sets a sun and sky that add up to about full light, so a lit surface shows its texture's own color. The scene's sun direction, fog and sky picture stay. A toon or VRM model put into a new scene that isn't saved yet gets this look by itself, if the scene has no other model and you haven't changed its light; one undo takes back both. Scenes that are saved already change only when you press the button.
+- **Tone mapping** off also turns off exposure, bloom, vignette, grain, the color LUT and the FXAA edge smoothing. **Smooth edges**, shown there while the project has no temporal anti-aliasing, turns that on for the whole project.
 - **Sky HDRI**: pick a `.hdr` under `assets/textures/`. The first use bakes it into `build/cache/environments`, the same file the engine reads.
 - **Reflection probes**: **Bake probes** (or **Bake this probe** in a probe's inspector) draws the scene in six directions from each probe and writes `assets/probes/<scene>_<id>.mkprobe`.
 - **Color LUT** and **Grading capture**: the capture saves the view without the LUT to `art/grading/<scene>.png` with a neutral `neutral.cube`; grade both in an external tool and export a `.cube` into `assets/lut/`.
@@ -329,14 +331,27 @@ Under the ruler are the events that the animation state files (`assets/animation
 - drag an event to move it;
 - pick an event to rename it or **Remove** it.
 
-A change is written to the file at once, and **Undo event change** takes it back. During a shared editing session events are read only.
+A change is written to the file at once, and **Undo file change** takes it back. During a shared editing session events are read only.
 
-To see how a state plays, choose **State preview**, then a state file and a state. For a blend state, drag the parameter sliders (or the point in the square) to see how the clips mix. The transition buttons fade to the next state as the game would, without checking their conditions. Each layer of the file ({doc}`assets`) has its own state box and sliders below; choose the same state again to replay it. A line in the warning color names a clip or joint this model doesn't have. Tick **Joints** to see the name and position of each joint on the posed character.
+To see how a state plays, choose **State preview**, then a state file and a state. For a blend state, drag the parameter sliders (or the point in the square) to see how the clips mix. The transition buttons fade to the next state as the game would, whatever their conditions say; with **Follow conditions** ticked, a playing preview also takes a transition by itself when its condition holds. Each layer of the file ({doc}`assets`) has its own state box and sliders below; choose the same state again to replay it. A line in the warning color names a clip or joint this model doesn't have. Tick **Joints** to see the name and position of each joint on the posed character.
 
 Open **Bones** to see which joint of the model is its hips, left upper arm and so on, and which joint of an animation file moves it. Pick another joint if one was not recognized ({doc}`assets`).
 
 
 To see a character holding something, open **Hold a model at a joint**, then pick a joint and a model, and play or drag along the ruler. **Offset** and **Rotation** place it from the joint. Type a name and press **Save attach point** to keep the joint, offset and rotation in the model's `.import` file; game code asks for the point by name and places things there with `asset::attachPlace`. The model held in the window is only a preview.
+
+**Effects and trails** puts particle effects and weapon trails at the saved attach points, without game code. Press **Add effect** or **Add trail**, pick the attach points, and choose the events that start and end it under **Starts on event** and **Ends on event**. A trail shows on the character while you play or drag along the ruler. A particle effect is only marked where it plays. The lines are kept in the model's `.import` file and explained under {ref}`Effects and weapon trails <effects-at-attach-points>`.
+### Animation Graph
+
+**View > Animation Graph** (or **Graph** beside **State preview**'s state file) shows a state file as a graph: a box for each state, an arrow for each transition with its condition, and a mark at the state a character starts in. Where a state has several transitions, their numbers are the order they are checked in. A file with layers has one graph for the states under them (**Base**) and one for each layer.
+
+The graph and the Animation window play the same preview on the selected character, with **Follow conditions** on:
+
+- set the **Parameters** on the left and press the **Triggers**. The preview takes the first transition that holds, as the game does: the box of the state it is in is filled, with a bar for its place in the cycle, and the arrow just taken lights up;
+- double-click a state to play it; **Restart** goes back to the first state;
+- drag a box to move it and the background to move the view; **Arrange** puts the boxes back. Where the boxes are is not saved.
+
+To change the transitions, pick a state or one of its arrows. On the right, choose where each transition goes, type its condition (without the `if`: `speed > 0.5 and grounded`, `end`, or `on push`), move it up or down to change the order, or **Remove** it. **Add transition** adds one, as does dragging from one state to another with Shift held. A change is written to the file at once, and only that transition's line is rewritten; **Undo file change** takes it back. During a shared editing session the graph is read only. States, their clips and settings are written in the file itself ({doc}`assets`).
 
 ## Cutscenes
 
