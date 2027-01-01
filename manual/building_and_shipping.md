@@ -10,7 +10,7 @@
 | `build.bat Profile` | `build\windows\Profile` | Release with Tracy markers (see {doc}`performance`) |
 | `build.bat Export` | `build\windows\Export` → `export\windows\<game>\` | The release folder, built without the debug UI |
 
-Other configurations of the build script: `ClangCL`, `Vulkan`, `VulkanEditor`, `WebGPU`, `WebGPUEditor`, `EOS`, `VulkanExport`, `WebGPUExport`, `WebExport`, `WindowsExport` (cross-compiled on Linux), `Headless`, `AndroidExport` and `profile:<name>` ({ref}`build-profiles`); `build.ps1` lists them all in its header. On Linux every configuration builds the X11 front end with the Vulkan backend (`Export` writes to `export/linux/<game>/`), and the build folders are `build/<os>/<Config>`.
+Other configurations of the build script: `ClangCL`, `Vulkan`, `VulkanEditor`, `WebGPU`, `WebGPUEditor`, `EOS`, `VulkanExport`, `WebGPUExport`, `WebExport`, `WindowsExport` (cross-compiled on Linux), `Headless`, `AndroidExport`, `IosSimulator`, `IosExport` and `profile:<name>` ({ref}`build-profiles`); `build.ps1` lists them all in its header. On Linux every configuration builds the X11 front end with the Vulkan backend (`Export` writes to `export/linux/<game>/`), and the build folders are `build/<os>/<Config>`.
 
 The Editor and Release builds use different CRTs and library kinds, so they live in separate folders.
 The shipped exe stays a single static file and never links the editor. Dear ImGui is only in development builds and the editor (see {doc}`debug_ui`): the export builds the game again in its own folder with the debug UI turned off, so the first export takes longer.
@@ -54,6 +54,42 @@ Android builds are made on Linux with the Android NDK; the game runs as a full-s
 - From the command line: `pwsh build.ps1 -Config AndroidExport` in the project folder. The Linux Release build cooks the pack first.
 - Result: `export/android/<game>.apk`, signed with a debug key made on the first export. Install it with `adb install -r export/android/<game>.apk`.
 - Touch works like a mouse: tapping clicks, dragging one finger moves the mouse, a second finger is the right button. The back button is Esc. On-screen controls for playing are not there yet.
+
+(ios)=
+## iPhone and iPad
+
+iOS builds are made on a Mac with Apple silicon. The game runs full screen in landscape, on iOS 16.3 or newer, and draws with Vulkan through MoltenVK, which the build downloads and packs into the app. Trying a game in the iOS Simulator needs neither an iPhone nor an Apple account. The engine has not been tried on a real iPhone or iPad yet.
+
+Install once:
+
+- Xcode from the App Store. Start it once and add an iOS Simulator under **Xcode > Settings > Components**.
+- The [Vulkan SDK](https://vulkan.lunarg.com/) for macOS.
+- CMake, Ninja and PowerShell, with [Homebrew](https://brew.sh): `brew install cmake ninja powershell`.
+
+### Run a game in the Simulator
+
+In the engine folder:
+
+```sh
+pwsh tools/ios_simulator.ps1 -Project ~/MyGame
+```
+
+It builds the game, starts a simulated iPhone, installs the game there and shows its log. Without `-Project` it runs the sandbox sample. `-Device iPad` picks another simulated device, and `-NoBuild` starts the last build again. The first time takes longest, because the game is also built for the Mac to pack its assets.
+
+The mouse is a finger: click to tap, hold and move to drag, and hold `Option` for two fingers. The Simulator runs on the Mac's processor and graphics, so its speed says nothing about a phone.
+
+### Put a game on your device
+
+- Get a signing identity and a provisioning profile for the app's ID from your Apple account. A free account is enough for your own devices; such an app stops starting after 7 days. TestFlight and the App Store need the paid Apple Developer Program.
+- Set `MEALKIT_IOS_IDENTITY` (a name that `security find-identity -v -p codesigning` lists), `MEALKIT_IOS_PROFILE` (the `.mobileprovision` file) and `MEALKIT_IOS_BUNDLE_ID` (the app's ID).
+- Run `pwsh build.ps1 -Config IosExport` in the project folder. The result is `export/ios/<game>.app`. Without the signing values it is built too, but a device doesn't take it.
+- Install it from Xcode's **Window > Devices and Simulators**.
+
+### What is different on iOS
+
+- The first finger moves the mouse and clicks, and a second finger is the right button. On-screen controls for playing are not there yet. Gamepads and Bluetooth keyboards work as on a Mac.
+- Screens keep clear of the notch and the home bar. Game code reads those edges with `input.safeArea()`.
+- iOS stops a game that is in the background. When the host of a match leaves the app, the match stops for everyone.
 
 (build-profiles)=
 ## Build profiles
