@@ -64,7 +64,7 @@ On a phone or tablet the controls are a screen of your game, `assets/ui/touch.ui
 
 What the box does comes from `pad` in the bindings, so a box named `A` jumps when `jump` has `pad A`. Other boxes are only for looks. Dragging a finger beside the controls turns the camera, through the action that has `pad RightStick`.
 
-The engine shows the screen during a match, while nobody uses a gamepad and the settings are closed. A menu in front of it takes the finger. Without the file the first finger is the mouse.
+The engine shows the screen during a match while the settings are closed. Using a gamepad hides it, and the next touch brings it back. A menu in front of it takes the finger. Without the file the first finger is the mouse.
 
 The screen can show what is held through its view model `TouchControlsVm`: `offsetField leftX leftY` moves a stick's knob, and `opacityField a` shows a part only while that button is held. The fields are `leftX`, `leftY`, `rightX`, `rightY`, `a`, `b`, `x`, `y`, `leftShoulder`, `rightShoulder`, `leftTrigger` and `rightTrigger`. The samples' `touch.ui` use both.
 

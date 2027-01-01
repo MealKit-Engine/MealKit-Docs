@@ -171,8 +171,8 @@ msgstr "`Start`, `Back`, `DPadUp`, `DPadDown`, `DPadLeft`, `DPadRight`"
 msgid "What the box does comes from `pad` in the bindings, so a box named `A` jumps when `jump` has `pad A`. Other boxes are only for looks. Dragging a finger beside the controls turns the camera, through the action that has `pad RightStick`."
 msgstr "상자가 하는 일은 바인딩의 `pad`에서 온다. `jump`에 `pad A`가 있으면 이름이 `A`인 상자가 점프다. 다른 상자는 모양일 뿐이다. 조작 버튼 옆을 손가락으로 끌면 `pad RightStick`이 있는 액션을 통해 카메라가 돈다."
 
-msgid "The engine shows the screen during a match, while nobody uses a gamepad and the settings are closed. A menu in front of it takes the finger. Without the file the first finger is the mouse."
-msgstr "엔진은 매치 중에 아무도 게임패드를 쓰지 않고 설정이 닫혀 있는 동안 이 화면을 보여 준다. 앞에 메뉴가 있으면 메뉴가 손가락을 받는다. 이 파일이 없으면 첫 손가락이 마우스다."
+msgid "The engine shows the screen during a match while the settings are closed. Using a gamepad hides it, and the next touch brings it back. A menu in front of it takes the finger. Without the file the first finger is the mouse."
+msgstr "엔진은 매치 중에 설정이 닫혀 있는 동안 이 화면을 보여 준다. 게임패드를 쓰면 숨고, 다시 터치하면 나타난다. 앞에 메뉴가 있으면 메뉴가 손가락을 받는다. 이 파일이 없으면 첫 손가락이 마우스다."
 
 msgid "The screen can show what is held through its view model `TouchControlsVm`: `offsetField leftX leftY` moves a stick's knob, and `opacityField a` shows a part only while that button is held. The fields are `leftX`, `leftY`, `rightX`, `rightY`, `a`, `b`, `x`, `y`, `leftShoulder`, `rightShoulder`, `leftTrigger` and `rightTrigger`. The samples' `touch.ui` use both."
 msgstr "화면은 뷰 모델 `TouchControlsVm`으로 무엇이 눌려 있는지 보여 줄 수 있다. `offsetField leftX leftY`는 스틱 손잡이를 움직이고, `opacityField a`는 그 버튼을 누르는 동안에만 해당 부분을 보여 준다. 필드는 `leftX`, `leftY`, `rightX`, `rightY`, `a`, `b`, `x`, `y`, `leftShoulder`, `rightShoulder`, `leftTrigger`, `rightTrigger`이다. 샘플의 `touch.ui`는 둘 다 쓴다."
