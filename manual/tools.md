@@ -15,7 +15,7 @@ A grayed-out tool cannot be opened; hover over it to see why:
 
 ## Installing a tool
 
-The tools made so far are **MkAudio** (sound events, {doc}`sound`), **MkUI** (game screens, {doc}`ui`), **MkRender** (scenes, look dev and lighting, {doc}`scene_editor`), **MkFx** (particle effects, `assets/effects/*.fx`) and **MkQA** (bug reports, crash reports and replays of a game, and its scenario and multiplayer tests). Each opens the project's files with `--project <folder>`; MkManager installs and updates them ({doc}`projects`). Building the MkAudio repository puts `MkAudio` and its `mealkit-tool.txt` in `build/windows/bin/` (`build/linux/bin/` on Linux); copy that folder as described below.
+The tools made so far are **MkAudio** (sound events, {doc}`mkaudio`), **MkUI** (game screens, {doc}`mkui`), **MkRender** (scenes, look dev and lighting, {doc}`scene_editor`), **MkFx** (particle effects, `assets/effects/*.fx`) and **MkQA** (bug reports, crash reports and replays of a game, and its scenario and multiplayer tests). Each opens the project's files with `--project <folder>`; MkManager installs and updates them ({doc}`manager`). Building the MkAudio repository puts `MkAudio` and its `mealkit-tool.txt` in `build/windows/bin/` (`build/linux/bin/` on Linux); copy that folder as described below.
 
 Opening a folder that has nothing of the tool's yet in MkUI, MkFx or MkAudio asks whether to start there, and makes the folder the tool keeps its files in.
 

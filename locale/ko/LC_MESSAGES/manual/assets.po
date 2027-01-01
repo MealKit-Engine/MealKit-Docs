@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 22:53+0000\n"
+"POT-Creation-Date: 2027-01-01 23:06+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -76,8 +76,9 @@ msgstr "**스프링 본**: 머리카락, 꼬리, 치마가 제작자가 설정�
 msgid "If hair looks flat black or colors look dull, press **Anime look** in MkRender's **Environment** window ({doc}`scene_editor`). New projects from the templates **Empty** and **Rules in Luau** start with that look."
 msgstr "머리카락이 새까맣게 뭉개지거나 색이 탁해 보이면 MkRender의 **Environment** 창({doc}`scene_editor`)에서 **Anime look**을 누른다. **Empty**와 **Rules in Luau** 템플릿으로 만든 새 프로젝트는 처음부터 이 룩으로 시작한다."
 
-msgid "Not read yet: expressions that change colors or move textures, and the author's license. MToon materials keep their toon shading, outlines, rim light and matcap (see [material features](#material-features)), but not their moving textures."
-msgstr "아직 읽지 않는 것: 색을 바꾸거나 텍스처를 움직이는 표정, 제작자의 라이선스. MToon 머티리얼은 툰 셰이딩, 외곽선, 림 라이트, 매트캡이 그대로 나오지만([머티리얼 기능](#material-features)) 움직이는 텍스처는 나오지 않는다."
+#, python-brace-format
+msgid "Not read yet: expressions that change colors or move textures, and the author's license (an exported game's notices list it, {doc}`building_and_shipping`). MToon materials keep their toon shading, outlines, rim light and matcap (see [material features](#material-features)), but not their moving textures."
+msgstr "아직 읽지 않는 것: 색을 바꾸거나 텍스처를 움직이는 표정, 제작자의 라이선스(내보낸 게임의 고지문에는 적힌다, {doc}`building_and_shipping`). MToon 머티리얼은 툰 음영, 외곽선, 림 라이트, 매트캡을 유지하지만([머티리얼 기능](#material-features) 참고), 움직이는 텍스처는 유지하지 않는다."
 
 msgid "A VRM file names its author and license. The engine doesn't check them. Read them in the program the avatar comes from or on the page you got it from before you put an avatar in a game: some forbid sharing the file, violent scenes or commercial use."
 msgstr "VRM 파일에는 제작자와 라이선스가 적혀 있지만 엔진은 확인하지 않는다. 아바타를 게임에 넣기 전에 아바타를 만든 프로그램이나 내려받은 페이지에서 직접 읽어 본다. 파일 공유, 폭력적인 장면, 상업적 이용을 금지하는 것도 있다."
@@ -157,6 +158,9 @@ msgstr "**스켈레탈 애니메이션**: 아마추어가 있는 모델(Blender�
 
 msgid "**Sharing clips between characters**: several characters can play clips from one file, also when their skeletons differ. Export the armature with its actions and no meshes, for example to `models/moves.glb`, select an object with the character's model in MkRender and add the file under **Animation files** in the inspector. Its clips are then in the **Clip** box, and animation states and game code find them by name like the model's own. On the same skeleton, bones are matched by name; a bone the file does not move keeps the character's rest pose, so a character may have extra hair or skirt bones. If two files have a clip of the same name, the model's own clip wins, then the file added first. The poses are in memory once for all characters with the same skeleton. Only bones are shared, not the values of shape keys. The choice is saved as an `animations` line in the model's `.import` file."
 msgstr "**캐릭터끼리 클립 나눠 쓰기**: 여러 캐릭터가 파일 하나에 든 클립을 함께 쓸 수 있다. 스켈레톤이 달라도 된다. 메시 없이 아마추어와 액션만 예를 들어 `models/moves.glb`로 내보내고, MkRender에서 그 캐릭터 모델을 쓰는 물체를 선택한 뒤 인스펙터의 **Animation files**에 파일을 추가한다. 그러면 그 클립이 **Clip** 상자에 나오고, 애니메이션 상태와 게임 코드도 모델 자신의 클립처럼 이름으로 찾는다. 스켈레톤이 같으면 뼈를 이름으로 맞춘다. 파일이 움직이지 않는 뼈는 캐릭터의 기본 자세를 유지하므로, 캐릭터마다 머리카락이나 치마 뼈가 더 있어도 된다. 이름이 같은 클립이 여럿이면 모델 자신의 클립이 먼저이고, 그다음은 먼저 추가한 파일의 것이다. 스켈레톤이 같은 캐릭터가 몇이든 자세 데이터는 메모리에 한 번만 올라간다. 뼈만 나눠 쓰며 셰이프 키 값은 나눠 쓰지 않는다. 이 설정은 모델의 `.import` 파일에 `animations` 줄로 저장된다."
+
+msgid "Every 3D project has `models/animations/starter_clips.glb`: a plain figure with elbows and knees and the clips `idle`, `walk`, `run`, `sit`, `clap`, `nod` and `cheer`. Add it under **Animation files** to give them to a character. A clip whose name the character already has is left out, and a character without elbows or knees shows less of `sit` and `clap`."
+msgstr "모든 3D 프로젝트에는 `models/animations/starter_clips.glb`가 있다. 팔꿈치와 무릎이 있는 단순한 인형과 클립 `idle`, `walk`, `run`, `sit`, `clap`, `nod`, `cheer`가 들어 있다. **Animation files**에 추가하면 캐릭터에게 이 클립이 생긴다. 캐릭터에 이미 같은 이름의 클립이 있으면 그 클립은 빠지며, 팔꿈치나 무릎이 없는 캐릭터는 `sit`과 `clap`이 덜 드러난다."
 
 msgid "**Characters with different skeletons**: when the file's skeleton has other bone names or proportions, its clips are fitted to the character while the model loads. For example, a VRM avatar can play the sample figure's clips. MealKit recognizes the bones from the avatar's own list (VRM) or from common names: Blender and Rigify, Mixamo, Unreal, VRoid, 3ds Max and MMD. Bones keep the character's lengths, the movement of the hips is scaled by leg length, and a T-pose and hanging arms work together. Changes in the size of a bone are left out. Feet may slide a little, and hands may not touch exactly where they did on the original character."
 msgstr "**스켈레톤이 다른 캐릭터**: 파일의 스켈레톤이 뼈 이름이나 체형에서 다르면, 모델을 불러올 때 클립을 그 캐릭터에 맞춘다. 예를 들어 VRM 아바타가 샘플 캐릭터의 클립을 재생할 수 있다. MealKit은 아바타에 든 뼈 목록(VRM)이나 흔히 쓰는 이름(Blender와 Rigify, Mixamo, Unreal, VRoid, 3ds Max, MMD)으로 뼈를 알아본다. 뼈 길이는 캐릭터의 것을 그대로 쓰고, 골반의 이동은 다리 길이에 맞춰 늘리거나 줄이며, T자 자세와 팔을 내린 자세가 섞여도 된다. 뼈의 크기 변화는 옮기지 않는다. 발이 조금 미끄러지거나, 손이 원래 캐릭터에서 닿던 곳에 정확히 닿지 않을 수 있다."
