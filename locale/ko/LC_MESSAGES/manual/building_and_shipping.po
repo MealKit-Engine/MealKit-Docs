@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 12:35+0000\n"
+"POT-Creation-Date: 2027-01-01 22:06+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -64,6 +64,7 @@ msgstr "`build.bat Profile`"
 msgid "`build\\windows\\Profile`"
 msgstr "`build\\windows\\Profile`"
 
+#, python-brace-format
 msgid "Release with Tracy markers (see {doc}`performance`)"
 msgstr "Tracy 마커가 들어간 Release ({doc}`performance` 참고)"
 
@@ -76,9 +77,11 @@ msgstr "`build\\windows\\Export` → `export\\windows\\<게임>\\`"
 msgid "The release folder, built without the debug UI"
 msgstr "출시 폴더 (디버그 UI 없이 빌드)"
 
+#, python-brace-format
 msgid "Other configurations of the build script: `ClangCL`, `Vulkan`, `VulkanEditor`, `WebGPU`, `WebGPUEditor`, `EOS`, `VulkanExport`, `WebGPUExport`, `WebExport`, `WindowsExport` (cross-compiled on Linux), `Headless`, `AndroidExport`, `IosSimulator`, `IosExport` and `profile:<name>` ({ref}`build-profiles`); `build.ps1` lists them all in its header. On Linux every configuration builds the X11 front end with the Vulkan backend (`Export` writes to `export/linux/<game>/`), and the build folders are `build/<os>/<Config>`."
 msgstr "빌드 스크립트의 다른 구성: `ClangCL`, `Vulkan`, `VulkanEditor`, `WebGPU`, `WebGPUEditor`, `EOS`, `VulkanExport`, `WebGPUExport`, `WebExport`, `WindowsExport`(Linux에서 크로스 컴파일), `Headless`, `AndroidExport`, `IosSimulator`, `IosExport`, `profile:<name>`({ref}`build-profiles`). `build.ps1`의 머리말에 전부 나열돼 있다. Linux에서는 모든 구성이 Vulkan 백엔드로 X11 프런트 엔드를 빌드하고(`Export`는 `export/linux/<game>/`에 쓴다), 빌드 폴더는 `build/<os>/<Config>`다."
 
+#, python-brace-format
 msgid "The Editor and Release builds use different CRTs and library kinds, so they live in separate folders. The shipped exe stays a single static file and never links the editor. Dear ImGui is only in development builds and the editor (see {doc}`debug_ui`): the export builds the game again in its own folder with the debug UI turned off, so the first export takes longer."
 msgstr "Editor와 Release 빌드는 CRT와 라이브러리 형태가 달라 폴더가 나뉜다. 출시 exe는 정적 단일 파일을 유지하고 에디터를 링크하지 않는다. Dear ImGui는 개발 빌드와 에디터에만 있다({doc}`debug_ui` 참고): 출시 빌드는 디버그 UI를 끄고 자기 폴더에서 게임을 다시 빌드하므로 처음 한 번은 오래 걸린다."
 
@@ -106,6 +109,7 @@ msgstr "어느 경우인지는 빌드 출력의 \"Compiling the engine from sour
 msgid "Release build (export)"
 msgstr "출시 빌드 (export)"
 
+#, python-brace-format
 msgid "In the editor: **Build > Build Active Profile** (`Ctrl+B`) builds the active build profile ({ref}`build-profiles`), or `Export` into `export/<os>/<game>` when the project has no profiles. **Build > Build and Run** (`Ctrl+F5`) also starts the result. It builds in the background while the editor stays open and shows the log (**Window > Build Output**). Unsaved scenes are saved first."
 msgstr "에디터에서: **빌드 > 활성 프로필 빌드**(`Ctrl+B`)는 활성 빌드 프로필({ref}`build-profiles`)을 빌드하고, 프로젝트에 프로필이 없으면 `export/<os>/<game>`에 `Export`를 빌드한다. **빌드 > 빌드하고 실행**(`Ctrl+F5`)은 결과를 실행까지 한다. 에디터를 연 채로 백그라운드에서 빌드하며 로그를 보여 준다(**창 > 빌드 출력**). 저장하지 않은 씬은 먼저 저장한다."
 
@@ -115,14 +119,18 @@ msgstr "명령줄: 프로젝트 폴더에서 `build.bat Export`."
 msgid "Result: `export\\windows\\<game>\\` (or `export\\windows\\<game>-<version>\\` when `exportVersionFolder` is on in `mealkit.project`) with `<game>.exe`, `<game>.pak`, `build.txt`, `steam_api64.dll` and `THIRD_PARTY_NOTICES.txt` (plus `steam_appid.txt` when the app ID is 480). Distribute the whole folder."
 msgstr "결과: `export\\windows\\<game>\\`(`mealkit.project`의 `exportVersionFolder`가 켜져 있으면 `export\\windows\\<game>-<version>\\`)에 `<game>.exe`, `<game>.pak`, `build.txt`, `steam_api64.dll`, `THIRD_PARTY_NOTICES.txt`(앱 ID가 480이면 `steam_appid.txt`도). 폴더 전체를 배포한다."
 
+msgid "`THIRD_PARTY_NOTICES.txt` names the libraries and fonts in the game, and the author and license that each VRM avatar in it says of itself. Read it before you share the game: it repeats what the file says and does not check that you may use the avatar that way."
+msgstr "`THIRD_PARTY_NOTICES.txt`에는 게임에 들어간 라이브러리와 글꼴, 그리고 게임에 들어간 VRM 아바타마다 파일에 적힌 제작자와 라이선스가 적힌다. 게임을 나누기 전에 읽어 본다. 파일에 적힌 내용을 옮길 뿐, 그 아바타를 그렇게 써도 되는지는 확인하지 않는다."
+
 msgid "`build.txt` records the engine version, the project's git commit (with `+` when files were modified) and the content hash of the pack. `<game>.exe --help` prints it, and bug reports include it."
 msgstr "`build.txt`에는 엔진 버전, 프로젝트의 git 커밋(수정된 파일이 있으면 끝에 `+`), 팩의 콘텐츠 해시가 기록된다. `<game>.exe --help`가 이것을 보여 주고, 버그 리포트에도 들어간다."
 
 msgid "Exporting from MkManager"
 msgstr "MkManager에서 내보내기"
 
-msgid "A project's **More > Build & Export...** in MkManager ({doc}`projects`) runs the same configurations as the build script: this system, a web browser, Android, and on Linux also Windows. It checks first whether the tools for a target are there. The result is in the project's `export` folder."
-msgstr "MkManager({doc}`projects`)에서 프로젝트의 **더 보기 > 빌드 및 내보내기...**는 빌드 스크립트와 같은 구성을 실행한다. 대상은 이 시스템, 웹 브라우저, Android이고 Linux에서는 Windows도 있다. 대상에 필요한 도구가 있는지 먼저 확인한다. 결과는 프로젝트의 `export` 폴더에 있다."
+#, python-brace-format
+msgid "A project's **More > Build & Export...** in MkManager ({doc}`manager`) runs the same configurations as the build script: this system, a web browser, Android, and on Linux also Windows. It checks first whether the tools for a target are there. The result is in the project's `export` folder."
+msgstr "MkManager({doc}`manager`)에서 프로젝트의 **더 보기 > 빌드 및 내보내기...**는 빌드 스크립트와 같은 구성을 실행한다. 대상은 이 시스템, 웹 브라우저, Android이고 Linux에서는 Windows도 있다. 대상에 필요한 도구가 있는지 먼저 확인한다. 결과는 프로젝트의 `export` 폴더에 있다."
 
 msgid "Windows export on Linux"
 msgstr "Linux에서 Windows용 내보내기"
@@ -151,6 +159,7 @@ msgstr "명령줄: 프로젝트 폴더에서 `pwsh build.ps1 -Config AndroidExpo
 msgid "Result: `export/android/<game>.apk`, signed with a debug key made on the first export. Install it with `adb install -r export/android/<game>.apk`."
 msgstr "결과: `export/android/<game>.apk`. 첫 내보내기 때 만든 디버그 키로 서명된다. `adb install -r export/android/<game>.apk`로 설치한다."
 
+#, python-brace-format
 msgid "Touch works like a mouse: tapping clicks, dragging one finger moves the mouse, a second finger is the right button. The back button is Esc. On-screen controls for playing are a screen of your game ({doc}`input`)."
 msgstr "터치는 마우스처럼 동작한다. 탭하면 클릭, 한 손가락으로 끌면 마우스 이동, 두 번째 손가락은 오른쪽 버튼이다. 뒤로 버튼은 Esc다. 플레이용 화면 조작 버튼은 게임의 화면 하나로 만든다({doc}`input`)."
 
@@ -205,6 +214,7 @@ msgstr "Xcode의 **Window > Devices and Simulators**에서 설치한다."
 msgid "What is different on iOS"
 msgstr "iOS에서 다른 점"
 
+#, python-brace-format
 msgid "The first finger moves the mouse and clicks, and a second finger is the right button. On-screen controls for playing are a screen of your game ({doc}`input`). Gamepads and Bluetooth keyboards work as on a Mac."
 msgstr "첫 손가락은 마우스를 움직이고 클릭하며, 두 번째 손가락은 오른쪽 버튼이다. 플레이용 화면 조작 버튼은 게임의 화면 하나로 만든다({doc}`input`). 게임패드와 블루투스 키보드는 Mac에서처럼 동작한다."
 

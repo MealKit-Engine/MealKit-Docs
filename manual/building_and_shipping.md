@@ -32,11 +32,12 @@ The build output says which of these it was, in a line that starts with "Compili
 - In the editor: **Build > Build Active Profile** (`Ctrl+B`) builds the active build profile ({ref}`build-profiles`), or `Export` into `export/<os>/<game>` when the project has no profiles. **Build > Build and Run** (`Ctrl+F5`) also starts the result. It builds in the background while the editor stays open and shows the log (**Window > Build Output**). Unsaved scenes are saved first.
 - From the command line: `build.bat Export` in the project folder.
 - Result: `export\windows\<game>\` (or `export\windows\<game>-<version>\` when `exportVersionFolder` is on in `mealkit.project`) with `<game>.exe`, `<game>.pak`, `build.txt`, `steam_api64.dll` and `THIRD_PARTY_NOTICES.txt` (plus `steam_appid.txt` when the app ID is 480). Distribute the whole folder.
+- `THIRD_PARTY_NOTICES.txt` names the libraries and fonts in the game, and the author and license that each VRM avatar in it says of itself. Read it before you share the game: it repeats what the file says and does not check that you may use the avatar that way.
 - `build.txt` records the engine version, the project's git commit (with `+` when files were modified) and the content hash of the pack. `<game>.exe --help` prints it, and bug reports include it.
 
 ## Exporting from MkManager
 
-A project's **More > Build & Export...** in MkManager ({doc}`projects`) runs the same configurations as the build script: this system, a web browser, Android, and on Linux also Windows. It checks first whether the tools for a target are there. The result is in the project's `export` folder.
+A project's **More > Build & Export...** in MkManager ({doc}`manager`) runs the same configurations as the build script: this system, a web browser, Android, and on Linux also Windows. It checks first whether the tools for a target are there. The result is in the project's `export` folder.
 
 (windows-export-on-linux)=
 ## Windows export on Linux

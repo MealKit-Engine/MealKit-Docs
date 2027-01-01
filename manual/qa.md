@@ -1,6 +1,6 @@
 # Testing with MkQA
 
-MkQA is the testing tool: it shows a game's bug reports, crash reports and replays, runs its tests and keeps what each build did. Install it on MkManager's **Tools** page ({doc}`projects`), then open it from there, from a project's **More > Open with Tool**, or from the editor's **Tools** menu. **Help > Manual** (`Shift+F1`) in MkQA opens this page.
+MkQA is the testing tool: it shows a game's bug reports, crash reports and replays, runs its tests and keeps what each build did. Install it on MkManager's **Tools** page ({doc}`manager`), then open it from there, from a project's **More > Open with Tool**, or from the editor's **Tools** menu. **Help > Manual** (`Shift+F1`) in MkQA opens this page.
 
 ## Your first test
 
