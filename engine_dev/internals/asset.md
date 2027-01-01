@@ -44,6 +44,8 @@ A model has one skeleton of at most `kMaxJoints` (256) joints, because a vertex 
 
 Clips are baked at 30 frames per second, 40 bytes per joint and frame: about 240 KB for a second of a 200-joint clip. `animations` lines in a model's `.import` file add clips of other files (`asset::shareClips`). Such a clip refers to the poses of the file it came from, which is read once, and finds its joints by name; joints it doesn't move take the model's own rest pose. Sampling gives the same bits as if the clip were in the model itself.
 
+When the two skeletons are not the same rig (other names, parents, or bones more than 10% apart), `shareClips` fits the clip instead (`Retarget.h`). `mapHumanBones` gives each skeleton its human bones, from the VRM part, the joint names and the `bone` lines. `retargetClip` then carries each bone's turn away from rest, in model space, over to the other rest pose, after lining up the limbs of the two rest poses. The result belongs to the model that asked (`AnimationClip::fitted`) and holds only the joints that move. Fitting happens when a model is loaded, not in the cook: the cooked file carries the human bones and the joints' directions (`Skeleton::human`, `Joint::tip`).
+
 ## Hull points and bounds
 
 Before any optimization, the loader takes the bounding box and the hull points **from the original vertices**: every `stride`-th vertex, where `stride` is the vertex count divided by 1024 (at least 1).
