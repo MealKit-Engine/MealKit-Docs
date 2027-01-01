@@ -53,7 +53,7 @@ Android builds are made on Linux with the Android NDK; the game runs as a full-s
 - Tools: the NDK, Android SDK build-tools and a platform, and a JDK. Put them in `~/.local/share/MealKit/tools/android-sdk` and `~/.local/share/MealKit/tools/jdk`, or set `ANDROID_HOME` (or `ANDROID_NDK_HOME`) and `JAVA_HOME`. On Linux, MkManager installs them there for you: **Build & Export... > Android**.
 - From the command line: `pwsh build.ps1 -Config AndroidExport` in the project folder. The Linux Release build cooks the pack first.
 - Result: `export/android/<game>.apk`, signed with a debug key made on the first export. Install it with `adb install -r export/android/<game>.apk`.
-- Touch works like a mouse: tapping clicks, dragging one finger moves the mouse, a second finger is the right button. The back button is Esc. On-screen controls for playing are not there yet.
+- Touch works like a mouse: tapping clicks, dragging one finger moves the mouse, a second finger is the right button. The back button is Esc. On-screen controls for playing are a screen of your game ({doc}`input`).
 
 (ios)=
 ## iPhone and iPad
@@ -87,7 +87,7 @@ The mouse is a finger: click to tap, hold and move to drag, and hold `Option` fo
 
 ### What is different on iOS
 
-- The first finger moves the mouse and clicks, and a second finger is the right button. On-screen controls for playing are not there yet. Gamepads and Bluetooth keyboards work as on a Mac.
+- The first finger moves the mouse and clicks, and a second finger is the right button. On-screen controls for playing are a screen of your game ({doc}`input`). Gamepads and Bluetooth keyboards work as on a Mac.
 - Screens keep clear of the notch and the home bar. Game code reads those edges with `input.safeArea()`.
 - iOS stops a game that is in the background. When the host of a match leaves the app, the match stops for everyone.
 
