@@ -5,11 +5,28 @@
 - Put `.glb` (recommended) or `.gltf` files under `assets/models/`. In Blender: File → Export → glTF 2.0, format glTF Binary.
 - Scenes store model paths **relative to `assets/`**, like `models/tree.glb`.
 - On load, meshoptimizer optimizes the vertex cache, overdraw and fetch order, and builds **two more LOD levels** for models with many triangles. Distant objects use the lighter LODs automatically.
-- Materials are glTF PBR metallic-roughness, which is what Blender's Principled BSDF exports: base color, normal, metallic-roughness and emissive **textures and factors**, the vertex color (multiplied with the base color), **alpha clip** (glTF alpha mode `MASK`), **alpha blend** (`BLEND`) and **double-sided**. Other material features (clearcoat, transmission, sheen, occlusion, a second UV set or texture transform) are ignored with a warning in the log.
+- Materials are glTF PBR metallic-roughness, which is what Blender's Principled BSDF exports: base color, normal, metallic-roughness and emissive **textures and factors**, the vertex color (multiplied with the base color), **alpha clip** (glTF alpha mode `MASK`), **alpha blend** (`BLEND`) and **double-sided**. **Unlit** materials (`KHR_materials_unlit`) show their base color whatever the light. Other material features (clearcoat, transmission, sheen, occlusion) are ignored with a warning in the log.
+- A material may use the second UV set or a texture transform (moved, scaled or turned). All its textures have to use the same one: a texture that stands elsewhere than the base color is left out with a warning.
 - See-through (`BLEND`) parts are lit like the rest and drawn after everything solid, far to near. Inside one model the layers are drawn in material order, so put the top layer (eyelashes over a brow) last. A `BLEND` material with an emissive color on a model without a skeleton keeps the glowing magic look.
 - Textures inside the model (PNG or JPEG) are compressed once with mipmaps, to BC7 for color and BC5 for normal maps, and kept in `build/cache/textures` of the project. The first load of a new texture takes a moment; later loads read the cache. Delete the folder to rebuild it. The release build puts the compressed textures into the pack file (see {ref}`pack-files`).
 - A solid box with a model collides as the **convex hull of the model's vertices** (concave parts are filled in). Hull points are taken from the original vertices before optimization, so they are the same on every PC.
 - The sample models (tree, rock, ring, the textured `props/crate` and alpha-clipped `props/fence` used by `scenes/materials.scene`, and the `props/style_*` models of `scenes/styles.scene`) can be regenerated with `python tools/make_sample_models.py`.
+
+(vrm-avatars)=
+## VRM avatars
+
+Put a `.vrm` file (VRM 0.x or 1.0, for example from VRoid Studio) under `assets/models/` and use it like a `.glb`, in scenes and in code. The engine reads more from it than from other models:
+
+- **Expressions** are shape keys with the names of VRM 1.0: `happy`, `angry`, `sad`, `relaxed`, `surprised`, `blink`, and `aa`, `ih`, `ou`, `ee`, `oh` for the mouth. So `asset::setMorph(model.morphs, weights, "happy", 1.0f)` works, and [mouth shapes](#mouth-shapes) fit without setup. Names of VRM 0.x are translated (`joy` becomes `happy`). Rules the author set, such as a smile that stops the blinking, apply when the character is drawn. Try the expressions with the sliders under **Shape keys** in MkRender's **Look Dev** window; the rules don't apply there.
+- **Bones** have their standard names: `asset::humanJoint(model.vrm, "head")` gives the joint, whatever the author called it.
+- **Eyes**: `asset::lookAt(model, target, pose, weights)` turns them to a place, by as much as the author allows. Call it on the pose before drawing, like IK. The target is in the model's skeleton space.
+- **Direction**: every avatar faces forward (+z). A VRM 1.0 looks the other way in its file and is turned while loading, and so are the animation files you add to it.
+
+Not read yet: spring bones (hair and skirts that swing), expressions that change colors or move textures, and the author's license. MToon materials keep their toon shading and outlines (see [material features](#material-features)), but not their rim light, matcap or moving textures.
+
+:::{note}
+A VRM file names its author and license. The engine doesn't check them. Read them in the program the avatar comes from or on the page you got it from before you put an avatar in a game: some forbid sharing the file, violent scenes or commercial use.
+:::
 
 ## Art style: lighting model and material features
 
@@ -81,7 +98,8 @@ When the game itself should move the character as far as the clip does, write `r
 
 Both are only drawn: they are never part of the game's rules or the content hash, and two players may see a different fold.
 
-**Material features** are set per material in Blender's MealKit material panel ({doc}`blender`): outline, wind sway, rim light and dissolve. A model can mix materials with and without features. **View > View Mode > Material Features** in the editor shows which material uses which feature.
+(material-features)=
+**Material features** are set per material in Blender's MealKit material panel ({doc}`blender`): outline, toon shading, wind sway, rim light and dissolve. A model can mix materials with and without features. **View > View Mode > Material Features** in the editor shows which material uses which feature. Toon shading and outlines of a single material are set in MkRender ({doc}`scene_editor`).
 
 **Per-object values** change while the game runs: a white flash (for example when a character is hit) and the dissolve progress. The game's view code sets them on the object it draws ({doc}`game_code`).
 

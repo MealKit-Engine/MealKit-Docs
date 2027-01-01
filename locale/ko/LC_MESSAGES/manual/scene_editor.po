@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 05:03+0000\n"
+"POT-Creation-Date: 2027-01-01 06:27+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -205,6 +205,66 @@ msgstr "**재질 라이브러리.** **View > Material Library**는 프로젝트�
 
 msgid "**Material instances.** To change a material's values without going back to Blender, pick it in the Material Library and press **New instance...**. This makes `assets/materials/<name>.material`: the same material with its own **Base color**, **Metallic**, **Roughness** and **Emissive** (tick a value to set it; unticked values follow the original). The view follows while you edit, the window has its own **Undo** and **Redo**, and **Save** writes the file. An instance is put on objects like any material, and renaming it or its model keeps the references. It only changes how things look. This needs MkRender 0.55.0 or newer, and the game needs an engine with asset module 0.27.0 or newer."
 msgstr "**재질 인스턴스.** Blender로 돌아가지 않고 재질 값을 바꾸려면 Material Library에서 재질을 고르고 **New instance...**를 누른다. 그러면 `assets/materials/<이름>.material`이 생긴다. 원래 재질에 **Base color**, **Metallic**, **Roughness**, **Emissive**를 따로 정할 수 있는 파일이다(값에 체크하면 직접 정하고, 체크하지 않은 값은 원래 재질을 따른다). 편집하는 동안 뷰에 바로 반영되고, 창에 따로 **Undo**와 **Redo**가 있으며, **Save**를 누르면 파일에 저장된다. 인스턴스는 다른 재질처럼 물체에 입히고, 인스턴스나 모델의 이름을 바꿔도 참조는 유지된다. 보이는 모습만 바뀐다. MkRender 0.55.0 이상이 필요하고, 게임에는 asset 모듈 0.27.0 이상이 들어간 엔진이 필요하다."
+
+msgid "**Toon look and outline of a material.** The same window turns on toon shading for one material, in a game with `Pbr` lighting too, so an anime-style character can stand in a realistic scene. Values are close to VRM's MToon, and a VRM avatar comes with its own already set. Tick **Toon shading** and set:"
+msgstr "**재질의 툰 셰이딩과 외곽선.** 같은 창에서 재질 하나에만 툰 셰이딩을 켤 수 있다. 게임의 조명이 `Pbr`여도 되므로 애니메이션풍 캐릭터를 사실적인 씬에 세울 수 있다. 값은 VRM의 MToon과 비슷하고, VRM 아바타는 자기 값을 이미 가지고 있다. **Toon shading**에 체크하고 다음을 정한다."
+
+msgid "Value"
+msgstr "값"
+
+msgid "What it does"
+msgstr "하는 일"
+
+msgid "**Shade color**, **Shade picture**"
+msgstr "**Shade color**, **Shade picture**"
+
+msgid "The color away from the light and in shadow, and a picture multiplied with it"
+msgstr "빛을 등진 쪽과 그림자 속의 색, 그리고 거기에 곱하는 그림"
+
+msgid "**Shade shift**"
+msgstr "**Shade shift**"
+
+msgid "Where the shade starts: above 0 more of the surface is lit"
+msgstr "그늘이 시작하는 곳. 0보다 크면 밝은 부분이 넓어진다"
+
+msgid "**Edge hardness**"
+msgstr "**Edge hardness**"
+
+msgid "1 is a sharp edge between light and shade, 0 a gradual one"
+msgstr "1이면 빛과 그늘의 경계가 또렷하고 0이면 부드럽다"
+
+msgid "**Shift picture**, **Shift picture strength**"
+msgstr "**Shift picture**, **Shift picture strength**"
+
+msgid "The red channel is added to the shift, for spots that stay lit or in shade, such as under the chin"
+msgstr "빨강 채널을 위치에 더한다. 턱 밑처럼 늘 그늘지거나 늘 밝은 곳에 쓴다"
+
+msgid "**Ramp picture**"
+msgstr "**Ramp picture**"
+
+msgid "The steps from shade (left) to light (right): how much of the lit color shows, per channel. Without one the two colors blend evenly"
+msgstr "그늘(왼쪽)에서 밝은 쪽(오른쪽)까지의 단계. 밝은 색이 채널마다 얼마나 보이는지 정한다. 없으면 두 색이 고르게 섞인다"
+
+msgid "**Received shadows**"
+msgstr "**Received shadows**"
+
+msgid "0 keeps shadows off it, for example the hair's shadow on a face"
+msgstr "0이면 그림자가 드리우지 않는다. 얼굴에 지는 머리카락 그림자를 없앨 때 쓴다"
+
+msgid "**Even ambient light**"
+msgstr "**Even ambient light**"
+
+msgid "1 makes the ambient light the same from every side, so the face stays flat"
+msgstr "1이면 환경광이 모든 쪽에서 같아 얼굴이 평평해 보인다"
+
+msgid "Toon materials have no highlight and no reflections; rim light and emissive still work. The `Unlit` lighting model ignores the toon values."
+msgstr "툰 재질에는 하이라이트와 반사가 없다. 림 라이트와 발광은 그대로 쓸 수 있다. `Unlit` 조명 모델은 툰 값을 무시한다."
+
+msgid "Under **Outline**, **Line** chooses a **Width in meters**, or the **Same width on screen** however far the object is (a part of the picture's height: 0.002 is about 2 pixels at 1080). The green channel of **Width picture** thins the line or removes it where it is black, for example around the mouth. **Closed corners** keeps the line whole at hard edges. **Takes the surface's light** tints the line with the lit surface's color (toon materials only)."
+msgstr "**Outline**의 **Line**에서 미터 단위 너비(**Width in meters**)나, 물체가 아무리 멀어도 화면에서 같은 너비(**Same width on screen**, 화면 높이에 대한 비율이며 0.002면 1080에서 2픽셀쯤)를 고른다. **Width picture**의 초록 채널은 선을 가늘게 하고, 검은 곳에서는 선을 없앤다. 입 주변 같은 곳에 쓴다. **Closed corners**는 각진 모서리에서 선이 끊기지 않게 한다. **Takes the surface's light**는 선에 빛을 받은 표면 색을 입힌다(툰 재질만)."
+
+msgid "Pictures are `.png` files under `assets`. This needs MkRender 0.62.0 or newer, and the game needs an engine with asset module 0.29.0 or newer: an older one reports the `.material` file as broken and doesn't use it."
+msgstr "그림은 `assets` 아래의 `.png` 파일이다. MkRender 0.62.0 이상이 필요하고, 게임에는 asset 모듈 0.29.0 이상이 든 엔진이 필요하다. 오래된 엔진은 `.material` 파일이 잘못되었다고 알리고 쓰지 않는다."
 
 msgid "**Collision shapes.** Select an object with a model and choose **Collision** in the inspector: convex hull (the default), box, sphere, capsule, triangle mesh, none, or shapes you place by hand with numbers. The choice is saved in `<model file>.import` next to the model and applies to every object that uses it, and **View > Collision shapes** shows the result. The game follows it where its code creates bodies with `asset::createModelBody`, as projects made from the current templates do."
 msgstr "**충돌 모양.** 모델이 있는 물체를 고르고 인스펙터의 **Collision**에서 볼록 껍질(기본), 상자, 구, 캡슐, 삼각형 메시, 없음, 또는 숫자로 직접 놓는 모양 중에서 고른다. 선택은 모델 옆의 `<모델 파일>.import`에 저장되고 그 모델을 쓰는 모든 물체에 적용되며, **View > Collision shapes**로 결과를 본다. 게임은 `asset::createModelBody`로 바디를 만드는 곳에서 이를 따른다(지금 템플릿으로 만든 프로젝트가 그렇다)."
