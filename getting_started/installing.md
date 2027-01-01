@@ -1,4 +1,4 @@
-# Installing MealKit
+# Installing MealKit Engine
 
 MealKit comes ready-made for Windows x64 and Linux x64. You don't need to build the engine to make a game; {doc}`building_the_engine` is for working on the engine itself.
 
