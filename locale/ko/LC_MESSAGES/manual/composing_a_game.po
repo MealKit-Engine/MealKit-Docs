@@ -85,8 +85,8 @@ msgstr "`Match`는 엔진에 늘 있는 종류로, 매치 자체입니다. 내 �
 msgid "Putting parts on a kind"
 msgstr "종류에 부품 붙이기"
 
-msgid "In MkRender, open the **Composition** window: pick a kind, **add** a system, set its numbers. The file `assets/game.compose` is written at once. Or add a ready-made set with a kit: press its button under **Kits** on the editor's **Data > Composition** page, or run"
-msgstr "MkRender에서 **조합** 창을 엽니다: 종류를 고르고, 시스템을 **추가**하고, 숫자를 정합니다. `assets/game.compose` 파일이 바로 저장됩니다. 또는 키트로 미리 짜인 묶음을 넣습니다. 에디터의 **데이터 > 조합** 페이지에서 **키트** 아래의 버튼을 누르거나, 다음을 실행합니다:"
+msgid "In MkRender, open the **Composition** window (**View > Panels > Composition**): pick a kind, **add** a system, set its numbers. The file `assets/game.compose` is written at once. Or add a ready-made set with a kit: press its button under **Kits** on the editor's **Data > Composition** page, or run"
+msgstr "MkRender에서 **조합** 창(**보기 > 패널 > 조합**)을 엽니다: 종류를 고르고, 시스템을 **추가**하고, 숫자를 정합니다. `assets/game.compose` 파일이 바로 저장됩니다. 또는 키트로 미리 짜인 묶음을 넣습니다. 에디터의 **데이터 > 조합** 페이지에서 **키트** 아래의 버튼을 누르거나, 다음을 실행합니다:"
 
 msgid ""
 "pwsh tools/kit.ps1 list\n"
