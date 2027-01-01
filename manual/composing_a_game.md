@@ -24,7 +24,7 @@ There are three sorts of system:
 
 ## Putting parts on a kind
 
-In MkRender, open the **Composition** window: pick a kind, **add** a system, set its numbers. The file `assets/game.compose` is written at once. Or add a ready-made set with a kit: press its button under **Kits** on the editor's **Data > Composition** page, or run
+In MkRender, open the **Composition** window (**View > Panels > Composition**): pick a kind, **add** a system, set its numbers. The file `assets/game.compose` is written at once. Or add a ready-made set with a kit: press its button under **Kits** on the editor's **Data > Composition** page, or run
 
 ```bash
 pwsh tools/kit.ps1 list
