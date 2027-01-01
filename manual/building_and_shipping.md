@@ -58,7 +58,7 @@ Android builds are made on Linux with the Android NDK; the game runs as a full-s
 (ios)=
 ## iPhone and iPad
 
-iOS builds are made on a Mac with Apple silicon. The game runs full screen in landscape, on iOS 16.3 or newer, and draws with Vulkan through MoltenVK, which the build downloads and packs into the app. Trying a game in the iOS Simulator needs neither an iPhone nor an Apple account. The engine has not been tried on a real iPhone or iPad yet.
+iOS builds are made on a Mac with Apple silicon. The game runs full screen in landscape, on iOS 16.3 or newer, and draws with Vulkan through MoltenVK, which the build downloads and packs into the app. In the iOS Simulator it draws with WebGPU instead, as in a browser, because the Simulator can't do what the engine needs from Vulkan: some effects are missing there. Trying a game in the Simulator needs neither an iPhone nor an Apple account. The engine has not been tried on a real iPhone or iPad yet.
 
 Install once:
 
@@ -74,7 +74,7 @@ In the engine folder:
 pwsh tools/ios_simulator.ps1 -Project ~/MyGame
 ```
 
-It builds the game, starts a simulated iPhone, installs the game there and shows its log. Without `-Project` it runs the sandbox sample. `-Device iPad` picks another simulated device, and `-NoBuild` starts the last build again. The first time takes longest, because the game is also built for the Mac to pack its assets.
+It builds the game, starts a simulated iPhone, installs the game there and shows its log. Without `-Project` it runs the sandbox sample. `-Device iPad` picks another simulated device, and `-NoBuild` starts the last build again. The first time takes longest, because the game is also built for the Mac to pack its assets, and a shader converter is built once.
 
 The mouse is a finger: click to tap, hold and move to drag, and hold `Option` for two fingers. The Simulator runs on the Mac's processor and graphics, so its speed says nothing about a phone.
 
