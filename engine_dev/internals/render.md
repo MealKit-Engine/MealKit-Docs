@@ -283,7 +283,7 @@ Only written queries are resolved or read. The meaning of the numbers is the ren
 | Frame latency waitable swap chain | `Device::beginFrame` | Waits until the swap chain can take a frame, with at most 2 queued, to keep input lag low. |
 | Flip model with tearing | `Device::init`, `Device::endFrame` | `FLIP_DISCARD` with 3 buffers. With vsync off and tearing supported, frames are presented at once. |
 | Persistently mapped upload ring | `Device::allocUpload` | One mapped buffer split into a half per frame. Allocation is an aligned bump of an offset, reset every frame. On UMA GPUs it needs no copy. |
-| HDR scene target | `Renderer::Impl::mainChain`, `Post.hlsl` | 3D is drawn in linear HDR (R11G11B10F, 4 bytes a pixel) and one full-screen pass tone maps it into the back buffer, writing sRGB values. UI and ImGui write sRGB colors onto the same back buffer view. |
+| HDR scene target | `Renderer::Impl::mainChain`, `Post.hlsl` | 3D is drawn in linear HDR (R11G11B10F, 4 bytes a pixel) and one full-screen pass tone maps it into the back buffer, writing sRGB values. `PostParams::neutral` replaces AgX with a curve that leaves colors up to 1 untouched; `render::postParams` sets it for a scene with `post toneMapping false` and `post neutral true`. With `toneMapping` off the pass skips everything else too. UI and ImGui write sRGB colors onto the same back buffer view. |
 | Reversed depth | `Device::createPipeline` | Depth is cleared to 0 and tested with `GREATER`, which gives float depth more even precision over distance. |
 | Build-time shader compilation | `mealkit_shader` in `engine/CMakeLists.txt` | DXC turns HLSL into byte arrays in headers, so the exe carries its shaders and needs no compiler. |
 

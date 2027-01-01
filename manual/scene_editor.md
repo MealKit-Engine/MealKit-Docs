@@ -75,7 +75,16 @@ Objects can carry a **model** (glTF): drag one from **Assets** into the viewport
 
 **A face shadow picture** replaces the shade that the shape of the nose and cheeks would give with one you paint. Each gray value says how far the sun may turn from the front of the face before that spot goes dark: white stays lit, black is always dark, middle gray goes dark when the sun is at the side. Paint it over the face's UVs for a sun on the right of the picture. For a sun on the left it is mirrored around **Middle of the face**, which is 0.5 when the face is in the middle of the picture. The model has to look forward (+z) at rest; the shade follows when the head turns. Only the sun uses the picture, other lights shade the face by its shape.
 
-A material instance replaces every material of the object's model. To give only the face a face shadow picture, or only the hair a highlight, make the face and the hair models and objects of their own. A hair highlight without pictures can also be set per material in Blender.
+**One material of a model.** A material instance put on an object replaces every material of its model. To change only one, such as the face of a VRM avatar that is a single file, select an object with the model and open **Single materials** in the inspector. It lists the materials of the model. Next to the one to change, pick a `.material` file, or **New instance...** to make one that starts from this material. The button beside it opens the file for editing, and the view follows while you edit. **(the model's own)** takes it off again. In the **Material Instance** window, **Put on its base material only** does the same for the material the file was made from.
+
+The choice belongs to the model, so every object that uses it changes. It is saved as a line in the `.import` file next to the model, and the game follows it:
+
+```text
+@format import 1
+material materials/face.material Face
+```
+
+After the file comes the name of the material in the model, which may have spaces. The path of the file may not. An object with a material of its own (**Material** in the inspector) is still drawn with that one everywhere. If a face and a body share one material, both change; split them in Blender or VRoid Studio first. This needs MkRender 0.68.0 and, in the game, asset module 0.35.0.
 
 Toon materials have no reflections and no highlight besides matcap and the hair highlight; emissive still works. The `Unlit` lighting model ignores the toon values.
 
@@ -105,7 +114,7 @@ After a crash, the next start with the project asks whether to recover the unsav
 
 **Replacing.** Select objects, then right-click a model or prefab in **Assets** and choose **Replace the selection with this**. The new objects take their places.
 
-**Import settings.** The same inspector part has **Import scale**, **Far-away versions** and **Texture size** for the object's model. A picture in the **Assets** panel has **Texture size in models** in its menu, for pictures a `.gltf` refers to by file. **Animation files** adds the clips of other models, fitted to this one if its skeleton differs ({doc}`assets`). They are saved in the same `.import` file, and the game follows them.
+**Import settings.** The same inspector part has **Import scale**, **Far-away versions** and **Texture size** for the object's model. A picture in the **Assets** panel has **Texture size in models** in its menu, for pictures a `.gltf` refers to by file. **Animation files** adds the clips of other models, fitted to this one if its skeleton differs ({doc}`assets`). **Single materials** changes one material of the model (see above). They are saved in the same `.import` file, and the game follows them.
 
 ## Comparing objects
 
@@ -254,8 +263,9 @@ The **Materials** page of the Look Dev tab lists the shown model's materials, re
 
 The **Environment** window edits the open scene's sun, sky, fog, sky HDRI and post processing ({doc}`assets`).
 
-- **Anime look** is for toon and VRM models. It turns tone mapping off and sets a sun and sky that add up to about full light, so a lit surface shows its texture's own color. The scene's sun direction, fog and sky picture stay. A toon or VRM model put into a new scene that isn't saved yet gets this look by itself, if the scene has no other model and you haven't changed its light; one undo takes back both. Scenes that are saved already change only when you press the button.
-- **Tone mapping** off also turns off exposure, bloom, vignette, grain, the color LUT and the FXAA edge smoothing. **Smooth edges**, shown there while the project has no temporal anti-aliasing, turns that on for the whole project.
+- **Anime look** is for toon and VRM models. It sets **Tone mapping** to **Neutral** and a sun and sky that add up to about full light, so a lit surface shows its texture's own color, and lets only light over white glow (**Bloom threshold** 1.5). The scene's sun direction, fog and sky picture stay. A toon or VRM model put into a new scene that isn't saved yet gets this look by itself, if the scene has no other model and you haven't changed its light; one undo takes back both. Scenes that are saved already change only when you press the button.
+- **Tone mapping** has three settings. **AgX** is the default, with soft highlights and calmer colors. **Neutral** leaves colors up to white as they are painted; brighter ones keep their hue and go to white. **Off** shows the same colors, but also turns off exposure, bloom, vignette, grain, the color LUT, the FXAA edge smoothing, the player's brightness and color-blind settings, and HDR highlights. Scenes saved with tone mapping off stay that way: pick **Neutral** to get these back. An engine from before Neutral shows such a scene as if it were **Off**.
+- **Smooth edges**, shown with **Off** while the project has no temporal anti-aliasing, turns that on for the whole project.
 - **Sky HDRI**: pick a `.hdr` under `assets/textures/`. The first use bakes it into `build/cache/environments`, the same file the engine reads.
 - **Reflection probes**: **Bake probes** (or **Bake this probe** in a probe's inspector) draws the scene in six directions from each probe and writes `assets/probes/<scene>_<id>.mkprobe`.
 - **Color LUT** and **Grading capture**: the capture saves the view without the LUT to `art/grading/<scene>.png` with a neutral `neutral.cube`; grade both in an external tool and export a `.cube` into `assets/lut/`.

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 11:31+0000\n"
+"POT-Creation-Date: 2027-01-01 13:19+0000\n"
 "PO-Revision-Date: 2026-10-19 13:15+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -87,6 +87,9 @@ msgstr "glTF 머티리얼은 렌더러 머티리얼이 된다(기본 색, 금속
 #, python-brace-format
 msgid "VRM avatars go through the same steps. `VrmImport.cpp` reads the `VRM` (0.x) or `VRMC_vrm` (1.0) part of the JSON and converts 0.x to what 1.0 means, like UniVRM's migration. Each expression becomes a morph target that adds up its shape keys, in front of the model's own, so nothing after the import has to know expressions. A 1.0 model is turned 180 degrees about y: vertices, morph targets, bind matrices, clips, and the axes of every joint, so that joints without a rotation stay without one. `Model::vrm` ({engine}`modules/asset/include/mealkit/asset/Vrm.h`) has the bones, the expressions' rules and the look-at values; `deform` applies the rules. The values of MToon materials are kept in `MaterialInfo::mtoon`, and `applyMtoon` turns them into what the renderer draws: `kMaterialToon` with matcap and rim light, and the outline, with smoothed normals. MkRender's `tool/Vrm.cpp` is a shorter copy of the reader."
 msgstr "VRM 아바타도 같은 단계를 거친다. `VrmImport.cpp`가 JSON의 `VRM`(0.x)이나 `VRMC_vrm`(1.0) 부분을 읽고, 0.x는 UniVRM의 변환처럼 1.0의 뜻으로 바꾼다. 표정마다 그 셰이프 키들을 더한 모프 타깃 하나가 모델의 셰이프 키 앞에 생기므로, 임포트 뒤의 코드는 표정을 따로 알 필요가 없다. 1.0 모델은 y축으로 180도 돌린다. 정점, 모프 타깃, 바인드 행렬, 클립, 그리고 모든 관절의 축까지 돌리므로 회전이 없던 관절은 그대로 회전이 없다. `Model::vrm`({engine}`modules/asset/include/mealkit/asset/Vrm.h`)에 뼈, 표정의 규칙, 시선 값이 있고, 규칙은 `deform`이 적용한다. MToon 머티리얼의 값은 `MaterialInfo::mtoon`에 두고, `applyMtoon`이 렌더러가 그리는 것, 곧 매트캡과 림 라이트가 든 `kMaterialToon`과 부드러운 노멀을 쓰는 외곽선으로 바꾼다. MkRender의 `tool/Vrm.cpp`는 이 읽기 코드를 줄인 사본이다."
+
+msgid "`material` lines of the `.import` file put one of the model's materials on a `.material` file (`ModelCache::takeMaterials`). The file's renderer material is the one an object with that file in its `material` field uses, so a changed file reaches all of them in place. The mesh is uploaded with that index in its vertices: no extra draw call. `MaterialInfo::data` keeps the model's own values, because the file starts from them; `MaterialInfo::gpuIndex` is what is drawn."
+msgstr "`.import` 파일의 `material` 줄은 모델의 재질 하나를 `.material` 파일로 그리게 한다(`ModelCache::takeMaterials`). 렌더러 재질은 `material` 필드에 그 파일을 적은 오브젝트와 같은 것을 쓰므로, 파일이 바뀌면 쓰는 곳 모두에 그대로 반영된다. 메시는 정점에 그 번호를 넣어 올리므로 드로우 콜이 늘지 않는다. 파일은 모델의 값을 바탕으로 하므로 `MaterialInfo::data`에는 모델의 원래 값이 남고, 실제로 그리는 재질은 `MaterialInfo::gpuIndex`다."
 
 msgid "Spring bones (`SpringBone.h`) come from the VRM part (`secondaryAnimation`, `VRMC_springBone`) or from the `spring` lines of the `.import` file. The import keeps their points in the bind pose, so `updateSprings` needs no skeleton: it takes a finished palette, moves the tips in world space with the specification's steps, and writes a second palette in which each spring joint and all that hangs from it is turned. Steps are at most 1/60 s with their forces scaled to the time, so the swing is about the same at every frame rate. `deform` runs it before the cloth, and `render::addDeformed` draws with `DeformState::palette`. Nothing of it is in the content hash."
 msgstr "스프링 본(`SpringBone.h`)은 VRM 부분(`secondaryAnimation`, `VRMC_springBone`)이나 `.import` 파일의 `spring` 줄에서 온다. 임포트가 점들을 바인드 포즈 위치로 저장하므로 `updateSprings`에는 스켈레톤이 필요 없다. 완성된 팔레트를 받아 사양의 단계대로 끝점을 월드 공간에서 움직이고, 스프링 관절과 거기 매달린 것을 모두 돌린 두 번째 팔레트를 쓴다. 한 단계는 최대 1/60초이고 힘을 시간에 맞춰 조절하므로 프레임 속도가 달라도 거의 똑같이 흔들린다. `deform`이 천보다 먼저 실행하고, `render::addDeformed`는 `DeformState::palette`로 그린다. 콘텐츠 해시에는 들어가지 않는다."
