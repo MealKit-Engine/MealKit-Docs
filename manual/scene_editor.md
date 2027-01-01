@@ -105,7 +105,7 @@ After a crash, the next start with the project asks whether to recover the unsav
 
 **Replacing.** Select objects, then right-click a model or prefab in **Assets** and choose **Replace the selection with this**. The new objects take their places.
 
-**Import settings.** The same inspector part has **Import scale**, **Far-away versions** and **Texture size** for the object's model. A picture in the **Assets** panel has **Texture size in models** in its menu, for pictures a `.gltf` refers to by file. **Animation files** adds the clips of other models with the same skeleton ({doc}`assets`). They are saved in the same `.import` file, and the game follows them.
+**Import settings.** The same inspector part has **Import scale**, **Far-away versions** and **Texture size** for the object's model. A picture in the **Assets** panel has **Texture size in models** in its menu, for pictures a `.gltf` refers to by file. **Animation files** adds the clips of other models, fitted to this one if its skeleton differs ({doc}`assets`). They are saved in the same `.import` file, and the game follows them.
 
 ## Comparing objects
 
@@ -332,6 +332,8 @@ Under the ruler are the events that the animation state files (`assets/animation
 A change is written to the file at once, and **Undo event change** takes it back. During a shared editing session events are read only.
 
 To see how a state plays, choose **State preview**, then a state file and a state. For a blend state, drag the parameter sliders (or the point in the square) to see how the clips mix. The transition buttons fade to the next state as the game would, without checking their conditions. Each layer of the file ({doc}`assets`) has its own state box and sliders below; choose the same state again to replay it. A line in the warning color names a clip or joint this model doesn't have. Tick **Joints** to see the name and position of each joint on the posed character.
+
+Open **Bones** to see which joint of the model is its hips, left upper arm and so on, and which joint of an animation file moves it. Pick another joint if one was not recognized ({doc}`assets`).
 
 
 To see a character holding something, open **Hold a model at a joint**, then pick a joint and a model, and play or drag along the ruler. **Offset** and **Rotation** place it from the joint. Type a name and press **Save attach point** to keep the joint, offset and rotation in the model's `.import` file; game code asks for the point by name and places things there with `asset::attachPlace`. The model held in the window is only a preview.
