@@ -1,0 +1,91 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit Engine package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit Engine 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 15:33+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Workflow (VS Code + editor)"
+msgstr "Arbeitsablauf (VS Code + Editor)"
+
+msgid "Work in the **game project folder** when making a game, and in the engine folder when changing the engine."
+msgstr "Arbeiten Sie im **Spielprojektordner**, wenn Sie ein Spiel entwickeln, und im Engine-Ordner, wenn Sie die Engine ändern."
+
+msgid "**Open the editor**: the project's `editor.bat`, or the project manager. The first time takes a few minutes while the engine editor and the game code are built."
+msgstr "**Den Editor öffnen**: über die `editor.bat` des Projekts oder den Projektmanager. Beim ersten Mal dauert es einige Minuten, während der Engine-Editor und der Spielcode gebaut werden."
+
+msgid "**Open the project folder in VS Code** (keep the editor open). When VS Code suggests the recommended extension (C/C++), install it. The project's `.vscode/` and `.clangd` are written for your OS by the engine's `tools/ide.ps1` when the project is created; run `pwsh -NoProfile -File <engine>/tools/ide.ps1 -Project <folder>` to write them again (a file you edited is kept and the new text goes to `<name>.new`)."
+msgstr "**Den Projektordner in VS Code öffnen** (lassen Sie den Editor geöffnet). Wenn VS Code die empfohlene Erweiterung (C/C++) vorschlägt, installieren Sie sie. `.vscode/` und `.clangd` des Projekts werden beim Erstellen des Projekts von `tools/ide.ps1` der Engine für Ihr Betriebssystem geschrieben; führen Sie `pwsh -NoProfile -File <engine>/tools/ide.ps1 -Project <folder>` aus, um sie erneut zu schreiben (eine von Ihnen bearbeitete Datei bleibt erhalten, und der neue Text landet in `<name>.new`)."
+
+msgid "Split the work like this:"
+msgstr "Teilen Sie die Arbeit so auf:"
+
+msgid "What you want to do"
+msgstr "Was Sie tun möchten"
+
+msgid "Where"
+msgstr "Wo"
+
+msgid "Lay out the map (boxes, models, spawn points, lighting and fog)"
+msgstr "Die Karte gestalten (Kisten, Modelle, Spawnpunkte, Beleuchtung und Nebel)"
+
+msgid "Editor → `Ctrl+S` saves `assets/scenes/*.scene`"
+msgstr "Editor → `Ctrl+S` speichert `assets/scenes/*.scene`"
+
+msgid "Game rules (movement, jumping, pushing, physics)"
+msgstr "Spielregeln (Bewegung, Springen, Schubsen, Physik)"
+
+msgid "VS Code → the project's `source/sim/` (in the engine example, `samples/sandbox/sim/`). One file per system, run order in `World::step()`"
+msgstr "VS Code → `source/sim/` des Projekts (im Engine-Beispiel `samples/sandbox/sim/`). Eine Datei pro System, Ausführungsreihenfolge in `World::step()`"
+
+msgid "Camera, controls, what is drawn on screen"
+msgstr "Kamera, Steuerung, was auf dem Bildschirm gezeichnet wird"
+
+msgid "VS Code → the project's `source/view/` (one match is run by `source/app/GameSession.cpp`)"
+msgstr "VS Code → `source/view/` des Projekts (ein Match wird von `source/app/GameSession.cpp` ausgeführt)"
+
+msgid "Add engine or editor features"
+msgstr "Engine- oder Editorfunktionen hinzufügen"
+
+msgid "VS Code → `engine/` (core), `editor/` (MkEditor) or `modules/<name>/` (engine modules) in the engine folder → `build.bat Editor` (close the editor first)"
+msgstr "VS Code → `engine/` (Kern), `editor/` (MkEditor) oder `modules/<name>/` (Engine-Module) im Engine-Ordner → `build.bat Editor` (vorher den Editor schließen)"
+
+msgid "Make the game for release"
+msgstr "Das Spiel zur Veröffentlichung bauen"
+
+msgid "Editor → Build → Release Build (`Ctrl+B`) → `export/<os>/<game>/`"
+msgstr "Editor → Build → Release-Build (`Ctrl+B`) → `export/<os>/<game>/`"
+
+msgid "Make 3D models"
+msgstr "3D-Modelle erstellen"
+
+msgid "Blender → export glTF (.glb) into `assets/models/`"
+msgstr "Blender → glTF (.glb) nach `assets/models/` exportieren"
+
+msgid "**After changing game code**: VS Code `Ctrl+Shift+B` (build game code) or `Ctrl+R` in the editor. The editor swaps in the new code without closing. Compiler errors (MSVC, clang-cl, clang, gcc) appear in VS Code's Problems list; in the editor's build log and [Log] window, a `file:line` opens in your code editor."
+msgstr "**Nach Änderungen am Spielcode**: `Ctrl+Shift+B` in VS Code (Spielcode bauen) oder `Ctrl+R` im Editor. Der Editor tauscht den neuen Code ein, ohne sich zu schließen. Compilerfehler (MSVC, clang-cl, clang, gcc) erscheinen in der Liste „Probleme“ von VS Code; im Build-Log und im Fenster [Log] des Editors öffnet sich ein `file:line` in Ihrem Code-Editor."
+
+msgid "**Debugging**: VS Code `F5` → `Editor (debug game code)` (game code inside the editor) or `Game (Debug)` (the shipped exe). To debug an editor that is already open, use `Attach to Editor or Game` and pick `MkEditor` (the game code is loaded into it)."
+msgstr "**Debuggen**: `F5` in VS Code → `Editor (debug game code)` (Spielcode im Editor) oder `Game (Debug)` (die ausgelieferte exe). Um einen bereits geöffneten Editor zu debuggen, verwenden Sie `Attach to Editor or Game` und wählen `MkEditor` (der Spielcode ist darin geladen)."
+
+#, python-brace-format
+msgid "**Check multiplayer**: run the engine's `tools\\mp_test.ps1 -Exe <project>\\build\\<os>\\Release\\bin\\<name> -Clients 3 -Ticks 900` (it must print PASS; {doc}`first_gameplay`). The engine repository's own `.vscode` also has a `Multiplayer Determinism Test` task, but the `.vscode` that `tools/ide.ps1` writes for a project has only the build tasks (`Build Game Code`, `Build Release`, `Build Debug`, `Build Profile (Tracy)`, `Export Game`) and the launch configurations."
+msgstr "**Mehrspielermodus prüfen**: Führen Sie `tools\\mp_test.ps1 -Exe <project>\\build\\<os>\\Release\\bin\\<name> -Clients 3 -Ticks 900` der Engine aus (die Ausgabe muss PASS enthalten; {doc}`first_gameplay`). Die eigene `.vscode` des Engine-Repositorys hat außerdem eine Task `Multiplayer Determinism Test`, aber die `.vscode`, die `tools/ide.ps1` für ein Projekt schreibt, enthält nur die Build-Tasks (`Build Game Code`, `Build Release`, `Build Debug`, `Build Profile (Tracy)`, `Export Game`) und die Startkonfigurationen."
+
+msgid "**Other code editors**: in the editor, Preferences → Code editor takes `code`, `devenv` (Visual Studio), `rider`, `clion`, `zed`, `subl`, `kate` or `notepad++` (a name or a full path); files open at the right line. Visual Studio and Rider open the project folder as a CMake project (`CMakePresets.json`; on Linux the `linux-*` presets). Zed, Neovim, Helix and CLion read `.clangd`."
+msgstr "**Andere Code-Editoren**: Im Editor akzeptiert Einstellungen → Code-Editor `code`, `devenv` (Visual Studio), `rider`, `clion`, `zed`, `subl`, `kate` oder `notepad++` (Name oder vollständiger Pfad); Dateien öffnen sich in der richtigen Zeile. Visual Studio und Rider öffnen den Projektordner als CMake-Projekt (`CMakePresets.json`; unter Linux die `linux-*`-Presets). Zed, Neovim, Helix und CLion lesen `.clangd`."
+

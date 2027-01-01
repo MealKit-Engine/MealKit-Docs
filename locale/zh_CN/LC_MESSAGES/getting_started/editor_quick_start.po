@@ -1,0 +1,41 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit Engine package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit Engine 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 15:33+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Editor quick start"
+msgstr "编辑器快速入门"
+
+#, python-brace-format
+msgid "**Edit the scene in MkRender**: **Tools > MkRender** (or **Open in MkRender** on a scene) opens it; click an object, drag the gizmo or type values in the inspector, and save with Ctrl+S ({doc}`../manual/scene_editor`)."
+msgstr "**在 MkRender 中编辑场景** ：通过 **工具 > MkRender** （或场景上的 **在 MkRender 中打开** ）打开它；点击对象，拖动控制柄或在检查器中输入数值，然后按 Ctrl+S 保存（{doc}`../manual/scene_editor`）。"
+
+msgid "**▶ Play (F5)**: runs the game right away with the open scene as saved (in MkRender, F5 asks the editor to play). `F5` again returns to editing (the scene is not changed); `Esc` goes to the game (its pause menu). Disabled until the game code is loaded."
+msgstr "**▶ 播放（F5）** ：按当前已保存的状态立即运行打开的场景（在 MkRender 中按 F5 会请求编辑器播放）。再按一次 `F5` 返回编辑（场景不会被改动）；`Esc` 会传给游戏（打开游戏的暂停菜单）。游戏代码加载完成前不可用。"
+
+msgid "**Start scene**: the game and multiplayer use the project's start scene, `assets/scenes/arena.scene` in the example (`scene` in `mealkit.project`, editor Project > Settings)."
+msgstr "**起始场景** ：游戏和多人联机使用项目的起始场景，在示例中是 `assets/scenes/arena.scene`（`mealkit.project` 中的 `scene`，在编辑器的 项目 > 设置 中修改）。"
+
+msgid "**Ctrl+R**: build the game code (hot reload). **Ctrl+B**: build the active build profile (an export into `export/<os>/<game>/` when the project has no profiles). The Build menu can also open the release folder, and **Project > Open Project Folder** the project's."
+msgstr "**Ctrl+R** ：构建游戏代码（热重载）。**Ctrl+B** ：构建当前启用的构建配置（项目没有配置时，导出到 `export/<os>/<game>/`）。“构建”菜单还可以打开发布文件夹，**项目 > 打开项目文件夹** 则打开项目文件夹。"
+
+#, python-brace-format
+msgid "The editor controls are in {doc}`../manual/editor`, the scene editor's in {doc}`../manual/scene_editor`."
+msgstr "编辑器的操作方式见 {doc}`../manual/editor`，场景编辑器的操作方式见 {doc}`../manual/scene_editor`。"
+

@@ -1,0 +1,177 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit Engine package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit Engine 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 15:33+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Your first gameplay change"
+msgstr "第一次修改玩法"
+
+#, python-brace-format
+msgid "This tutorial adds a **double jump** to a project made from the example ({doc}`first_project`). It goes through every place a rule touches: a tuning value, state fields, a system function, the editor, and the determinism checks. How these parts fit together is explained in {doc}`../manual/game_code`."
+msgstr "本教程为一个由示例创建的项目（{doc}`first_project`）添加 **二段跳** 。它会走遍一条规则所涉及的每个环节：调参数值、状态字段、系统函数、编辑器以及确定性检查。这些部分如何协同工作，请参阅 {doc}`../manual/game_code`。"
+
+#, python-brace-format
+msgid "Open the project in the editor (`editor.bat` in the project folder) and the project folder in VS Code ({doc}`workflow`)."
+msgstr "在编辑器中打开项目（项目文件夹中的 `editor.bat`），并在 VS Code 中打开项目文件夹（{doc}`workflow`）。"
+
+msgid "1. Add a tuning value"
+msgstr "1. 添加调参数值"
+
+#, python-brace-format
+msgid "How many extra jumps a character gets in the air is a game rule, so it goes in the tuning, not in code ({doc}`../manual/assets`, \"Where numbers go\"). In `source/sim/Tuning.h`, add a field next to the other movement values:"
+msgstr "角色在空中可以额外跳几次是一条游戏规则，因此应放在调参数据中，而不是写在代码里（{doc}`../manual/assets`，“数值应放在哪里”）。在 `source/sim/Tuning.h` 中，在其他移动数值旁边添加一个字段："
+
+#, python-brace-format
+msgid ""
+"MEALKIT_FIELD(mealkit::sim::MoveTuning, move, {}, \"Movement\");\n"
+"MEALKIT_FIELD(mealkit::u32, airJumps, 1, \"Air jumps\");\n"
+msgstr ""
+"MEALKIT_FIELD(mealkit::sim::MoveTuning, move, {}, \"Movement\");\n"
+"MEALKIT_FIELD(mealkit::u32, airJumps, 1, \"Air jumps\");\n"
+
+msgid "The last argument is the label the editor shows. `assets/game.tuning` does not need to change: a value missing from the file uses the default in the declaration."
+msgstr "最后一个参数是编辑器显示的标签。`assets/game.tuning` 无需修改：文件中缺少的值会使用声明中的默认值。"
+
+msgid "2. Add state fields"
+msgstr "2. 添加状态字段"
+
+msgid "The simulation must remember two things from one tick to the next: how many air jumps are left, and whether jump was already held on the last tick (so holding the key does not spend every air jump at once). Values that live across ticks are state, so they are declared with `MEALKIT_FIELD` in the pawn, in `source/sim/World.h`:"
+msgstr "模拟需要在各个 tick 之间记住两件事：还剩几次空中跳跃，以及上一个 tick 时跳跃键是否已经按住（这样按住按键就不会一下子用光所有空中跳跃）。跨 tick 存在的值属于状态，因此要在 `source/sim/World.h` 的 pawn 中用 `MEALKIT_FIELD` 声明："
+
+#, python-brace-format
+msgid ""
+"MEALKIT_STRUCT(Pawn) {\n"
+"    // ...\n"
+"    MEALKIT_FIELD(mealkit::sim::Mover, mover, {}, \"Movement\");\n"
+"    MEALKIT_FIELD(u32, airJumpsLeft, 0, \"Air jumps left\");\n"
+"    MEALKIT_FIELD(bool, jumpHeld, false, \"Jump held\");\n"
+"    // ...\n"
+"};\n"
+msgstr ""
+"MEALKIT_STRUCT(Pawn) {\n"
+"    // ...\n"
+"    MEALKIT_FIELD(mealkit::sim::Mover, mover, {}, \"Movement\");\n"
+"    MEALKIT_FIELD(u32, airJumpsLeft, 0, \"Air jumps left\");\n"
+"    MEALKIT_FIELD(bool, jumpHeld, false, \"Jump held\");\n"
+"    // ...\n"
+"};\n"
+
+msgid "A plain member without `MEALKIT_FIELD` would compile and even seem to work, but it would be missing from the state hash, rewind and the shadow simulation, so desyncs it causes could not be found."
+msgstr "不带 `MEALKIT_FIELD` 的普通成员也能编译，甚至看起来可以正常工作，但状态哈希、回滚和影子模拟中都不会包含它，因此由它引起的不同步将无法被发现。"
+
+msgid "3. Change the system function"
+msgstr "3. 修改系统函数"
+
+#, python-brace-format
+msgid "Moving is in `movePawn` in `source/sim/Pawns.cpp`: it hands the intent to the engine's `move()`, which does the ground jump for every movement mode ({doc}`../manual/game_code`, \"Character movement modes\"). Add the air jump just before that call:"
+msgstr "移动逻辑位于 `source/sim/Pawns.cpp` 的 `movePawn` 中：它把操作意图交给引擎的 `move()`，后者为所有移动模式处理地面跳跃（{doc}`../manual/game_code`，“角色移动模式”）。在该调用之前添加空中跳跃："
+
+#, python-brace-format
+msgid ""
+"const bool jumpPressed = intent.move.jump && !p.jumpHeld; // pressed this tick, not held from the last one\n"
+"p.jumpHeld = intent.move.jump;\n"
+"if (p.mover.grounded) {\n"
+"    p.airJumpsLeft = t.airJumps;\n"
+"} else if (jumpPressed && p.airJumpsLeft > 0) {\n"
+"    --p.airJumpsLeft;\n"
+"    Vec3 v = mealkit::sim::moverVelocity(world.physics, p.mover);\n"
+"    v.y = t.move.jumpSpeed;\n"
+"    mealkit::sim::setMoverVelocity(world.physics, p.mover, v);\n"
+"    world.events.push(makeEvent(EventKind::Jump, player, p.position, 0.0f));\n"
+"}\n"
+msgstr ""
+"const bool jumpPressed = intent.move.jump && !p.jumpHeld; // 本 tick 按下，而非从上一 tick 持续按住\n"
+"p.jumpHeld = intent.move.jump;\n"
+"if (p.mover.grounded) {\n"
+"    p.airJumpsLeft = t.airJumps;\n"
+"} else if (jumpPressed && p.airJumpsLeft > 0) {\n"
+"    --p.airJumpsLeft;\n"
+"    Vec3 v = mealkit::sim::moverVelocity(world.physics, p.mover);\n"
+"    v.y = t.move.jumpSpeed;\n"
+"    mealkit::sim::setMoverVelocity(world.physics, p.mover, v);\n"
+"    world.events.push(makeEvent(EventKind::Jump, player, p.position, 0.0f));\n"
+"}\n"
+
+msgid "The rule reads only the state, the tuning and this tick's input (`intent`), so every peer computes the same result. `setMoverVelocity` works the same whichever movement mode the body uses."
+msgstr "这条规则只读取状态、调参数值和本 tick 的输入（`intent`），因此每个对等端都会算出相同的结果。无论身体使用哪种移动模式，`setMoverVelocity` 的用法都相同。"
+
+#, python-brace-format
+msgid "The air jump pushes the same `Jump` tick event as a ground jump, so the jump sound and effects from the feedback file play with no view code. To give it its own sound, add a kind to `MEALKIT_ENUM(EventKind, ...)` and a reaction for it in the Feedback panel ({doc}`../manual/sound`)."
+msgstr "空中跳跃推送的 `Jump` tick 事件与地面跳跃相同，因此反馈文件中的跳跃音效和特效无需任何视图代码即可播放。若要给它单独配音效，请在 `MEALKIT_ENUM(EventKind, ...)` 中添加一个种类，并在“反馈”面板中为它添加反应（{doc}`../manual/sound`）。"
+
+msgid "AI characters go through the same `movePawn`, so they follow the new rule too."
+msgstr "AI 角色也经过同一个 `movePawn`，因此同样遵循新规则。"
+
+msgid "4. Build and try it in the editor"
+msgstr "4. 构建并在编辑器中试玩"
+
+msgid "Press `Ctrl+R` in the editor (or `Ctrl+Shift+B` in VS Code). The game code is rebuilt and swapped in without closing the editor. Before the build, **SimCheck** checks `sim/`; if a rule is broken, the build stops with `error SIMnnn` and the line."
+msgstr "在编辑器中按 `Ctrl+R`（或在 VS Code 中按 `Ctrl+Shift+B`）。游戏代码会重新构建并直接换入，无需关闭编辑器。构建之前， **SimCheck** 会检查 `sim/`；如果违反了某条规则，构建会以 `error SIMnnn` 和对应行号停止。"
+
+msgid "Open the Tuning panel: \"Air jumps\" is on the Game page (open Tuning from **Assets > Data**)."
+msgstr "打开“调参”面板：“Air jumps”位于“游戏”页（从 **资源 > 数据** 打开调参）。"
+
+msgid "Press `F5` to play and press `Space` twice: the second jump happens in the air."
+msgstr "按 `F5` 开始播放，然后按两次 `Space`：第二次跳跃发生在空中。"
+
+msgid "Open **Window > Simulation State** and look at a pawn: `Air jumps left` counts down in the air and comes back on landing. Pause play mode and step one tick at a time to watch it change."
+msgstr "打开 **窗口 > 模拟状态** 并查看某个 pawn：`Air jumps left` 在空中递减，落地后恢复。暂停播放模式，逐个 tick 单步执行，观察它的变化。"
+
+msgid "Change \"Air jumps\" to 2 in the Tuning panel. During solo play the change applies at once; the panel's Save button writes it to `assets/game.tuning`."
+msgstr "在“调参”面板中把“Air jumps”改为 2。单人游玩时修改立即生效；面板的“保存”按钮会将其写入 `assets/game.tuning`。"
+
+msgid "5. Check determinism"
+msgstr "5. 检查确定性"
+
+msgid "Build the release game (`build.bat` in the project folder) and run the one-process check:"
+msgstr "构建发布版游戏（项目文件夹中的 `build.bat`），然后运行单进程检查："
+
+msgid "build\\windows\\Release\\bin\\<name>.exe --bot --exit-tick 900 --shadow --rewind-test --vsync 0\n"
+msgstr "build\\windows\\Release\\bin\\<name>.exe --bot --exit-tick 900 --shadow --rewind-test --vsync 0\n"
+
+msgid "It must print `SHADOW ok` and `REWIND ok`. Then run the multiplayer test with several peers from the engine folder:"
+msgstr "输出中必须有 `SHADOW ok` 和 `REWIND ok`。然后在引擎文件夹中运行包含多个对等端的多人联机测试："
+
+msgid "powershell -ExecutionPolicy Bypass -File tools\\mp_test.ps1 -Exe <project>\\build\\windows\\Release\\bin\\<name>.exe -Clients 3 -Ticks 900\n"
+msgstr "powershell -ExecutionPolicy Bypass -File tools\\mp_test.ps1 -Exe <project>\\build\\windows\\Release\\bin\\<name>.exe -Clients 3 -Ticks 900\n"
+
+msgid "It must print `PASS`."
+msgstr "输出中必须有 `PASS`。"
+
+msgid "What changed for players"
+msgstr "对玩家而言有哪些变化"
+
+#, python-brace-format
+msgid "The new tuning value is part of the **content hash**, and the changed `sim/` code changes the **simulation version**. A player with an older build or older data is refused when joining, with the reason (see {doc}`../manual/multiplayer`)."
+msgstr "新的调参数值是 **内容哈希** 的一部分，修改过的 `sim/` 代码则改变了 **模拟版本** 。使用旧版构建或旧版数据的玩家在加入时会被拒绝，并显示原因（参阅 {doc}`../manual/multiplayer`）。"
+
+msgid "Input recordings made before the change no longer replay the same match. If the project keeps recordings for checks, record them again."
+msgstr "修改之前录制的输入记录无法再重现出同一场对局。如果项目保留录像用于检查，请重新录制。"
+
+msgid "Next steps"
+msgstr "后续步骤"
+
+#, python-brace-format
+msgid "Show the remaining air jumps on the HUD: add a field to the HUD view model and bind it in `assets/ui/hud.ui` ({doc}`../manual/ui`)."
+msgstr "在 HUD 上显示剩余的空中跳跃次数：在 HUD 视图模型中添加一个字段，并在 `assets/ui/hud.ui` 中绑定它（{doc}`../manual/ui`）。"
+
+#, python-brace-format
+msgid "Give each character body its own number of air jumps: add a column to the bodies table and read it with `bodyOf(world, player)` instead of the tuning value ({doc}`../manual/assets`, \"Definition tables\")."
+msgstr "让每种角色身体拥有各自的空中跳跃次数：在 bodies 表中添加一列，并用 `bodyOf(world, player)` 读取它来代替调参数值（{doc}`../manual/assets`，“定义表”）。"
+
