@@ -68,11 +68,11 @@ tools\fbx_to_glb.ps1 -Path art\characters\hero.fbx -Out assets\models\characters
 | Triangles (faces are triangulated on export), normals, the first UV map | A second UV map |
 | Principled BSDF: Base Color, Metallic, Roughness, Normal (through a Normal Map node) and Emission, as values or image textures | Base color from other nodes, other BSDF inputs |
 | Alpha clip | Alpha blend |
-| The active color attribute (multiplied with the base color) | A second armature |
-| One armature with up to 64 bones, and its actions (each action becomes a clip) | Animated objects without an armature |
+| The active color attribute (multiplied with the base color) | More than 256 bones in one model |
+| Armatures with up to 256 bones together, and their actions (each action becomes a clip) | Animated objects without an armature |
 | Shape keys with their names, and their values in the actions | Shape keys on an object with other modifiers (see below) |
 
-The check warns about the parts in the right column. They are exported without them (an armature with more than 64 bones is drawn in its bind pose).
+The check warns about the parts in the right column. They are exported without them (a model with more than 256 bones is drawn in its bind pose).
 The list comes from the engine itself: the add-on's `schema.json` is checked against the engine's model loader by the engine's unit tests, so the add-on and the engine cannot disagree.
 
 **Things that break**: select an object, set the number of **Pieces** in the MealKit panel (2 to 64) and press **Cut into Pieces**. The object stays as it is, and its pieces come beside it in the collection **`<name> pieces`**; cutting again replaces them. Another **Seed** cuts in other places, and **Inside** is the material of the faces that only show after it breaks. The object should be closed, without holes. You can also model the pieces yourself, for example the parts of a clock: give each one the custom property `mealkit_piece` with the value 1. Pieces are best closed and roundish, because the game collides with their outer hull. Whole object and pieces are exported together in one `.glb`; the game shows the pieces only after it breaks ({doc}`game_code`). A model with an armature can't break.

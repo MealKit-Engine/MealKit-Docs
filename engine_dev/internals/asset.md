@@ -36,7 +36,9 @@ A loaded `asset::Model` has:
 Each glTF material becomes a renderer material (base color, metallic-roughness, normal and emissive values and textures, alpha clip; see {doc}`render`). Its `extras` (Blender custom properties) are read by `asset::applyMaterialExtras`: a small reader takes the top-level keys and keeps numbers and number arrays. Keys that start with `mealkit_` turn on the style preset features: `outline`, `wind`, `rim` and `dissolve` (a number) turn a feature on and set its main value, and `outlineColor`, `rimColor` and `dissolveColor` (three numbers, linear color) only change a color. An unknown `mealkit_` key or a value of the wrong kind gives a warning with the model and material name and is ignored; other keys are not looked at.
 The same list is written into the add-on's `schema.json` (`materialFeatures`, with labels and the engine's default values), so the Blender panel offers exactly what the loader reads.
 
-Skins and animation are not read yet.
+A model has one skeleton of at most `kMaxJoints` (256) joints, because a vertex stores a joint in 8 bits. The importer builds it from every skin in the file and the nodes between their joints. Where two skins bind a joint differently, the mesh is moved into the first skin's bind pose, or the joint is added a second time if the meshes can't be moved as a whole. Above the limit, joints that move no vertex are left out with a warning; if that is not enough, the model is drawn in its bind pose.
+
+Clips are baked at 30 frames per second, 40 bytes per joint and frame: about 240 KB for a second of a 200-joint clip. `animations` lines in a model's `.import` file add clips of other files (`asset::shareClips`). Such a clip refers to the poses of the file it came from, which is read once, and finds its joints by name; joints it doesn't move take the model's own rest pose. Sampling gives the same bits as if the clip were in the model itself.
 
 ## Hull points and bounds
 
