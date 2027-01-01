@@ -254,6 +254,8 @@ The **Materials** page of the Look Dev tab lists the shown model's materials, re
 
 The **Environment** window edits the open scene's sun, sky, fog, sky HDRI and post processing ({doc}`assets`).
 
+- **Anime look** is for toon and VRM models. It turns tone mapping off and sets a sun and sky that add up to about full light, so a lit surface shows its texture's own color. The scene's sun direction, fog and sky picture stay. A toon or VRM model put into a new scene that isn't saved yet gets this look by itself, if the scene has no other model and you haven't changed its light; one undo takes back both. Scenes that are saved already change only when you press the button.
+- **Tone mapping** off also turns off exposure, bloom, vignette, grain, the color LUT and the FXAA edge smoothing. **Smooth edges**, shown there while the project has no temporal anti-aliasing, turns that on for the whole project.
 - **Sky HDRI**: pick a `.hdr` under `assets/textures/`. The first use bakes it into `build/cache/environments`, the same file the engine reads.
 - **Reflection probes**: **Bake probes** (or **Bake this probe** in a probe's inspector) draws the scene in six directions from each probe and writes `assets/probes/<scene>_<id>.mkprobe`.
 - **Color LUT** and **Grading capture**: the capture saves the view without the LUT to `art/grading/<scene>.png` with a neutral `neutral.cube`; grade both in an external tool and export a `.cube` into `assets/lut/`.

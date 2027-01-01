@@ -72,6 +72,10 @@ msgstr "**방향**: 아바타는 모두 앞(+z)을 본다. VRM 1.0은 파일 안
 msgid "**Spring bones**: hair, tails and skirts swing as the author set them up, and stay out of the body's spheres and capsules ([swinging hair and skirts](#swinging-hair-and-skirts))."
 msgstr "**스프링 본**: 머리카락, 꼬리, 치마가 제작자가 설정한 대로 흔들리고, 몸에 붙은 구와 캡슐 안으로 들어가지 않는다([흔들리는 머리카락과 치마](#swinging-hair-and-skirts))."
 
+#, python-brace-format
+msgid "If hair looks flat black or colors look dull, press **Anime look** in MkRender's **Environment** window ({doc}`scene_editor`). New projects from the templates **Empty** and **Rules in Luau** start with that look."
+msgstr "머리카락이 새까맣게 뭉개지거나 색이 탁해 보이면 MkRender의 **Environment** 창({doc}`scene_editor`)에서 **Anime look**을 누른다. **Empty**와 **Rules in Luau** 템플릿으로 만든 새 프로젝트는 처음부터 이 룩으로 시작한다."
+
 msgid "Not read yet: expressions that change colors or move textures, and the author's license. MToon materials keep their toon shading, outlines, rim light and matcap (see [material features](#material-features)), but not their moving textures."
 msgstr "아직 읽지 않는 것: 색을 바꾸거나 텍스처를 움직이는 표정, 제작자의 라이선스. MToon 머티리얼은 툰 셰이딩, 외곽선, 림 라이트, 매트캡이 그대로 나오지만([머티리얼 기능](#material-features)) 움직이는 텍스처는 나오지 않는다."
 
