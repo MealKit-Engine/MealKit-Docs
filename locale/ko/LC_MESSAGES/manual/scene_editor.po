@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 11:31+0000\n"
+"POT-Creation-Date: 2027-01-01 12:17+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -794,6 +794,10 @@ msgstr "**Bones**를 펼치면 모델의 어느 관절이 골반이나 왼쪽 �
 
 msgid "To see a character holding something, open **Hold a model at a joint**, then pick a joint and a model, and play or drag along the ruler. **Offset** and **Rotation** place it from the joint. Type a name and press **Save attach point** to keep the joint, offset and rotation in the model's `.import` file; game code asks for the point by name and places things there with `asset::attachPlace`. The model held in the window is only a preview."
 msgstr "캐릭터가 물건을 든 모습을 보려면 **Hold a model at a joint**을 열고 관절과 모델을 고른 뒤 재생하거나 눈금자를 끈다. **Offset**과 **Rotation**으로 관절에서의 위치를 정한다. 이름을 입력하고 **Save attach point**를 누르면 관절, 간격, 회전을 모델의 `.import` 파일에 저장한다. 게임 코드는 이름으로 지점을 찾아 `asset::attachPlace`로 물건을 놓는다. 창에서 든 모델은 미리보기일 뿐이다."
+
+#, python-brace-format
+msgid "**Effects and trails** puts particle effects and weapon trails at the saved attach points, without game code. Press **Add effect** or **Add trail**, pick the attach points, and choose the events that start and end it under **Starts on event** and **Ends on event**. A trail shows on the character while you play or drag along the ruler. A particle effect is only marked where it plays. The lines are kept in the model's `.import` file and explained under {ref}`Effects and weapon trails <effects-at-attach-points>`."
+msgstr "**Effects and trails**에서는 게임 코드 없이 저장한 부착 지점에 파티클 이펙트와 무기 궤적을 붙인다. **Add effect**나 **Add trail**을 누르고 부착 지점을 고른 뒤, **Starts on event**와 **Ends on event**에서 시작하고 끝낼 이벤트를 고른다. 궤적은 재생하거나 눈금자를 끄는 동안 캐릭터에 보인다. 파티클 이펙트는 재생되는 위치만 표시된다. 이 줄들은 모델의 `.import` 파일에 저장되며, 쓰는 법은 {ref}`이펙트와 무기 궤적 <effects-at-attach-points>`에 있다."
 
 msgid "Cutscenes"
 msgstr "컷신"
