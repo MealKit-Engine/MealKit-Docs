@@ -351,6 +351,8 @@ Drop `.wav` or `.ogg` files on MkAudio:
 - On the **Event** panel they are added to the selected event as clips.
 - On the **Music** panel they become one track, with the files as its stems.
 
+Without dragging, **Import files from your computer...** at the end of an event's clip list opens the system's file window and adds what you pick to that event.
+
 Files from outside the project are copied to `assets/sounds/`, with `_` for a space in the name. The same file is not copied twice, and a different one with a name that is taken gets a number, so nothing is overwritten. Undo takes back the events, not the copies. For more than 200 files or 500 MB, MkAudio asks first.
 
 When another program renders over a clip, MkAudio and the running game read it again by themselves. If it still can't be read after 10 seconds, MkAudio says so and the old sound stays.

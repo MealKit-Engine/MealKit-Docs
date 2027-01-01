@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 04:04+0000\n"
+"POT-Creation-Date: 2027-01-01 14:07+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -817,6 +817,9 @@ msgstr "**Event** 패널에 놓으면 고른 이벤트에 클립으로 더한다
 
 msgid "On the **Music** panel they become one track, with the files as its stems."
 msgstr "**Music** 패널에 놓으면 파일들을 스템으로 하는 트랙 하나가 된다."
+
+msgid "Without dragging, **Import files from your computer...** at the end of an event's clip list opens the system's file window and adds what you pick to that event."
+msgstr "끌어다 놓지 않아도, 이벤트의 클립 목록 끝에 있는 **Import files from your computer...**를 누르면 시스템의 파일 창이 열리고 고른 파일이 그 이벤트에 들어간다."
 
 msgid "Files from outside the project are copied to `assets/sounds/`, with `_` for a space in the name. The same file is not copied twice, and a different one with a name that is taken gets a number, so nothing is overwritten. Undo takes back the events, not the copies. For more than 200 files or 500 MB, MkAudio asks first."
 msgstr "프로젝트 밖의 파일은 `assets/sounds/`로 복사하고, 이름의 공백은 `_`로 바꾼다. 같은 파일은 두 번 복사하지 않고, 이름이 겹치는 다른 파일에는 번호를 붙이므로 덮어쓰는 파일이 없다. 실행 취소는 이벤트만 되돌리고 복사한 파일은 남긴다. 파일이 200개나 500 MB를 넘으면 먼저 묻는다."
@@ -2450,4 +2453,3 @@ msgstr "예전 파일"
 
 msgid "Files from before engine 0.9.64 (`@format effect 1`) still work and look the same. MkFx and the editor write the new format when they save one, and `upgrade_project.ps1` converts all of them."
 msgstr "엔진 0.9.64 이전의 파일(`@format effect 1`)도 그대로 쓸 수 있고 모습도 같다. MkFx와 에디터는 저장할 때 새 형식으로 쓰고, `upgrade_project.ps1`은 모든 파일을 한 번에 바꾼다."
-
