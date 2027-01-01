@@ -323,7 +323,7 @@ MkAudio is a separate program for sound designers ([MkAudio](https://github.com/
 - **Event**: every setting of the selected event, with its name and the play and stop buttons staying at the top while you scroll. Volumes are in dB (the file keeps factors). Clips are picked from the `.wav` and `.ogg` files under `assets/`; in the list to pick from, each file shows its length and has a button to hear it. Each clip of the event shows its waveform and length; click it to hear that file alone. Parameters, modulators and curves have a graph each: double-click a curve to add a point, drag to move one, right-click for the shapes. The graphs have numbers on both axes and show the value at the preview's setting; **Larger** gives a graph more room. The **Preset** row picks a preset; values that differ from it are bold. The 3D section draws the distance fade.
 - **Buses**: a mixer with a strip per bus: fader, level meter, mute, solo, effects and sends. Drag an effect to change the order. **Table** shows the buses as a list, where the effects button of a bus turns on reverb, sets ducking and holds the fixed effects (below).
 - **Music**: the music tracks with their stems, tempo, transition and stem parameter. **Play** starts the track (switching on its transition point when another plays), the bar and beat are shown, a slider moves the stem parameter, and the stinger buttons play the selected event on the next beat or bar.
-- **Mix**: snapshots, each with a **preview** box that turns it on in the preview, the output presets, and reverb sliders to hear buses with reverb.
+- **Mix**: snapshots, each with a **preview** box that turns it on in the preview, the output presets, [game values](#game-values-that-move-the-mix) that move buses and snapshots, and reverb sliders to hear buses with reverb.
 - **Loudness**: how loud the preview is to the ear (LUFS) and its highest peak. **Measure loudness** lists every event and track, so one that is much louder than the rest is easy to find. **Spectrum** shows how loud each pitch of a bus is now, with a line for the peaks.
 - **Preview**: plays the selected event through the same runtime the game uses, with a slider for each parameter (a list for one with states), the distance and the occlusion. It can also say the event as a dialogue line.
 - **Problems**: checks the events as you edit, for example missing or unreadable clips, buses nobody defined, settings that do nothing, music stems of different lengths and audio files nothing uses. Click one to go to the event.
@@ -609,6 +609,58 @@ set sfx eqHigh -12
 - `ctx.audio.setSnapshotIntensity("underwater", 0.5f)` lets half of it be heard, for example by how deep the player is.
 
 `ctx.audio.setEffect("weapons", "grit", "drive", 12.0f)` changes one value from code. It lasts until the file is read again or the match ends.
+
+### Game values that move the mix
+
+A value of the game can turn a bus down, open an effect or a send, or bring a snapshot in by degrees, with no code of yours for the sound. A `mixbus` or `snapshot` block declares a `parameter` and `curve` lines as an event does ([Parameters and curves](#parameters-and-curves)):
+
+```text
+mixbus sfx
+send hall 1
+parameter health
+health.max 100
+health.default 100
+curve health volume 0:0.4 100:1
+curve health lowpass 0:800:exp 100:20000
+curve health send.hall 0:0.8 100:0
+
+snapshot underwater
+parameter depth
+depth.max 5
+curve depth intensity 0:0 5:1
+volume music 0.4
+```
+
+The parameter's value is that of the global parameter with its name. Until the game gives one it is `.default`, without that `.min`; `.speed` limits how fast it moves.
+
+| Curve of | Target | What the value does |
+|---|---|---|
+| a bus | `volume` | Times the bus's volume |
+| a bus | `lowpass` | Hz, 0 is off. Of this and the snapshots, the lowest counts |
+| a bus | `send.<bus>` | Times the amount of that `send` line |
+| a bus | `<effect>.<key>`, `<effect>.on`, or a number of the bus (`eqHigh`, `compThreshold`) | Is the value. Snapshots set from there, and `setEffect` has no say |
+| a snapshot | `intensity` | 0 to 1: how much of it is heard. The snapshot is then on by itself (`setSnapshot` has no say), `setSnapshotIntensity` multiplies the curve, and it moves within the snapshot's `fade` |
+
+An output preset takes no curve.
+
+**Who gives the value.** Any of these:
+
+- A reaction of the [feedback file](#feedback-file) with `globalParam`: the event's strength field becomes the value. This also works for the events of Luau rules, so a game needs no C++ for it:
+
+  ```text
+  reaction Health
+    players local
+    globalParam health
+    strengthFrom strength
+  ```
+
+  with `emit("Health", p, p.hearts * 20)` in `assets/rules/main.luau` whenever the value changes. The event's player decides whose screen hears it (`players local`).
+- A `do start set depth 3` line of an event ([Actions](#actions)).
+- C++: `ctx.audio.setGlobalParam("health", 40.0f)` from view code.
+
+When a match ends the values these curves go by are forgotten, so a menu after it has the mix of the defaults. Only this PC hears the change: it is not part of the simulation.
+
+In MkAudio, **Mix > Game values > Move by a game value...** adds one to a bus or a snapshot: its name, range, default and speed, a **Try it** slider to hear it, and a graph for each curve.
 
 ### Output presets
 
@@ -1032,6 +1084,7 @@ reaction Push.local
 | `strengthFrom`, `strengthFull` | An event field that scales the reaction, and its value at full strength (empty is always full) |
 | `positionFrom` | An event field holding the position (empty is everywhere) |
 | `sound`, `soundParam` | A sound event to play, and a sound parameter set to the strength field |
+| `globalParam` | A global sound parameter set to the strength field: moves [buses and snapshots](#game-values-that-move-the-mix), music and sounds that go by it |
 | `shake`, `shakeSeconds`, `shakeFrequency`, `shakeRange` | Camera shake: size at full strength, time, speed, and the distance where it fades out |
 | `flash`, `flashSeconds`, `flashColor` | Screen flash: strength, time and color |
 | `hitStop` | Hit stop: the view freezes for this many seconds |

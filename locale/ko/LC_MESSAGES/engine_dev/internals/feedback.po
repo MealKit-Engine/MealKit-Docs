@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 20:26+0900\n"
+"POT-Creation-Date: 2027-01-01 19:35+0000\n"
 "PO-Revision-Date: 2026-10-19 13:15+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -73,6 +73,12 @@ msgstr "`sound`, `soundParam`"
 msgid "A sound event to play, and a sound parameter that gets the strength field's value"
 msgstr "낼 소리 이벤트와, 세기 필드 값을 받을 소리 파라미터"
 
+msgid "`globalParam`"
+msgstr "`globalParam`"
+
+msgid "A global sound parameter that gets the strength field's value (`audio::Engine::setGlobalParam`), which the curves of buses and snapshots go by"
+msgstr "세기 필드의 값을 받는 전역 소리 파라미터(`audio::Engine::setGlobalParam`). 버스와 스냅샷의 곡선이 이것을 따른다"
+
 msgid "`shake`, `shakeSeconds`, `shakeFrequency`, `shakeRange`"
 msgstr "`shake`, `shakeSeconds`, `shakeFrequency`, `shakeRange`"
 
@@ -113,8 +119,8 @@ msgstr "세기를 읽는다: `strengthFrom` 필드를 `strengthFull`로 나누�
 msgid "Reads the position from `positionFrom` (a `Vec3` field). Without it, the reaction is not positioned."
 msgstr "`positionFrom`(`Vec3` 필드)에서 위치를 읽는다. 없으면 위치 없는 연출이다."
 
-msgid "Fires the reaction: plays the sound (3D when positioned, with `soundParam` set to the raw field value), adds a shake, adds a flash and extends the hit stop."
-msgstr "연출을 낸다: 소리를 내고(위치가 있으면 3D, `soundParam`에 필드 값 그대로), 흔들림을 더하고, 번쩍임을 더하고, 화면 정지를 늘린다."
+msgid "Fires the reaction: sets `globalParam` to the raw field value, plays the sound (3D when positioned, with `soundParam` set to the raw field value), adds a shake, adds a flash and extends the hit stop."
+msgstr "연출을 낸다: `globalParam`에 필드 값을 그대로 넣고, 소리를 내고(위치가 있으면 3D, `soundParam`에 필드 값 그대로), 흔들림을 더하고, 번쩍임을 더하고, 화면 정지를 늘린다."
 
 msgid "Event fields are found by name through reflection (`reflect::resolvePath`), so the file works with any event type the game declares, and the engine needs no code per game."
 msgstr "이벤트 필드는 필드 선언으로 이름으로 찾으므로(`reflect::resolvePath`), 게임이 선언한 어느 이벤트 타입에도 파일이 동작하고 엔진에 게임마다의 코드가 필요 없다."
@@ -251,4 +257,3 @@ msgstr "화면만 멈추는 시간"
 
 msgid "Freezes the presentation while the deterministic simulation keeps running."
 msgstr "결정론 시뮬레이션은 계속 돌고 보여 주기만 멈춘다."
-
