@@ -73,7 +73,7 @@ A shipped game can't read `.glb`, `.vrm`, camera files and `.hdr` images as they
 mealkit_modcook my-mod
 ```
 
-It writes a converted file next to each source (`tree.glb.mkmodel`, and `.mkcam` or `.mkenv` for camera clips and HDR images) and skips the ones that are up to date. Run it again after you change a source. The next step then packs the converted files and leaves the sources out, and refuses a model that has no converted file or an older one. A model's collision shape is part of what the simulation reads, so a mod with a model is one that everyone in the match needs. Engine updates can change the format of converted models; the game then refuses the old ones with a message. Run `mealkit_modcook` of the new engine on the mod folder and pack the mod again.
+It writes a converted file next to each source (`tree.glb.mkmodel`, and `.mkcam` or `.mkenv` for camera clips and HDR images) and skips the ones that are up to date. Run it again after you change a source. The pictures of your mod that a `.material` file names are converted too. The next step then packs the converted files and leaves the sources out, and refuses a model that has no converted file or an older one. A model's collision shape is part of what the simulation reads, so a mod with a model is one that everyone in the match needs. Engine updates can change the format of converted models; the game then refuses the old ones with a message. Run `mealkit_modcook` of the new engine on the mod folder and pack the mod again.
 
 ## 2. Make the pack
 
