@@ -47,8 +47,8 @@ msgstr "2. 시뮬레이션에서 이벤트를 넣는다"
 msgid "Where the thing happens, push one event with who did it, where, and one value:"
 msgstr "일이 생기는 곳에서 누가, 어디서, 값 하나와 함께 이벤트 하나를 넣는다:"
 
-msgid "            world.events.push(makeEvent(EventKind::Push, c.player, pawn->position, world.tuning.pushRadius));\n"
-msgstr "            world.events.push(makeEvent(EventKind::Push, c.player, pawn->position, world.tuning.pushRadius));\n"
+msgid "            world.events.push(makeEvent(EventKind::Push, c.player, pawn->position, world.tuning.pushRadius, controller->pawn));\n"
+msgstr "            world.events.push(makeEvent(EventKind::Push, c.player, pawn->position, world.tuning.pushRadius, controller->pawn));\n"
 
 msgid "Events are cleared every tick and aren't part of the state, so they don't change the hash."
 msgstr "이벤트는 틱마다 비워지고 상태가 아니므로 해시를 바꾸지 않는다."

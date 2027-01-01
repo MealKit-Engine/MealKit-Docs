@@ -31,7 +31,7 @@ How long the cooldown lasts is a game rule, so it goes in `Tuning` as `mealkit::
 ```cpp
             if (intent.shove && p->shove.ready(s.tick)) {
                 p->shove.start(s.tick, t.shoveCooldown.value);
-                shove(world, *p, player);
+                shove(world, c.pawn, *p, player);
             }
 ```
 
