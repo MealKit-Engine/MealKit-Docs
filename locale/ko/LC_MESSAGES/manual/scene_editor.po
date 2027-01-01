@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 13:19+0000\n"
+"POT-Creation-Date: 2027-01-01 14:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -317,7 +317,9 @@ msgstr "이 선택은 모델에 속하므로 그 모델을 쓰는 모든 물체�
 msgid ""
 "@format import 1\n"
 "material materials/face.material Face\n"
-msgstr "@format import 1\nmaterial materials/face.material Face\n"
+msgstr ""
+"@format import 1\n"
+"material materials/face.material Face\n"
 
 msgid "After the file comes the name of the material in the model, which may have spaces. The path of the file may not. An object with a material of its own (**Material** in the inspector) is still drawn with that one everywhere. If a face and a body share one material, both change; split them in Blender or VRoid Studio first. This needs MkRender 0.68.0 and, in the game, asset module 0.35.0."
 msgstr "파일 뒤에는 모델 안의 재질 이름을 쓴다. 이름에는 공백이 있어도 되지만 파일 경로에는 안 된다. 물체에 따로 재질을 입혔으면(인스펙터의 **Material**) 그 물체는 여전히 전체를 그 재질로 그린다. 얼굴과 몸이 재질 하나를 같이 쓰면 둘 다 바뀐다. 먼저 Blender나 VRoid Studio에서 재질을 나눈다. MkRender 0.68.0이 필요하고, 게임에는 asset 모듈 0.35.0이 필요하다."
@@ -786,8 +788,8 @@ msgstr "**empty**와 **empty2d** 템플릿으로 만든 새 프로젝트는 쿠�
 msgid "Animation"
 msgstr "애니메이션"
 
-msgid "**View > Animation** opens a window for the selected object, if its model has animations. Pick a clip, press **Play**, step a frame at a time with `<` and `>`, or drag along the ruler. The window only poses the view; the object's `anim` field stays as it is."
-msgstr "**View > Animation**은 선택한 오브젝트의 모델에 애니메이션이 있으면 그 오브젝트의 창을 열어요. 클립을 고르고 **Play**를 누르거나, `<`와 `>`로 한 프레임씩 넘기거나, 눈금자를 따라 끌어 보세요. 이 창은 보이는 자세만 바꾸고 오브젝트의 `anim` 필드는 그대로 둬요."
+msgid "**View > Animation**, or **Animation window** under **Clip** in the inspector, opens a window for the selected object, if its model has animations. A model without clips, such as most VRM avatars, gets them from other files under **Animation files**. Pick a clip, press **Play**, step a frame at a time with `<` and `>`, or drag along the ruler. The window only poses the view; the object's `anim` field stays as it is."
+msgstr "**View > Animation**이나 인스펙터의 **Clip** 아래에 있는 **Animation window**를 누르면, 선택한 오브젝트의 모델에 애니메이션이 있을 때 그 창이 열려요. 대부분의 VRM 아바타처럼 클립이 없는 모델은 **Animation files**에서 다른 파일의 클립을 가져와요. 클립을 고르고 **Play**를 누르거나, `<`와 `>`로 한 프레임씩 넘기거나, 눈금자를 따라 끌어 보세요. 이 창은 보이는 자세만 바꾸고 오브젝트의 `anim` 필드는 그대로 둬요."
 
 msgid "Under the ruler are the events that the animation state files (`assets/animation/<set>.anim`) play along this clip. Pick the state in **State**, then:"
 msgstr "눈금자 아래에는 애니메이션 상태 파일(`assets/animation/<set>.anim`)이 이 클립을 따라 재생하는 이벤트가 보여요. **State**에서 상태를 고른 뒤에:"
@@ -812,12 +814,12 @@ msgstr "상태가 어떻게 재생되는지 보려면 **State preview**를 고�
 msgid "Open **Bones** to see which joint of the model is its hips, left upper arm and so on, and which joint of an animation file moves it. Pick another joint if one was not recognized ({doc}`assets`)."
 msgstr "**Bones**를 펼치면 모델의 어느 관절이 골반이나 왼쪽 위팔인지, 애니메이션 파일의 어느 관절이 그것을 움직이는지 보인다. 알아보지 못한 뼈는 관절을 직접 고른다({doc}`assets`)."
 
-msgid "To see a character holding something, open **Hold a model at a joint**, then pick a joint and a model, and play or drag along the ruler. **Offset** and **Rotation** place it from the joint. Type a name and press **Save attach point** to keep the joint, offset and rotation in the model's `.import` file; game code asks for the point by name and places things there with `asset::attachPlace`. The model held in the window is only a preview."
-msgstr "캐릭터가 물건을 든 모습을 보려면 **Hold a model at a joint**을 열고 관절과 모델을 고른 뒤 재생하거나 눈금자를 끈다. **Offset**과 **Rotation**으로 관절에서의 위치를 정한다. 이름을 입력하고 **Save attach point**를 누르면 관절, 간격, 회전을 모델의 `.import` 파일에 저장한다. 게임 코드는 이름으로 지점을 찾아 `asset::attachPlace`로 물건을 놓는다. 창에서 든 모델은 미리보기일 뿐이다."
+msgid "To see a character holding something, open **Hold a model at a joint** below the timeline, then pick a joint (a humanoid's are also listed by body part, such as `rightHand`) and a model, and play or drag along the ruler. **Offset** and **Rotation** place it from the joint. Type a name and press **Save attach point** to keep the joint, offset and rotation in the model's `.import` file; game code asks for the point by name and places things there with `asset::attachPlace`. The model held in the window is only a preview."
+msgstr "캐릭터가 물건을 든 모습을 보려면 타임라인 아래의 **Hold a model at a joint**을 열고 관절(사람형은 `rightHand` 같은 신체 부위 이름도 함께 보인다)과 모델을 고른 뒤 재생하거나 눈금자를 끈다. **Offset**과 **Rotation**으로 관절에서의 위치를 정한다. 이름을 입력하고 **Save attach point**를 누르면 관절, 간격, 회전을 모델의 `.import` 파일에 저장한다. 게임 코드는 이름으로 지점을 찾아 `asset::attachPlace`로 물건을 놓는다. 창에서 든 모델은 미리보기일 뿐이다."
 
 #, python-brace-format
-msgid "**Effects and trails** puts particle effects and weapon trails at the saved attach points, without game code. Press **Add effect** or **Add trail**, pick the attach points, and choose the events that start and end it under **Starts on event** and **Ends on event**. A trail shows on the character while you play or drag along the ruler. A particle effect is only marked where it plays. The lines are kept in the model's `.import` file and explained under {ref}`Effects and weapon trails <effects-at-attach-points>`."
-msgstr "**Effects and trails**에서는 게임 코드 없이 저장한 부착 지점에 파티클 이펙트와 무기 궤적을 붙인다. **Add effect**나 **Add trail**을 누르고 부착 지점을 고른 뒤, **Starts on event**와 **Ends on event**에서 시작하고 끝낼 이벤트를 고른다. 궤적은 재생하거나 눈금자를 끄는 동안 캐릭터에 보인다. 파티클 이펙트는 재생되는 위치만 표시된다. 이 줄들은 모델의 `.import` 파일에 저장되며, 쓰는 법은 {ref}`이펙트와 무기 궤적 <effects-at-attach-points>`에 있다."
+msgid "**Effects and trails** puts particle effects and weapon trails at the saved attach points, without game code. Press **Add effect** or **Add trail**, pick the attach points, and choose the events that start and end it under **Starts on event** and **Ends on event**. A trail runs between two attach points, usually the grip and the tip of the weapon, so save both. It shows on the character while you play or drag along the ruler. A particle effect is only marked where it plays. The lines are kept in the model's `.import` file and explained under {ref}`Effects and weapon trails <effects-at-attach-points>`."
+msgstr "**Effects and trails**에서는 게임 코드 없이 저장한 부착 지점에 파티클 이펙트와 무기 궤적을 붙인다. **Add effect**나 **Add trail**을 누르고 부착 지점을 고른 뒤, **Starts on event**와 **Ends on event**에서 시작하고 끝낼 이벤트를 고른다. 궤적은 두 부착 지점(보통 무기의 손잡이와 끝) 사이에 그려지므로 둘 다 저장한다. 궤적은 재생하거나 눈금자를 끄는 동안 캐릭터에 보인다. 파티클 이펙트는 재생되는 위치만 표시된다. 이 줄들은 모델의 `.import` 파일에 저장되며, 쓰는 법은 {ref}`이펙트와 무기 궤적 <effects-at-attach-points>`에 있다."
 
 msgid "Animation Graph"
 msgstr "애니메이션 그래프"
