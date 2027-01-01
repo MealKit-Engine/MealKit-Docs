@@ -55,6 +55,7 @@ build\windows\Release\bin\sandbox.exe --benchmark
 - It plays offline with a fixed seed (`--seed 1` unless given) and bot input, with vsync off (unless `--vsync` is given) and sound off. The camera follows the bot's character, so the same build and data take the same path.
 - It skips the first 3 seconds of the match (warm-up), measures for 30 seconds (or the given number), writes `benchmark.txt` (`--benchmark-out <file>` for another path) and exits. Player settings are not read, as in other automated runs.
 - The console gets one line for scripts: `BENCHMARK frames=... avg=...ms p99=...ms worst=...ms sim=...ms gpu=...ms ... load=...ms ... cpu=...ms`.
+- Beside the report it writes `<report>.frames`, the time of every measured frame, and `<report>.zones`, what each part of the game took of each one. MkQA reads them to name the part a hitch went into ("Performance tests" in {doc}`game_code`).
 - To check every build against budgets and against the builds before, let MkQA run it: "Performance tests" in {doc}`game_code`.
 
 The report lists the game version and commit, CPU, GPU and driver, the screen size, and then:
@@ -108,6 +109,6 @@ build\windows\Release\bin\sandbox.exe --bot --bodies 8000 --vsync 0 --exit-tick 
 2. Start the Tracy profiler (v0.14.1, https://github.com/wolfpld/tracy/releases) and connect to `127.0.0.1`.
 3. You see CPU zones per frame (`Simulation`, `Physics step`, `Network`, `Render`, `Editor UI`) and the **GPU frame time**.
 
-- In normal builds the `MEALKIT_ZONE("name")` markers produce no code at all, so add them to any function you want to measure.
+- Add `MEALKIT_ZONE("name")` to any function you want to measure. In normal builds a marker only tests a flag; `--benchmark` turns the flag on and adds up each marker's time, so a slow function also shows up by its name among MkQA's hitches. No Tracy is needed for that.
 - Profile builds collect data only while a profiler is connected (`TRACY_ON_DEMAND`) and accept connections only from 127.0.0.1.
 - `MEALKIT_FRAME_MARK()` marks the end of a frame. Both macros are in `mealkit/core/Profile.h`.

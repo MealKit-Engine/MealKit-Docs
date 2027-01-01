@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 03:29+0000\n"
+"POT-Creation-Date: 2027-01-01 19:55+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -453,6 +453,7 @@ msgstr "작고 평평한 경기장, 자주 바꾸는 씬"
 msgid "To use a navigation mesh:"
 msgstr "내비게이션 메시를 쓰려면:"
 
+#, python-brace-format
 msgid "Open the scene in the editor and choose **Scene > Bake Navigation Mesh**. The editor starts a match in the background, takes the scene's static collision from it and writes the file. The first time, it builds the game's test program first, which takes a few minutes. The figures button in the viewport toolbar shows the result: yellow lines are the edges of the walkable floor. MkRender bakes too, without building the game ({doc}`scene_editor`)."
 msgstr "에디터에서 씬을 열고 **씬 > 내비게이션 메시 굽기**를 고른다. 에디터가 뒤에서 매치를 하나 시작해 씬의 고정 충돌을 가져오고 파일을 쓴다. 처음에는 게임의 테스트 프로그램을 먼저 빌드하므로 몇 분 걸린다. 뷰포트 툴바의 사람 모양 버튼으로 결과를 본다. 노란 선이 걸을 수 있는 바닥의 가장자리다. MkRender에서도 게임을 빌드하지 않고 구울 수 있다({doc}`scene_editor`)."
 
@@ -792,6 +793,10 @@ msgstr ""
 #, python-brace-format
 msgid "MkQA plays each one with `--benchmark` ({doc}`performance`) three times and takes the middle of every value. The test fails over a budget (`frame`, `p99`, `worst`, `tick`, `gpu` and `load` in milliseconds, `memory` and `gpumemory` in MB, `allocations`), or when a value is 20% more than in the last builds on the same PC. A chart shows each value over the builds. When the game does more on purpose, **Accept as Usual** starts from the new numbers. The last run is also drawn frame by frame, and **hitches** (frames over twice the usual one and 8 ms over it) are counted, so `budget hitches 3` can fail a run that stutters."
 msgstr "MkQA는 각 경기를 `--benchmark`({doc}`performance`)로 세 번 실행해 값마다 가운데 값을 씁니다. 예산(`frame`, `p99`, `worst`, `tick`, `gpu`, `load`는 밀리초, `memory`와 `gpumemory`는 MB, `allocations`)을 넘거나, 같은 PC의 최근 빌드보다 20% 넘게 커지면 실패합니다. 차트는 값마다 빌드에 따른 변화를 보여줍니다. 게임이 의도적으로 더 많은 일을 하게 되면 **Accept as Usual**로 새 수치에서 다시 시작합니다. 마지막 실행은 프레임 하나하나도 그려 주고 **끊김**(보통 프레임의 두 배를 넘고 8 ms 넘게 긴 프레임)을 세므로, `budget hitches 3`으로 끊기는 실행을 실패시킬 수 있습니다."
+
+#, python-brace-format
+msgid "**Which part of the game stuttered.** For the hitches, MkQA also names what took the time, with its milliseconds beside what the same part takes in a normal frame (the middle value over all frames): in the test's detail under **What took the time in the hitches of all runs**, in the lines of `--run-tests` and in the `--html` page; a missed `hitches` budget names the worst one. Each hitch counts for the one part that took the most more than usual. The parts are your registered systems by their names in `game.compose`, every `MEALKIT_ZONE` in your code ({doc}`performance`) and parts of the engine such as `Physics step`, `Draw list` or `Present`; the time of a part does not include the parts inside it. Your game rules outside any of these show as `Simulation`. `Present` and `Wait for the graphics card` mean the frame waited for the graphics card or the screen, and **Not in a timed part** that nothing above explains it. This needs module game 0.2.115: build the game again after an update."
+msgstr "**게임의 어느 부분이 끊겼는지.** 끊김에 대해 MkQA는 시간이 걸린 부분도 알려 주고, 그 밀리초를 같은 부분이 보통 프레임(모든 프레임의 중간값)에서 쓰는 시간과 나란히 보여 줘요. 테스트 상세의 **모든 실행에서 끊길 때 시간이 걸린 부분**, `--run-tests`의 출력, `--html` 페이지에 나오고, `hitches` 예산을 넘기면 가장 심한 부분을 말해 줘요. 끊김 하나는 평소보다 시간이 가장 많이 늘어난 부분 하나로 셉니다. 부분은 `game.compose`에 적힌 이름의 등록 시스템, 코드에 넣은 모든 `MEALKIT_ZONE`({doc}`performance`), 그리고 `Physics step`, `Draw list`, `Present` 같은 엔진의 부분이에요. 한 부분의 시간에는 그 안에 있는 부분의 시간이 들어가지 않아요. 이 가운데 어디에도 속하지 않는 게임 규칙은 `Simulation`으로 나와요. `Present`와 `Wait for the graphics card`는 프레임이 그래픽 카드나 화면을 기다렸다는 뜻이고, **측정하는 부분 밖**은 위의 어느 것으로도 설명되지 않는다는 뜻이에요. 모듈 game 0.2.115가 필요해요. 업데이트한 뒤에는 게임을 다시 빌드하세요."
 
 msgid "**Picture tests.** `tests/golden/shots.txt` names shots, and MkQA compares what is drawn now with the picture you approved:"
 msgstr "**그림 테스트.** `tests/golden/shots.txt`에 찍을 화면을 적으면, MkQA가 지금 그린 그림을 승인해 둔 그림과 비교합니다:"

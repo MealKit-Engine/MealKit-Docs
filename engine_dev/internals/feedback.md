@@ -23,6 +23,7 @@ reaction Push
 | `strengthFrom`, `strengthFull` | An event field that gives the strength, and the field value that counts as full strength |
 | `positionFrom` | An event field with the position (default `position`; empty means everywhere) |
 | `sound`, `soundParam` | A sound event to play, and a sound parameter that gets the strength field's value |
+| `globalParam` | A global sound parameter that gets the strength field's value (`audio::Engine::setGlobalParam`), which the curves of buses and snapshots go by |
 | `shake`, `shakeSeconds`, `shakeFrequency`, `shakeRange` | Camera shake size at full strength (m), time, frequency and the distance where it fades out |
 | `flash`, `flashSeconds`, `flashColor` | Screen flash amount at full strength, time and color |
 | `hitStop` | Seconds the view freezes |
@@ -39,7 +40,7 @@ For each matching reaction, `trigger`:
 1. Checks `players`: it reads the event's `player` field and compares it with the local player number.
 2. Reads the strength: the `strengthFrom` field divided by `strengthFull`, clamped to 0..1. Without the field the strength is 1.
 3. Reads the position from `positionFrom` (a `Vec3` field). Without it, the reaction is not positioned.
-4. Fires the reaction: plays the sound (3D when positioned, with `soundParam` set to the raw field value), adds a shake, adds a flash and extends the hit stop.
+4. Fires the reaction: sets `globalParam` to the raw field value, plays the sound (3D when positioned, with `soundParam` set to the raw field value), adds a shake, adds a flash and extends the hit stop.
 
 Event fields are found by name through reflection (`reflect::resolvePath`), so the file works with any event type the game declares, and the engine needs no code per game.
 

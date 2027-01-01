@@ -13,6 +13,7 @@ assets
 blender
 surface_cookbook
 sound
+effects
 input
 ui
 settings

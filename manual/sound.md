@@ -323,7 +323,7 @@ MkAudio is a separate program for sound designers ([MkAudio](https://github.com/
 - **Event**: every setting of the selected event, with its name and the play and stop buttons staying at the top while you scroll. Volumes are in dB (the file keeps factors). Clips are picked from the `.wav` and `.ogg` files under `assets/`; in the list to pick from, each file shows its length and has a button to hear it. Each clip of the event shows its waveform and length; click it to hear that file alone. Parameters, modulators and curves have a graph each: double-click a curve to add a point, drag to move one, right-click for the shapes. The graphs have numbers on both axes and show the value at the preview's setting; **Larger** gives a graph more room. The **Preset** row picks a preset; values that differ from it are bold. The 3D section draws the distance fade.
 - **Buses**: a mixer with a strip per bus: fader, level meter, mute, solo, effects and sends. Drag an effect to change the order. **Table** shows the buses as a list, where the effects button of a bus turns on reverb, sets ducking and holds the fixed effects (below).
 - **Music**: the music tracks with their stems, tempo, transition and stem parameter. **Play** starts the track (switching on its transition point when another plays), the bar and beat are shown, a slider moves the stem parameter, and the stinger buttons play the selected event on the next beat or bar.
-- **Mix**: snapshots, each with a **preview** box that turns it on in the preview, the output presets, and reverb sliders to hear buses with reverb.
+- **Mix**: snapshots, each with a **preview** box that turns it on in the preview, the output presets, [game values](#game-values-that-move-the-mix) that move buses and snapshots, and reverb sliders to hear buses with reverb.
 - **Loudness**: how loud the preview is to the ear (LUFS) and its highest peak. **Measure loudness** lists every event and track, so one that is much louder than the rest is easy to find. **Spectrum** shows how loud each pitch of a bus is now, with a line for the peaks.
 - **Preview**: plays the selected event through the same runtime the game uses, with a slider for each parameter (a list for one with states), the distance and the occlusion. It can also say the event as a dialogue line.
 - **Problems**: checks the events as you edit, for example missing or unreadable clips, buses nobody defined, settings that do nothing, music stems of different lengths and audio files nothing uses. Click one to go to the event.
@@ -609,6 +609,58 @@ set sfx eqHigh -12
 - `ctx.audio.setSnapshotIntensity("underwater", 0.5f)` lets half of it be heard, for example by how deep the player is.
 
 `ctx.audio.setEffect("weapons", "grit", "drive", 12.0f)` changes one value from code. It lasts until the file is read again or the match ends.
+
+### Game values that move the mix
+
+A value of the game can turn a bus down, open an effect or a send, or bring a snapshot in by degrees, with no code of yours for the sound. A `mixbus` or `snapshot` block declares a `parameter` and `curve` lines as an event does ([Parameters and curves](#parameters-and-curves)):
+
+```text
+mixbus sfx
+send hall 1
+parameter health
+health.max 100
+health.default 100
+curve health volume 0:0.4 100:1
+curve health lowpass 0:800:exp 100:20000
+curve health send.hall 0:0.8 100:0
+
+snapshot underwater
+parameter depth
+depth.max 5
+curve depth intensity 0:0 5:1
+volume music 0.4
+```
+
+The parameter's value is that of the global parameter with its name. Until the game gives one it is `.default`, without that `.min`; `.speed` limits how fast it moves.
+
+| Curve of | Target | What the value does |
+|---|---|---|
+| a bus | `volume` | Times the bus's volume |
+| a bus | `lowpass` | Hz, 0 is off. Of this and the snapshots, the lowest counts |
+| a bus | `send.<bus>` | Times the amount of that `send` line |
+| a bus | `<effect>.<key>`, `<effect>.on`, or a number of the bus (`eqHigh`, `compThreshold`) | Is the value. Snapshots set from there, and `setEffect` has no say |
+| a snapshot | `intensity` | 0 to 1: how much of it is heard. The snapshot is then on by itself (`setSnapshot` has no say), `setSnapshotIntensity` multiplies the curve, and it moves within the snapshot's `fade` |
+
+An output preset takes no curve.
+
+**Who gives the value.** Any of these:
+
+- A reaction of the [feedback file](#feedback-file) with `globalParam`: the event's strength field becomes the value. This also works for the events of Luau rules, so a game needs no C++ for it:
+
+  ```text
+  reaction Health
+    players local
+    globalParam health
+    strengthFrom strength
+  ```
+
+  with `emit("Health", p, p.hearts * 20)` in `assets/rules/main.luau` whenever the value changes. The event's player decides whose screen hears it (`players local`).
+- A `do start set depth 3` line of an event ([Actions](#actions)).
+- C++: `ctx.audio.setGlobalParam("health", 40.0f)` from view code.
+
+When a match ends the values these curves go by are forgotten, so a menu after it has the mix of the defaults. Only this PC hears the change: it is not part of the simulation.
+
+In MkAudio, **Mix > Game values > Move by a game value...** adds one to a bus or a snapshot: its name, range, default and speed, a **Try it** slider to hear it, and a graph for each curve.
 
 ### Output presets
 
@@ -1032,6 +1084,7 @@ reaction Push.local
 | `strengthFrom`, `strengthFull` | An event field that scales the reaction, and its value at full strength (empty is always full) |
 | `positionFrom` | An event field holding the position (empty is everywhere) |
 | `sound`, `soundParam` | A sound event to play, and a sound parameter set to the strength field |
+| `globalParam` | A global sound parameter set to the strength field: moves [buses and snapshots](#game-values-that-move-the-mix), music and sounds that go by it |
 | `shake`, `shakeSeconds`, `shakeFrequency`, `shakeRange` | Camera shake: size at full strength, time, speed, and the distance where it fades out |
 | `flash`, `flashSeconds`, `flashColor` | Screen flash: strength, time and color |
 | `hitStop` | Hit stop: the view freezes for this many seconds |
@@ -1050,114 +1103,4 @@ Assets > Data > Feedback lists the game's event kinds and their reactions. Edits
 (mkfx)=
 ### Particle effects
 
-A particle effect is one file, `assets/effects/<name>.fx`, with one or more **emitters**: an explosion can be smoke, fire and sparks, each with its own start time, movement and look.
-
-Edit effects in the **MkFx** tool ({doc}`tools`). It plays them with the same particle code as the game and starts a new effect from a preset such as sparks, smoke or an explosion. The `...` button of a value makes it change over the particle's life (a curve or a color ramp), lets each particle take its own value between two, or multiplies it by a **parameter**, a named number or color of the effect. Renaming an effect in MkFx also changes the reactions that use it. Its status bar shows how much one play draws: above 2 screens, use fewer or smaller particles.
-
-MkFx draws the effect with the game's renderer, so fog, tone mapping and light look as in the game. The `...` button of the preview puts a floor, a model or a scene of the project behind it, and **Overdraw** colors how often each pixel is drawn. **Count graph** in the preview's options shows how many particles there are over time. While a game or the editor runs with the same project, it shows your edits before you save them (**Preview > Show edits in the game**). **File > Import pictures** packs the frames of an animation into one flipbook.
-
-**New effect** also offers finished templates (muzzle flash, hit impact, fireball, campfire, rain, snow, portal, firework and more), sorted into categories and found by a search; the one under the mouse plays. In an emitter's settings, the groups **Emission**, **Motion** and **Look** fold, **Search settings** finds one by name, and a dot marks a value that differs from the default (or from the effect it starts from): click the dot to set it back. A curve has its values at the side and the share of the particle's life below; **Curve shape** starts it from a common one and **Larger** makes the graph bigger.
-
-In the preview, drag to turn the camera, drag with the middle button or Shift to slide it, and press F to frame the selected emitter. Ctrl and drag moves the effect, and Home puts camera and effect back. Where the game's renderer can't be used, the corner of the preview says that it is a simple one, and why.
-
-The button beside **Picture** has built-in pictures: soft dot, ring, spark, star, smoke, flame and others, two of them flipbooks. The ones an effect uses are written into `assets/textures/mkfx/`. **Edit > Resize or retime** makes the whole effect larger or smaller, faster or slower. **File > Bake to flipbook** draws it from the front into one picture with transparency, a cell per moment, for far away or for many copies at once.
-
-**Assets > Data > Effects** in the editor (or the **Effects** command) shows the fields of an effect's emitters, with curves as text, and saves edits automatically. **Preview Effect** plays the effect at the camera focus. Put the effect name in a reaction's `effect` field to play it on that event. View code can also play one directly with `ctx.feedback.playEffect(name, position)`; an effect that loops then plays one round. Particles are view side only and freeze during hit stop.
-
-The file is text, and only values that differ from the defaults are in it:
-
-```text
-@format effect 2
-param power 1 0 3
-
-emitter smoke
-  count 14
-  delay 0.1
-  blend alpha
-
-emitter sparks
-  count 40 * power
-  gravity 4 | 9
-  size 0 0.1, 0.3 0.4 smooth, 1 0
-```
-
-An emitter starts from these fields. Their tooltips in MkFx say the rest.
-
-| Fields | What they do |
-|---|---|
-| `count`, `delay`, `rate`, `bursts`, `distance` | How many particles, and when: at the start, per second, at given moments, or per meter the effect moves |
-| `duration`, `loop`, `prewarm` | How long `rate` and `bursts` run, whether they start again, and how many seconds the effect seems to have run at its start |
-| `rateOverTime` | A curve over the emitter's `duration` that `rate` is multiplied by (below) |
-| `shape`, `radius`, `shapeSize`, `shapeMesh` | Where particles start: `sphere`, `cone`, `box`, `ring`, `edge`, or on the surface of a model (`mesh`) |
-| `from`, `when` | Plays the emitter at the `birth`, `death` or `collision` of each particle of another emitter, like sparks where a shard lands |
-| `offset`, `arc`, `shell` | Where the emitter is from the effect's place, the degrees of a `sphere`, `cone` or `ring` that particles start in, and whether only on the surface or rim of a `sphere` or `cone` |
-| `speedScale`, `orbit`, `radial` | Over a particle's life: the share of its speed that moves it, turns per second around `direction`, and speed away from the emitter (or toward it) |
-| `sizeBySpeed`, `colorBySpeed`, `speedRange` | Size and color multiplied by a curve over the particle's speed, from standing still to `speedRange` (m/s) |
-| `space`, `inherit` | Whether particles move along with the effect (`local`), and the share of its speed they start with |
-| `gravity`, `drag`, `wind`, `vortex`, `attract`, `noise` | What moves them. Wind works through `drag` |
-| `collide`, `bounce`, `friction`, `hitLoss` | Bouncing off a `floor` under the effect or the `world`, the game's physics |
-| `draw` | `sprite`, `stretched` along the way, a `ribbon` through the particles, a `beam` to a point, a `mesh`, or a `distortion` of the picture behind |
-| `facing` | For a `sprite`: `camera` turns it to the viewer, `flat` lays it across `direction`, on the ground when that points up |
-| `upright`, `angle` | Whether particles start the way their picture is drawn instead of turned by chance, and how many degrees an upright one is turned |
-| `texture`, `columns`, `rows`, `fps`, `frameBlend` | A PNG under `assets/`, or a flipbook of that many cells |
-| `blend`, `lit`, `light`, `sort` | Glowing (`add`), covering (`alpha`) or darkening (`multiply`), lit by the scene, giving light themselves, and what is in front |
-| `shader` | A particle shader of the project (below) |
-| `gpu` | `yes`: moved by the graphics card, for thousands of particles |
-
-Particles can also come unevenly over the duration. `rateOverTime` is a curve from its start (0) to its end (1), and a burst can come again and again or only by chance:
-
-```text
-emitter embers
-  rate 40
-  rateOverTime 0 0, 0.2 1, 1 0               # swells up, then dies away
-  bursts 0 8 every 0.25 x4, 1.2 20 50%       # 8 particles four times, then 20 in half of the plays
-  duration 1.5
-```
-
-A burst is `<seconds> <count>`, then optionally `every <seconds>` (with `x<times>`, else to the end of the duration) and `<percent>%`. The chance is thrown each time the burst comes. In MkFx these are **Rate over time** and the second row of each burst, and the timeline marks where a burst comes again. Chances only change what is seen: they take nothing from the game's simulation, so replays and networked play are as before. An engine before 0.9.110 skips `rateOverTime` and the whole `bursts` line that uses `every` or `%`.
-
-An effect can also start from another one: `base fire` has all of `fire`, and the file keeps only what is different.
-
-#### Effects that stay
-
-For a torch, an engine's smoke or a charging beam, hold on to the effect with `startEffect` and move it every frame:
-
-```cpp
-m_torch = ctx.feedback.startEffect("torch", hand);      // when it is lit (feedback::EffectHandle)
-ctx.feedback.moveEffect(m_torch, hand);                 // every frame
-ctx.feedback.setEffectParam(m_torch, "power", 0.5f);    // a `param` line of the effect, for this one only
-ctx.feedback.stopEffect(m_torch);                       // no new particles, the ones there fade out
-```
-
-`placeEffect` jumps to a place without a trail of particles, `aimEffect` sets where beams end, `setEffectStrength` changes the strength and `removeEffect` takes the effect away at once. The calls do nothing once the effect is over.
-
-#### Many particles
-
-- `reach 20 40` in an effect keeps all particles up to 20 m from the camera and none beyond 40 m. The Low and Medium graphics presets leave 40% and 70% of the particles.
-- A frame draws at most 16,384 particles that the processor moves. When there are more, effects with a lower `priority` lose theirs first, and the log says so. `cap 500` limits one effect, all its plays together.
-- An emitter with `gpu yes` may have up to 262,144. With `collide world` they bounce off what the camera sees, not off the physics, and they can't play other emitters.
-
-#### Particle shaders
-
-`shader rings` uses `assets/shaders/rings.particle.hlsl`. The file has one function that changes the color and opacity of each pixel; a running game picks up edits.
-
-```hlsl
-// Rings that open over the particle's life
-void surfParticle(inout ParticleSurface s)
-{
-    float d = length(s.uv - 0.5) * 2.0;
-    s.alpha *= step(abs(d - 0.2 - s.life * 0.6), 0.1);
-    s.color *= 1.0 + s.random;
-}
-```
-
-It can read `uv`, `worldPos` (meters), `life` (0 at birth, 1 at the end), `random` (each particle has its own) and `time` (seconds). A color above 1 blooms.
-
-#### Checking effects
-
-- `MkFx --check <file.fx>` lists problems and values the game would change.
-- `MkFx --golden --project <folder>` draws every effect and compares it with the pictures in the project's `tests/effects/`. Add `--update` to record them. A picture that looks different goes to `build/effects/` with the difference in red.
-
-#### Older files
-
-Files from before engine 0.9.64 (`@format effect 1`) still work and look the same. MkFx and the editor write the new format when they save one, and `upgrade_project.ps1` converts all of them.
+An `effect` of a reaction is a particle effect, `assets/effects/<name>.fx`. They are made in MkFx: {doc}`effects`.
