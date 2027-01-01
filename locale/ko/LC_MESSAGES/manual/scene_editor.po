@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 17:40+0000\n"
+"POT-Creation-Date: 2027-01-01 04:09+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -141,8 +141,14 @@ msgstr "바닥 그리드"
 msgid "`B`"
 msgstr "`B`"
 
-msgid "Brush of the selected terrain or scatter layer"
-msgstr "선택한 지형이나 스캐터 레이어의 브러시"
+msgid "Brush of the selected terrain or scatter layer (`Esc` puts it down)"
+msgstr "선택한 지형이나 스캐터 레이어의 브러시 (`Esc`로 내려놓기)"
+
+msgid "`F2` / `Ctrl+G`"
+msgstr "`F2` / `Ctrl+G`"
+
+msgid "Rename the selected object / group the selection into a folder"
+msgstr "선택한 오브젝트 이름 바꾸기 / 선택을 폴더로 묶기"
 
 msgid "`End`"
 msgstr "`End`"
@@ -209,6 +215,9 @@ msgstr "**여러 오브젝트 한꺼번에 바꾸기.** `Ctrl`이나 `Shift`를 
 msgid "Scenes are saved as human-readable `.scene` text: each object is its kind name plus field text. Values of child objects are relative to their parent. Drag an object onto another in the hierarchy to make it a child, and give objects a folder to group them."
 msgstr "씬은 사람이 읽을 수 있는 `.scene` 텍스트로 저장된다: 물체마다 종류 이름과 필드 텍스트. 자식 물체의 값은 부모 기준이다. 계층에서 물체를 다른 물체 위로 끌면 자식이 되고, 폴더를 정해 물체를 묶는다."
 
+msgid "**Order and folders.** Drag a row onto the upper or lower edge of another to put it beside that object instead of inside it. `F2` (or **Rename** in the row's menu) changes a name in place. `Ctrl+G` (**Group into a folder**) puts the selected top-level objects into a new folder and lets you name it; right-click a folder to rename it or to **Ungroup** it. A folder only groups objects in the list: to move several objects together as one, make them children of one of them."
+msgstr "**순서와 폴더.** 행을 다른 행의 위쪽이나 아래쪽 가장자리에 끌어 놓으면 안으로 들어가지 않고 그 옆에 놓인다. `F2`(또는 행 메뉴의 **Rename**)는 그 자리에서 이름을 바꾼다. `Ctrl+G`(**Group into a folder**)는 선택한 최상위 오브젝트를 새 폴더에 넣고 이름을 짓게 한다. 폴더를 오른쪽 클릭하면 이름을 바꾸거나 **Ungroup**할 수 있다. 폴더는 목록에서만 묶어 준다. 여러 오브젝트를 하나처럼 함께 옮기려면 그중 하나의 자식으로 만든다."
+
 #, python-brace-format
 msgid "After a crash, the next start with the project asks whether to recover the unsaved work ({doc}`projects`): the scene, and painted terrain, splat maps and scatter layers. It comes back unsaved. `Ctrl+Z` then returns the scene to the saved file, but not the painted files."
 msgstr "프로그램이 갑자기 끝났다면, 그 프로젝트로 다음에 시작할 때 저장하지 않은 작업을 복구할지 묻는다({doc}`projects`). 씬과 칠한 지형, 스플랫 맵, 스캐터 레이어가 저장 전 상태로 돌아온다. 그다음 `Ctrl+Z`를 누르면 씬은 저장된 파일 내용으로 돌아가지만 칠한 파일은 돌아가지 않는다."
@@ -225,8 +234,8 @@ msgstr "**피벗.** `Insert`로 피벗 옮기기를 켜고 끈다. 켜면 기즈
 msgid "**Measuring.** Press `M` and click two points. The view shows the distance. Hold `V` to catch corners, and press `Esc` to stop."
 msgstr "**거리 재기.** `M`을 누르고 두 점을 클릭하면 뷰에 거리가 나온다. `V`를 누르면 꼭짓점을 잡고, `Esc`로 끝낸다."
 
-msgid "**GPU time and pictures.** Open **Stats** and expand **GPU time graph** to see the times of the frame and of each pass over recent frames; click a pass name to hide its line. **File > Capture pictures...** saves the current view at twice or four times its size, or at a width you type (up to four times). To make a turntable, select objects, frame the shot, set the number of frames and press **Save turntable**: MkRender circles the selection and writes numbered PNGs. Pictures are taken in the lit view and saved in the project's `art/captures` folder."
-msgstr "**GPU 시간과 사진.** **Stats**를 열고 **GPU time graph**를 펼치면 최근 프레임의 전체 시간과 패스별 시간이 보인다. 패스 이름을 누르면 그 선을 숨긴다. **File > Capture pictures...**는 지금 화면을 2배, 4배 또는 입력한 너비(최대 4배)로 저장한다. 턴테이블을 만들려면 물체를 고르고 화면을 잡은 뒤 장수를 정하고 **Save turntable**을 누른다. MkRender가 고른 물체 주위를 돌며 번호가 붙은 PNG를 쓴다. 사진은 조명 화면(Lit)에서 찍고 프로젝트의 `art/captures` 폴더에 저장된다."
+msgid "**GPU time and pictures.** Open **Stats** (**View > Panels > Stats**) and expand **GPU time graph** to see the times of the frame and of each pass over recent frames; click a pass name to hide its line. **File > Capture pictures...** saves the current view at twice or four times its size, or at a width you type (up to four times). To make a turntable, select objects, frame the shot, set the number of frames and press **Save turntable**: MkRender circles the selection and writes numbered PNGs. Pictures are taken in the lit view and saved in the project's `art/captures` folder."
+msgstr "**GPU 시간과 사진.** **Stats**(**View > Panels > Stats**)를 열고 **GPU time graph**를 펼치면 최근 프레임의 전체 시간과 패스별 시간이 보인다. 패스 이름을 누르면 그 선을 숨긴다. **File > Capture pictures...**는 지금 화면을 2배, 4배 또는 입력한 너비(최대 4배)로 저장한다. 턴테이블을 만들려면 물체를 고르고 화면을 잡은 뒤 장수를 정하고 **Save turntable**을 누른다. MkRender가 고른 물체 주위를 돌며 번호가 붙은 PNG를 쓴다. 사진은 조명 화면(Lit)에서 찍고 프로젝트의 `art/captures` 폴더에 저장된다."
 
 msgid "**Replacing.** Select objects, then right-click a model or prefab in **Assets** and choose **Replace the selection with this**. The new objects take their places."
 msgstr "**바꾸기.** 물체를 선택하고 **Assets**에서 모델이나 프리팹을 오른쪽 클릭해 **Replace the selection with this**를 고른다. 새 물체가 그 자리에 들어간다."
@@ -254,6 +263,9 @@ msgstr "**내비게이션 메시.** **View > Bake navmesh**는 저장한 씬에�
 
 msgid "The view"
 msgstr "뷰"
+
+msgid "The buttons at the top left of the view pick the view mode, snapping, **Move**, **Rotate** or **Scale**, world or local axes, the pivot, and the snap step of the tool in hand. A new layout has **Assets** and the **Log** under the view; **View > Reset layout** brings an older saved layout up to it."
+msgstr "뷰 왼쪽 위의 버튼으로 보기 모드, 스냅, **Move**·**Rotate**·**Scale**, 월드 축과 로컬 축, 피벗, 지금 도구의 스냅 간격을 고른다. 새 레이아웃은 뷰 아래에 **Assets**와 **Log**를 둔다. 예전에 저장된 레이아웃은 **View > Reset layout**으로 바꾼다."
 
 msgid "The view shows what the game shows: shadows, ambient occlusion, reflections, fog, outlines and draw distances come from the project settings, and models change their detail level with distance. **View > Game look** switches this off for a plain and faster view. **Depth of field and motion blur** has a switch of its own, because its focus is meant for the game's camera. Decals and playing particles are not drawn."
 msgstr "뷰는 게임과 같은 모습을 보여 준다. 그림자, 앰비언트 오클루전, 반사, 안개, 외곽선, 그리는 거리는 프로젝트 설정을 따르고, 모델은 거리에 따라 세밀함이 바뀐다. **View > Game look**을 끄면 단순하고 빠른 뷰가 된다. **Depth of field and motion blur**는 초점이 게임 카메라에 맞춰져 있어 따로 켜고 끈다. 데칼과 재생 중인 파티클은 그리지 않는다."
@@ -315,8 +327,8 @@ msgstr "**가져오기**: 외부 지형 도구(Gaea, World Machine 등)로 높�
 msgid "**Size**: the object's scale is the terrain size: x and z are the width and depth, y the height range. Rotation is ignored."
 msgstr "**크기**: 물체의 크기가 지형 크기다. x와 z는 너비와 깊이, y는 높이 범위다. 회전은 무시된다."
 
-msgid "**Brushes**: select the terrain, press `B` (or tick **Brush** in the inspector) and drag with the left mouse button. **Raise** and **Lower** push the ground, **Flatten** levels it to the height where the stroke started, **Smooth** softens it. **Radius** and **Strength** set the size and speed. Each stroke is one undo step; saving the scene writes the heightmap file."
-msgstr "**브러시**: 지형을 고르고 `B`를 누르거나(인스펙터의 **Brush** 체크) 왼쪽 버튼으로 끈다. **Raise**와 **Lower**는 땅을 올리고 내리고, **Flatten**은 획을 시작한 높이로 평평하게 하고, **Smooth**는 부드럽게 한다. **Radius**와 **Strength**가 크기와 속도다. 획 하나가 되돌리기 한 번이고, 씬을 저장하면 높이맵 파일을 쓴다."
+msgid "**Brushes**: select the terrain, click a tool under **Terrain brush** in the inspector (or press `B` for the last one) and drag with the left mouse button. Click the tool again or press `Esc` to put it down. While you brush, the ground is shown without the selection tint and the grid. **Raise** and **Lower** push the ground, **Flatten** levels it to the height where the stroke started, **Smooth** softens it. **Radius** and **Strength** set the size and speed. Each stroke is one undo step; saving the scene writes the heightmap file."
+msgstr "**브러시**: 지형을 고르고 인스펙터의 **Terrain brush**에서 도구를 누른 뒤(`B`는 마지막 도구) 왼쪽 버튼으로 끈다. 도구를 다시 누르거나 `Esc`를 누르면 내려놓는다. 브러시를 쓰는 동안 땅은 선택 색조와 격자 없이 보인다. **Raise**와 **Lower**는 땅을 올리고 내리고, **Flatten**은 획을 시작한 높이로 평평하게 하고, **Smooth**는 부드럽게 한다. **Radius**와 **Strength**가 크기와 속도다. 획 하나가 되돌리기 한 번이고, 씬을 저장하면 높이맵 파일을 쓴다."
 
 msgid "**Erode** and **Stamp**: drag with **Erode** to let rain cut gullies into slopes. With **Stamp**, choose Hill, Mountain, Mesa or Crater with its height and radius and click to place it (Shift turns it upside down)."
 msgstr "**Erode**와 **Stamp**: **Erode**로 끌면 빗물이 비탈에 골을 판다. **Stamp**는 Hill, Mountain, Mesa, Crater 중 하나와 높이, 반지름을 고르고 클릭해 올린다 (Shift는 거꾸로)."
@@ -324,8 +336,8 @@ msgstr "**Erode**와 **Stamp**: **Erode**로 끌면 빗물이 비탈에 골을 �
 msgid "**Holes**: pick the **Hole** brush on a terrain and drag to cut through the ground; hold Shift to fill it again. Holes cannot be cut during a co-edit session."
 msgstr "**구멍**: 지형에서 **Hole** 브러시를 고르고 끌면 땅이 뚫린다. Shift를 누른 채 끌면 다시 메운다. 공동 편집 중에는 구멍을 뚫을 수 없다."
 
-msgid "**Up to eight ground layers**: the materials of the glTF file in the **Layer material** field are the ground layers, painted with the **Paint layer** brush. A file with more than four materials can use up to eight: pick **Paint layer**, then **New weights for layers 5 to 8**, which adds a second weight image (the **splatmap2** field, the same size as the first). The fields **tiling4** to **tiling7** set how many meters one repeat of layers 5 to 8 covers. The steep-slope and wet-ground rules still use layers 4 and 3. A terrain without the second image looks as before. This needs MkRender 0.52.0 or newer and an engine that has the matching asset and scene modules."
-msgstr "**지형 층 최대 8개**: **Layer material** 필드에 넣은 glTF 파일의 재질이 지형 층이고, **Paint layer** 브러시로 칠한다. 재질이 4개보다 많은 파일은 층을 8개까지 쓸 수 있다. **Paint layer**를 고른 뒤 **New weights for layers 5 to 8**을 누르면 두 번째 가중치 그림(**splatmap2** 필드, 첫 번째와 같은 크기)이 추가된다. **tiling4**~**tiling7** 필드는 5~8번 층의 텍스처가 한 번 반복되는 길이(m)를 정한다. 가파른 경사와 젖은 땅 규칙은 그대로 4번과 3번 층을 쓴다. 두 번째 그림이 없는 지형은 전과 똑같이 보인다. MkRender 0.52.0 이상과, 그에 맞는 asset·scene 모듈이 들어간 엔진이 필요하다."
+msgid "**Up to eight ground layers**: the materials of the glTF file in the **Layer material** field are the ground layers, painted with the **Paint** brush, which shows each layer as a picture with its material's name. A file with more than four materials can use up to eight: pick **Paint**, then **New weights for layers 5 to 8**, which adds a second weight image (the **splatmap2** field, the same size as the first). The fields **tiling4** to **tiling7** set how many meters one repeat of layers 5 to 8 covers. The steep-slope and wet-ground rules still use layers 4 and 3. A terrain without the second image looks as before. This needs MkRender 0.52.0 or newer and an engine that has the matching asset and scene modules."
+msgstr "**지형 층 최대 8개**: **Layer material** 필드에 넣은 glTF 파일의 재질이 지형 층이고, **Paint** 브러시로 칠한다. 브러시는 층마다 재질 그림과 이름을 보여 준다. 재질이 4개보다 많은 파일은 층을 8개까지 쓸 수 있다. **Paint**를 고른 뒤 **New weights for layers 5 to 8**을 누르면 두 번째 가중치 그림(**splatmap2** 필드, 첫 번째와 같은 크기)이 추가된다. **tiling4**~**tiling7** 필드는 5~8번 층의 텍스처가 한 번 반복되는 길이(m)를 정한다. 가파른 경사와 젖은 땅 규칙은 그대로 4번과 3번 층을 쓴다. 두 번째 그림이 없는 지형은 전과 똑같이 보인다. MkRender 0.52.0 이상과, 그에 맞는 asset·scene 모듈이 들어간 엔진이 필요하다."
 
 msgid "Scatter layers"
 msgstr "흩뿌리기 레이어"
@@ -336,8 +348,8 @@ msgstr "스캐터 레이어는 풀, 돌, 작은 소품 같은 모델 하나의 �
 msgid "**Add**: **Add > Scatter layer**, then **New instance file** in the inspector. Set its **Model**, **Density** and size range."
 msgstr "**추가**: **Add > Scatter layer**를 고른 뒤 인스펙터의 **New instance file**. **Model**, **Density**, 크기 범위를 정한다."
 
-msgid "**Paint**: with the layer selected and the brush on, drag with the left mouse button. Copies land on whatever is below. Hold Shift (or pick **Erase**) to remove them. Each stroke is one undo step."
-msgstr "**칠하기**: 레이어를 고르고 브러시를 켠 뒤 왼쪽 버튼으로 끈다. 복사본은 아래에 있는 것 위에 놓인다. Shift를 누르면(또는 **Erase**) 지운다. 획 하나가 되돌리기 한 번이다."
+msgid "**Paint**: with the layer selected, click **Paint** in the inspector and drag with the left mouse button. Copies land on whatever is below. Hold Shift (or click **Erase**) to remove them. Each stroke is one undo step."
+msgstr "**칠하기**: 레이어를 고르고 인스펙터의 **Paint**를 누른 뒤 왼쪽 버튼으로 끈다. 복사본은 아래에 있는 것 위에 놓인다. Shift를 누르면(또는 **Erase**를 눌러) 지운다. 획 하나가 되돌리기 한 번이다."
 
 msgid "The copies are saved to `assets/terrain/<scene>_<id>.scatter` when you save the scene. Make one layer per model."
 msgstr "복사본은 씬을 저장할 때 `assets/terrain/<씬>_<id>.scatter`에 저장된다. 모델마다 레이어를 하나씩 만든다."
@@ -490,8 +502,8 @@ msgstr "조명"
 msgid "**Spot lights**: **Add > Spot light** places a lamp that shines along its blue axis. Drag the handle on the cone's edge to change the angle. **Cookie** is a picture the light shines through, such as window bars or leaves."
 msgstr "**스포트 조명**: **Add > Spot light**는 파란 축 방향으로 비추는 조명을 놓는다. 원뿔 가장자리의 손잡이를 끌면 각도가 바뀐다. **Cookie**는 창살이나 나뭇잎처럼 빛이 통과하는 그림이다."
 
-msgid "**Area lights**: **Add > Area light** places a glowing rectangle, such as a window, a lit panel or a screen. It shines along its blue axis, and its width runs along the red one. Set **Width** and **Height** in the **Lights** panel or the inspector. While both are above 0, the cone angle and the cookie are ignored. The rectangle itself is not drawn: put a glowing object there if players should see it."
-msgstr "**면 조명**: **Add > Area light**는 창문, 빛나는 패널, 화면 같은 빛나는 사각형을 놓는다. 파란 축 방향으로 비추고, 너비는 빨간 축을 따른다. **Lights** 패널이나 인스펙터에서 **Width**와 **Height**를 정한다. 둘 다 0보다 크면 원뿔 각도와 쿠키는 무시된다. 사각형 자체는 그려지지 않으므로, 플레이어에게 보여야 하면 그 자리에 빛나는 오브젝트를 둔다."
+msgid "**Area lights**: **Add > Area light** places a glowing rectangle, such as a window, a lit panel or a screen. It shines along its blue axis, and its width runs along the red one. Set **Width** and **Height** in the **Lights** panel or the inspector. **Light type** in the inspector turns a light into a point, spot or area light, and only the settings of that type are shown. While both are above 0, the cone angle and the cookie are ignored. The rectangle itself is not drawn: put a glowing object there if players should see it."
+msgstr "**면 조명**: **Add > Area light**는 창문, 빛나는 패널, 화면 같은 빛나는 사각형을 놓는다. 파란 축 방향으로 비추고, 너비는 빨간 축을 따른다. **Lights** 패널이나 인스펙터에서 **Width**와 **Height**를 정한다. 인스펙터의 **Light type**은 조명을 점, 스포트, 면 조명으로 바꾸고, 그 종류의 설정만 보여 준다. 너비와 높이가 둘 다 0보다 크면 원뿔 각도와 쿠키는 무시된다. 사각형 자체는 그려지지 않으므로, 플레이어에게 보여야 하면 그 자리에 빛나는 오브젝트를 둔다."
 
 msgid "**Shadows**: tick **Shadow** on a light. The project setting `shadowLocalSlots` says how many shadow tiles there are. A spot light needs one, a point light or an area light six, and the nearest lights get them."
 msgstr "**그림자**: 조명의 **Shadow**를 켠다. 프로젝트 설정 `shadowLocalSlots`가 그림자 타일의 수다. 스포트 조명은 하나, 점광원과 면 조명은 여섯이 필요하고, 가까운 조명부터 받는다."
@@ -654,8 +666,11 @@ msgstr "**View > 셰이더 비용**은 프로젝트의 각 서피스 셰이더�
 msgid "Assets"
 msgstr "에셋"
 
-msgid "The **Assets** window lists models, prefabs, images and scenes, with pictures of models and images (**Pictures**). Drag a file into the viewport to place it on the surface under the mouse; right-click it for **Find uses in this scene**. Files are grouped by folder; a search shows one flat list."
-msgstr "**Assets** 창은 모델, 프리팹, 그림, 씬을 보여 주고, 모델과 그림은 사진으로 보여 준다(**Pictures**). 파일을 뷰포트로 끌면 마우스 아래 표면에 놓이고, 오른쪽 클릭하면 **Find uses in this scene**이 있다. 파일은 폴더별로 묶이고, 검색하면 한 목록으로 보인다."
+msgid "The **Assets** window lists models, prefabs, images and scenes, with pictures of models and images (**Pictures**). **Import** copies files from elsewhere into the project: press **+** (**Import assets...**, also in the **File** menu), or drop files from your file manager on the window. A `.gltf` brings the buffers and pictures it names. Files go into the folder they are dropped on, else into `models`, `textures`, `prefabs`, `sky` or `lut` by their type; a file dropped on the view is also placed there. If a name is taken you choose **Keep both**, **Replace** or **Skip**. To only look at a model, use **File > Open scene**. Pictures inside a `.gltf` as data URIs are shown here with a warning in the **Log**, but the game does not read them."
+msgstr "**Assets** 창은 모델, 프리팹, 그림, 씬을 보여 주고, 모델과 그림은 사진으로 보여 준다(**Pictures**). **Import**는 다른 곳의 파일을 프로젝트로 복사한다. **+**(**Import assets...**, **File** 메뉴에도 있다)를 누르거나 파일 관리자에서 창으로 파일을 끌어 놓는다. `.gltf`는 거기에 적힌 버퍼와 그림도 함께 가져온다. 파일은 놓은 폴더로 가고, 아니면 종류에 따라 `models`, `textures`, `prefabs`, `sky`, `lut`로 간다. 뷰에 놓은 파일은 그 자리에 배치도 한다. 이름이 이미 있으면 **Keep both**, **Replace**, **Skip** 중에서 고른다. 모델을 보기만 하려면 **File > Open scene**을 쓴다. `.gltf` 안에 데이터 URI로 든 그림은 여기서는 보이고 **Log**에 경고가 남지만, 게임은 읽지 않는다."
+
+msgid "Drag a file into the viewport to place it on the surface under the mouse; right-click it for **Find uses in this scene**. Files are grouped by folder; a search shows one flat list."
+msgstr "파일을 뷰포트로 끌면 마우스 아래 표면에 놓이고, 오른쪽 클릭하면 **Find uses in this scene**이 있다. 파일은 폴더별로 묶이고, 검색하면 한 목록으로 보인다."
 
 msgid "Right-click a folder or the empty part of the list to make a new folder, and drag an asset onto a folder name to move it; every place that names it is updated. **Delete** lists the places that use the asset and then moves it to the project's `build/trash` folder without erasing it. **Edit > Undo asset delete** brings back the most recently deleted one."
 msgstr "폴더나 목록의 빈 곳을 오른쪽 클릭해 새 폴더를 만들고, 에셋을 폴더 이름에 끌어다 놓아 옮긴다. 그 에셋을 부르는 곳은 모두 고쳐진다. **Delete**는 에셋을 쓰는 곳을 보여 준 뒤, 지우지 않고 프로젝트의 `build/trash` 폴더로 옮긴다. **Edit > Undo asset delete**는 마지막으로 지운 것을 되돌린다."
@@ -669,8 +684,8 @@ msgstr "[View] 메뉴의 **Check all scenes and prefabs**는 열려 있는 것�
 msgid "Playing"
 msgstr "플레이"
 
-msgid "MkRender finds the project's running MkEditor and uses its play view: **Editor > Play in editor** (`F5`) saves the scene and plays it there, **Play from here** (`Shift+F5`) starts a solo game from MkRender's camera (or at the selected spawn point), and **Stop** (`F5`) ends it. **Look through selected camera** shows a virtual camera's view in the editor, and **Preview** plays a cutscene there."
-msgstr "MkRender는 프로젝트의 실행 중인 MkEditor를 찾아 그 플레이 화면을 쓴다: **Editor > Play in editor**(`F5`)는 씬을 저장하고 거기서 플레이하고, **Play from here**(`Shift+F5`)는 MkRender 카메라에서(또는 선택한 스폰 지점에서) 혼자 게임을 시작하고, **Stop**(`F5`)은 끝낸다. **Look through selected camera**는 가상 카메라 시점을 에디터에 보여 주고, **Preview**는 거기서 컷신을 재생한다."
+msgid "**Play** and **Stop** are at the top of the view. MkRender uses the play view of the project's running MkEditor; if none is running, **Play** starts the MkEditor of the project's engine and plays when it is ready, or says why it can't (the engine isn't found or its editor isn't built). **Play** (or **Editor > Play in editor**, `F5`) saves the scene and plays it there, **Play from here** (`Shift+F5`) starts a solo game from MkRender's camera (or at the selected spawn point), and **Stop** (`F5`) ends it. **Look through selected camera** shows a virtual camera's view in the editor, and **Preview** plays a cutscene there."
+msgstr "**Play**와 **Stop**은 뷰 위쪽에 있다. MkRender는 프로젝트의 실행 중인 MkEditor의 플레이 화면을 쓴다. 실행 중인 것이 없으면 **Play**가 프로젝트 엔진의 MkEditor를 켜고 준비되면 플레이하며, 할 수 없으면 이유를 알려 준다(엔진을 못 찾았거나 에디터가 빌드되지 않은 경우). **Play**(또는 **Editor > Play in editor**, `F5`)는 씬을 저장하고 거기서 플레이하고, **Play from here**(`Shift+F5`)는 MkRender 카메라에서(또는 선택한 스폰 지점에서) 혼자 게임을 시작하고, **Stop**(`F5`)은 끝낸다. **Look through selected camera**는 가상 카메라 시점을 에디터에 보여 주고, **Preview**는 거기서 컷신을 재생한다."
 
 msgid "Working together"
 msgstr "함께 편집하기"
