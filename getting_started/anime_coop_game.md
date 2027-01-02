@@ -16,14 +16,10 @@ The character is **Seed-san** by VirtualCast, Inc., the sample avatar of the VRM
 
 1. In MkManager, open **Projects** and choose **New Project**.
 2. Pick **Co-op third person**, name it `StarShrine` and create it.
-3. Double-click the project. The first time, press **Build Editor and Open**.
-4. Press **F5** to play what you start with: a hill, grass, chasers and a goal. Press **F5** again to stop.
+3. Double-click the project. The editor opens and builds the game code, which takes several minutes the first time. Wait until **Game code build** in the status bar at the bottom is gone.
+4. Press **F5** to play what you start with: a hill, grass, chasers and a goal. On the title screen press any key, then choose **Play solo** and **Start**. Walk with `W` `A` `S` `D`, jump with `Space`, and hold the right mouse button to turn the camera. Press **F5** again to stop.
 
-The folder of your project is where all the files below go. Paths such as `assets/game.compose` are inside it. The sample starts in Korean; for English, open `mealkit.project` in the text editor and add this line:
-
-```text
-language en
-```
+The folder of your project is where all the files below go. Paths such as `assets/game.compose` are inside it; MkManager shows the folder under the project's name. Make any folder in a path that is not there yet. The game's default language is the `language` line in `mealkit.project`: `language en` is English, `language ko` Korean.
 
 ## 2. Put in your anime character
 
@@ -41,7 +37,7 @@ Your enemies are the sample's grey figures. Make them purple so they look like s
 pawn.aiColor #6A4A9C
 ```
 
-Press **F5**: you are playing as Seed-san.
+The editor reads `view.tuning` only when it starts, so close the editor and double-click the project in MkManager again. Press **F5** and start a solo game as before: you are playing as Seed-san.
 
 ## 3. Build the shrine
 
@@ -49,12 +45,12 @@ MkRender still shows the level, `assets/scenes/hills.scene`.
 
 ![The finished level in MkRender](../_static/tutorial/level.jpg)
 
-**Clear the old goal.** In the list on the left, select **Goal**, the six **Goal Plank** objects and **Chasers Goal** (hold `Ctrl` while you click) and press `Delete`. Select **Chasers Middle** and, in the **Inspector** on the right, set **Position** to `12`, `2.34`, `14`.
+**Clear the old goal.** In the list on the left, select **Goal**, the six **Goal Plank** objects and **Chasers Goal** (hold `Ctrl` while you click) and press `Delete`. Select **Chasers Middle** and, in the **Inspector** on the right, set **Position** to `12`, `4.5`, `14`.
 
 **Make the first zone.** A zone is an invisible box that notices when a player walks in.
 
 1. Press **+** above the list and choose **Zone**, at the bottom under **Game**.
-2. In the Inspector, set **Name** to `Lantern 1`, **Position** to `-18`, `-0.5`, `-18`, **Scale** to `4`, `3`, `4` and **Tag** to `lantern_1`. The middle number of **Position** is the height, and `-0.5` puts the box on the ground at this spot.
+2. In the Inspector, set **Name** to `Lantern 1`, **Position** to `-18`, `-0.5`, `-18` (double-click a number to type it), **Scale** to `4`, `3`, `4` and **Tag** to `lantern_1`. The middle number of **Position** is the height, and `-0.5` puts the box on the ground at this spot.
 3. Press `Ctrl+S` to save.
 
 ![A zone and its tag in the Inspector](../_static/tutorial/zone.jpg)
@@ -66,7 +62,7 @@ entity
 id 102
 name Lantern 1 post
 kind solid
-position -18 -1.10 -18
+position -18 -1.30 -18
 rotation 0 0 0 1
 scale 0.3 1.8 0.3
 color FF30308A
@@ -77,7 +73,7 @@ entity
 id 103
 name Lantern 1 lamp
 kind decoration
-position -18 0.05 -18
+position -18 -0.15 -18
 rotation 0 0 0 1
 scale 0.6 0.5 0.6
 color FF66D8FF
@@ -88,7 +84,7 @@ entity
 id 104
 name Lantern 1 light
 kind point_light
-position -18 0.60 -18
+position -18 0.40 -18
 rotation 0 0 0 1
 scale 1 1 1
 color FFFFFFFF
@@ -102,7 +98,7 @@ entity
 id 105
 name Lantern 2
 kind Zone
-position -30 -1.41 6
+position -30 -0.70 6
 rotation 0 0 0 1
 scale 4 3 4
 color FFC8C8C8
@@ -114,7 +110,7 @@ entity
 id 106
 name Lantern 2 post
 kind solid
-position -30 -2.01 6
+position -30 -1.30 6
 rotation 0 0 0 1
 scale 0.3 1.8 0.3
 color FF30308A
@@ -125,7 +121,7 @@ entity
 id 107
 name Lantern 2 lamp
 kind decoration
-position -30 -0.86 6
+position -30 -0.15 6
 rotation 0 0 0 1
 scale 0.6 0.5 0.6
 color FF66D8FF
@@ -136,7 +132,7 @@ entity
 id 108
 name Lantern 2 light
 kind point_light
-position -30 -0.31 6
+position -30 0.40 6
 rotation 0 0 0 1
 scale 1 1 1
 color FFFFFFFF
@@ -150,7 +146,7 @@ entity
 id 109
 name Lantern 3
 kind Zone
-position 4 2.79 -26
+position 4 0.90 -26
 rotation 0 0 0 1
 scale 4 3 4
 color FFC8C8C8
@@ -162,7 +158,7 @@ entity
 id 110
 name Lantern 3 post
 kind solid
-position 4 2.19 -26
+position 4 0.30 -26
 rotation 0 0 0 1
 scale 0.3 1.8 0.3
 color FF30308A
@@ -173,7 +169,7 @@ entity
 id 111
 name Lantern 3 lamp
 kind decoration
-position 4 3.34 -26
+position 4 1.45 -26
 rotation 0 0 0 1
 scale 0.6 0.5 0.6
 color FF66D8FF
@@ -184,7 +180,7 @@ entity
 id 112
 name Lantern 3 light
 kind point_light
-position 4 3.89 -26
+position 4 2.00 -26
 rotation 0 0 0 1
 scale 1 1 1
 color FFFFFFFF
@@ -414,11 +410,13 @@ Finally, give the game its name: in `assets/strings/en.txt`, change the line `ga
 
 ## 5. Play it
 
-Press **F5**. The keeper greets you, and the list of lanterns is on the right. Walk with `W` `A` `S` `D`, jump with `Space`, and click to shove the shadows away.
+Press **F5**. The keeper greets you, and the list of lanterns is on the right. Start a solo game as before and click to shove the shadows away.
 
 ![A lantern, the quest list and a choice](../_static/tutorial/lantern.jpg)
 
-You can change the text files and tables while you play alone: save, and the running game takes them. If a file has a mistake, a message names the line and the game keeps the old one.
+You can change the tables, `game.compose`, the dialogue and the quests while you play alone: save, and the running game takes them. If a file has a mistake, a message names the line and the game keeps the old one. `view.tuning` is different: the editor reads it when it starts.
+
+The console warns that the scene has no goal area. That is fine: your rules end the round.
 
 Bring all three lanterns to light and go back to the gate.
 
@@ -433,6 +431,8 @@ Too hard or too easy? **Data > Tuning > Game** in the editor has the chasers' sp
 Set the player count to 2 in the play options at the top of the editor and press **F5** to try the game with two at once on your PC. The editor checks that both stay the same and says **In sync**.
 
 ![Two players in the editor](../_static/tutorial/two-players.jpg)
+
+A new room takes up to four players. For eight, change the line in `mealkit.project` to `game.defaultMaxPlayers 8`.
 
 To play with friends, make the game to give them: press `Ctrl+B` in the editor. The folder `export/<system>/StarShrine/` is the whole game; zip it and send it. One player chooses **Host a room**, the others **Join a room**. On the same network the room is listed by itself. Over the internet, friends type the host's address, and the host's router has to forward UDP port 27016 ({doc}`../manual/multiplayer`).
 
