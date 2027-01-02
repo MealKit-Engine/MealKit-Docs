@@ -1,7 +1,8 @@
 # MealKit Engine documentation
 
 MealKit Engine is a lightweight **3D multiplayer game engine** with a light default that runs fast even on integrated graphics, and heavier features you turn on per project.
-It runs on Windows (DirectX 12 or Vulkan), Linux (Vulkan or WebGPU), Android (Vulkan) and the browser (WebGPU); macOS and consoles come in stage 5 of the roadmap.
+It runs on Windows (DirectX 12 or Vulkan) and Linux (Vulkan or WebGPU).
+macOS, browser, Android and iOS support is **experimental**: it may have faults that Windows and Linux do not. Consoles are planned.
 
 This documentation is written in English and translated into Korean. Rules that change together with engine code
 (the coding model, the determinism rules, the external library table) live in the engine repository, and these pages link to them.

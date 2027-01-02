@@ -3,21 +3,24 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version:  MealKit\n"
+"Project-Id-Version: MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 22:06+0000\n"
+"POT-Creation-Date: 2027-01-02 10:07+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
-"Language: ko\n"
 "Language-Team: Korean\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Building and shipping"
 msgstr "빌드와 출시"
+
+msgid "Windows and Linux are the supported platforms. macOS, browser, Android and iOS builds are **experimental**: they may have faults that Windows and Linux do not."
+msgstr "지원하는 플랫폼은 Windows와 Linux입니다. macOS, 브라우저, Android, iOS 빌드는 **실험적**이어서 Windows와 Linux에는 없는 결함이 있을 수 있습니다."
 
 msgid "Build configurations"
 msgstr "빌드 구성"
@@ -211,12 +214,33 @@ msgstr "프로젝트 폴더에서 `pwsh build.ps1 -Config IosExport`를 실행�
 msgid "Install it from Xcode's **Window > Devices and Simulators**."
 msgstr "Xcode의 **Window > Devices and Simulators**에서 설치한다."
 
+msgid "For TestFlight and the App Store"
+msgstr "TestFlight와 App Store에 올리기"
+
+msgid "These need the paid Apple Developer Program. None of this has been tried with a real account yet."
+msgstr "유료 Apple Developer Program이 필요하다. 실제 계정으로는 아직 아무것도 해 보지 않았다."
+
+msgid "Use an **Apple Distribution** identity and an App Store profile in the two values above. The build then also makes `export/ios/<game>.ipa`, the file that the store takes. Upload it with Apple's Transporter app."
+msgstr "위의 두 값에 **Apple Distribution** 신원과 App Store 프로필을 쓴다. 그러면 빌드가 스토어에서 받는 파일인 `export/ios/<game>.ipa`도 만든다. Apple의 Transporter 앱으로 올린다."
+
+msgid "Give the project an icon of at least 1024 × 1024 pixels without transparency. Every size is made from it."
+msgstr "프로젝트에 투명한 부분이 없는 1024 × 1024픽셀 이상의 아이콘을 넣는다. 모든 크기를 이 그림으로 만든다."
+
+msgid "The app says that it tracks nobody and collects nothing. If your game collects something, for example through an online service or an ads library, copy the engine's `cmake/ios/PrivacyInfo.xcprivacy` to `ios/PrivacyInfo.xcprivacy` in your project and list it there."
+msgstr "앱은 아무도 추적하지 않고 아무것도 수집하지 않는다고 표시한다. 게임이 온라인 서비스나 광고 라이브러리 등으로 무언가를 수집한다면, 엔진의 `cmake/ios/PrivacyInfo.xcprivacy`를 프로젝트의 `ios/PrivacyInfo.xcprivacy`로 복사하고 거기에 적는다."
+
+msgid "The store asks whether the app uses encryption. Matches over the internet are encrypted, so answer for your game yourself."
+msgstr "스토어는 앱이 암호화를 쓰는지 묻는다. 인터넷으로 하는 매치는 암호화되므로, 자기 게임에 맞게 직접 답한다."
+
 msgid "What is different on iOS"
 msgstr "iOS에서 다른 점"
 
 #, python-brace-format
 msgid "The first finger moves the mouse and clicks, and a second finger is the right button. On-screen controls for playing are a screen of your game ({doc}`input`). Gamepads and Bluetooth keyboards work as on a Mac."
 msgstr "첫 손가락은 마우스를 움직이고 클릭하며, 두 번째 손가락은 오른쪽 버튼이다. 플레이용 화면 조작 버튼은 게임의 화면 하나로 만든다({doc}`input`). 게임패드와 블루투스 키보드는 Mac에서처럼 동작한다."
+
+msgid "Model, material and sprite textures are packed as ASTC, which takes a quarter of the memory of an unpacked texture on a phone. Android exports do the same. The first export for a phone takes longer, because the textures are made once more; later ones take them from the cache."
+msgstr "모델, 머티리얼, 스프라이트 텍스처는 ASTC로 패킹된다. 휴대폰에서 압축을 푼 텍스처의 4분의 1만큼만 메모리를 쓴다. Android 내보내기도 같다. 휴대폰용으로 처음 내보낼 때는 텍스처를 한 번 더 만드느라 오래 걸리고, 다음부터는 캐시에서 가져온다."
 
 msgid "Screens keep clear of the notch and the home bar. Game code reads those edges with `input.safeArea()`."
 msgstr "화면 UI는 노치와 홈 바를 피해서 놓인다. 게임 코드는 그 여백을 `input.safeArea()`로 읽는다."
@@ -298,4 +322,3 @@ msgstr "실행 파일 크기에는 제한이 없고, 익스포트가 크기를 �
 
 msgid "To see what takes the space, run `tools\\size_report.ps1` of the engine after an export (`-Project <project folder>` for your game). It reads the linker map the export writes beside the executable and lists the size of each library and module (Windows and Linux)."
 msgstr "무엇이 용량을 차지하는지 보려면 익스포트한 뒤 엔진의 `tools\\size_report.ps1`을 실행한다(게임은 `-Project <프로젝트 폴더>`). 익스포트가 실행 파일 옆에 쓰는 링커 맵을 읽어 라이브러리와 모듈별 크기를 보여 준다(Windows와 Linux)."
-

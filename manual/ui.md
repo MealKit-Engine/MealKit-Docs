@@ -352,7 +352,9 @@ These need an engine with MkUI 0.27 or newer.
 
 `<action:name>` in a text shows the key or gamepad button the player has bound to that action of `assets/input.bindings`, for the device used last: `content Press <action:jump> to jump`. It works in the string table too and follows changed bindings at once.
 
-It is drawn as a small keycap. A `prompt` line in `theme.ui` replaces it with a picture or another text: `prompt pad.A ui/prompts/a.png`, `prompt key.Escape Esc`. Inputs are named `key.E`, `mouse.Left` and `pad.A`. An action without a binding shows `-`.
+It is drawn as a small keycap. A `prompt` line in `theme.ui` replaces it with a picture or another text: `prompt pad.A ui/prompts/a.png`, `prompt key.Escape Esc`. Inputs are named `key.E`, `mouse.Left` and `pad.A`. An action without a binding shows `-`. Brackets around it go away then: `Settings (<action:menu.settings>)` is just "Settings" for a player with a gamepad if only a key opens them.
+
+While on-screen controls are shown ({doc}`input`), the input is the box of `touch.ui` that does the action, for example `touch.A`. Give each box the word that is on it: `prompt touch.A touch.jump`, where `touch.jump` is a key of the string table.
 
 ### Screen shapes and safe areas
 

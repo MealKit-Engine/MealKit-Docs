@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit Engine 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 06:30+0000\n"
+"POT-Creation-Date: 2027-01-02 10:19+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -64,7 +64,7 @@ msgstr ""
 msgid "Press **F5** to play what you start with: a hill, grass, chasers and a goal. On the title screen press any key, then choose **Play solo** and **Start**. Walk with `W` `A` `S` `D`, jump with `Space`, and hold the right mouse button to turn the camera. Press **F5** again to stop."
 msgstr ""
 
-msgid "The folder of your project is where all the files below go. Paths such as `assets/game.compose` are inside it; MkManager shows the folder under the project's name. Make any folder in a path that is not there yet. The game's default language is the `language` line in `mealkit.project`: `language en` is English, `language ko` Korean."
+msgid "The folder of your project is where all the files below go. Paths such as `assets/game.compose` are inside it; MkManager shows the folder under the project's name. Make any folder in a path that is not there yet. The game's default language is the `language` line in `mealkit.project`: `language en` is English, `language ko` Korean. A new project says `en`; set it to the language you write your game's text in."
 msgstr ""
 
 msgid "2. Put in your anime character"
@@ -73,8 +73,8 @@ msgstr "2. Ihre Anime-Figur einbauen"
 msgid "Download [Seed-san.vrm](https://github.com/vrm-c/vrm-specification/raw/master/samples/Seed-san/vrm/Seed-san.vrm). A character made in VRoid Studio works the same way."
 msgstr "Laden Sie [Seed-san.vrm](https://github.com/vrm-c/vrm-specification/raw/master/samples/Seed-san/vrm/Seed-san.vrm) herunter. Eine in VRoid Studio erstellte Figur funktioniert genauso."
 
-msgid "Open **Tools > MkRender** and drop the file from your file manager onto the **Assets** window."
-msgstr "Öffnen Sie **Werkzeuge > MkRender** und ziehen Sie die Datei aus Ihrem Dateimanager auf das Fenster **Assets**."
+msgid "In the editor, open **Tools > MkRender** and drop the file from your file manager onto the **models** heading in the **Assets** window at the bottom. The file goes into the folder you drop it on, and the steps below expect `assets/models/Seed-san.vrm`."
+msgstr ""
 
 msgid "The window **Character Setup** opens. **In the game it is** says **Player model**, so leave everything as it is and press **Set up**."
 msgstr "Das Fenster **Figur einrichten** öffnet sich. Bei **Im Spiel ist sie** steht **Player model**. Lassen Sie alles, wie es ist, und klicken Sie auf **Einrichten**."
@@ -108,7 +108,7 @@ msgid "The finished level in MkRender"
 msgstr "Das fertige Level in MkRender"
 
 #, fuzzy
-msgid "**Clear the old goal.** In the list on the left, select **Goal**, the six **Goal Plank** objects and **Chasers Goal** (hold `Ctrl` while you click) and press `Delete`. Select **Chasers Middle** and, in the **Inspector** on the right, set **Position** to `12`, `4.5`, `14`."
+msgid "**Clear the old goal.** In the list on the left, select **Goal**, the six **Goal Plank** objects and **Chasers Goal** (hold `Ctrl` while you click) and press `Delete`. Select **Chasers Middle** and, in the **Inspector** on the right, set **Position** to `12`, `4.5`, `14` (double-click a number to type it)."
 msgstr "**Das alte Ziel entfernen.** Wählen Sie in der Liste links **Goal**, die sechs Objekte **Goal Plank** und **Chasers Goal** aus (halten Sie beim Klicken `Ctrl` gedrückt) und drücken Sie `Delete`. Wählen Sie **Chasers Middle** aus und setzen Sie rechts im **Inspektor** die **Position** auf `12`, `2.34`, `14`."
 
 msgid "**Make the first zone.** A zone is an invisible box that notices when a player walks in."
@@ -118,7 +118,7 @@ msgid "Press **+** above the list and choose **Zone**, at the bottom under **Gam
 msgstr "Klicken Sie auf **+** über der Liste und wählen Sie ganz unten unter **Spiel** den Eintrag **Zone**."
 
 #, fuzzy
-msgid "In the Inspector, set **Name** to `Lantern 1`, **Position** to `-18`, `-0.5`, `-18` (double-click a number to type it), **Scale** to `4`, `3`, `4` and **Tag** to `lantern_1`. The middle number of **Position** is the height, and `-0.5` puts the box on the ground at this spot."
+msgid "In the Inspector, set **Name** to `Lantern 1`, **Position** to `-18`, `-0.5`, `-18`, **Scale** to `4`, `3`, `4` and **tag** (under **Fields**) to `lantern_1`. The middle number of **Position** is the height, and `-0.5` puts the box on the ground at this spot."
 msgstr "Setzen Sie im Inspektor **Name** auf `Lantern 1`, **Position** auf `-18`, `-0.5`, `-18`, **Skalieren** auf `4`, `3`, `4` und **Tag** auf `lantern_1`. Die mittlere Zahl der **Position** ist die Höhe, und `-0.5` stellt den Kasten an dieser Stelle auf den Boden."
 
 msgid "Press `Ctrl+S` to save."
@@ -589,8 +589,8 @@ msgstr ""
 msgid "`matchflow` runs the rounds, `dialogue` the conversations, `quest` the list of things to do, and `objects.trigger` the zones. {doc}`../manual/composing_a_game` explains the file."
 msgstr "`matchflow` steuert die Runden, `dialogue` die Gespräche, `quest` die Aufgabenliste und `objects.trigger` die Zonen. {doc}`../manual/composing_a_game` erklärt die Datei."
 
-#, python-brace-format
-msgid "**The keeper.** Save a picture of the keeper, such as {download}`this one <../_static/tutorial/keeper.png>` (Seed-san by VirtualCast, Inc.), as `assets/textures/portraits/keeper.png`. From engine 0.9.117 the editor can make such a picture from your own character: `MkEditor --project <folder> --portrait models/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. Make the file `assets/dialogue/shrine.dialogue`:"
+#, fuzzy, python-brace-format
+msgid "**The keeper.** Save a picture of the keeper, such as {download}`this one <../_static/tutorial/keeper.png>` (Seed-san by VirtualCast, Inc.), as `assets/textures/portraits/keeper.png`. From engine 0.9.117 the editor can also make such a picture from your own character, from a terminal: `MkEditor --project <folder> --portrait models/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. `MkEditor` is in `build/<system>/Editor/bin/` inside the engine's folder, which the `engine` line of `mealkit.project` names; `<folder>` is your project's folder. Make the file `assets/dialogue/shrine.dialogue`:"
 msgstr "**Der Wächter.** Speichern Sie ein Bild des Wächters, zum Beispiel {download}`dieses hier <../_static/tutorial/keeper.png>` (Seed-san von VirtualCast, Inc.), als `assets/textures/portraits/keeper.png`. Ab Engine 0.9.117 kann der Editor ein solches Bild aus Ihrer eigenen Figur machen: `MkEditor --project <folder> --portrait models/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. Legen Sie die Datei `assets/dialogue/shrine.dialogue` an:"
 
 msgid ""
@@ -817,9 +817,8 @@ msgstr "Geben Sie dem Spiel zum Schluss seinen Namen: Ändern Sie in `assets/str
 msgid "5. Play it"
 msgstr "5. Spielen"
 
-#, fuzzy
-msgid "Press **F5**. The keeper greets you, and the list of lanterns is on the right. Start a solo game as before and click to shove the shadows away."
-msgstr "Drücken Sie **F5**. Der Wächter begrüßt Sie, und rechts steht die Liste der Laternen. Laufen Sie mit `W` `A` `S` `D`, springen Sie mit `Space` und klicken Sie, um die Schatten wegzustoßen."
+msgid "Press **F5** and start a solo game as before. The keeper greets you, and the list of lanterns is on the right. Click to shove the shadows away. Playing alone, the round is lost as soon as you go down, because nobody is there to lift you up."
+msgstr ""
 
 msgid "![A lantern, the quest list and a choice](../_static/tutorial/lantern.jpg)"
 msgstr "![Eine Laterne, die Questliste und eine Auswahl](../_static/tutorial/lantern.jpg)"
@@ -855,8 +854,8 @@ msgstr "Zu schwer oder zu leicht? Unter **Daten > Tuning > Spiel** im Editor fin
 msgid "6. Play together"
 msgstr "6. Zusammen spielen"
 
-msgid "Set the player count to 2 in the play options at the top of the editor and press **F5** to try the game with two at once on your PC. The editor checks that both stay the same and says **In sync**."
-msgstr "Stellen Sie in den Spieloptionen oben im Editor die Spieleranzahl auf 2 und drücken Sie **F5**, um das Spiel auf Ihrem PC zu zweit gleichzeitig auszuprobieren. Der Editor prüft, ob beide gleich bleiben, und meldet **Synchron**."
+msgid "At the top of the editor, open the play options (the list next to the play button, which says **Solo**), choose **2 players** and press **F5** to try the game with two at once on your PC. A second window opens, played by a bot: it walks around on its own, so a lantern may light without you. Untick **Bots in player windows** in the same list if you want to play the second window yourself. The editor checks that both stay the same and says **In sync**."
+msgstr ""
 
 msgid "![Two players in the editor](../_static/tutorial/two-players.jpg)"
 msgstr "![Zwei Spieler im Editor](../_static/tutorial/two-players.jpg)"

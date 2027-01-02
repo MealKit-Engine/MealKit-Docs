@@ -1,5 +1,9 @@
 # Building and shipping
 
+```{note}
+Windows and Linux are the supported platforms. macOS, browser, Android and iOS builds are **experimental**: they may have faults that Windows and Linux do not.
+```
+
 ## Build configurations
 
 | Command | Folder | What it is for |
@@ -86,9 +90,19 @@ The mouse is a finger: click to tap, hold and move to drag, and hold `Option` fo
 - Run `pwsh build.ps1 -Config IosExport` in the project folder. The result is `export/ios/<game>.app`. Without the signing values it is built too, but a device doesn't take it.
 - Install it from Xcode's **Window > Devices and Simulators**.
 
+### For TestFlight and the App Store
+
+These need the paid Apple Developer Program. None of this has been tried with a real account yet.
+
+- Use an **Apple Distribution** identity and an App Store profile in the two values above. The build then also makes `export/ios/<game>.ipa`, the file that the store takes. Upload it with Apple's Transporter app.
+- Give the project an icon of at least 1024 × 1024 pixels without transparency. Every size is made from it.
+- The app says that it tracks nobody and collects nothing. If your game collects something, for example through an online service or an ads library, copy the engine's `cmake/ios/PrivacyInfo.xcprivacy` to `ios/PrivacyInfo.xcprivacy` in your project and list it there.
+- The store asks whether the app uses encryption. Matches over the internet are encrypted, so answer for your game yourself.
+
 ### What is different on iOS
 
 - The first finger moves the mouse and clicks, and a second finger is the right button. On-screen controls for playing are a screen of your game ({doc}`input`). Gamepads and Bluetooth keyboards work as on a Mac.
+- Model, material and sprite textures are packed as ASTC, which takes a quarter of the memory of an unpacked texture on a phone. Android exports do the same. The first export for a phone takes longer, because the textures are made once more; later ones take them from the cache.
 - Screens keep clear of the notch and the home bar. Game code reads those edges with `input.safeArea()`.
 - iOS stops a game that is in the background. When the host of a match leaves the app, the match stops for everyone.
 
