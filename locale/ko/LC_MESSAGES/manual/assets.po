@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-02 05:49+0000\n"
+"POT-Creation-Date: 2027-01-02 05:56+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -54,8 +54,9 @@ msgstr "예제 모델(tree, rock, ring, `scenes/materials.scene`이 쓰는 텍�
 msgid "VRM avatars"
 msgstr "VRM 아바타"
 
-msgid "Put a `.vrm` file (VRM 0.x or 1.0, for example from VRoid Studio) under `assets/models/` and use it like a `.glb`, in scenes and in code. The engine reads more from it than from other models:"
-msgstr "`.vrm` 파일(VRM 0.x 또는 1.0, 예: VRoid Studio에서 만든 것)을 `assets/models/` 아래에 두고 씬과 코드에서 `.glb`처럼 쓴다. 엔진은 다른 모델보다 더 많은 것을 읽는다."
+#, python-brace-format
+msgid "Put a `.vrm` file (VRM 0.x or 1.0, for example from VRoid Studio) under `assets/models/` and use it like a `.glb`, in scenes and in code. To get a character that is ready to play, drop the file into MkRender: {ref}`Character Setup <character-setup>` gives it animations, collision and its place in the game. The engine reads more from it than from other models:"
+msgstr "`.vrm` 파일(VRM 0.x 또는 1.0, 예: VRoid Studio에서 만든 것)을 `assets/models/` 아래에 두고 씬과 코드에서 `.glb`처럼 쓴다. 바로 플레이할 수 있는 캐릭터를 얻으려면 파일을 MkRender에 끌어다 놓는다. {ref}`캐릭터 설정 <character-setup>`이 애니메이션과 충돌 모양을 넣고 게임에서 쓰게 한다. 엔진은 다른 모델보다 더 많은 것을 읽는다."
 
 msgid "**Expressions** are shape keys with the names of VRM 1.0: `happy`, `angry`, `sad`, `relaxed`, `surprised`, `blink`, and `aa`, `ih`, `ou`, `ee`, `oh` for the mouth. So `asset::setMorph(model.morphs, weights, \"happy\", 1.0f)` works, and [mouth shapes](#mouth-shapes) fit without setup. Names of VRM 0.x are translated (`joy` becomes `happy`). Rules the author set, such as a smile that stops the blinking, apply when the character is drawn. Try the expressions with the sliders under **Shape keys** in MkRender's **Look Dev** window; the rules don't apply there."
 msgstr "**표정**은 VRM 1.0 이름의 셰이프 키가 된다: `happy`, `angry`, `sad`, `relaxed`, `surprised`, `blink`, 그리고 입 모양 `aa`, `ih`, `ou`, `ee`, `oh`. 그래서 `asset::setMorph(model.morphs, weights, \"happy\", 1.0f)`가 통하고, [입 모양](#mouth-shapes)도 따로 설정할 것 없이 맞는다. VRM 0.x의 이름은 바꿔서 읽는다(`joy`는 `happy`가 된다). 웃는 동안 눈을 깜빡이지 않는 것처럼 제작자가 정한 규칙은 캐릭터를 그릴 때 적용된다. MkRender의 **룩데브** 창에 있는 **셰이프 키** 슬라이더로 표정을 시험해 볼 수 있다. 거기서는 이 규칙이 적용되지 않는다."
@@ -159,8 +160,9 @@ msgstr "**스켈레탈 애니메이션**: 아마추어가 있는 모델(Blender�
 msgid "**Sharing clips between characters**: several characters can play clips from one file, also when their skeletons differ. Export the armature with its actions and no meshes, for example to `models/moves.glb`, select an object with the character's model in MkRender and add the file under **Animation files** in the inspector. Its clips are then in the **Clip** box, and animation states and game code find them by name like the model's own. On the same skeleton, bones are matched by name; a bone the file does not move keeps the character's rest pose, so a character may have extra hair or skirt bones. If two files have a clip of the same name, the model's own clip wins, then the file added first. The poses are in memory once for all characters with the same skeleton. Only bones are shared, not the values of shape keys. The choice is saved as an `animations` line in the model's `.import` file."
 msgstr "**캐릭터끼리 클립 나눠 쓰기**: 여러 캐릭터가 파일 하나에 든 클립을 함께 쓸 수 있다. 스켈레톤이 달라도 된다. 메시 없이 아마추어와 액션만 예를 들어 `models/moves.glb`로 내보내고, MkRender에서 그 캐릭터 모델을 쓰는 물체를 선택한 뒤 인스펙터의 **Animation files**에 파일을 추가한다. 그러면 그 클립이 **Clip** 상자에 나오고, 애니메이션 상태와 게임 코드도 모델 자신의 클립처럼 이름으로 찾는다. 스켈레톤이 같으면 뼈를 이름으로 맞춘다. 파일이 움직이지 않는 뼈는 캐릭터의 기본 자세를 유지하므로, 캐릭터마다 머리카락이나 치마 뼈가 더 있어도 된다. 이름이 같은 클립이 여럿이면 모델 자신의 클립이 먼저이고, 그다음은 먼저 추가한 파일의 것이다. 스켈레톤이 같은 캐릭터가 몇이든 자세 데이터는 메모리에 한 번만 올라간다. 뼈만 나눠 쓰며 셰이프 키 값은 나눠 쓰지 않는다. 이 설정은 모델의 `.import` 파일에 `animations` 줄로 저장된다."
 
-msgid "Every 3D project has `models/animations/starter_clips.glb`: a plain figure with elbows and knees and the clips `idle`, `walk`, `run`, `sit`, `clap`, `nod` and `cheer`. Add it under **Animation files** to give them to a character. A clip whose name the character already has is left out, and a character without elbows or knees shows less of `sit` and `clap`."
-msgstr "모든 3D 프로젝트에는 `models/animations/starter_clips.glb`가 있다. 팔꿈치와 무릎이 있는 단순한 인형과 클립 `idle`, `walk`, `run`, `sit`, `clap`, `nod`, `cheer`가 들어 있다. **Animation files**에 추가하면 캐릭터에게 이 클립이 생긴다. 캐릭터에 이미 같은 이름의 클립이 있으면 그 클립은 빠지며, 팔꿈치나 무릎이 없는 캐릭터는 `sit`과 `clap`이 덜 드러난다."
+#, python-brace-format
+msgid "Every 3D project has `models/animations/starter_clips.glb`: a plain figure with elbows and knees and the clips `idle`, `walk`, `run`, `jump`, `fall`, `land`, `sit`, `clap`, `nod` and `cheer`. {ref}`Character Setup <character-setup>` adds it to a character that has no animations. By hand, add it under **Animation files** to give them to a character. A clip whose name the character already has is left out, and a character without elbows or knees shows less of `sit` and `clap`."
+msgstr "모든 3D 프로젝트에는 `models/animations/starter_clips.glb`가 있다. 팔꿈치와 무릎이 있는 단순한 인형과 클립 `idle`, `walk`, `run`, `jump`, `fall`, `land`, `sit`, `clap`, `nod`, `cheer`가 들어 있다. {ref}`캐릭터 설정 <character-setup>`은 애니메이션이 없는 캐릭터에 이 파일을 넣어 준다. 직접 하려면 **Animation files**에 추가한다. 캐릭터에 이미 같은 이름의 클립이 있으면 그 클립은 빠지며, 팔꿈치나 무릎이 없는 캐릭터는 `sit`과 `clap`이 덜 드러난다."
 
 msgid "**Characters with different skeletons**: when the file's skeleton has other bone names or proportions, its clips are fitted to the character while the model loads. For example, a VRM avatar can play the sample figure's clips. MealKit recognizes the bones from the avatar's own list (VRM) or from common names: Blender and Rigify, Mixamo, Unreal, VRoid, 3ds Max and MMD. Bones keep the character's lengths, the movement of the hips is scaled by leg length, and a T-pose and hanging arms work together. Changes in the size of a bone are left out. Feet may slide a little, and hands may not touch exactly where they did on the original character."
 msgstr "**스켈레톤이 다른 캐릭터**: 파일의 스켈레톤이 뼈 이름이나 체형에서 다르면, 모델을 불러올 때 클립을 그 캐릭터에 맞춘다. 예를 들어 VRM 아바타가 샘플 캐릭터의 클립을 재생할 수 있다. MealKit은 아바타에 든 뼈 목록(VRM)이나 흔히 쓰는 이름(Blender와 Rigify, Mixamo, Unreal, VRoid, 3ds Max, MMD)으로 뼈를 알아본다. 뼈 길이는 캐릭터의 것을 그대로 쓰고, 골반의 이동은 다리 길이에 맞춰 늘리거나 줄이며, T자 자세와 팔을 내린 자세가 섞여도 된다. 뼈의 크기 변화는 옮기지 않는다. 발이 조금 미끄러지거나, 손이 원래 캐릭터에서 닿던 곳에 정확히 닿지 않을 수 있다."

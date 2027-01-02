@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 05:49+0000\n"
+"POT-Creation-Date: 2027-01-02 05:56+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -1039,6 +1039,37 @@ msgstr "파일을 뷰포트로 끌면 마우스 아래 표면에 놓이고, 오�
 msgid "Right-click a folder or the empty part of the list to make a new folder, and drag an asset onto a folder name to move it; every place that names it is updated. **Delete** lists the places that use the asset and then moves it to the project's `build/trash` folder without erasing it. **Edit > Undo asset delete** brings back the most recently deleted one."
 msgstr "폴더나 목록의 빈 곳을 오른쪽 클릭해 새 폴더를 만들고, 에셋을 폴더 이름에 끌어다 놓아 옮긴다. 그 에셋을 부르는 곳은 모두 고쳐진다. **Delete**는 에셋을 쓰는 곳을 보여 준 뒤, 지우지 않고 프로젝트의 `build/trash` 폴더로 옮긴다. **Edit > Undo asset delete**는 마지막으로 지운 것을 되돌린다."
 
+msgid "Character Setup"
+msgstr "캐릭터 설정"
+
+msgid "Drop a character into MkRender, for example a `.vrm` avatar from VRoid Studio, and the **Character Setup** window opens. It also opens by right-clicking a model with a skeleton in the **Assets** window and choosing **Set up as a character...**. Press **Set up** and the character gets:"
+msgstr "VRoid Studio의 `.vrm` 아바타 같은 캐릭터를 MkRender에 끌어다 놓으면 **캐릭터 설정** 창이 열린다. **에셋** 창에서 골격이 있는 모델을 오른쪽 클릭하고 **캐릭터로 설정...**을 골라도 열린다. **설정하기**를 누르면 캐릭터에 다음이 생긴다."
+
+#, python-brace-format
+msgid "**Animations**: when the file has none of its own, those of the project's figures and of `models/animations/starter_clips.glb`, fitted to its skeleton ({doc}`assets`)."
+msgstr "**애니메이션**: 파일에 애니메이션이 없으면 프로젝트의 인형들과 `models/animations/starter_clips.glb`의 것을 골격에 맞춰 넣는다 ({doc}`assets`)."
+
+msgid "**The toon look**: what an avatar brings is used as it is. Painted materials without one become toon materials, and the start scene gets the **Anime look** if it still has the light of a new project."
+msgstr "**툰 룩**: 아바타에 들어 있는 것은 그대로 쓴다. 툰 룩이 없는, 그림을 입힌 머티리얼은 툰 머티리얼이 된다. 시작 씬의 빛이 새 프로젝트 그대로라면 **애니메이션 룩**도 적용한다."
+
+msgid "**Hair and clothes that swing**, a face that blinks, and a standing capsule as its **collision** shape, without the spread arms."
+msgstr "**흔들리는 머리카락과 옷**, 깜박이는 얼굴, 그리고 **충돌** 모양으로 쓰는 서 있는 캡슐. 벌린 팔은 캡슐에 넣지 않는다."
+
+msgid "**A place in the game**: **In the game it is** lists the model settings of your project's `.tuning` files, such as **Player model**. Choose **Nobody yet (only for scenes)** to leave the game as it is."
+msgstr "**게임에서의 자리**: **게임에서의 역할**에는 **플레이어 모델**처럼 프로젝트의 `.tuning` 파일에 있는 모델 설정이 나온다. 게임을 그대로 두려면 **아직 없음 (씬에서만 사용)**을 고른다."
+
+msgid "**The height of the game's body** is off at first, because it changes the rules of the game: recordings made before no longer play."
+msgstr "**게임 속 몸의 키**는 처음에 꺼져 있다. 게임의 규칙을 바꾸므로 전에 만든 녹화가 더는 재생되지 않기 때문이다."
+
+msgid "Afterwards the window lists what was done and, under **Needs your hand**, what you have to look at yourself, such as a bone that wasn't recognized, a missing texture or a body of another height. **Undo setup** puts the changed files back, except those you changed since."
+msgstr "끝나면 창에 한 일이 나오고, **직접 해야 할 일**에는 알아보지 못한 뼈, 빠진 텍스처, 키가 다른 몸처럼 직접 살펴볼 것이 나온다. **설정 되돌리기**는 바뀐 파일을 되돌린다. 그 뒤에 직접 고친 파일은 그대로 둔다."
+
+msgid "The setup writes the model's `.import` file and your `.tuning` files, which you can go on editing. It writes no code, so a game whose code doesn't draw characters from a model setting needs that first. The templates **Empty** and **Rules in Luau** and the samples **Arena** and **Co-op third person** do. Racing has cars instead."
+msgstr "설정은 모델의 `.import` 파일과 `.tuning` 파일에 쓰며, 나중에 직접 고칠 수 있다. 코드는 쓰지 않으므로, 모델 설정으로 캐릭터를 그리지 않는 게임은 먼저 그런 코드가 필요하다. 템플릿 **Empty**와 **Rules in Luau**, 샘플 **Arena**와 **Co-op third person**에는 그 코드가 있다. Racing에는 캐릭터 대신 자동차가 있다."
+
+msgid "The window also says what a `.vrm` file states about its license: whom to credit, and whether it forbids commercial use or passing it on."
+msgstr "창에는 `.vrm` 파일에 적힌 라이선스 내용도 나온다. 누구를 표기해야 하는지, 상업적 이용이나 재배포를 금지하는지 알려 준다."
+
 msgid "Checking the whole project"
 msgstr "프로젝트 전체 검사"
 
@@ -1164,6 +1195,12 @@ msgstr "`--merge <base> <ours> <theirs>`"
 
 msgid "Merge two people's changes to a scene into the second file (above)"
 msgstr "씬에 대한 두 사람의 변경을 두 번째 파일에 합치기(위 참고)"
+
+msgid "`--setup-character <model>`"
+msgstr "`--setup-character <model>`"
+
+msgid "Character Setup without a window, for the project of `--project`. A file from outside is copied into it first. `--character-slot <setting>` names the place in the game (`none`: no place) and `--dry-run` only lists what would be done. The exit code is 1 if it failed"
+msgstr "`--project`의 프로젝트에서 창 없이 캐릭터를 설정한다. 프로젝트 밖의 파일은 먼저 안으로 복사한다. `--character-slot <setting>`은 게임에서의 자리를 정하고(`none`: 없음), `--dry-run`은 무엇을 할지만 보여 준다. 실패하면 종료 코드가 1이다"
 
 msgid "`--check-terrain <png|scatter>`"
 msgstr "`--check-terrain <png|scatter>`"
