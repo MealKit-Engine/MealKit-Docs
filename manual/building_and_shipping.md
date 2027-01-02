@@ -104,7 +104,7 @@ These need the paid Apple Developer Program. None of this has been tried with a 
 - The first finger moves the mouse and clicks, and a second finger is the right button. On-screen controls for playing are a screen of your game ({doc}`input`). Gamepads and Bluetooth keyboards work as on a Mac.
 - Model, material and sprite textures are packed as ASTC, which takes a quarter of the memory of an unpacked texture on a phone. Android exports do the same. The first export for a phone takes longer, because the textures are made once more; later ones take them from the cache.
 - Screens keep clear of the notch and the home bar. Game code reads those edges with `input.safeArea()`.
-- iOS stops a game that is in the background. When the host of a match leaves the app, the match stops for everyone.
+- iOS stops a game that is in the background, and so does Android. In a match the others wait a few seconds for that player and then play on ({ref}`leaving-the-app`).
 
 (build-profiles)=
 ## Build profiles

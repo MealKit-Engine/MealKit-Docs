@@ -117,6 +117,7 @@ MkQA shows the crash's functions and lines. For that, every export keeps the sym
 (reports-as-a-team)=
 **Working on reports as a team.** In MkQA a report has a status, an owner, a note, an issue and attached files such as a video. When a crash that was marked as fixed comes from a version that has the fix, MkQA says that it came back. **File > Shared Report Folder...** names a folder on a share where the reports of several PCs come together, and **Send to Shared Folder** puts one there. **Report as Issue...** fills in a new issue on GitHub; read the text before you send it, because everybody can read the issues of a public repository.
 
+(host-leaves)=
 ## When the host leaves
 
 The match also goes on when the host leaves. The host sends everyone a succession list every second, and the first connected player on it takes over: immediately when the host quits, or after 3 seconds of silence during a match when the host crashes (10 seconds in the lobby and while the match loads).
@@ -133,6 +134,17 @@ A match does not end when a client drops. The host stops waiting for that player
 The joining player stays on the connecting screen while the host sends a snapshot of the world at the current tick (compressed, about 0.5 MB in the sample). Then they fast-forward through the ticks played since, and then play normally. Nobody else waits.
 
 In game code, joins and leaves arrive as an engine command in `World::step` (`sim::readPresence`). A new slot also carries that player's match start data (`p.readLoadout`). See `applyCommands` and `setPresence` in the sample. Try it with `tools\mp_test.ps1 -Headless -Clients 2 -Ticks 3000 -LateJoin`.
+
+(leaving-the-app)=
+## Leaving the app in a match
+
+A phone stops an app that goes to the background, for a call or a look at a message. The game tells the others just before, and the match waits for that player for `awayPauseSeconds` in `mealkit.project` (5 seconds unless you change it, 60 at most). The host's value counts.
+
+- **Back in time**: the match goes on where it stopped.
+- **Away for longer**: the others play on, and the player's slot gets empty input. If it was the host, the next player takes over as in {ref}`host-leaves`.
+- **Coming back later**: the player joins the running match again by themselves, in their old slot, also when another player is the host by then. The screen shows the connecting phase for a moment.
+
+With `awayPauseSeconds 0` nobody waits. The way back also works without a notice: after a connection that was gone for more than 10 seconds, a program that hung, or a broken line to the relay server. Game code needs nothing for it: `phase()` goes from `Running` to `Connecting` and back, as for anyone who joins late. Try it with the headless option `--away-at 300:12`, which stops a player at tick 300 for 12 seconds.
 
 ## Finding a desync
 

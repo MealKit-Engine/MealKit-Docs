@@ -81,6 +81,7 @@ The example game is called `sandbox`. In a game project, the executables carry t
 | `--match-data <n>` | Game-defined match value sent by the host (example: number of boxes, 0 = the scene's) |
 | `--delay`, `--seed`, `--threads`, `--scene`, `--tuning`, `--shadow`, `--hash-log`, `--record-inputs`, `--any-build`, `--net-lag`, `--net-jitter`, `--net-loss` | As in the game |
 | `--dedicated` | Host a dedicated server (with `--host`): it holds slot 0 without playing, `--players` counts clients (at most 7), `--auto-start <n>` is the minimum that starts the match, and it exits when the last client leaves (one match per process). No host migration: if it dies the match ends |
+| `--away-at <t>[:<s>]` | Stop at tick t for s seconds (10 without `:s`), as a phone app in the background does (awayPauseSeconds test) |
 | `--abort-host-at <t>` | The first player who took over as host exits at tick t without closing the session (host migration test) |
 | `--replay-inputs <file>` | Replay a recorded match and compare every tick hash (no network) |
 | `--verify-job <file>` [`--verify-max-ticks <n>`] | Verify one uploaded recording from its inputs alone; prints one `VERIFY` line (exit 0 ok, 2 recorded hashes differ, 3 rejected, 1 error) |
