@@ -133,7 +133,7 @@ After the shared workflow passes on a version, its page says which engine it was
    ```text
    @format module-entry 1
    name cooldown
-   repo https://github.com/KingProtea99/module-cooldown
+   repo https://github.com/MealKit-Engine/module-cooldown
    author KingProtea99
    ```
 
