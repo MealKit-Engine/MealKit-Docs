@@ -318,15 +318,24 @@ The **Environment** window edits the open scene's sun, sky, fog, sky HDRI and po
 
 ## Global illumination
 
-Light bounces: a red wall tints the floor beside it, and a corner the sun does not reach still gets some light. Without a volume, shaded surfaces only get the light of the sky.
+Light bounces: a red wall tints the floor beside it, and a corner the sun does not reach still gets some light. Without the features on this page, shaded surfaces only get the light of the sky, also inside a closed room.
+
+**Everywhere, without placing anything**: turn on **View > Project Settings > Dynamic global illumination**. It works around the camera wherever it goes, with the Pbr and Toon lighting models.
+
+- It follows lamps, the sun, doors and other moving objects with a short delay. Characters, water and see-through things are lit by it but do not pass light on.
+- **Dynamic light reach (m)**: how far from the camera it works. Shorter is finer. 48 fits most levels, 24 suits small rooms. Beyond it, surfaces get the light of the sky.
+- Give rooms walls and a ceiling with some thickness, 20 cm or more. Light can come through thinner ones.
+- It costs graphics card time while something moves, little in a still scene, and works only at the **High** quality level, not in browsers.
+
+**In one box**: for a single room or yard, a volume is enough and costs less. The dynamic one takes its place when both are on.
 
 - **Add > Global illumination volume**, then scale the box over the room or yard that needs it. Turning the box has no effect.
 - **Strength**: how strong the bounced light is. 1 is natural.
-- The box holds a fixed grid of 8 x 4 x 8 measuring points, so a small box is more exact than a large one. Walls thinner than the distance between two points let a little light through.
+- The box holds a fixed grid of 8 x 6 x 8 measuring points, so a small box is more exact than a large one.
 - One volume is lit at a time: the smallest one the camera is inside, or else the nearest. On entering another one, its light fades in over about half a second.
 - It follows moving objects and lights with a short delay. It costs graphics card time while something moves and works only at the **High** quality level.
 
-**Without a volume**: **View > Project Settings > Screen space global illumination** lets everything lit on screen color its surroundings. Nothing has to be placed and small details bounce light too, but only what is in the picture counts: turn the camera away from a red wall and its tint goes. It works with the Pbr lighting model at the **High** quality level, not in browsers, and is one of the most costly effects. Both can be on together.
+**From the picture itself**: **View > Project Settings > Screen space global illumination** lets everything lit on screen color its surroundings. Nothing has to be placed and small details bounce light too, but only what is in the picture counts: turn the camera away from a red wall and its tint goes. It works with the Pbr lighting model at the **High** quality level, not in browsers, and is one of the most costly effects. It can be on together with either of the others.
 
 The scene view shows it while the game look is on. Games that call `render::applyPostAreas` (see **Post areas**) need no other code.
 
