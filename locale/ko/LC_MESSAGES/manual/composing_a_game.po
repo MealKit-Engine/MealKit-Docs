@@ -8,15 +8,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 22:53+0000\n"
+"POT-Creation-Date: 2027-01-02 05:31+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: ko\n"
 "Language-Team: ko <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Composing a game from modules"
@@ -255,6 +255,27 @@ msgstr ""
 msgid "Any event can count for a quest. For the second objective, write `with see_the_view.2`. `dialogue.set` and `dialogue.clear` change a flag that a conversation asks about, so people talk differently once a quest is done. A wrong name of a quest or a conversation is reported when the match starts."
 msgstr "어떤 이벤트든 퀘스트에 셀 수 있습니다. 둘째 목표라면 `with see_the_view.2`라고 씁니다. `dialogue.set`과 `dialogue.clear`는 대화가 확인하는 표시를 바꾸므로, 퀘스트가 끝난 뒤에는 사람들이 다르게 말하게 할 수 있습니다. 퀘스트나 대화 이름이 틀리면 매치를 시작할 때 알려 줍니다."
 
+msgid "Conversations and quests as a graph"
+msgstr "대화와 퀘스트를 그래프로 보기"
+
+msgid "Branches are hard to follow in a text file. **Window > Module Windows > dialogue: Story** (module `dialogue` 0.8.0, engine 0.9.122) draws all of them: a conversation is a box with its lines and choices, what is said after a choice is a box of its own, and the quests, the events that start something and the story flags are connected to them."
+msgstr "텍스트 파일로는 갈래를 따라가기 어렵습니다. **Window > Module Windows > dialogue: Story**(`dialogue` 모듈 0.8.0, 엔진 0.9.122)는 모든 대화를 그림으로 보여 줍니다. 대화 하나가 대사와 선택지를 담은 상자이고, 선택지 다음에 나오는 대사는 따로 상자가 됩니다. 퀘스트, 무언가를 시작하는 이벤트, 이야기 플래그도 여기에 이어져 있습니다."
+
+msgid "Click a line, a choice, a quest or a connection to change it on the right. A text that is a key of `assets/strings` shows its words, in the language you pick above the graph."
+msgstr "대사, 선택지, 퀘스트, 연결선을 클릭하면 오른쪽에서 바꿀 수 있습니다. `assets/strings`의 키로 쓴 글은 그래프 위에서 고른 언어의 문장으로 보입니다."
+
+msgid "Pull from the dot at the right edge of a line or a choice to another conversation, to a quest or to a flag. Let go over the empty canvas to make a new conversation or quest there. To a quest, the line gets an event and the flow table gets a row that starts the quest."
+msgstr "대사나 선택지의 오른쪽 끝에 있는 점에서 다른 대화, 퀘스트, 플래그로 선을 끌어 잇습니다. 빈 곳에 놓으면 그 자리에 새 대화나 퀘스트를 만듭니다. 퀘스트로 이으면 대사에 이벤트가 붙고, 퀘스트를 시작하는 행이 흐름 표에 생깁니다."
+
+msgid "Right-click to add lines and choices, to delete, or to play the conversation from a line without starting the game. Ctrl+Z undoes."
+msgstr "마우스 오른쪽 버튼으로 대사와 선택지를 더하거나 지우고, 게임을 시작하지 않고도 그 대사부터 대화를 재생합니다. Ctrl+Z로 되돌립니다."
+
+msgid "While the game runs, the line on screen and the active quests light up, with how far each objective is."
+msgstr "게임이 실행되는 동안에는 화면에 나온 대사와 진행 중인 퀘스트가 밝아지고, 목표마다 얼마나 했는지 보입니다."
+
+msgid "The text files stay what the game reads, and both ways of working mix: the window changes only the lines an edit is about and keeps your comments, and a file you save in a text editor shows up in the graph. The conversations are written at once. Changed rows of the flow table wait until you save the table."
+msgstr "게임이 읽는 것은 여전히 텍스트 파일이고, 두 방식을 섞어 써도 됩니다. 이 창은 고친 내용에 해당하는 줄만 바꾸고 주석은 그대로 두며, 텍스트 편집기에서 저장한 파일은 그래프에 나타납니다. 대화는 바로 저장됩니다. 흐름 표에서 바뀐 행은 표를 저장할 때까지 기다립니다."
+
 msgid "Lifts and moving platforms"
 msgstr "승강기와 움직이는 발판"
 
@@ -409,4 +430,3 @@ msgstr "플레이어가 보고 듣는 것."
 
 msgid "How to tell that it works. The developer turns this into tests."
 msgstr "제대로 되는지 아는 방법. 개발자가 이것을 테스트로 만듭니다."
-
