@@ -201,8 +201,41 @@ A scatter layer paints thousands of copies of one model, such as grass, rocks or
 - **Add**: **Add > Scatter layer**, then **New instance file** in the inspector. Set its **Model**, **Density** and size range.
 - **Paint**: with the layer selected, click **Paint** in the inspector and drag with the left mouse button. Copies land on whatever is below. Hold Shift (or click **Erase**) to remove them. Each stroke is one undo step.
 - The copies are saved to `assets/terrain/<scene>_<id>.scatter` when you save the scene. Make one layer per model.
-
 - **Limit slope** and **Limit height** keep new copies on ground within those ranges; the readout beside the cursor shows what is under the brush. **Sink** pushes new copies a little into the ground so they don't float on slopes. They always stand upright.
+
+### Placement rules
+
+Placement rules fill a level for you: "trees on gentle slopes, none near paths". They belong to a scatter layer and use its **Model**, **Density** and size range.
+
+1. Add a scatter layer (**Add > Scatter layer**) and choose its **Model** under **Fields**.
+2. Click **Fill by rules** in the inspector. The usual rules are already on: terrain only, slopes up to 30 degrees, and some distance to paths, objects, water and spawn points.
+3. Click **Place**. From then on, every change of a rule places again at once (**Update live**), as one undo step. The line below the buttons says how many were placed and which rules turned spots down.
+
+**Place as** decides what the copies are:
+
+- **Looks only**: copies in the scatter layer, for grass and flowers. Players walk through them. Up to 100,000 in a layer.
+- **Solid objects (collide)** or **Decoration objects**: each one is an object of the scene, in the folder `Placed by rules/<layer>`, for trees and rocks. You can select and move them. Up to 2,000 in a layer.
+
+| Rule | What it does |
+|---|---|
+| **Only on terrain** | Off: also on floors, roofs and other objects |
+| **Only inside** | Only inside a closed path or an area box. Draw a path around a wood and choose it |
+| **Slope**, **Height** | Only on ground this steep, or between these world heights |
+| **Only on layer**, **Not on layer** | Where a ground layer is painted on the terrain, or where it isn't, such as a painted dirt road |
+| **Path distance**, **Object distance**, **Spawn distance** | This far from every path object, from walls and other objects, and from spawn points |
+| **Near paths** | Only this close to a path, for bushes and lamps along a road |
+| **Above water** | Inside a water box, only on ground this much higher than the surface |
+| **Layer distance** | This far from what the scatter layers above this one in the Hierarchy hold |
+| **In groups** | Groups with open ground between them |
+| **Variation** | Another number gives another arrangement |
+
+**Your own changes stay.** When the rules run again, whatever you painted, moved, turned or colored stays as it is, and spots you erased or moved something away from stay empty. **Fill emptied spots** lets the rules use those again. **Take away** removes only what the rules placed.
+
+**The same rules give the same result.** Where things go depends only on the rules and the scene, so after you move a road, only the things near it change. After you changed the terrain or moved paths and buildings, run **Edit > Run all placement rules**.
+
+What the rules placed last is kept in `assets/terrain/<scene>_<id>_placed.scatter`. Commit it together with the scene: without it, everything counts as placed by hand. During a co-edit session a layer's rules can run again, but not for the first time, and **Update live** is off.
+
+This needs MkRender 0.72.0 or newer. A game with a scene module older than 0.13.0 plays such a scene the same, but logs a warning about the unknown fields `rules` and `placed`.
 
 ## Sprites
 
@@ -355,7 +388,6 @@ A change is written to the file at once, and **Undo file change** takes it back.
 To see how a state plays, choose **State preview**, then a state file and a state. For a blend state, drag the parameter sliders (or the point in the square) to see how the clips mix. The transition buttons fade to the next state as the game would, whatever their conditions say; with **Follow conditions** ticked, a playing preview also takes a transition by itself when its condition holds. Each layer of the file ({doc}`assets`) has its own state box and sliders below; choose the same state again to replay it. A line in the warning color names a clip or joint this model doesn't have. Tick **Joints** to see the name and position of each joint on the posed character.
 
 Open **Bones** to see which joint of the model is its hips, left upper arm and so on, and which joint of an animation file moves it. Pick another joint if one was not recognized ({doc}`assets`).
-
 
 To see a character holding something, open **Hold a model at a joint** below the timeline, then pick a joint (a humanoid's are also listed by body part, such as `rightHand`) and a model, and play or drag along the ruler. Drag the handle in the view to place it, with **Move** or **Rotate** (or the W and E keys), or type numbers under **Offset** and **Rotation**. Type a name and press **Save attach point** to keep the joint, offset and rotation in the model's `.import` file. Changes to a saved point are then saved at once, and **Undo import change** takes the last one back. Game code asks for the point by name and places things there with `asset::attachPlace`. The model held in the window is only a preview until you press **Hold it in the game**.
 

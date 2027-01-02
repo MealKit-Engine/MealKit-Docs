@@ -54,6 +54,7 @@ Once the game code is built, a module's page in the Modules window has a button 
 Some modules have a window you work in. Its files are in your project:
 
 - **hfsm > Graph** draws a character's states and the transitions between them, and edits `assets/hfsm/<name>.hfsm`. During play it lights up the states a character is in, when the game says which characters use the chart.
+- **dialogue > Story** shows conversations and quests as connected boxes and edits them (see {doc}`composing_a_game`).
 - **dialogue > Scripts** plays the conversations in `assets/dialogue/` without starting the game.
 - **screens > Screens** shows which screens are the module's and which are yours, and makes your own copy of one.
 
