@@ -164,7 +164,7 @@ In a match with several players the rules stay as they were at the start, becaus
 
 ## Is it fair, is it too long?
 
-**Window > More Diagnostics > Balance** plays many matches with bots and shows how long the rounds took and how often each side won. Set **Players in a match**, start it, then pick another tuning to compare. Bots don't play like people: use it to see what a number changes, not to decide what is fun.
+**Window > More Diagnostics > Balance** plays many matches with bots and shows how long the rounds took, how often each side won and what never happened. Set **Players in a match**, start it, then pick another tuning to compare. For hundreds of matches overnight use {ref}`MkQA <mkqa-balance>`. Bots don't play like people: use it to see what a number changes, not to decide what is fun.
 
 ## When something is wrong
 

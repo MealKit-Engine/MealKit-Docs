@@ -314,8 +314,8 @@ msgstr "플레이어가 여럿인 매치에서는 모두가 같은 규칙을 써
 msgid "Is it fair, is it too long?"
 msgstr "공평한지, 너무 긴지 보기"
 
-msgid "**Window > More Diagnostics > Balance** plays many matches with bots and shows how long the rounds took and how often each side won. Set **Players in a match**, start it, then pick another tuning to compare. Bots don't play like people: use it to see what a number changes, not to decide what is fun."
-msgstr "**Window > More Diagnostics > Balance**는 봇으로 매치를 여러 번 돌려 라운드가 얼마나 걸렸는지, 편마다 얼마나 자주 이겼는지 보여 줍니다. **Players in a match**를 정하고 시작한 다음, 비교할 다른 튜닝을 고르세요. 봇은 사람처럼 플레이하지 않습니다. 숫자가 무엇을 바꾸는지 보는 데 쓰고, 재미를 판단하는 데는 쓰지 마세요."
+msgid "**Window > More Diagnostics > Balance** plays many matches with bots and shows how long the rounds took, how often each side won and what never happened. Set **Players in a match**, start it, then pick another tuning to compare. For hundreds of matches overnight use {ref}`MkQA <mkqa-balance>`. Bots don't play like people: use it to see what a number changes, not to decide what is fun."
+msgstr "**Window > More Diagnostics > Balance**는 봇으로 매치를 여러 번 돌려 라운드가 얼마나 걸렸는지, 편마다 얼마나 자주 이겼는지, 한 번도 없었던 일이 무엇인지 보여 줍니다. **Players in a match**를 정하고 시작한 다음, 비교할 다른 튜닝을 고르세요. 밤새 수백 판을 돌리려면 {ref}`MkQA <mkqa-balance>`를 쓰세요. 봇은 사람처럼 플레이하지 않습니다. 숫자가 무엇을 바꾸는지 보는 데 쓰고, 재미를 판단하는 데는 쓰지 마세요."
 
 msgid "When something is wrong"
 msgstr "무언가 틀렸을 때"
