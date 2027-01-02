@@ -200,14 +200,16 @@ A scatter layer paints thousands of copies of one model, such as grass, rocks or
 
 - **Add**: **Add > Scatter layer**, then **New instance file** in the inspector. Set its **Model**, **Density** and size range.
 - **Paint**: with the layer selected, click **Paint** in the inspector and drag with the left mouse button. Copies land on whatever is below. Hold Shift (or click **Erase**) to remove them. Each stroke is one undo step.
-- The copies are saved to `assets/terrain/<scene>_<id>.scatter` when you save the scene. Make one layer per model.
-- **Limit slope** and **Limit height** keep new copies on ground within those ranges; the readout beside the cursor shows what is under the brush. **Sink** pushes new copies a little into the ground so they don't float on slopes. They always stand upright.
+- The copies are saved to `assets/terrain/<scene>_<id>.scatter` when you save the scene. Use a layer of its own for a model you want to paint by itself.
+- **Limit slope** and **Limit height** keep new copies on ground within those ranges; the readout beside the cursor shows what is under the brush. **Sink** pushes new copies a little into the ground so they don't float on slopes. The brush itself places them upright (see **Lean with ground** below).
+
+**Several models and leaning.** Under **Models** in the inspector, **Add model** mixes more models into the layer (16 at most), and **Share** sets how many of each there are: 3 and 1 give three of the first for each of the second. Which model stands where follows from its place, so the mix also applies to what is painted already, and changing the list or the shares deals the models out again. **Lean with ground** tips each copy with the slope of the terrain under it (0 upright, 1 all the way), for grass, pebbles and rocks. On floors and other objects the copies stay upright. Objects placed by rules get their models and lean the same way. This needs MkRender 0.78.0 or newer, and a game needs the engine modules scene 0.15.0, asset 0.39.0 and render 0.32.0 or newer: an older game draws every copy upright with the first model.
 
 ### Placement rules
 
 Placement rules fill a level for you: "trees on gentle slopes, none near paths". They belong to a scatter layer and use its **Model**, **Density** and size range.
 
-1. Add a scatter layer (**Add > Scatter layer**) and choose its **Model** under **Fields**.
+1. Add a scatter layer (**Add > Scatter layer**) and choose its **Model** under **Models**.
 2. Click **Fill by rules** in the inspector. The usual rules are already on: terrain only, slopes up to 30 degrees, and some distance to paths, objects, water and spawn points.
 3. Click **Place**. From then on, every change of a rule places again at once (**Update live**), as one undo step. The line below the buttons says how many were placed and which rules turned spots down.
 
