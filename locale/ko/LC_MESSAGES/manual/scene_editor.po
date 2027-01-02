@@ -696,8 +696,26 @@ msgstr "**Lights 패널**: 씬의 모든 조명을 색, 세기, 거리, 원뿔, 
 msgid "Global illumination"
 msgstr "전역 조명"
 
-msgid "Light bounces: a red wall tints the floor beside it, and a corner the sun does not reach still gets some light. Without a volume, shaded surfaces only get the light of the sky."
-msgstr "빛은 튕긴다. 빨간 벽은 옆 바닥을 물들이고, 해가 닿지 않는 구석에도 빛이 조금 든다. 볼륨이 없으면 그늘진 면은 하늘빛만 받는다."
+msgid "Light bounces: a red wall tints the floor beside it, and a corner the sun does not reach still gets some light. Without the features on this page, shaded surfaces only get the light of the sky, also inside a closed room."
+msgstr "빛은 튕긴다. 빨간 벽은 옆 바닥을 물들이고, 해가 닿지 않는 구석에도 빛이 조금 든다. 이 항목의 기능을 켜지 않으면 그늘진 면은 닫힌 방 안에서도 하늘빛만 받는다."
+
+msgid "**Everywhere, without placing anything**: turn on **View > Project Settings > Dynamic global illumination**. It works around the camera wherever it goes, with the Pbr and Toon lighting models."
+msgstr "**아무것도 놓지 않고 어디서나**: **View > Project Settings > Dynamic global illumination**을 켠다. 카메라가 어디로 가든 그 둘레에서 동작하며, Pbr과 Toon 조명 모델에서 쓸 수 있다."
+
+msgid "It follows lamps, the sun, doors and other moving objects with a short delay. Characters, water and see-through things are lit by it but do not pass light on."
+msgstr "조명, 해, 문처럼 움직이는 것을 조금 늦게 따라간다. 캐릭터, 물, 비치는 물체는 이 빛을 받지만 다른 곳으로 튕기지는 않는다."
+
+msgid "**Dynamic light reach (m)**: how far from the camera it works. Shorter is finer. 48 fits most levels, 24 suits small rooms. Beyond it, surfaces get the light of the sky."
+msgstr "**Dynamic light reach (m)**: 카메라에서 얼마나 멀리까지 동작하는지 정한다. 짧을수록 세밀하다. 대부분의 레벨은 48, 작은 방은 24가 맞다. 그보다 먼 곳은 하늘빛을 받는다."
+
+msgid "Give rooms walls and a ceiling with some thickness, 20 cm or more. Light can come through thinner ones."
+msgstr "방의 벽과 천장은 20cm 이상 두껍게 만든다. 더 얇으면 빛이 새어 들어올 수 있다."
+
+msgid "It costs graphics card time while something moves, little in a still scene, and works only at the **High** quality level, not in browsers."
+msgstr "무언가 움직이는 동안 그래픽 카드 시간을 쓰고, 멈춘 장면에서는 적게 쓴다. **High** 품질에서만 동작하고 브라우저에서는 동작하지 않는다."
+
+msgid "**In one box**: for a single room or yard, a volume is enough and costs less. The dynamic one takes its place when both are on."
+msgstr "**상자 하나에서만**: 방이나 마당 하나라면 볼륨으로 충분하고 비용도 적다. 둘 다 켜면 실시간 전역 조명이 볼륨을 대신한다."
 
 msgid "**Add > Global illumination volume**, then scale the box over the room or yard that needs it. Turning the box has no effect."
 msgstr "**Add > Global illumination volume**으로 추가하고, 필요한 방이나 마당을 덮도록 상자 크기를 맞춘다. 상자를 돌려도 효과는 없다."
@@ -705,8 +723,8 @@ msgstr "**Add > Global illumination volume**으로 추가하고, 필요한 방�
 msgid "**Strength**: how strong the bounced light is. 1 is natural."
 msgstr "**Strength**: 튕긴 빛의 세기. 1이 자연스럽다."
 
-msgid "The box holds a fixed grid of 8 x 4 x 8 measuring points, so a small box is more exact than a large one. Walls thinner than the distance between two points let a little light through."
-msgstr "상자에는 측정점이 8 x 4 x 8개로 정해져 있으므로, 작은 상자가 큰 상자보다 정확하다. 두 점 사이 거리보다 얇은 벽은 빛을 조금 통과시킨다."
+msgid "The box holds a fixed grid of 8 x 6 x 8 measuring points, so a small box is more exact than a large one."
+msgstr "상자에는 측정점이 8 x 6 x 8개로 정해져 있으므로, 작은 상자가 큰 상자보다 정확하다."
 
 msgid "One volume is lit at a time: the smallest one the camera is inside, or else the nearest. On entering another one, its light fades in over about half a second."
 msgstr "한 번에 볼륨 하나만 비춘다. 카메라가 들어 있는 가장 작은 것, 없으면 가장 가까운 것이다. 다른 볼륨에 들어가면 그 빛이 약 0.5초에 걸쳐 나타난다."
@@ -714,8 +732,8 @@ msgstr "한 번에 볼륨 하나만 비춘다. 카메라가 들어 있는 가장
 msgid "It follows moving objects and lights with a short delay. It costs graphics card time while something moves and works only at the **High** quality level."
 msgstr "움직이는 물체와 조명을 조금 늦게 따라간다. 무언가 움직이는 동안 그래픽 카드 시간을 쓰고, **High** 품질에서만 작동한다."
 
-msgid "**Without a volume**: **View > Project Settings > Screen space global illumination** lets everything lit on screen color its surroundings. Nothing has to be placed and small details bounce light too, but only what is in the picture counts: turn the camera away from a red wall and its tint goes. It works with the Pbr lighting model at the **High** quality level, not in browsers, and is one of the most costly effects. Both can be on together."
-msgstr "**볼륨 없이**: **View > Project Settings > Screen space global illumination**을 켜면 화면에서 빛을 받은 모든 것이 주변을 자기 색으로 물들인다. 놓을 것이 없고 작은 부분에서도 빛이 반사되지만, 화면에 보이는 것만 계산한다. 붉은 벽이 화면에서 벗어나면 그 색도 사라진다. Pbr 조명 모델과 **High** 품질에서만 동작하고 브라우저에서는 동작하지 않으며, 가장 무거운 효과 가운데 하나다. 볼륨과 함께 켜도 된다."
+msgid "**From the picture itself**: **View > Project Settings > Screen space global illumination** lets everything lit on screen color its surroundings. Nothing has to be placed and small details bounce light too, but only what is in the picture counts: turn the camera away from a red wall and its tint goes. It works with the Pbr lighting model at the **High** quality level, not in browsers, and is one of the most costly effects. It can be on together with either of the others."
+msgstr "**화면에 보이는 것만으로**: **View > Project Settings > Screen space global illumination**을 켜면 화면에서 빛을 받은 모든 것이 주변을 자기 색으로 물들인다. 놓을 것이 없고 작은 부분에서도 빛이 반사되지만, 화면에 보이는 것만 계산한다. 붉은 벽이 화면에서 벗어나면 그 색도 사라진다. Pbr 조명 모델과 **High** 품질에서만 동작하고 브라우저에서는 동작하지 않으며, 가장 무거운 효과 가운데 하나다. 위의 두 방법 가운데 어느 것과도 함께 켤 수 있다."
 
 msgid "The scene view shows it while the game look is on. Games that call `render::applyPostAreas` (see **Post areas**) need no other code."
 msgstr "씬 뷰에서는 게임 모습이 켜져 있을 때 보인다. `render::applyPostAreas`를 부르는 게임(**Post areas** 참고)은 다른 코드가 필요 없다."
