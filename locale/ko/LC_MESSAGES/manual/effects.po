@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit Engine 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 19:33+0000\n"
+"POT-Creation-Date: 2027-01-02 05:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -35,14 +35,14 @@ msgstr "미리보기"
 msgid "MkFx draws the effect with the game's renderer, so fog, tone mapping and light look as in the game. The `...` button of the preview puts a floor, a model or a scene of the project behind it, and **Overdraw** colors how often each pixel is drawn. **Count graph** in the preview's options shows how many particles there are over time. While a game or the editor runs with the same project, it shows your edits before you save them (**Preview > Show edits in the game**). **File > Import pictures** packs the frames of an animation into one flipbook."
 msgstr "MkFx는 효과를 게임의 렌더러로 그리므로 안개, 톤 매핑, 조명이 게임에서와 같다. 미리보기의 `...` 버튼으로 바닥, 모델, 프로젝트의 씬을 효과 뒤에 둘 수 있고, **겹쳐 그리기**는 픽셀마다 몇 번 그리는지를 색으로 보여 준다. 미리보기 옵션의 **개수 그래프**는 시간에 따른 파티클 수를 보여 준다. 같은 프로젝트로 게임이나 에디터가 켜져 있으면 저장하기 전의 편집이 거기에 바로 보인다(**미리보기 > 게임에서 편집 보기**). **파일 > 그림 가져오기**는 애니메이션의 프레임들을 플립북 하나로 묶는다."
 
-msgid "**New effect** also offers finished templates (muzzle flash, hit impact, fireball, campfire, rain, snow, portal, firework and more), sorted into categories and found by a search; the one under the mouse plays. In an emitter's settings, the groups **Emission**, **Motion** and **Look** fold, **Search settings** finds one by name, and a dot marks a value that differs from the default (or from the effect it starts from): click the dot to set it back. A curve has its values at the side and the share of the particle's life below; **Curve shape** starts it from a common one and **Larger** makes the graph bigger."
-msgstr "**새 효과**에는 완성된 본보기(총구 화염, 타격, 화염구, 모닥불, 비, 눈, 차원문, 불꽃놀이 등)도 있다. 종류별로 나뉘어 있고 검색할 수 있으며, 마우스를 올린 것은 움직여 보인다. 이미터 설정에서 **방출**, **움직임**, **모양** 묶음은 접을 수 있고, **설정 검색**으로 이름을 찾는다. 기본값(또는 바탕으로 삼은 효과)과 다른 값에는 점이 찍히며, 점을 누르면 되돌린다. 곡선에는 옆에 값이, 아래에 파티클 수명의 비율이 보인다. **곡선 모양**으로 흔한 모양에서 시작하고, **크게**로 그래프를 키운다."
+msgid "**New effect** also offers finished templates (muzzle flash, hit impact, fireball, campfire, rain, snow, portal, tornado, firework and more), sorted into categories and found by a search; the one under the mouse plays. In an emitter's settings, the groups **Emission**, **Motion** and **Look** fold, **Search settings** finds one by name, and a dot marks a value that differs from the default (or from the effect it starts from): click the dot to set it back. A curve has its values at the side and the share of the particle's life below; **Curve shape** starts it from a common one and **Larger** makes the graph bigger."
+msgstr "**새 효과**에는 완성된 본보기(총구 화염, 타격, 화염구, 모닥불, 비, 눈, 차원문, 회오리바람, 불꽃놀이 등)도 있다. 종류별로 나뉘어 있고 검색할 수 있으며, 마우스를 올린 것은 움직여 보인다. 이미터 설정에서 **방출**, **움직임**, **모양** 묶음은 접을 수 있고, **설정 검색**으로 이름을 찾는다. 기본값(또는 바탕으로 삼은 효과)과 다른 값에는 점이 찍히며, 점을 누르면 되돌린다. 곡선에는 옆에 값이, 아래에 파티클 수명의 비율이 보인다. **곡선 모양**으로 흔한 모양에서 시작하고, **크게**로 그래프를 키운다."
 
 msgid "In the preview, drag to turn the camera, drag with the middle button or Shift to slide it, and press F to frame the selected emitter. Ctrl and drag moves the effect, and Home puts camera and effect back. Where the game's renderer can't be used, the corner of the preview says that it is a simple one, and why."
 msgstr "미리보기에서 끌면 카메라가 돌고, 가운데 버튼이나 Shift를 누르고 끌면 옮겨지며, F를 누르면 고른 이미터에 맞춘다. Ctrl을 누르고 끌면 효과가 움직이고, Home을 누르면 카메라와 효과가 처음으로 돌아온다. 게임 렌더러를 쓸 수 없으면 화면 구석에 간단한 미리보기라는 것과 까닭이 보인다."
 
-msgid "The button beside **Picture** has built-in pictures: soft dot, ring, spark, star, smoke, flame and others, two of them flipbooks. The ones an effect uses are written into `assets/textures/mkfx/`. **Edit > Resize or retime** makes the whole effect larger or smaller, faster or slower. **File > Bake to flipbook** draws it from the front into one picture with transparency, a cell per moment, for far away or for many copies at once."
-msgstr "**그림** 옆 버튼에는 기본 그림이 있다: 부드러운 점, 고리, 불티, 별, 연기, 불꽃 등이며 그중 둘은 플립북이다. 효과가 쓰는 그림은 `assets/textures/mkfx/`에 저장된다. **편집 > 크기와 속도 바꾸기**는 효과 전체를 크게나 작게, 빠르게나 느리게 만든다. **파일 > 플립북으로 굽기**는 효과를 앞에서 본 모습을 투명한 그림 한 장에 순간마다 한 칸씩 그린다. 멀리 있거나 한꺼번에 많이 띄울 때 쓴다."
+msgid "The button beside **Picture** has built-in pictures: soft dot, ring, spark, star, smoke, flame and others, two of them flipbooks. The ones an effect uses are written into `assets/textures/mkfx/`. **Edit > Resize or retime** makes the whole effect larger or smaller, faster or slower. (Numbers in a node graph stay as they are.) **File > Bake to flipbook** draws it from the front into one picture with transparency, a cell per moment, for far away or for many copies at once."
+msgstr "**그림** 옆 버튼에는 기본 그림이 있다: 부드러운 점, 고리, 불티, 별, 연기, 불꽃 등이며 그중 둘은 플립북이다. 효과가 쓰는 그림은 `assets/textures/mkfx/`에 저장된다. **편집 > 크기와 속도 바꾸기**는 효과 전체를 크게나 작게, 빠르게나 느리게 만든다. (노드 그래프 안의 숫자는 그대로 둔다.) **파일 > 플립북으로 굽기**는 효과를 앞에서 본 모습을 투명한 그림 한 장에 순간마다 한 칸씩 그린다. 멀리 있거나 한꺼번에 많이 띄울 때 쓴다."
 
 msgid "**Assets > Data > Effects** in the editor (or the **Effects** command) shows the fields of an effect's emitters, with curves as text, and saves edits automatically. **Preview Effect** plays the effect at the camera focus. Put the effect name in a reaction's `effect` field to play it on that event. View code can also play one directly with `ctx.feedback.playEffect(name, position)`; an effect that loops then plays one round. Particles are view side only and freeze during hit stop."
 msgstr "에디터의 **에셋 > 데이터 > 효과**(또는 **효과** 명령)는 효과의 이미터별 값을 보여 주고(곡선은 글자로), 고친 값을 자동으로 저장한다. **효과 미리보기**를 누르면 카메라 초점에 띄운다. 반응의 `effect` 필드에 효과 이름을 넣으면 그 이벤트에 띄운다. 화면 코드에서 바로 띄우려면 `ctx.feedback.playEffect(name, position)`을 쓴다. 이때 반복하는 효과는 한 바퀴만 재생한다. 파티클은 화면 쪽에만 있고 히트 스톱 중에는 멈춘다."
@@ -221,6 +221,12 @@ msgstr "`gpu`"
 msgid "`yes`: moved by the graphics card, for thousands of particles"
 msgstr "`yes`: 그래픽 카드가 움직인다. 파티클이 수천 개일 때 쓴다"
 
+msgid "`graph`"
+msgstr "`graph`"
+
+msgid "A node graph: behavior of your own (below)"
+msgstr "노드 그래프: 직접 만든 움직임 (아래)"
+
 msgid "Particles can also come unevenly over the duration. `rateOverTime` is a curve from its start (0) to its end (1), and a burst can come again and again or only by chance:"
 msgstr "파티클은 지속 시간 동안 고르지 않게 나올 수도 있다. `rateOverTime`은 시작(0)부터 끝(1)까지의 곡선이고, 한꺼번에 방출(`bursts`)은 되풀이되거나 확률로만 일어날 수 있다:"
 
@@ -321,6 +327,106 @@ msgstr "파티클은 이미터의 `bounce`, `friction`, `hitLoss`에 따라 튕�
 
 msgid "An engine before this one skips the `aspect`, `orient`, `meshAngle` and `colliders` lines."
 msgstr "이전 엔진은 `aspect`, `orient`, `meshAngle`, `colliders` 줄을 건너뛰어요."
+
+msgid "Node graphs: behavior of your own"
+msgstr "노드 그래프: 직접 만드는 움직임"
+
+msgid "Where the settings of an emitter end, a **node graph** goes on: a tornado, particles that gather and then burst, a color that follows the speed. It needs no C++. Select an emitter and open the **Graph** tab beside the timeline, then pick one of the eight examples or start empty. The preview plays every edit at once, and so does a running game."
+msgstr "이미터의 설정만으로 안 되는 것은 **노드 그래프**로 만든다: 회오리바람, 모였다가 터지는 파티클, 속도를 따라 바뀌는 색 등이다. C++는 필요 없다. 이미터를 고르고 타임라인 옆의 **그래프** 탭을 연 뒤, 예시 여덟 개 중 하나를 고르거나 빈 그래프로 시작한다. 고칠 때마다 미리보기에 바로 나타나고, 실행 중인 게임에도 나타난다."
+
+msgid "Right-click the canvas to add a node, and pull a line from one node's dot to another's to connect them. Delete removes what is selected, Ctrl+C and Ctrl+V copy nodes, and Ctrl+Z undoes. Three nodes are the results, each at most once in a graph:"
+msgstr "캔버스를 오른쪽 클릭해 노드를 더하고, 한 노드의 점에서 다른 노드의 점으로 선을 끌어 잇는다. Delete는 고른 것을 지우고, Ctrl+C와 Ctrl+V는 노드를 복사하고 붙여 넣으며, Ctrl+Z는 되돌린다. 결과 노드는 세 가지이며 그래프마다 하나씩만 둘 수 있다:"
+
+msgid "Node"
+msgstr "노드"
+
+msgid "When it runs"
+msgstr "실행되는 때"
+
+msgid "What it can set"
+msgstr "정할 수 있는 것"
+
+msgid "**At birth**"
+msgstr "**태어날 때**"
+
+msgid "Once for each particle"
+msgstr "파티클마다 한 번"
+
+msgid "Position, velocity, lifetime, angle"
+msgstr "위치, 속도, 수명, 각도"
+
+msgid "**Every step**"
+msgstr "**매 단계**"
+
+msgid "While the particle lives"
+msgstr "파티클이 살아 있는 동안"
+
+msgid "A force that adds to its motion, a velocity or a position that takes its place, and `kill`: above 0 the particle is gone"
+msgstr "움직임에 더해지는 힘, 움직임을 대신하는 속도나 위치, 그리고 `kill`: 0보다 크면 파티클이 사라진다"
+
+msgid "**Look**"
+msgstr "**모양**"
+
+msgid "Whenever it is drawn"
+msgstr "그릴 때마다"
+
+msgid "Size, color, alpha, angle"
+msgstr "크기, 색, 불투명도, 각도"
+
+msgid "A result that nothing is connected to stays as the emitter's settings say, so a graph can change one thing and leave the rest. Positions and directions are seen from the effect, with y up. **At birth** and **Every step** also have `a` to `d`, four numbers a particle keeps; the **Memory** node reads them."
+msgstr "아무것도 잇지 않은 결과는 이미터의 설정을 그대로 따르므로, 그래프로 한 가지만 바꾸고 나머지는 둘 수 있다. 위치와 방향은 효과에서 본 것이며 y가 위쪽이다. **태어날 때**와 **매 단계**에는 파티클이 기억하는 숫자 네 개, `a`부터 `d`까지도 있고, **기억** 노드가 이를 읽는다."
+
+msgid "The other nodes give a particle's position, velocity, age, random number and birth number, the effect's place and **parameters**, curves and color ramps, math, noise and swirls, a pull to a point and the directions around an axis. **Formula** is often shorter than many nodes: it calculates with its inputs `a` to `d`, for example `a * 4 + vec(0, 1.2, 0)`. It knows `life`, `sin`, `cos`, `abs`, `floor`, `frac`, `mod`, `min`, `max`, `clamp`, `mix`, `smoothstep`, `pow`, `sqrt`, `length`, `normalize`, `dot`, `cross`, `vec`, `noise` and `swirl`."
+msgstr "다른 노드는 파티클의 위치, 속도, 나이, 난수, 태어난 순서와 효과의 위치, **매개변수**를 주고, 곡선과 색 띠, 계산, 노이즈와 소용돌이, 한 점으로 당기는 힘, 축 둘레의 방향도 있다. **수식**은 여러 노드를 쓰는 것보다 짧을 때가 많다. 입력 `a`부터 `d`까지로 계산하며, 예를 들면 `a * 4 + vec(0, 1.2, 0)`이다. 쓸 수 있는 것은 `life`, `sin`, `cos`, `abs`, `floor`, `frac`, `mod`, `min`, `max`, `clamp`, `mix`, `smoothstep`, `pow`, `sqrt`, `length`, `normalize`, `dot`, `cross`, `vec`, `noise`, `swirl`이다."
+
+msgid "In the file, the graph is text below its emitter. This one makes particles circle around the middle while they rise:"
+msgstr "파일에서 그래프는 이미터 아래의 글이다. 다음은 파티클이 올라가면서 가운데를 돌게 한다:"
+
+msgid ""
+"emitter spiral\n"
+"  rate 60\n"
+"  loop yes\n"
+"  gravity 0\n"
+"  graph\n"
+"    node 1 step 33 0\n"
+"    node 2 axis 0 0\n"
+"    node 3 formula 13 0\n"
+"    set 3 text a * 4 + vec(0, 1.2, 0)\n"
+"    link 2.around 3.a\n"
+"    link 3.result 1.velocity\n"
+msgstr ""
+"emitter spiral\n"
+"  rate 60\n"
+"  loop yes\n"
+"  gravity 0\n"
+"  graph\n"
+"    node 1 step 33 0\n"
+"    node 2 axis 0 0\n"
+"    node 3 formula 13 0\n"
+"    set 3 text a * 4 + vec(0, 1.2, 0)\n"
+"    link 2.around 3.a\n"
+"    link 3.result 1.velocity\n"
+
+msgid "A `node` line has its number, its kind and its place on the canvas, `set` a value of a node, and `link` goes from an output to an input."
+msgstr "`node` 줄에는 번호, 종류, 캔버스에서의 위치가 있고, `set`은 노드의 값이며, `link`는 출력에서 입력으로 잇는다."
+
+msgid "What to know before you build on one:"
+msgstr "그래프를 쓰기 전에 알아 둘 것:"
+
+msgid "The processor runs graphs. With `gpu yes` the graphics card runs the same graph, for many more particles. In a browser it is always the processor."
+msgstr "그래프는 프로세서가 실행한다. `gpu yes`이면 그래픽 카드가 같은 그래프를 실행해 훨씬 많은 파티클을 움직인다. 브라우저에서는 언제나 프로세서가 실행한다."
+
+msgid "A graph costs more than settings that do the same: use it for what they can't do. An emitter without one costs nothing extra."
+msgstr "같은 일을 하는 설정보다 그래프가 더 무겁다. 설정으로 안 되는 것에 쓴다. 그래프가 없는 이미터에는 추가 비용이 없다."
+
+msgid "A lifetime from a graph can be shorter than the emitter's setting, not longer."
+msgstr "그래프가 정하는 수명은 이미터의 설정보다 짧을 수는 있어도 길 수는 없다."
+
+msgid "A graph can't read pictures, the camera or other particles."
+msgstr "그래프는 그림, 카메라, 다른 파티클을 읽을 수 없다."
+
+msgid "Like all particles, graphs are only seen: they take nothing from the game's simulation."
+msgstr "다른 파티클처럼 그래프도 보이기만 한다. 게임의 시뮬레이션에서 아무것도 가져가지 않는다."
 
 msgid "Effects that start from another"
 msgstr "다른 이펙트에서 시작하기"
