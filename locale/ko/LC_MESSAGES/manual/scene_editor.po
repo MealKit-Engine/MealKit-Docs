@@ -524,11 +524,14 @@ msgstr "**추가**: **Add > Scatter layer**를 고른 뒤 인스펙터의 **New 
 msgid "**Paint**: with the layer selected, click **Paint** in the inspector and drag with the left mouse button. Copies land on whatever is below. Hold Shift (or click **Erase**) to remove them. Each stroke is one undo step."
 msgstr "**칠하기**: 레이어를 고르고 인스펙터의 **Paint**를 누른 뒤 왼쪽 버튼으로 끈다. 복사본은 아래에 있는 것 위에 놓인다. Shift를 누르면(또는 **Erase**를 눌러) 지운다. 획 하나가 되돌리기 한 번이다."
 
-msgid "The copies are saved to `assets/terrain/<scene>_<id>.scatter` when you save the scene. Make one layer per model."
-msgstr "복사본은 씬을 저장할 때 `assets/terrain/<씬>_<id>.scatter`에 저장된다. 모델마다 레이어를 하나씩 만든다."
+msgid "The copies are saved to `assets/terrain/<scene>_<id>.scatter` when you save the scene. Use a layer of its own for a model you want to paint by itself."
+msgstr "복사본은 씬을 저장할 때 `assets/terrain/<씬>_<id>.scatter`에 저장된다. 따로 칠하고 싶은 모델은 레이어를 따로 둔다."
 
-msgid "**Limit slope** and **Limit height** keep new copies on ground within those ranges; the readout beside the cursor shows what is under the brush. **Sink** pushes new copies a little into the ground so they don't float on slopes. They always stand upright."
-msgstr "**Limit slope**와 **Limit height**는 정한 범위의 땅에만 새 복사본을 놓는다. 커서 옆 표시에 브러시 아래의 값이 나온다. **Sink**는 새 복사본을 땅에 조금 묻어 비탈에서 뜨지 않게 한다. 복사본은 항상 똑바로 선다."
+msgid "**Limit slope** and **Limit height** keep new copies on ground within those ranges; the readout beside the cursor shows what is under the brush. **Sink** pushes new copies a little into the ground so they don't float on slopes. The brush itself places them upright (see **Lean with ground** below)."
+msgstr "**Limit slope**와 **Limit height**는 정한 범위의 땅에만 새 복사본을 놓는다. 커서 옆 표시에 브러시 아래의 값이 나온다. **Sink**는 새 복사본을 땅에 조금 묻어 비탈에서 뜨지 않게 한다. 브러시는 복사본을 똑바로 세워 놓는다(아래의 **땅 기울기** 참고)."
+
+msgid "**Several models and leaning.** Under **Models** in the inspector, **Add model** mixes more models into the layer (16 at most), and **Share** sets how many of each there are: 3 and 1 give three of the first for each of the second. Which model stands where follows from its place, so the mix also applies to what is painted already, and changing the list or the shares deals the models out again. **Lean with ground** tips each copy with the slope of the terrain under it (0 upright, 1 all the way), for grass, pebbles and rocks. On floors and other objects the copies stay upright. Objects placed by rules get their models and lean the same way. This needs MkRender 0.78.0 or newer, and a game needs the engine modules scene 0.15.0, asset 0.39.0 and render 0.32.0 or newer: an older game draws every copy upright with the first model."
+msgstr "**여러 모델과 기울기.** 인스펙터의 **모델**에서 **모델 추가**를 누르면 레이어에 다른 모델을 섞을 수 있어요(16개까지). **비율**은 모델마다 얼마나 놓일지 정해요. 3과 1이면 첫째 3개에 둘째 1개예요. 어느 자리에 어느 모델이 설지는 자리에 따라 정해지므로 이미 칠한 것에도 섞이고, 목록이나 비율을 바꾸면 모델을 다시 나눠요. **땅 기울기**는 복사본을 아래 지형의 경사를 따라 기울여요(0은 똑바로, 1은 경사 그대로). 풀, 자갈, 바위에 써요. 바닥과 다른 오브젝트 위에서는 똑바로 서요. 규칙이 놓는 오브젝트도 같은 방식으로 모델을 받고 기울어요. MkRender 0.78.0 이상이 필요하고, 게임에는 scene 0.15.0, asset 0.39.0, render 0.32.0 이상의 엔진 모듈이 필요해요. 이보다 오래된 게임은 모든 복사본을 첫 번째 모델로 똑바로 그려요."
 
 msgid "Placement rules"
 msgstr "배치 규칙"
@@ -536,8 +539,8 @@ msgstr "배치 규칙"
 msgid "Placement rules fill a level for you: \"trees on gentle slopes, none near paths\". They belong to a scatter layer and use its **Model**, **Density** and size range."
 msgstr "배치 규칙은 \"완만한 경사에는 나무, 경로 근처에는 없음\" 같은 규칙으로 레벨을 채워 줘요. 흩뿌리기 레이어에 딸려 있고, 그 레이어의 **모델**, **밀도**, 크기 범위를 써요."
 
-msgid "Add a scatter layer (**Add > Scatter layer**) and choose its **Model** under **Fields**."
-msgstr "흩뿌리기 레이어를 추가하고(**추가 > 흩뿌리기 레이어**) **필드**에서 **모델**을 고르세요."
+msgid "Add a scatter layer (**Add > Scatter layer**) and choose its **Model** under **Models**."
+msgstr "흩뿌리기 레이어를 추가하고(**추가 > 흩뿌리기 레이어**) **모델** 항목에서 **모델**을 고르세요."
 
 msgid "Click **Fill by rules** in the inspector. The usual rules are already on: terrain only, slopes up to 30 degrees, and some distance to paths, objects, water and spawn points."
 msgstr "인스펙터에서 **규칙으로 채우기**를 누르세요. 흔히 쓰는 규칙은 이미 켜져 있어요. 지형에만, 경사 30도까지, 그리고 경로, 오브젝트, 물, 스폰 지점에서 조금 떨어지게 놓아요."
