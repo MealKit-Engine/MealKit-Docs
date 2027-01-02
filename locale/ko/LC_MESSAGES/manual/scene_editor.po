@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 05:34+0000\n"
+"POT-Creation-Date: 2027-01-02 05:49+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -951,20 +951,48 @@ msgstr "전환을 바꾸려면 상태나 그 화살표를 고른다. 오른쪽�
 msgid "Cutscenes"
 msgstr "컷신"
 
-msgid "**View > Cutscene** shows the project's cutscene files (`assets/cutscenes/<name>.cutscene`). **New cutscene** makes one: give it a name and press **Create** to key the camera here, or first pick a glTF with an animated camera (best kept in `assets/models/cutscenes`) and, if the file has several, the animation. The view becomes the cutscene's camera: press **Play** or drag along the ruler. Turn off **Look through the camera**, or fly the view with the mouse, to go back to your own camera."
-msgstr "**View > Cutscene**은 프로젝트의 컷신 파일(`assets/cutscenes/<name>.cutscene`)을 보여 줍니다. **새 컷신**으로 새로 만듭니다. 이름을 정하고 **만들기**를 누르면 여기서 카메라 키를 찍습니다. 또는 먼저 카메라에 애니메이션이 있는 glTF를 고르고(`assets/models/cutscenes`에 두는 것이 좋습니다), 파일에 애니메이션이 여러 개면 하나를 고릅니다. 화면은 컷신의 카메라가 됩니다. **Play**를 누르거나 눈금자를 따라 끌어 보세요. **Look through the camera**를 끄거나 마우스로 화면을 날아다니면 내 카메라로 돌아옵니다."
+#, python-brace-format
+msgid "**View > Cutscene** is a timeline for everything in a cutscene: the camera, characters, objects of the scene, sounds, voice, effects, subtitles and events. It edits the project's cutscene files (`assets/cutscenes/<name>.cutscene`, all lines in {doc}`assets`), and the game plays them without code for what is on them."
+msgstr "**View > Cutscene**은 컷신에 나오는 모든 것을 다루는 타임라인이에요: 카메라, 캐릭터, 씬의 오브젝트, 소리, 음성, 이펙트, 자막, 이벤트. 프로젝트의 컷신 파일(`assets/cutscenes/<이름>.cutscene`, 모든 줄은 {doc}`assets`)을 고치고, 그 안에 있는 것은 게임이 코드 없이 재생해요."
 
-msgid "Events are changed on the track like in the Animation window, at a time in seconds. **Clip** picks the camera animation, and **Blend in** and **Blend out** set how long the game takes to move to and from its own camera. A change is written to the file at once, and **Undo cutscene change** takes it back."
-msgstr "이벤트는 애니메이션 창처럼 트랙에서 바꾸고, 시간은 초 단위예요. **Clip**에서 카메라 애니메이션을 고르고, **Blend in**과 **Blend out**으로 게임이 자기 카메라에서 옮겨 가고 돌아오는 시간을 정해요. 바꾼 내용은 바로 파일에 쓰이고, **Undo cutscene change**로 되돌려요."
+msgid "![The Cutscene window](../_static/cutscene-timeline.png)"
+msgstr "![컷신 창](../_static/cutscene-timeline.png)"
 
-msgid "A camera made here has a track of keys under the events. The first key is the view as it was when you created the cutscene. To add one, fly the view to where the camera should be, click the time on the ruler and press **Key from view**. A key at the same time is replaced. Click a key to look at it, drag it to another time, or press **Remove key**. **Smooth** moves the camera along curves through the keys instead of straight lines, and **Field of view** is the same for the whole cutscene. The keys are saved in `assets/models/cutscenes/<name>.gltf`."
-msgstr "여기서 만든 카메라는 이벤트 아래에 키 트랙이 있어요. 첫 키는 컷신을 만들 때 보던 화면이에요. 키를 더하려면 카메라를 둘 곳으로 화면을 옮기고, 눈금자에서 시간을 누른 뒤 **보는 화면으로 키 추가**를 누르세요. 같은 시간의 키는 바뀝니다. 키를 누르면 그 모습을 보고, 끌어서 다른 시간으로 옮기고, **키 지우기**로 지워요. **부드럽게**는 직선 대신 키를 지나는 곡선으로 카메라를 움직이고, **시야각**은 컷신 전체에서 같아요. 키는 `assets/models/cutscenes/<name>.gltf`에 저장돼요."
+msgid "The Cutscene window"
+msgstr "컷신 창"
+
+msgid "**New cutscene** makes one: give it a name and press **Create** to key the camera here. Or first pick **No camera** (the game's own camera goes on), or a glTF with an animated camera (best kept in `assets/models/cutscenes`) and, if the file has several, the animation. Press **Play** or drag along the ruler to see it in the view. Turn off **Look through the camera**, or fly the view with the mouse, to go back to your own camera."
+msgstr "**New cutscene**으로 하나 만들어요: 이름을 적고 **Create**를 누르면 여기서 카메라 키를 찍어요. 그 전에 **No camera**(게임 카메라가 그대로 가요)를 고르거나, 움직이는 카메라가 든 glTF(`assets/models/cutscenes`에 두는 게 좋아요)와 파일에 여럿이면 애니메이션을 골라도 돼요. **Play**를 누르거나 눈금자를 끌면 뷰에서 볼 수 있어요. **Look through the camera**를 끄거나 마우스로 뷰를 움직이면 내 카메라로 돌아와요."
+
+msgid "**Adding something**: put the line where it should happen, then press **Add**. Or double-click a row at the time you want, or drag a model from **Assets** onto the timeline."
+msgstr "**추가하기**: 일이 일어날 때에 선을 놓고 **Add**를 눌러요. 원하는 시간에서 행을 더블클릭하거나, **Assets**에서 모델을 타임라인으로 끌어도 돼요."
+
+msgid "**Character or model** puts a model in the middle of the view that only this cutscene shows. Move it with the usual arrows in the view: each move writes a key at the shown time. Go on in time and move it again, and it walks there; the line in the view shows its way."
+msgstr "**Character or model**은 이 컷신에만 나오는 모델을 뷰 한가운데에 놓아요. 뷰에서 평소 쓰던 화살표로 옮기면 그때마다 보고 있는 시간에 키가 생겨요. 시간을 앞으로 옮기고 다시 움직이면 그리로 가요. 뷰의 선이 지나갈 길이에요."
+
+msgid "**Object of the scene** takes one that is already in the level, to move it, hide it or animate it. At the end it is back in its place."
+msgstr "**Object of the scene**은 레벨에 이미 있는 것을 가져와 움직이거나 숨기거나 애니메이션을 재생해요. 끝나면 제자리로 돌아가요."
+
+msgid "Under each one are its rows: **Animation** (from there until the next one; drag the border), **Face** (expressions and shape keys) and **Shown**. Double-click a name to fly to it."
+msgstr "각각의 아래에 행이 있어요: **Animation**(다음 것이 나올 때까지예요. 경계를 끌어 바꿔요), **Face**(표정과 셰이프 키), **Shown**(보임). 이름을 더블클릭하면 그쪽으로 날아가요."
+
+msgid "**Sound**, **Voice**, **Effect**, **Subtitle** and **Event** have a row each. A sound, voice line or effect can come from a character or object. A subtitle can have a speaker, whose mouth then moves."
+msgstr "**Sound**, **Voice**, **Effect**, **Subtitle**, **Event**는 행이 하나씩 있어요. 소리, 음성, 이펙트는 캐릭터나 오브젝트에서 나오게 할 수 있어요. 자막에 말하는 이를 정하면 그 캐릭터의 입이 움직여요."
+
+msgid "Drag an item to another time, drag the end of one that has a length, press `Delete` to remove it and `Ctrl+D` to copy it to the shown time. Everything about the chosen item is on the right. Ctrl+wheel zooms the timeline and Shift+wheel moves along it. A change is written to the file at once; **Undo** or `Ctrl+Z` takes it back."
+msgstr "항목을 끌어 시간을 바꾸고, 길이가 있는 것은 끝을 끌어요. `Delete`로 지우고 `Ctrl+D`로 보고 있는 시간에 복사해요. 고른 항목의 모든 값은 오른쪽에 있어요. Ctrl+휠은 타임라인을 확대하고 Shift+휠은 옆으로 옮겨요. 바꾼 내용은 바로 파일에 쓰이고, **Undo**나 `Ctrl+Z`로 되돌려요."
+
+msgid "**Cutscene settings** on the right has **Clip**, **Blend in** and **Blend out** (how long the game takes to move to and from its own camera), the length, whether players can move meanwhile and whether their characters are hidden. The preview names sounds and effects at their places; press **Play in the editor** to hear and see them."
+msgstr "오른쪽의 **Cutscene settings**에는 **Clip**, **Blend in**과 **Blend out**(게임이 자기 카메라에서 옮겨 가고 돌아오는 시간), 길이, 그동안 플레이어가 움직일 수 있는지, 플레이어 캐릭터를 숨길지가 있어요. 미리보기는 소리와 이펙트의 이름을 제자리에 보여 줘요. 듣고 보려면 **Play in the editor**를 눌러요."
+
+msgid "A camera made here has keys on its row. The first key is the view as it was when you created the cutscene. To add one, fly the view to where the camera should be, click the time on the ruler and press **Key from view**. A key at the same time is replaced. Click a key to look at it, drag it to another time, or remove it. **Smooth** moves the camera along curves through the keys instead of straight lines, and **Field of view** is the same for the whole cutscene. The keys are saved in `assets/models/cutscenes/<name>.gltf`."
+msgstr "여기서 만든 카메라는 자기 행에 키가 있어요. 첫 키는 컷신을 만들 때의 뷰예요. 더하려면 카메라가 있을 곳으로 뷰를 옮기고 눈금자에서 시간을 누른 뒤 **Key from view**를 눌러요. 같은 시간의 키는 바뀌어요. 키를 누르면 그 모습을 보고, 끌면 시간이 바뀌고, 지울 수도 있어요. **Smooth**는 카메라를 직선 대신 키를 지나는 곡선으로 움직이고, **Field of view**는 컷신 전체에 하나예요. 키는 `assets/models/cutscenes/<이름>.gltf`에 저장돼요."
 
 msgid "A camera can also be animated in a 3D tool such as Blender and exported as glTF. Its keys are changed there."
 msgstr "Blender 같은 3D 도구에서 애니메이션해 glTF로 내보낸 카메라도 쓸 수 있어요. 그 키는 그 도구에서 바꿔요."
 
-msgid "A cutscene plays when the game asks for it. In the sample games and projects copied from them, a flow row does that without code: turn the system on in `assets/game.compose` (`use camrig.cutscene` under `kind Match`, and `camrig.cutscene` before `flow` in `order`), then add a row with `run camrig.cutscene.play` and `with <name>`. The empty project templates have no flow rows, so there the game's own code plays it."
-msgstr "컷신은 게임이 재생을 요청할 때 나와요. 샘플 게임과 그것을 복사한 프로젝트에서는 코드 없이 흐름 표 행으로 할 수 있어요. `assets/game.compose`에서 시스템을 켜고(`kind Match` 아래 `use camrig.cutscene`, `order`에서 `flow` 앞에 `camrig.cutscene`), `run camrig.cutscene.play`와 `with <name>`이 있는 행을 더해요. 빈 프로젝트 템플릿에는 흐름 표 행이 없으니 게임 코드에서 재생해요."
+msgid "A cutscene plays when the game asks for it. In the sample games and projects copied from them, a flow row does that without code: turn the system on in `assets/game.compose` (`use camrig.cutscene` under `kind Match`, and `camrig.cutscene` before `flow` in `order`), then add a row with `run camrig.cutscene.play` and `with <name>`. The empty project templates have no flow rows, so there the game's own code plays it. In multiplayer such a row starts it on the same tick for everyone."
+msgstr "컷신은 게임이 재생을 요청할 때 나와요. 샘플 게임과 그것을 복사한 프로젝트에서는 코드 없이 흐름 표 행으로 할 수 있어요. `assets/game.compose`에서 시스템을 켜고(`kind Match` 아래 `use camrig.cutscene`, `order`에서 `flow` 앞에 `camrig.cutscene`), `run camrig.cutscene.play`와 `with <name>`이 있는 행을 더해요. 빈 프로젝트 템플릿에는 흐름 표 행이 없으니 게임 코드에서 재생해요. 멀티플레이에서는 그런 행이 모두에게 같은 틱에 컷신을 시작해요."
 
 msgid "Project Settings"
 msgstr "프로젝트 설정"

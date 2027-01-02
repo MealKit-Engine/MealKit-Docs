@@ -401,15 +401,28 @@ To change the transitions, pick a state or one of its arrows. On the right, choo
 
 ## Cutscenes
 
-**View > Cutscene** shows the project's cutscene files (`assets/cutscenes/<name>.cutscene`). **New cutscene** makes one: give it a name and press **Create** to key the camera here, or first pick a glTF with an animated camera (best kept in `assets/models/cutscenes`) and, if the file has several, the animation. The view becomes the cutscene's camera: press **Play** or drag along the ruler. Turn off **Look through the camera**, or fly the view with the mouse, to go back to your own camera.
+**View > Cutscene** is a timeline for everything in a cutscene: the camera, characters, objects of the scene, sounds, voice, effects, subtitles and events. It edits the project's cutscene files (`assets/cutscenes/<name>.cutscene`, all lines in {doc}`assets`), and the game plays them without code for what is on them.
 
-Events are changed on the track like in the Animation window, at a time in seconds. **Clip** picks the camera animation, and **Blend in** and **Blend out** set how long the game takes to move to and from its own camera. A change is written to the file at once, and **Undo cutscene change** takes it back.
+![The Cutscene window](../_static/cutscene-timeline.png)
 
-A camera made here has a track of keys under the events. The first key is the view as it was when you created the cutscene. To add one, fly the view to where the camera should be, click the time on the ruler and press **Key from view**. A key at the same time is replaced. Click a key to look at it, drag it to another time, or press **Remove key**. **Smooth** moves the camera along curves through the keys instead of straight lines, and **Field of view** is the same for the whole cutscene. The keys are saved in `assets/models/cutscenes/<name>.gltf`.
+**New cutscene** makes one: give it a name and press **Create** to key the camera here. Or first pick **No camera** (the game's own camera goes on), or a glTF with an animated camera (best kept in `assets/models/cutscenes`) and, if the file has several, the animation. Press **Play** or drag along the ruler to see it in the view. Turn off **Look through the camera**, or fly the view with the mouse, to go back to your own camera.
+
+**Adding something**: put the line where it should happen, then press **Add**. Or double-click a row at the time you want, or drag a model from **Assets** onto the timeline.
+
+- **Character or model** puts a model in the middle of the view that only this cutscene shows. Move it with the usual arrows in the view: each move writes a key at the shown time. Go on in time and move it again, and it walks there; the line in the view shows its way.
+- **Object of the scene** takes one that is already in the level, to move it, hide it or animate it. At the end it is back in its place.
+- Under each one are its rows: **Animation** (from there until the next one; drag the border), **Face** (expressions and shape keys) and **Shown**. Double-click a name to fly to it.
+- **Sound**, **Voice**, **Effect**, **Subtitle** and **Event** have a row each. A sound, voice line or effect can come from a character or object. A subtitle can have a speaker, whose mouth then moves.
+
+Drag an item to another time, drag the end of one that has a length, press `Delete` to remove it and `Ctrl+D` to copy it to the shown time. Everything about the chosen item is on the right. Ctrl+wheel zooms the timeline and Shift+wheel moves along it. A change is written to the file at once; **Undo** or `Ctrl+Z` takes it back.
+
+**Cutscene settings** on the right has **Clip**, **Blend in** and **Blend out** (how long the game takes to move to and from its own camera), the length, whether players can move meanwhile and whether their characters are hidden. The preview names sounds and effects at their places; press **Play in the editor** to hear and see them.
+
+A camera made here has keys on its row. The first key is the view as it was when you created the cutscene. To add one, fly the view to where the camera should be, click the time on the ruler and press **Key from view**. A key at the same time is replaced. Click a key to look at it, drag it to another time, or remove it. **Smooth** moves the camera along curves through the keys instead of straight lines, and **Field of view** is the same for the whole cutscene. The keys are saved in `assets/models/cutscenes/<name>.gltf`.
 
 A camera can also be animated in a 3D tool such as Blender and exported as glTF. Its keys are changed there.
 
-A cutscene plays when the game asks for it. In the sample games and projects copied from them, a flow row does that without code: turn the system on in `assets/game.compose` (`use camrig.cutscene` under `kind Match`, and `camrig.cutscene` before `flow` in `order`), then add a row with `run camrig.cutscene.play` and `with <name>`. The empty project templates have no flow rows, so there the game's own code plays it.
+A cutscene plays when the game asks for it. In the sample games and projects copied from them, a flow row does that without code: turn the system on in `assets/game.compose` (`use camrig.cutscene` under `kind Match`, and `camrig.cutscene` before `flow` in `order`), then add a row with `run camrig.cutscene.play` and `with <name>`. The empty project templates have no flow rows, so there the game's own code plays it. In multiplayer such a row starts it on the same tick for everyone.
 
 ## Project Settings
 
