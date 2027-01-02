@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 16:35+0000\n"
+"POT-Creation-Date: 2027-01-02 05:34+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -529,6 +529,105 @@ msgstr "복사본은 씬을 저장할 때 `assets/terrain/<씬>_<id>.scatter`에
 
 msgid "**Limit slope** and **Limit height** keep new copies on ground within those ranges; the readout beside the cursor shows what is under the brush. **Sink** pushes new copies a little into the ground so they don't float on slopes. They always stand upright."
 msgstr "**Limit slope**와 **Limit height**는 정한 범위의 땅에만 새 복사본을 놓는다. 커서 옆 표시에 브러시 아래의 값이 나온다. **Sink**는 새 복사본을 땅에 조금 묻어 비탈에서 뜨지 않게 한다. 복사본은 항상 똑바로 선다."
+
+msgid "Placement rules"
+msgstr "배치 규칙"
+
+msgid "Placement rules fill a level for you: \"trees on gentle slopes, none near paths\". They belong to a scatter layer and use its **Model**, **Density** and size range."
+msgstr "배치 규칙은 \"완만한 경사에는 나무, 경로 근처에는 없음\" 같은 규칙으로 레벨을 채워 줘요. 흩뿌리기 레이어에 딸려 있고, 그 레이어의 **모델**, **밀도**, 크기 범위를 써요."
+
+msgid "Add a scatter layer (**Add > Scatter layer**) and choose its **Model** under **Fields**."
+msgstr "흩뿌리기 레이어를 추가하고(**추가 > 흩뿌리기 레이어**) **필드**에서 **모델**을 고르세요."
+
+msgid "Click **Fill by rules** in the inspector. The usual rules are already on: terrain only, slopes up to 30 degrees, and some distance to paths, objects, water and spawn points."
+msgstr "인스펙터에서 **규칙으로 채우기**를 누르세요. 흔히 쓰는 규칙은 이미 켜져 있어요. 지형에만, 경사 30도까지, 그리고 경로, 오브젝트, 물, 스폰 지점에서 조금 떨어지게 놓아요."
+
+msgid "Click **Place**. From then on, every change of a rule places again at once (**Update live**), as one undo step. The line below the buttons says how many were placed and which rules turned spots down."
+msgstr "**놓기**를 누르세요. 그 뒤로는 규칙을 바꿀 때마다 바로 다시 놓고(**바로 반영**), 되돌리기 한 번으로 함께 취소돼요. 버튼 아래 줄에 몇 개를 놓았는지, 어떤 규칙 때문에 놓지 않은 자리가 있는지 나와요."
+
+msgid "**Place as** decides what the copies are:"
+msgstr "**놓는 방식**은 무엇으로 놓을지 정해요."
+
+msgid "**Looks only**: copies in the scatter layer, for grass and flowers. Players walk through them. Up to 100,000 in a layer."
+msgstr "**보이기만**: 흩뿌리기 레이어의 복사본이에요. 풀과 꽃에 좋아요. 플레이어가 지나갈 수 있어요. 레이어 하나에 100,000개까지예요."
+
+msgid "**Solid objects (collide)** or **Decoration objects**: each one is an object of the scene, in the folder `Placed by rules/<layer>`, for trees and rocks. You can select and move them. Up to 2,000 in a layer."
+msgstr "**단단한 오브젝트 (충돌)** 또는 **장식 오브젝트**: 하나하나가 씬의 오브젝트이고 `Placed by rules/<레이어>` 폴더에 들어가요. 나무와 바위에 좋아요. 고르고 옮길 수 있어요. 레이어 하나에 2,000개까지예요."
+
+msgid "Rule"
+msgstr "규칙"
+
+msgid "**Only on terrain**"
+msgstr "**지형에만**"
+
+msgid "Off: also on floors, roofs and other objects"
+msgstr "끄면 바닥, 지붕, 다른 오브젝트 위에도 놓아요"
+
+msgid "**Only inside**"
+msgstr "**안쪽에만**"
+
+msgid "Only inside a closed path or an area box. Draw a path around a wood and choose it"
+msgstr "닫힌 경로나 영역 상자 안에만 놓아요. 숲 둘레에 경로를 그리고 고르세요"
+
+msgid "**Slope**, **Height**"
+msgstr "**경사**, **높이**"
+
+msgid "Only on ground this steep, or between these world heights"
+msgstr "이만큼 기울어진 땅이나 이 월드 높이 사이에만 놓아요"
+
+msgid "**Only on layer**, **Not on layer**"
+msgstr "**이 레이어에만**, **이 레이어 빼고**"
+
+msgid "Where a ground layer is painted on the terrain, or where it isn't, such as a painted dirt road"
+msgstr "지형에 지면 레이어를 칠한 곳에만, 또는 칠하지 않은 곳에만 놓아요. 칠해 둔 흙길을 피할 때 써요"
+
+msgid "**Path distance**, **Object distance**, **Spawn distance**"
+msgstr "**경로와 거리**, **물체와 거리**, **스폰과 거리**"
+
+msgid "This far from every path object, from walls and other objects, and from spawn points"
+msgstr "모든 경로 오브젝트, 벽과 다른 오브젝트, 스폰 지점에서 이만큼 떨어뜨려요"
+
+msgid "**Near paths**"
+msgstr "**경로 근처만**"
+
+msgid "Only this close to a path, for bushes and lamps along a road"
+msgstr "경로에서 이 거리 안에만 놓아요. 길가의 덤불이나 가로등에 좋아요"
+
+msgid "**Above water**"
+msgstr "**물 위로**"
+
+msgid "Inside a water box, only on ground this much higher than the surface"
+msgstr "물 상자 안에서는 수면보다 이만큼 높은 땅에만 놓아요"
+
+msgid "**Layer distance**"
+msgstr "**레이어와 거리**"
+
+msgid "This far from what the scatter layers above this one in the Hierarchy hold"
+msgstr "계층 창에서 이 레이어보다 위에 있는 흩뿌리기 레이어의 물건에서 이만큼 떨어뜨려요"
+
+msgid "**In groups**"
+msgstr "**무리 지어**"
+
+msgid "Groups with open ground between them"
+msgstr "사이사이에 빈 땅을 두고 무리 지어 놓아요"
+
+msgid "**Variation**"
+msgstr "**변형**"
+
+msgid "Another number gives another arrangement"
+msgstr "숫자를 바꾸면 배치가 달라져요"
+
+msgid "**Your own changes stay.** When the rules run again, whatever you painted, moved, turned or colored stays as it is, and spots you erased or moved something away from stay empty. **Fill emptied spots** lets the rules use those again. **Take away** removes only what the rules placed."
+msgstr "**직접 바꾼 것은 그대로예요.** 규칙을 다시 실행해도 직접 칠하거나 옮기거나 돌리거나 색을 바꾼 것은 그대로 남고, 지우거나 옮겨서 비운 자리는 계속 비어 있어요. **비운 곳 채우기**를 누르면 규칙이 그 자리를 다시 써요. **치우기**는 규칙이 놓은 것만 치워요."
+
+msgid "**The same rules give the same result.** Where things go depends only on the rules and the scene, so after you move a road, only the things near it change. After you changed the terrain or moved paths and buildings, run **Edit > Run all placement rules**."
+msgstr "**규칙이 같으면 결과도 같아요.** 놓는 자리는 규칙과 씬에만 달려 있어서, 길을 옮기면 그 근처만 바뀌어요. 지형을 바꾸거나 경로와 건물을 옮긴 뒤에는 **편집 > 모든 배치 규칙 실행**을 쓰세요."
+
+msgid "What the rules placed last is kept in `assets/terrain/<scene>_<id>_placed.scatter`. Commit it together with the scene: without it, everything counts as placed by hand. During a co-edit session a layer's rules can run again, but not for the first time, and **Update live** is off."
+msgstr "규칙이 마지막으로 놓은 것은 `assets/terrain/<scene>_<id>_placed.scatter`에 적혀 있어요. 씬과 함께 커밋하세요. 이 파일이 없으면 모두 직접 놓은 것으로 여겨요. 공동 편집 중에는 레이어의 규칙을 다시 실행할 수 있지만 처음 실행할 수는 없고, **바로 반영**은 꺼져 있어요."
+
+msgid "This needs MkRender 0.72.0 or newer. A game with a scene module older than 0.13.0 plays such a scene the same, but logs a warning about the unknown fields `rules` and `placed`."
+msgstr "MkRender 0.72.0 이상이 필요해요. 씬 모듈이 0.13.0보다 오래된 게임에서도 이런 씬은 똑같이 플레이되지만, 모르는 필드 `rules`와 `placed`에 대한 경고가 로그에 남아요."
 
 msgid "Sprites"
 msgstr "스프라이트"
@@ -1069,3 +1168,4 @@ msgstr "`--script <file>`, `--check-edits`, `--debug-layer`, `--version`"
 
 msgid "Test script (one line per frame), compare the scene with its recorded edit operations every frame, graphics debug layer, print the version"
 msgstr "시험 스크립트(프레임당 한 줄), 매 프레임 씬을 기록된 편집 작업과 비교, 그래픽 디버그 레이어, 버전 출력"
+
