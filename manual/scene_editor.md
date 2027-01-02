@@ -397,6 +397,24 @@ Drag a file into the viewport to place it on the surface under the mouse; right-
 
 Right-click a folder or the empty part of the list to make a new folder, and drag an asset onto a folder name to move it; every place that names it is updated. **Delete** lists the places that use the asset and then moves it to the project's `build/trash` folder without erasing it. **Edit > Undo asset delete** brings back the most recently deleted one.
 
+(character-setup)=
+## Character Setup
+
+Drop a character into MkRender, for example a `.vrm` avatar from VRoid Studio, and the **Character Setup** window opens. It also opens by right-clicking a model with a skeleton in the **Assets** window and choosing **Set up as a character...**. Press **Set up** and the character gets:
+
+- **Animations**: when the file has none of its own, those of the project's figures and of `models/animations/starter_clips.glb`, fitted to its skeleton ({doc}`assets`).
+- **The toon look**: what an avatar brings is used as it is. Painted materials without one become toon materials, and the start scene gets the **Anime look** if it still has the light of a new project.
+- **Hair and clothes that swing**, a face that blinks, and a standing capsule as its **collision** shape, without the spread arms.
+- **A place in the game**: **In the game it is** lists the model settings of your project's `.tuning` files, such as **Player model**. Choose **Nobody yet (only for scenes)** to leave the game as it is.
+
+**The height of the game's body** is off at first, because it changes the rules of the game: recordings made before no longer play.
+
+Afterwards the window lists what was done and, under **Needs your hand**, what you have to look at yourself, such as a bone that wasn't recognized, a missing texture or a body of another height. **Undo setup** puts the changed files back, except those you changed since.
+
+The setup writes the model's `.import` file and your `.tuning` files, which you can go on editing. It writes no code, so a game whose code doesn't draw characters from a model setting needs that first. The templates **Empty** and **Rules in Luau** and the samples **Arena** and **Co-op third person** do. Racing has cars instead.
+
+The window also says what a `.vrm` file states about its license: whom to credit, and whether it forbids commercial use or passing it on.
+
 ## Checking the whole project
 
 **Check all scenes and prefabs** in the [View] menu lists what is wrong in any scene, prefab or cutscene of the project, not only in the open one: lines that would be dropped, missing files, broken prefab links, and cutscenes whose camera file or animation is missing. Click a line of a scene to open that scene and select the object it names. The check reads the files as saved, so save first.
@@ -461,6 +479,7 @@ In the Stats window, **RenderDoc capture** takes a frame when MkRender was start
 | `--check-prefabs <project>` | List broken links to prefabs and placed scenes, and scenes and prefabs that are behind. The exit code is 1 if there are any |
 | `--update-prefabs <project>` | Bring those scenes and prefabs up to date without a window |
 | `--merge <base> <ours> <theirs>` | Merge two people's changes to a scene into the second file (above) |
+| `--setup-character <model>` | Character Setup without a window, for the project of `--project`. A file from outside is copied into it first. `--character-slot <setting>` names the place in the game (`none`: no place) and `--dry-run` only lists what would be done. The exit code is 1 if it failed |
 | `--check-terrain <png\|scatter>` | The same for a heightmap or scatter file |
 | `--bake-probes`, `--grading-capture` | Bake every probe / save the grading capture once the scene is open |
 | `--editor-play` | Ask the running editor to play the scene once it is found |
