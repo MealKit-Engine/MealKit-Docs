@@ -7,6 +7,7 @@ Screens for development (performance numbers, cheat buttons, state views) are wr
 | Build | How |
 |---|---|
 | Development game (`build.bat`, `Debug`, `Profile`) | Press `F1` to show or hide the overlay (`--debug-ui` starts with it shown). The engine window "MealKit" shows average and worst frame time, simulation time, draw calls, network and audio numbers (the same numbers as the window title) |
+| Test build for a phone | `pwsh tools/ios_simulator.ps1 -DebugUi`, or `MEALKIT_PHONE_DEBUG_UI=1` in the environment of `build.ps1` for `IosSimulator`, `IosExport` and `AndroidExport`. Four fingers on the screen show or hide the overlay, a bar at the bottom: a tap on it shows the numbers and the **Console** button. Don't ship such a build |
 | Editor play mode | Always, as windows over the editor |
 | Release build (`build.bat Export`) | Not there: ImGui is not compiled in |
 
