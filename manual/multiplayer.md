@@ -22,14 +22,30 @@ sandbox.exe --help                   :: all options
 ```
 
 - Every player must run **the same game version** (the same simulation code, built for the same kind of platform) **with the same data** (scene, models, tuning, project settings, tables). Otherwise joining is refused and the player is told why: for example "Your game version differs from the host (yours 1.2 / host 1.3)" or "Your game data differs from the host: tuning". The version is shown on the title screen and in the lobby, and rooms of another version are marked in the join list.
-- To connect from another PC over UDP, allow `sandbox.exe` in the host's firewall, and set up port forwarding across the internet. With Steam neither is needed.
+- To connect from another PC over UDP, allow `sandbox.exe` in the host's firewall. Across the internet, see "Playing over the internet" below.
 - To test with several windows on one PC, use `--host --local` so the firewall prompt does not appear. Rooms hosted with `--local` are announced on 127.0.0.1 only, so other windows on the same PC still list them.
 - To make the input delay less noticeable, the example draws your own character ahead by the inputs it has sent but not yet run (only on your screen; the simulation is unchanged). Set `prediction.enabled` in `assets/view.tuning` to compare.
 - The **input delay** (time between pressing a key and the character moving, which hides the network round trip) is chosen by the host from the players' ping, between `inputDelayMinMs` (60) and `inputDelayMaxMs` (270) in `mealkit.project`, and follows the connection during the match. The lobby warns about players whose ping is above the maximum. `--delay <ms>` fixes it.
-- To try a match as it feels over the internet without a second PC, add `--net-lag 120 --net-jitter 30 --net-loss 2` to each window (added round trip time, extra random delay, dropped packets).
+- To try a match as it feels over the internet without a second PC, add `--net-lag 120 --net-jitter 30 --net-loss 2` to each window (added round trip time, extra random delay, dropped packets). In the editor, pick it under **Simulated network** in the play options ({doc}`editor`).
 - Rooms announce themselves on the local network every second while they wait in the lobby (UDP port 27199). The join screen lists rooms of the same game; a room with a different version or different game data is grayed out.
 
-Game controls in the example: `WASD` or a gamepad's left stick move, `Space` jump, left click push, right drag or right stick camera, wheel zoom, `F8` debug shockwave, `Enter` chat, `Esc` or `Start` pause menu, `V` vsync, `F12` screenshot. The bindings are in `assets/input.bindings` (see {doc}`input`).
+Game controls in the example: `WASD` or a gamepad's left stick move, `Space` jump, left click push, right drag or right stick camera, wheel zoom, `F8` debug shockwave (development builds only), `Enter` chat, `Esc` or `Start` pause menu, `V` vsync, `F12` screenshot. The bindings are in `assets/input.bindings` (see {doc}`input`).
+
+## Playing over the internet
+
+Players in different homes each sit behind a router that lets nobody in. Three ways lead past it:
+
+| Way | What players do | What you need |
+|---|---|---|
+| Epic Online Services ({ref}`eos`) | The host picks **Play online** and tells the others the six-digit **room code** | A free product in Epic's developer portal, and its SDK in your build. Players need no account |
+| Your own relay server ({ref}`browser-multiplayer`) | The host picks **Host a room** and tells the others the room code | A server that runs `tools/relay.py`. It also carries browser games |
+| Steam ({ref}`steamworks`) | The host invites friends in the Steam window | The Steamworks SDK, and for a release your own Steam app |
+
+With none of them a room is reached by address: that works on the same network, in a virtual network (VPN), or when the host forwards the game's UDP port in their router.
+
+- The lobby of the `screens` module shows the room code with a **Copy** button. In the join screen, the text field takes a code (`123456` or `123 456`) or an address.
+- A game with its own screens reads `ctx.match.roomCode()` (0: this room has no code) and passes what the player typed to `ctx.match.join(text)`. `joinsByCode()` says whether codes work in this build. When a room can't be opened or entered, `phase()` is `Ended` and `openFailure()` says which of the two it was.
+- When a relay is configured, codes are those of the relay, also in a build with Epic Online Services.
 
 ## Screen flow
 
@@ -238,8 +254,8 @@ Valve's terms do not allow the Steamworks SDK in the repository. Download it you
 
 Epic's terms do not allow the EOS SDK in the repository either. EOS lobbies and P2P work on every platform, so cross-play matches use EOS.
 
-1. Download the EOS SDK from https://dev.epicgames.com/portal and put the contents of its `SDK` folder at `third_party/eos/sdk` (`Include`, `Lib`, `Bin`).
-2. In the developer portal, create a product and a client (Peer2Peer policy). Write its five values into `third_party/eos/credentials.txt`, one per line:
+1. Download the EOS SDK (the C SDK) from https://dev.epicgames.com/portal and put the contents of its `SDK` folder (`Include`, `Lib`, `Bin`) at `third_party/eos/sdk` in your game project. Windows and Linux (x64) builds use it.
+2. In the developer portal, create a product. Under **Product Settings** > **Clients**, add a client with a new client policy of the type **Peer2Peer**. Write the five values shown under the SDK credentials of the product settings into the project's `third_party/eos/credentials.txt`, one per line:
    ```
    ProductId: ...
    SandboxId: ...
@@ -247,13 +263,15 @@ Epic's terms do not allow the EOS SDK in the repository either. EOS lobbies and 
    ClientId: ...
    ClientSecret: ...
    ```
-3. Run `build.bat EOS`. The build log shows `online backend EOS`, and `EOSSDK-Win64-Shipping.dll` is placed next to the executable.
-4. `build\windows\EOS\bin\sandbox.exe --steam` logs in (no Epic account, a device ID) and creates a lobby. The log shows a six-digit **lobby code**. On another PC, `sandbox.exe --steam-join <code>` joins it.
+3. Build the project as usual (`build.bat Export`, or **Build > Shipping Build** in the editor). The build log shows `online backend EOS`, and the SDK's library (`EOSSDK-Win64-Shipping.dll`, `libEOSSDK-Linux-Shipping.so`) is placed next to the executable. If a file is missing, the build goes on without Epic and a warning names the file.
+4. Start the exported game. In the menu, **Play online** creates a room, and the lobby shows its six-digit **room code**. On another PC, type the code in the join screen. Players need no Epic account: the game logs in with a device ID. From the command line, `<game>.exe --steam` opens such a room and `<game>.exe --steam-join <code>` enters it.
 
-- `third_party/eos/` is in `.gitignore`, so the client secret never goes into the repository. It is built into the game exe, as EOS expects for game clients.
+- `third_party/eos/` is in the `.gitignore` of new projects, so the client secret never goes into the repository. In a project made before engine 0.9.121, add the line `third_party/eos/` yourself. The secret is built into the game exe, as EOS expects for game clients.
+- The same two places in the engine folder (`third_party/eos/sdk`, `third_party/eos/credentials.txt`) count for every project that has no own copy, and for the engine's samples (`build.bat EOS`). The project's copy comes first. A project with its own `credentials.txt` uses Epic even when a Steamworks SDK is there.
+- The game starts without waiting for the login, so **Play online** appears a moment after the menu. Without internet it keeps trying and the button appears once the login works.
 - Two game processes on one PC are the same EOS user. Test joining with two PCs.
 - When the Steamworks SDK is also in `third_party/steamworks/sdk`, the EOS build logs in with the **Steam account** (a Steam web API ticket) and `I` opens the Steam invite window. A friend who accepts joins the EOS lobby by its code. The match itself always goes over EOS. This needs Steam under **Identity Providers** in the Epic developer portal (your Steam app ID and its publisher Web API key, so your own Steam app, not 480). Without it the log says `Steam login failed` and the game logs in with the device ID instead.
-- Login and lobby creation have been verified with SDK 1.19.2. Joining from a second PC has not been verified yet.
+- Login and lobby creation have been verified with SDK 1.19.2 on Windows. Joining from a second PC and the Linux build have only run against a stand-in for the SDK so far, not against Epic's service.
 
 ### Crossplay settings
 
@@ -298,7 +316,7 @@ python3 tools/relay.py --bind 0.0.0.0 --cert fullchain.pem --key privkey.pem  # 
 - Page address options: `?host` opens a room, `?room=<code>` joins one, `?autostart=<players>` starts the match when that many are in.
 - Web builds play with web builds and with Linux builds (see the next list). Windows and macOS builds are refused until their simulation has been compared with the browser's.
 - Desktop games use the relay when `game.relayNativeUrl` (a `ws://host:port` address, without TLS) is set, or when started with `--relay <address>`. With `--cert`, add `--plain-port 27021` to the relay for them; both ports share the rooms.
-- With that set, the desktop menu's **host a room** also opens a relay room: its code is in the window title and the host's first chat line. The join screen takes a six-digit code or an IP address as before, and `--host` without `--relay` still opens a direct room.
+- With that set, the desktop menu's **host a room** also opens a relay room: its code is in the lobby, the window title and the host's first chat line. The join screen takes a six-digit code or an IP address as before, and `--host` without `--relay` still opens a direct room.
 - A background tab keeps running (on a Web Worker's timer). A browser may still suspend or close background tabs to save memory or power, so the host keeps the tab in front when it can.
 
 ## Dedicated server

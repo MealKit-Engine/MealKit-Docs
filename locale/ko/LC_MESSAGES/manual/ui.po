@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 23:30+0000\n"
+"POT-Creation-Date: 2027-01-01 23:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -144,6 +144,9 @@ msgstr "`id <Penpot 도형 id>`(플러그인이 쓴다. 배치 비교가 이것�
 
 msgid "Colors are `#RRGGBB[AA]` or `$token` from the theme `assets/ui/theme.ui` (`color <name> #...`, `number <name> <value>`, [resources](#resources) and [styles](#styles)). Text with several styles uses numbered tags from the string table, `<1>...</1>`, styled by `span 1 ...`. Korean text breaks between syllables (`wrap syllable`, the default); `wrap word` breaks only at spaces. Characters missing from one font are taken from another font in `assets/fonts`. Files are reloaded within a quarter second when they change, also during play. Errors are logged as `file(line): ...`."
 msgstr "색은 `#RRGGBB[AA]` 또는 테마 `assets/ui/theme.ui`의 `$토큰`이다(`color <이름> #...`, `number <이름> <값>`, [리소스](#resources), 그리고 [스타일](#styles)). 여러 스타일 글자는 문자열 표의 번호 태그 `<1>...</1>`를 쓰고 `span 1 ...`로 꾸민다. 한글은 음절 사이에서 줄을 바꾸고(`wrap syllable`, 기본), `wrap word`는 공백에서만 바꾼다. 한 글꼴에 없는 글자는 `assets/fonts`의 다른 글꼴에서 가져온다. 파일이 바뀌면 플레이 중에도 0.25초 안에 다시 읽는다. 오류는 `파일(줄): ...`로 로그에 남는다."
+
+msgid "Indic scripts, Thai, Lao, Tibetan, Burmese and Khmer are shaped by HarfBuzz. MkUI and its preview always do; a game does when the engine is configured with `-DMKUI_HARFBUZZ=ON`, and then ships HarfBuzz's license. Put a font with those letters in `assets/fonts`. Thai wraps between letter clusters, not between words."
+msgstr "인도계 문자, 태국어, 라오어, 티베트어, 버마어, 크메르어는 HarfBuzz로 글자를 조합한다. MkUI와 그 미리보기는 항상 그렇게 하고, 게임은 엔진을 `-DMKUI_HARFBUZZ=ON`으로 구성했을 때 그렇게 하며 이때 HarfBuzz 라이선스를 함께 배포한다. 해당 글자가 있는 글꼴을 `assets/fonts`에 넣는다. 태국어는 단어가 아니라 글자 묶음 사이에서 줄을 바꾼다."
 
 msgid "A style is a named group of property lines, so a look that repeats is written once. Styles shared by every screen go in `assets/ui/theme.ui`; a style for one screen or component goes in its file, above the `board` line. A node takes styles with `style <name> [name...]`:"
 msgstr "스타일은 이름을 붙인 속성 줄 묶음이라서, 되풀이되는 모양을 한 번만 쓴다. 모든 화면이 함께 쓰는 스타일은 `assets/ui/theme.ui`에 두고, 화면이나 컴포넌트 하나에만 쓰는 스타일은 그 파일의 `board` 줄 위에 둔다. 노드는 `style <이름> [이름...]`으로 스타일을 가져온다:"
@@ -1443,8 +1446,8 @@ msgstr "`list <field>`"
 msgid "Repeats its first child for each item; inside, fields are looked up in the item first. Other children are only examples"
 msgstr "첫 자식을 항목마다 반복한다. 그 안에서는 필드를 항목에서 먼저 찾는다. 나머지 자식은 예시일 뿐이다"
 
-msgid "Mouse input over a widget or a filled panel does not reach the game. On screens with `navigation`, the input actions `ui.up`, `ui.down`, `ui.left`, `ui.right`, `ui.confirm` and `ui.back` move the focus to the nearest widget in that direction, change sliders and selects, and press buttons. The HUD has no `navigation`, so it never takes the movement keys."
-msgstr "위젯이나 채워진 판 위의 마우스 입력은 게임에 가지 않는다. `navigation`이 있는 화면에서는 입력 액션 `ui.up`, `ui.down`, `ui.left`, `ui.right`, `ui.confirm`, `ui.back`이 그 방향의 가장 가까운 위젯으로 포커스를 옮기고, 슬라이더와 선택 상자를 바꾸고, 버튼을 누른다. HUD에는 `navigation`이 없어 이동 키를 가져가지 않는다."
+msgid "Mouse input over a widget or a filled panel does not reach the game. On screens with `navigation`, the input actions `ui.up`, `ui.down`, `ui.left`, `ui.right`, `ui.confirm` and `ui.back` move the focus to the nearest widget in that direction, change sliders and selects, and press buttons. The HUD has no `navigation`, so it never takes the movement keys. While such a screen would use `ui.confirm`, the keys and gamepad buttons of that action do not reach the game's other actions until they are let go: pressing `A` to go on in a dialogue does not also jump (gamepad buttons from engine 0.9.117)."
+msgstr "위젯이나 채워진 판 위의 마우스 입력은 게임에 가지 않는다. `navigation`이 있는 화면에서는 입력 액션 `ui.up`, `ui.down`, `ui.left`, `ui.right`, `ui.confirm`, `ui.back`이 그 방향의 가장 가까운 위젯으로 포커스를 옮기고, 슬라이더와 선택 상자를 바꾸고, 버튼을 누른다. HUD에는 `navigation`이 없어 이동 키를 가져가지 않는다. 이런 화면이 `ui.confirm`을 쓰는 동안에는 그 액션의 키와 게임패드 버튼이 뗄 때까지 게임의 다른 액션에 가지 않는다. 대화를 넘기려고 `A`를 눌러도 점프하지 않는다(게임패드 버튼은 엔진 0.9.117부터)."
 
 msgid "**World UI**: a screen opened with `ctx.ui.openWorld(\"ui/nametag.ui\")` is a template. In `buildFrame` the game calls `ctx.ui.drawAt(template, worldPosition, viewModel)` for each name tag; the engine places it on the screen with the frame's camera and hides it behind the camera."
 msgstr "**월드 위 UI**: `ctx.ui.openWorld(\"ui/nametag.ui\")`로 연 화면은 템플릿이다. 게임이 `buildFrame`에서 이름표마다 `ctx.ui.drawAt(템플릿, 월드 위치, 뷰 모델)`을 부르면, 엔진이 그 프레임의 카메라로 화면 위치에 놓고 카메라 뒤면 숨긴다."
@@ -1471,115 +1474,58 @@ msgstr ""
 msgid "The project setting `uiImageStreaming` turns this off: the first frame that shows a picture then waits for it, as in the editor. `modelStreamBudgetMs` is the time per frame for pictures that are ready. SVG pictures and letters are still made at the moment they are first drawn."
 msgstr "프로젝트 설정 `uiImageStreaming`으로 끌 수 있습니다. 끄면 에디터에서처럼 그림을 처음 보여 주는 프레임이 그림을 기다립니다. `modelStreamBudgetMs`는 준비된 그림에 한 프레임에 쓰는 시간입니다. SVG 그림과 글자는 지금도 처음 그려질 때 만들어집니다."
 
+msgid "Video, portraits and minimaps the game draws"
+msgstr "게임이 그리는 영상, 초상화, 미니맵"
+
+msgid "`src live:<name>` shows a picture the game makes itself, such as a video's frames, a character portrait or a minimap. Give it each time it changes:"
+msgstr "`src live:<name>`은 영상 프레임, 캐릭터 초상화, 미니맵처럼 게임이 직접 만드는 그림을 보여 준다. 바뀔 때마다 건네준다:"
+
+msgid "ctx.ui.setPicture(\"portrait\", width, height, rgba); // straight alpha RGBA8, copied; 0 x 0 takes it away\n"
+msgstr "ctx.ui.setPicture(\"portrait\", width, height, rgba); // straight alpha RGBA8, copied; 0 x 0 takes it away\n"
+
+msgid "Until the game gives it, the place stays empty; MkUI shows a box there."
+msgstr "게임이 건네기 전에는 자리가 비어 있고, MkUI는 거기에 상자를 보여 준다."
+
+msgid "Confetti and sparkles"
+msgstr "색종이와 반짝이"
+
+msgid "A node with `particles` or `particleBurst` throws small pieces from its box. They are round, or the frame's `src` picture."
+msgstr "`particles`나 `particleBurst`가 있는 노드는 자기 상자에서 작은 조각을 뿌린다. 조각은 둥글거나 프레임의 `src` 그림이다."
+
+msgid ""
+"frame confetti\n"
+"  size 320 24\n"
+"  particleBurst 120          # at once, when it shows\n"
+"  particles 0 2.5            # a second, and how long each lives (a second number: at most that long)\n"
+"  particleSpeed 200 560      # least and most\n"
+"  particleDirection 0 90     # degrees clockwise from up, and the spread about it\n"
+"  particleGravity 0 520\n"
+"  particleSize 18 10         # at birth and at death\n"
+"  particleSpin -360 360\n"
+"  particleColor #FFD24D #FF4D6D00\n"
+"end\n"
+msgstr ""
+"frame confetti\n"
+"  size 320 24\n"
+"  particleBurst 120          # at once, when it shows\n"
+"  particles 0 2.5            # a second, and how long each lives (a second number: at most that long)\n"
+"  particleSpeed 200 560      # least and most\n"
+"  particleDirection 0 90     # degrees clockwise from up, and the spread about it\n"
+"  particleGravity 0 520\n"
+"  particleSize 18 10         # at birth and at death\n"
+"  particleSpin -360 360\n"
+"  particleColor #FFD24D #FF4D6D00\n"
+"end\n"
+
+msgid "A node has at most 500 at a time, and none with reduced motion. **Library** in MkUI has **Confetti** and **Sparkles** ready."
+msgstr "노드 하나에 한 번에 500개까지이고, 동작 줄이기에서는 나오지 않는다. MkUI의 **Library**에 **색종이**와 **반짝이**가 있다."
+
 msgid "Editing screens in MkUI"
 msgstr "MkUI에서 화면 편집하기"
 
 #, python-brace-format
-msgid "Screens are edited in the **MkUI Designer**, a separate tool from the MkUI repository (like the audio tool). Install it in `%LOCALAPPDATA%\\MealKit\\tools\\ui\\` or add its folder with a `toolPath` line ({doc}`tools`); it then appears in the **Tools** menu. In the editor, double-click a screen in **Assets** (or right-click it > **Open With > MkUI**) to open it, and the **Open MkUI** command opens the tool with the project. Saved screens reload in a running game at once."
-msgstr "화면은 MkUI 저장소의 별도 도구인 **MkUI Designer**에서 편집한다(오디오 도구와 같다). `%LOCALAPPDATA%\\MealKit\\tools\\ui\\`에 설치하거나 `toolPath` 줄로 그 폴더를 추가하면({doc}`tools`) **도구** 메뉴에 나온다. 에디터에서는 **에셋**의 화면을 더블클릭하면(또는 오른쪽 클릭 > **연결 프로그램 > MkUI**) 열리고, **MkUI 열기** 명령은 프로젝트를 연 채로 도구를 띄운다. 저장한 화면은 실행 중인 게임에 바로 다시 읽힌다."
-
-msgid "**Files, Tree, Source**: pick a screen; the tree and the source text edit the same file, with comments and order kept. **New screen** writes `ui/<name>.ui` with an empty 1920×1080 board."
-msgstr "**Files, Tree, Source**: 화면을 고른다. 트리와 소스 텍스트는 같은 파일을 고치며 주석과 순서가 유지된다. **New screen**은 빈 1920×1080 보드로 `ui/<name>.ui`를 만든다."
-
-msgid "**Preview**: draws the screen as the game does, at a chosen resolution and language. The wheel zooms, the middle button pans, `F` fits. Click a box to select it, drag it to move it, drag its handles to resize it. Guides snap it to the edges, centers and gaps of its neighbors and to its parent (`Ctrl` skips them, `Shift` snaps to 10 units instead). `Shift` or `Ctrl` + click, or a rectangle dragged from an empty place, selects several nodes to move together. With **Interact** on, buttons, sliders and inputs work and their actions are listed under **Problems**; the arrow keys, Enter and Esc or a gamepad move the focus. The row above the picture shows the selected button, toggle, slider or input in its Hover, Pressed, Focus, Disabled or On state."
-msgstr "**Preview**: 고른 해상도와 언어로 게임과 똑같이 화면을 그린다. 휠은 확대, 가운데 버튼은 이동, `F`는 맞춤이다. 상자를 클릭하면 선택, 끌면 이동, 핸들을 끌면 크기 변경이다. 가이드가 옆 노드의 가장자리, 가운데, 간격과 부모에 맞춰 준다(`Ctrl`은 가이드를 끄고, `Shift`는 대신 10 단위로 맞춘다). `Shift`나 `Ctrl` + 클릭, 또는 빈 곳에서 끈 사각형으로 노드를 여러 개 골라 함께 옮긴다. **Interact**를 켜면 버튼, 슬라이더, 입력이 동작하고 보낸 액션이 **Problems**에 나온다. 방향키, Enter, Esc나 게임패드로 포커스도 옮긴다. 그림 위 줄에서 고른 버튼, 토글, 슬라이더, 입력을 마우스 올림, 눌림, 포커스, 비활성, 켜짐 상태로 볼 수 있다."
-
-msgid "**Properties**: **Styles** picks the node's styles, and the rows show the value the node ends up with; editing a row writes the node's own line (a screen's own style blocks are edited in **Source**, theme styles in **Theme**). With several nodes selected a new value goes to all of them, and the buttons at the top align them or make their gaps equal. There are rows for position, width and height (Fixed, Fit content or Fill), the anchor (the edge or center a node outside a layout keeps its distance to, with stretch and scale), how a frame places its children (free, row, column or grid, with wrap, justify, align, gap and padding), fill and text color, corner radius, opacity, text content, size, font and alignment, the image file, and **Behaviour** (button, toggle, slider, list, scroll area or text input, with its action and field). Below them every line of the node as text."
-msgstr "**Properties**: **Styles**에서 노드의 스타일을 고른다. 각 줄은 노드에 결국 적용되는 값을 보여 주고, 고치면 노드 자신의 줄이 쓰인다(화면 자신의 스타일 블록은 **Source**에서, 테마 스타일은 **Theme**에서 고친다). 노드를 여러 개 고르면 새 값이 모두에 들어가고, 맨 위 버튼으로 줄을 맞추거나 간격을 같게 한다. 위치, 너비와 높이(Fixed, Fit content, Fill), 앵커(레이아웃 밖 노드가 거리를 유지할 가장자리나 가운데, 늘림과 스케일 포함), 프레임이 자식을 놓는 방식(자유, row, column, grid와 wrap, justify, align, gap, padding), 채우기와 글자색, 모서리 둥글기, 불투명도, 텍스트 내용·크기·폰트·정렬, 이미지 파일, **Behaviour**(버튼, 토글, 슬라이더, 리스트, 스크롤 영역, 텍스트 입력과 그 액션·필드) 줄이 있다. 그 아래에 노드의 모든 줄이 텍스트로 나온다."
-
-msgid "**Gradient fills** have a bar with their colors in **Properties**. Double-click the bar to add a color, drag a mark to move it, right-click a mark to remove it."
-msgstr "**그라디언트 채우기**는 **속성**에 색이 놓인 막대가 있다. 막대를 더블클릭하면 색이 추가되고, 표시를 끌면 옮겨지고, 오른쪽 클릭하면 지워진다."
-
-msgid "**Timeline** (beside **Problems**): the animations of the screen, with a row for each property. Drag a key to move it, double-click a row to add one, press `Delete` to remove it; its time, value and easing are in the row above. Drag the time line to see that moment on the selected node, or press play. Rename an animation in **Source**."
-msgstr "**Timeline**(**Problems** 옆): 화면의 애니메이션을 속성마다 한 줄로 보여 준다. 키를 끌면 옮겨지고, 줄을 더블클릭하면 키가 추가되고, `Delete`를 누르면 지워진다. 시간, 값, 이징은 위 줄에 있다. 시간선을 끌면 선택한 노드에서 그 순간을 볼 수 있고, 재생 버튼으로 재생한다. 애니메이션 이름은 **Source**에서 바꾼다."
-
-msgid "Under the settings are how long it waits, the action at its end and its path; the points of the path can be dragged in the preview, and a double click on the line adds one. Actions on the way have a row of their own."
-msgstr "설정 아래에는 기다리는 시간, 끝날 때 보낼 액션, 경로가 있다. 경로의 점은 미리보기에서 끌 수 있고, 선을 두 번 누르면 점이 생긴다. 도중에 보내는 액션은 따로 한 줄을 차지한다."
-
-msgid "**Whole screen** (the first button) puts every node that plays something when the screen opens under the other, on one time line. Drag a bar to let that node wait, or click it to see its keys below it."
-msgstr "**Whole screen**(첫 번째 버튼)은 화면이 열릴 때 움직이는 노드를 모두 한 시간선 위에 아래로 늘어놓는다. 막대를 끌면 그 노드가 기다렸다 시작하고, 누르면 아래에 키가 보인다."
-
-msgid "**Move to the theme** shares an animation with every screen; **Copy into this screen** makes one of the theme changeable here alone."
-msgstr "**Move to the theme**는 애니메이션을 모든 화면이 함께 쓰게 하고, **Copy into this screen**은 테마의 애니메이션을 이 화면에서만 바꿀 수 있게 복사한다."
-
-msgid "**Screen shapes**: the resolution list has an ultrawide screen, a tablet, a television and phones with a notch, each with its dpi and device; **View > Show covered edges** tints what they cover. Moving or resizing a node changes the `at` line that is active on the chosen screen. **View > Gamepad prompts** shows `<action:name>` as on a gamepad."
-msgstr "**화면 모양**: 해상도 목록에 울트라와이드 화면, 태블릿, TV, 노치가 있는 휴대폰이 있고 저마다 dpi와 기기가 정해져 있다. **View > Show covered edges**가 가려지는 곳에 색을 입힌다. 노드를 옮기거나 크기를 바꾸면 고른 화면에서 적용 중인 `at` 줄이 바뀐다. **View > Gamepad prompts**는 `<action:이름>`을 게임패드 기준으로 보여 준다."
-
-msgid "**Library**: Panel, Text, Image, Button, Toggle, Slider, Progress bar, Text input, List, Scroll area, Cooldown ring, Round picture, Item slots, Tooltip, Key prompt, Minimap, Tree, Table and the project's components. Click one to add it to the selection, or drag it onto the preview. **Make component** moves a selected frame to `ui/components/<name>.ui` and leaves a `use` in its place."
-msgstr "**Library**: Panel, Text, Image, Button, Toggle, Slider, Progress bar, Text input, List, Scroll area, Cooldown ring, Round picture, Item slots, Tooltip, Key prompt, Minimap, Tree, Table과 프로젝트의 컴포넌트. 클릭하면 선택한 곳에 추가하고, 미리보기로 끌어다 놓을 수도 있다. **Make component**는 선택한 프레임을 `ui/components/<name>.ui`로 옮기고 그 자리에 `use`를 남긴다."
-
-msgid "**Edit menu**: cut, copy, paste and duplicate (`Ctrl+X`, `C`, `V`, `D`) work in the tree and the preview, also from one screen to another; **Wrap in frame** (`Ctrl+G`) puts the selection in a new frame. Drag nodes in the tree to change their order or parent."
-msgstr "**편집 메뉴**: 잘라내기, 복사, 붙여넣기, 복제(`Ctrl+X`, `C`, `V`, `D`)는 트리와 미리보기에서 되고 다른 화면으로도 옮길 수 있다. **프레임으로 감싸기**(`Ctrl+G`)는 고른 노드를 새 프레임에 넣는다. 트리에서 노드를 끌면 순서나 부모가 바뀐다."
-
-msgid "**Theme**: the colors, numbers, shadows, styles, gradients, fonts and pictures of `ui/theme.ui`; the screen follows while you change them. The number at the end of a row shows how often it is used. Click it to see and open those places, to rename the entry in the theme and every screen, or to remove one nothing uses. Undoing a rename takes the old name back in all those files, until you open another screen. `Ctrl+S` saves the screen and the theme."
-msgstr "**Theme**: `ui/theme.ui`의 색, 숫자, 그림자, 스타일, 그라데이션, 글꼴, 그림. 고치는 동안 화면이 바로 따라온다. 줄 끝의 숫자는 쓰인 횟수다. 클릭하면 쓰는 곳을 보고 열거나, 테마와 모든 화면에서 이름을 바꾸거나, 아무도 쓰지 않는 항목을 지울 수 있다. 이름 바꾸기를 실행 취소하면 그 파일들 모두 옛 이름으로 돌아간다. 다른 화면을 열기 전까지 된다. `Ctrl+S`는 화면과 테마를 함께 저장한다."
-
-msgid "**Values**: fake view model values so lists and bound texts show (`art/ui/samples/<screen>.values`, not shipped). Pictures without a value show a placeholder box. A **value set** keeps the screen in one situation, such as a HUD during a chase: **+** saves the values on screen under a name (`<screen>.<set>.values`), and the list above the preview switches between them. **Everything on** shows every part of the screen at once. **From a running game** lists the games and editors playing this project; **Take values** copies the view model that game has bound to the screen, with the lists inside its rows, and **Follow** keeps doing it while the game runs. Names the game translates itself can differ per language: while the preview shows another language than the project's, **Own values in <language>** in that list keeps what you change for that language alone (`<screen>.<set>@<language>.values`). **Take picture** puts the running game, without its UI, behind the screen in the preview (`<screen>.png` beside the values); **View > Show the game behind it** hides it."
-msgstr "**Values**: 리스트와 바인딩된 텍스트가 보이도록 넣는 가짜 뷰모델 값(`art/ui/samples/<screen>.values`, 배포되지 않음). 값이 없는 그림은 자리 표시 상자로 보인다. **값 세트**는 추격 중인 HUD처럼 화면을 한 가지 상황으로 저장한 것이다. **+**는 지금 화면의 값을 이름을 붙여 저장하고(`<screen>.<set>.values`), 미리보기 위 목록에서 세트를 바꾼다. **모두 켜기**는 화면의 모든 부분을 한꺼번에 보여 준다. **From a running game**은 이 프로젝트를 실행 중인 게임과 에디터를 보여 준다. **Take values**는 그 게임이 이 화면에 바인딩한 뷰모델을 줄 안의 리스트까지 복사하고, **Follow**는 게임이 도는 동안 계속 복사한다. 게임이 직접 번역하는 이름은 언어마다 다를 수 있다. 미리보기가 프로젝트 언어가 아닌 언어일 때 그 목록의 **<언어> 전용 값**을 켜면, 바꾼 값이 그 언어에만 저장된다(`<screen>.<set>@<language>.values`). **게임 화면 가져오기**는 실행 중인 게임을 UI 없이 찍어 미리보기에서 화면 뒤에 깐다(값 옆의 `<screen>.png`). **보기 > 뒤에 게임 화면 보기**로 숨긴다."
-
-msgid "**View > Show gamepad focus** draws an arrow from each widget to the one every direction leads to. Widgets a gamepad can't get to or can't leave are red and listed under **Problems**; lead to them with `focusUp`, `focusDown`, `focusLeft` and `focusRight` lines. `MkUI.exe --focus-check --project <folder>` checks every screen without a window and fails when it finds one."
-msgstr "**보기 > 게임패드 포커스 보기**는 위젯마다 각 방향이 가리키는 위젯으로 화살표를 그린다. 게임패드로 갈 수 없거나 빠져나올 수 없는 위젯은 빨간색이고 **Problems**에도 나온다. `focusUp`, `focusDown`, `focusLeft`, `focusRight` 줄로 길을 이어 준다. `MkUI.exe --focus-check --project <folder>`는 창 없이 모든 화면을 검사하고, 그런 위젯이 있으면 실패한다."
-
-msgid "`MkUI.exe --theme-check --project <folder>` lists theme entries nothing uses and fails when a screen uses a name the theme doesn't have."
-msgstr "`MkUI.exe --theme-check --project <folder>`는 아무도 쓰지 않는 테마 항목을 보여 주고, 화면이 테마에 없는 이름을 쓰면 실패한다."
-
-msgid "`MkUI.exe --convert --project <folder>` rewrites `.ui` files of an older format version, those of the project's modules too; `--dry-run` only lists them. There is only version 1 so far, so it finds nothing to do yet. A game reads older files either way."
-msgstr "`MkUI.exe --convert --project <folder>`는 예전 형식 버전의 `.ui` 파일을 지금 버전으로 다시 쓴다. 프로젝트의 모듈에 있는 파일도 포함한다. `--dry-run`을 붙이면 목록만 보여 준다. 아직 버전이 1뿐이라 바꿀 것이 없다. 게임은 어느 쪽이든 예전 파일을 읽는다."
-
-msgid "Working across screens"
-msgstr "여러 화면에 걸친 작업"
-
-msgid "**Find** (`Ctrl+Shift+F`) finds a name, text, action or color in every screen and the theme, and replaces the ticked places at once, as one undo step."
-msgstr "**Find**(`Ctrl+Shift+F`)는 모든 화면과 테마에서 이름, 텍스트, 액션, 색을 찾고, 체크한 곳을 한 번에 바꾼다. 실행 취소 한 번으로 되돌린다."
-
-msgid "**Back** and **Forward** (`Alt+Left`, `Alt+Right`) go through the screens that were open. **Assets** shows pictures, screens and fonts with small pictures; drag one onto the preview."
-msgstr "**Back**과 **Forward**(`Alt+Left`, `Alt+Right`)로 열었던 화면을 오간다. **Assets**는 그림, 화면, 글꼴을 작은 그림과 함께 보여 준다. 하나를 미리보기로 끌어다 놓는다."
-
-msgid "**Paste look** (`Ctrl+Shift+V`) gives the selected nodes only the look of the copied one."
-msgstr "**Paste look**(`Ctrl+Shift+V`)은 복사한 노드의 모양만 선택한 노드에 입힌다."
-
-msgid "The eye and lock in a **Tree** row hide a node from the preview or keep the mouse off it. **View > Rulers and guides** adds your own guides. Neither changes the `.ui` file."
-msgstr "**Tree** 줄의 눈과 자물쇠는 노드를 미리보기에서 숨기거나 마우스가 지나치게 한다. **View > Rulers and guides**로 직접 가이드를 놓는다. 어느 것도 `.ui` 파일을 바꾸지 않는다."
-
-msgid "Screens that came with modules are listed under each module's name. Saving a change makes your own copy in `assets/ui`, and the module stays as it was."
-msgstr "모듈에 들어 있는 화면은 모듈 이름 아래에 나온다. 바꿔서 저장하면 `assets/ui`에 내 복사본이 생기고 모듈은 그대로다."
-
-msgid "**Show unsaved edits in the game** draws them in a running game before you save. When a file changed on disk while you have edits, **Put both together** merges them."
-msgstr "**Show unsaved edits in the game**은 저장하기 전의 편집을 실행 중인 게임에 그린다. 편집 중에 디스크의 파일이 바뀌면 **Put both together**가 둘을 합친다."
-
-msgid "Click tests"
-msgstr "클릭 테스트"
-
-msgid "In **Tests**, press the record button, use the screen in the preview and stop: what you pressed and the actions it sent are a test in `art/ui/tests`. `MkUI.exe --ui-test --project <folder>` runs them without a window and fails when one fails. `MkUI.exe --diff` and `--merge` compare and merge `.ui` files by nodes and properties."
-msgstr "**Tests**에서 녹화 버튼을 누르고 미리보기에서 화면을 써 본 다음 멈춘다. 누른 것과 보낸 액션이 `art/ui/tests`의 테스트가 된다. `MkUI.exe --ui-test --project <폴더>`는 창 없이 테스트를 돌리고 하나라도 실패하면 실패한다. `MkUI.exe --diff`와 `--merge`는 `.ui` 파일을 노드와 속성 단위로 비교하고 합친다."
-
-msgid "Checking how a screen looks"
-msgstr "화면이 어떻게 보이는지 확인"
-
-msgid "The **Checks** tab beside **Preview** shows the open screen in every resolution, language and value set at once. It marks texts that are cut or run over the edge of the screen, and at 1920 x 1080 texts that are small (under 18 pixels) or have too little contrast (WCAG AA: 4.5, or 3 from 24 pixels). Contrast is measured on the drawn screen; where the game shows through behind a text, the list gives the range it depends on instead of a problem. A panel or an outline makes such a text readable on any picture. Click a picture to see that view in **Preview**, or a problem to select its node. Right-click a problem and pick **Allow this** when it is meant to be like that. The limits are behind the button above the pictures; `art/ui/checks.txt` keeps them and what is allowed."
-msgstr "**Preview** 옆의 **Checks** 탭은 열린 화면을 모든 해상도, 언어, 값 세트로 한꺼번에 보여 준다. 잘리거나 화면 밖으로 나가는 글자를 표시하고, 1920 x 1080에서는 작은 글자(18픽셀 미만)와 대비가 부족한 글자(WCAG AA: 4.5, 24픽셀부터는 3)도 표시한다. 대비는 그려진 화면에서 잰다. 글자 뒤로 게임이 비치는 곳은 문제로 치지 않고, 게임 화면에 따라 달라지는 범위를 목록에 적는다. 판이나 외곽선을 넣으면 어떤 화면 위에서도 읽힌다. 그림을 클릭하면 그 상태가 **Preview**에 나오고, 문제를 클릭하면 해당 노드가 선택된다. 일부러 그렇게 만든 것이면 문제를 오른쪽 클릭해 **Allow this**를 고른다. 기준은 그림 위의 버튼에서 바꾸며, 기준과 허용한 것은 `art/ui/checks.txt`에 저장된다."
-
-msgid "**Changed pictures** compares the screen with its approved pictures (`art/ui/approved`, committed with the project, not shipped). **Compare** shows the approved picture, the screen now and the difference, and **Approve** accepts the screen as it is now. Each value set should have one picture in the game's language at 1920 x 1080; right-click another view to approve it too."
-msgstr "**Changed pictures**는 화면을 승인한 그림(`art/ui/approved`, 프로젝트와 함께 커밋하며 출시 파일에는 들어가지 않는다)과 비교한다. **Compare**는 승인한 그림, 지금 화면, 차이를 보여 주고, **Approve**는 지금 화면을 승인한다. 값 세트마다 게임 언어의 1920 x 1080 그림이 하나씩 있어야 하며, 다른 상태도 오른쪽 클릭으로 승인할 수 있다."
-
-msgid "The same checks run without a window, for example in CI, and fail when they find something:"
-msgstr "같은 검사를 창 없이, 예를 들어 CI에서 실행할 수 있다. 문제가 있으면 실패한다."
-
-msgid ""
-"MkUI.exe --layout-check --text-check --image-check --project <folder>\n"
-"MkUI.exe --image-check --approve --project <folder>\n"
-msgstr ""
-"MkUI.exe --layout-check --text-check --image-check --project <폴더>\n"
-"MkUI.exe --image-check --approve --project <폴더>\n"
-
-msgid "The second line approves every screen as it looks now. Changed pictures and their differences go to `build/ui-check`; a view without an approved picture is only listed."
-msgstr "둘째 줄은 모든 화면을 지금 모습대로 승인한다. 바뀐 그림과 차이는 `build/ui-check`에 저장된다. 승인한 그림이 없는 상태는 목록에만 나온다."
-
-msgid "Opening a screen from the command line"
-msgstr "명령줄에서 화면 열기"
-
-msgid "`MkUI.exe --project <folder> --file ui/menu.ui` opens a screen directly."
-msgstr "`MkUI.exe --project <folder> --file ui/menu.ui`는 화면을 바로 연다."
+msgid "Screens are edited in the **MkUI Designer**, the screen tool. Its page is {doc}`mkui`."
+msgstr "화면은 화면 도구 **MkUI Designer**에서 편집한다. 설명은 {doc}`mkui`에 있다."
 
 msgid "Checking screens while playing"
 msgstr "플레이 중 화면 확인"

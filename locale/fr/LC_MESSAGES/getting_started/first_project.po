@@ -1,0 +1,92 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit Engine package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit Engine 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-02 00:53+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Your first project"
+msgstr "Votre premier projet"
+
+#, python-brace-format
+msgid "Like Godot, MealKit has **one general-purpose editor** that opens many **game project folders**. See {doc}`../manual/projects` for what a project folder contains."
+msgstr "Comme Godot, MealKit propose **un seul éditeur généraliste** qui ouvre de nombreux **dossiers de projets de jeu**. Consultez {doc}`../manual/projects` pour savoir ce que contient un dossier de projet."
+
+msgid "Opening a project"
+msgstr "Ouvrir un projet"
+
+#, python-brace-format
+msgid "**MkEditor** starts on your recent projects and **Open folder...**. New projects are made in **MkManager**, a separate program that also installs engines and tools ({doc}`../manual/projects`); the editor's **File > New project...** opens it."
+msgstr "**MkEditor** s'ouvre sur vos projets récents et **Ouvrir un dossier...**. Les nouveaux projets se créent dans **MkManager**, un programme distinct qui installe aussi les moteurs et les outils ({doc}`../manual/projects`) ; la commande **Fichier > Nouveau projet...** de l'éditeur l'ouvre."
+
+msgid "Run `editor.bat` in the engine folder (Linux: `./editor.sh`; it builds the editor first if needed), or run `build\\windows\\Editor\\bin\\MkEditor.exe` (`build/linux/Editor/bin/MkEditor`) directly. Started without `--project`, the editor shows the start screen."
+msgstr "Exécutez `editor.bat` dans le dossier du moteur (Linux : `./editor.sh` ; il compile d'abord l'éditeur si nécessaire), ou lancez directement `build\\windows\\Editor\\bin\\MkEditor.exe` (`build/linux/Editor/bin/MkEditor`). Lancé sans `--project`, l'éditeur affiche l'écran de démarrage."
+
+msgid "The Manager offers New Project, Import, search and the language (Korean/English). New Project shows the templates with a picture and, for the example games, their version. Pick a genre above the example games to see only those. It takes the git address or folder of another sample repo (see below) and lists source modules to add. In the list you can star a project (favorites), click the icon, the name (= the exe name, `tools\\rename_project.ps1`) or the folder path (moves the folder) to change it, and double-click to open the project."
+msgstr "Le Manager propose Nouveau projet, Importer, la recherche et la langue (coréen/anglais). Nouveau projet présente les modèles avec une image et, pour les jeux d'exemple, leur version. Choisissez un genre au-dessus des jeux d'exemple pour n'afficher que ceux-là. Il accepte l'adresse git ou le dossier d'un autre dépôt d'exemple (voir ci-dessous) et liste les modules sources à ajouter. Dans la liste, vous pouvez marquer un projet d'une étoile (favoris), cliquer sur l'icône, le nom (= le nom de l'exe, `tools\\rename_project.ps1`) ou le chemin du dossier (déplace le dossier) pour le modifier, et double-cliquer pour ouvrir le projet."
+
+msgid "The icon you pick (`icon.png`, project setting `icon`) becomes the game exe icon in release builds. Without one, the MealKit icon is used."
+msgstr "L'icône que vous choisissez (`icon.png`, paramètre de projet `icon`) devient l'icône de l'exe du jeu dans les builds Release. Sans icône, celle de MealKit est utilisée."
+
+msgid "A project folder's `editor.bat` runs `MkEditor.exe --project <that folder>`. The engine repository's reference sample `samples/sandbox` opens with `editor.bat sample [scene]` (`./editor.sh sample [scene]` on Linux; open `samples/coop` the same way with `--project`)."
+msgstr "Le `editor.bat` d'un dossier de projet exécute `MkEditor.exe --project <that folder>`. L'exemple de référence du dépôt du moteur, `samples/sandbox`, s'ouvre avec `editor.bat sample [scene]` (`./editor.sh sample [scene]` sous Linux ; ouvrez `samples/coop` de la même façon avec `--project`)."
+
+msgid "Creating a project from the command line"
+msgstr "Créer un projet en ligne de commande"
+
+msgid ""
+"powershell -ExecutionPolicy Bypass -File tools\\new_project.ps1 -Name MyGame          # → <workspace>\\games\\MyGame (the `games` folder beside the engine folder)\n"
+"powershell -ExecutionPolicy Bypass -File tools\\new_project.ps1 -Name MyGame -Path E:\\Games\n"
+"powershell -ExecutionPolicy Bypass -File tools\\new_project.ps1 -Name MyGame -Template empty\n"
+msgstr ""
+"powershell -ExecutionPolicy Bypass -File tools\\new_project.ps1 -Name MyGame          # → <workspace>\\games\\MyGame (le dossier `games` à côté du dossier du moteur)\n"
+"powershell -ExecutionPolicy Bypass -File tools\\new_project.ps1 -Name MyGame -Path E:\\Games\n"
+"powershell -ExecutionPolicy Bypass -File tools\\new_project.ps1 -Name MyGame -Template empty\n"
+
+msgid "`-Template` picks the starting point (the editor's Create New Project window has the same choice):"
+msgstr "`-Template` choisit le point de départ (la fenêtre Créer un nouveau projet de l'éditeur propose le même choix) :"
+
+msgid "`arena` (default) copies the example game's code and `assets/`: a physics party versus game with AI, boxes, jump pads and cutscenes."
+msgstr "`arena` (par défaut) copie le code et le dossier `assets/` du jeu d'exemple : un party game compétitif basé sur la physique, avec IA, caisses, plateformes de saut et cinématiques."
+
+msgid "`coop` copies the co-op third person example the same way."
+msgstr "`coop` copie de la même façon l'exemple coopératif à la troisième personne."
+
+msgid "`racing` copies the racing example: laps on a track drawn from a scene path, two cars and a motorbike, computer drivers and boost pads."
+msgstr "`racing` copie l'exemple de course : des tours sur une piste tracée à partir d'un chemin de scène, deux voitures et une moto, des pilotes contrôlés par l'ordinateur et des zones d'accélération."
+
+msgid "A git address or folder of another sample repo (for example `-Template https://github.com/MealKit-Engine/sample-coop`) copies that sample like `arena`. A git address uses the repo's newest `v*` tag."
+msgstr "L'adresse git ou le dossier d'un autre dépôt d'exemple (par exemple `-Template https://github.com/MealKit-Engine/sample-coop`) copie cet exemple comme `arena`. Une adresse git utilise le tag `v*` le plus récent du dépôt."
+
+#, python-brace-format
+msgid "`empty` starts with one character per player on a floor and goes straight into the match: no menus, no countdown, no rounds. `empty2d` is the same as a side view on a plane, drawn with pixel-art sprites (a character that idles and runs, platforms) with pixel snapping on. `empty` and `rules` start with the anime look: neutral tone mapping, so toon and VRM models keep their painted colors. For a realistic game, set **Tone mapping** to **AgX** in MkRender's **Environment** window ({doc}`../manual/scene_editor`)."
+msgstr "`empty` démarre avec un personnage par joueur sur un sol et entre directement dans la partie : pas de menus, pas de compte à rebours, pas de manches. `empty2d` est identique, en vue de côté sur un plan, dessiné avec des sprites en pixel art (un personnage au repos et en course, des plateformes), avec l'alignement sur les pixels activé. `empty` et `rules` démarrent avec le style anime : tone mapping neutre, pour que les modèles toon et VRM gardent leurs couleurs peintes. Pour un jeu réaliste, réglez **Tone mapping** sur **AgX** dans la fenêtre **Environnement** de MkRender ({doc}`../manual/scene_editor`)."
+
+#, python-brace-format
+msgid "`-Modules` adds source modules at once ({doc}`../manual/modules`): `screens` (title, menu, lobby, pause and results screens), `matchflow` (waiting, start countdown, rounds and results) and `camrig` (orbit and zoom, a 2D follow camera), for example `-Modules screens,matchflow`. Each module's `docs/index.md` shows the few lines that connect it to your game. The example games already use all three."
+msgstr "`-Modules` ajoute plusieurs modules sources d'un coup ({doc}`../manual/modules`) : `screens` (écrans de titre, de menu, de salon, de pause et de résultats), `matchflow` (attente, compte à rebours de départ, manches et résultats) et `camrig` (orbite et zoom, caméra de suivi 2D), par exemple `-Modules screens,matchflow`. Le fichier `docs/index.md` de chaque module montre les quelques lignes qui le relient à votre jeu. Les jeux d'exemple utilisent déjà les trois."
+
+msgid "Both fill in the files from `templates/project` (`mealkit.project`, `CMakeLists.txt`, `build.bat`, `build.ps1`, `editor.bat`, `README.md`, `CLAUDE.md`, `AGENTS.md`, `docs/AGENT_NOTES.md`), and `mealkit.project` records the template in `templateName`. `tools/ide.ps1` then writes `.vscode/` and `.clangd` for your OS. `CLAUDE.md` (and `AGENTS.md`, for agents other than Claude Code, which points to it) holds the commands, ten core rules and a \"when doing X, read Y\" table; the detailed rules are in `docs/AGENT_NOTES.md`. For a project made from an example game, `.mealkit-template` also records which sample, version and commit it came from, and `upgrade_project.ps1 -Source` shows the old and the new version. The example games `arena`, `coop` and `racing` live in their own repos (`sample-sandbox`, `sample-coop`, `sample-racing`). If the engine's `samples/` folder does not have them yet, `new_project.ps1` fetches the version the engine pins (`tools\\sample.ps1 sync`). The engine location is the `engine` line in the project's `mealkit.project`, and the engine's `tools\\build.ps1` does the actual build (`build.bat` on Windows, `pwsh build.ps1` on Linux and macOS). The project's `CMakeLists.txt` includes `cmake/MealKit.cmake` and creates the game exe, the game DLL and the release target with a single `mealkit_add_game(...)`."
+msgstr "Les deux remplissent les fichiers à partir de `templates/project` (`mealkit.project`, `CMakeLists.txt`, `build.bat`, `build.ps1`, `editor.bat`, `README.md`, `CLAUDE.md`, `AGENTS.md`, `docs/AGENT_NOTES.md`), et `mealkit.project` enregistre le modèle dans `templateName`. `tools/ide.ps1` écrit ensuite `.vscode/` et `.clangd` pour votre système d'exploitation. `CLAUDE.md` (ainsi que `AGENTS.md`, destiné aux agents autres que Claude Code, qui y renvoie) contient les commandes, dix règles fondamentales et un tableau « pour faire X, lire Y » ; les règles détaillées se trouvent dans `docs/AGENT_NOTES.md`. Pour un projet créé à partir d'un jeu d'exemple, `.mealkit-template` enregistre aussi l'exemple, la version et le commit d'origine, et `upgrade_project.ps1 -Source` affiche l'ancienne et la nouvelle version. Les jeux d'exemple `arena`, `coop` et `racing` ont leurs propres dépôts (`sample-sandbox`, `sample-coop`, `sample-racing`). Si le dossier `samples/` du moteur ne les contient pas encore, `new_project.ps1` récupère la version figée par le moteur (`tools\\sample.ps1 sync`). L'emplacement du moteur est indiqué par la ligne `engine` du `mealkit.project` du projet, et c'est le `tools\\build.ps1` du moteur qui effectue le build proprement dit (`build.bat` sous Windows, `pwsh build.ps1` sous Linux et macOS). Le `CMakeLists.txt` du projet inclut `cmake/MealKit.cmake` et crée l'exe du jeu, la DLL du jeu et la cible de la version finale avec un seul `mealkit_add_game(...)`."
+
+msgid "Upgrading a project"
+msgstr "Mettre à niveau un projet"
+
+#, fuzzy
+msgid "The engine version is in the engine's `VERSION` file. When the project template changes, the version goes up, and the editor suggests upgrading a project when it opens one. `tools\\upgrade_project.ps1 -Project <folder>` replaces only template files you have not changed (tracked by hashes in `.mealkit-template`) and leaves your changed files next to the new version as `.new`. It also updates the engine modules in the project's `modules/` to the engine's versions, because older copies may not build against a newer engine; files you changed in them are kept the same way, and `-KeepModules` leaves the modules as they are."
+msgstr "La version du moteur figure dans le fichier `VERSION` du moteur. Quand le modèle de projet change, la version augmente, et l'éditeur propose de mettre à niveau un projet à son ouverture. `tools\\upgrade_project.ps1 -Project <folder>` ne remplace que les fichiers du modèle que vous n'avez pas modifiés (suivis par des hachages dans `.mealkit-template`) et place la nouvelle version, en `.new`, à côté de vos fichiers modifiés."
+

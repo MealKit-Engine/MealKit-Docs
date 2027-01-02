@@ -24,7 +24,7 @@ There are three sorts of system:
 
 ## Putting parts on a kind
 
-In MkRender, open the **Composition** window: pick a kind, **add** a system, set its numbers. The file `assets/game.compose` is written at once. Or add a ready-made set with a kit: press its button under **Kits** on the editor's **Data > Composition** page, or run
+In MkRender, open the **Composition** window (**View > Panels > Composition**): pick a kind, **add** a system, set its numbers. The file `assets/game.compose` is written at once. Or add a ready-made set with a kit: press its button under **Kits** on the editor's **Data > Composition** page, or run
 
 ```bash
 pwsh tools/kit.ps1 list
@@ -86,6 +86,8 @@ amount 4
 `with` is the name after `===`. `from` is the name in `<<event ...>>`.
 
 With several players everyone sees the same conversation. Any of them can go on or choose, and the first press counts. `lineTime` and `choiceTime` under `use dialogue` let it go on by itself, so a match never waits for a player who is away.
+
+From module `dialogue` 0.7.0 the speakers can have pictures. Declare them before the first `===` (`portrait Guard = textures/portraits/guard.png`, another for a look: `portrait Guard [angry] = ...`) and pick one on a line with `<<face angry>>` or `<<pose wave>>`. The pictures stand above the box, and from `dialogue` 0.7.4 they leave the top corners of the screen to the HUD. A picture with a transparent background can be made from a 3D model with {doc}`MkEditor --portrait <../reference/command_line>` (engine 0.9.117). The box also has a **Log** of what was said and a **Skip** button that goes to the next choice. The module's own documentation has the rules.
 
 ## Quests
 

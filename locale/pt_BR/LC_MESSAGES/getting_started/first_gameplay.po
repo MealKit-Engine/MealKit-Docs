@@ -1,0 +1,177 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit Engine package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit Engine 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 15:33+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: pt_BR\n"
+"Language-Team: pt_BR <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Your first gameplay change"
+msgstr "Sua primeira mudança de gameplay"
+
+#, python-brace-format
+msgid "This tutorial adds a **double jump** to a project made from the example ({doc}`first_project`). It goes through every place a rule touches: a tuning value, state fields, a system function, the editor, and the determinism checks. How these parts fit together is explained in {doc}`../manual/game_code`."
+msgstr "Este tutorial adiciona um **pulo duplo** a um projeto criado a partir do exemplo ({doc}`first_project`). Ele passa por todos os lugares que uma regra afeta: um valor de ajuste, campos de estado, uma função de sistema, o editor e as verificações de determinismo. Como essas partes se encaixam é explicado em {doc}`../manual/game_code`."
+
+#, python-brace-format
+msgid "Open the project in the editor (`editor.bat` in the project folder) and the project folder in VS Code ({doc}`workflow`)."
+msgstr "Abra o projeto no editor (`editor.bat` na pasta do projeto) e a pasta do projeto no VS Code ({doc}`workflow`)."
+
+msgid "1. Add a tuning value"
+msgstr "1. Adicione um valor de ajuste"
+
+#, python-brace-format
+msgid "How many extra jumps a character gets in the air is a game rule, so it goes in the tuning, not in code ({doc}`../manual/assets`, \"Where numbers go\"). In `source/sim/Tuning.h`, add a field next to the other movement values:"
+msgstr "Quantos pulos extras um personagem tem no ar é uma regra do jogo, então vai nos ajustes, não no código ({doc}`../manual/assets`, \"Onde ficam os números\"). Em `source/sim/Tuning.h`, adicione um campo ao lado dos outros valores de movimento:"
+
+#, python-brace-format
+msgid ""
+"MEALKIT_FIELD(mealkit::sim::MoveTuning, move, {}, \"Movement\");\n"
+"MEALKIT_FIELD(mealkit::u32, airJumps, 1, \"Air jumps\");\n"
+msgstr ""
+"MEALKIT_FIELD(mealkit::sim::MoveTuning, move, {}, \"Movement\");\n"
+"MEALKIT_FIELD(mealkit::u32, airJumps, 1, \"Air jumps\");\n"
+
+msgid "The last argument is the label the editor shows. `assets/game.tuning` does not need to change: a value missing from the file uses the default in the declaration."
+msgstr "O último argumento é o rótulo que o editor mostra. `assets/game.tuning` não precisa mudar: um valor ausente no arquivo usa o padrão da declaração."
+
+msgid "2. Add state fields"
+msgstr "2. Adicione campos de estado"
+
+msgid "The simulation must remember two things from one tick to the next: how many air jumps are left, and whether jump was already held on the last tick (so holding the key does not spend every air jump at once). Values that live across ticks are state, so they are declared with `MEALKIT_FIELD` in the pawn, in `source/sim/World.h`:"
+msgstr "A simulação precisa lembrar duas coisas de um tick para o outro: quantos pulos no ar restam e se o pulo já estava pressionado no tick anterior (para que segurar a tecla não gaste todos os pulos no ar de uma vez). Valores que persistem entre ticks são estado, por isso são declarados com `MEALKIT_FIELD` no peão, em `source/sim/World.h`:"
+
+#, python-brace-format
+msgid ""
+"MEALKIT_STRUCT(Pawn) {\n"
+"    // ...\n"
+"    MEALKIT_FIELD(mealkit::sim::Mover, mover, {}, \"Movement\");\n"
+"    MEALKIT_FIELD(u32, airJumpsLeft, 0, \"Air jumps left\");\n"
+"    MEALKIT_FIELD(bool, jumpHeld, false, \"Jump held\");\n"
+"    // ...\n"
+"};\n"
+msgstr ""
+"MEALKIT_STRUCT(Pawn) {\n"
+"    // ...\n"
+"    MEALKIT_FIELD(mealkit::sim::Mover, mover, {}, \"Movement\");\n"
+"    MEALKIT_FIELD(u32, airJumpsLeft, 0, \"Air jumps left\");\n"
+"    MEALKIT_FIELD(bool, jumpHeld, false, \"Jump held\");\n"
+"    // ...\n"
+"};\n"
+
+msgid "A plain member without `MEALKIT_FIELD` would compile and even seem to work, but it would be missing from the state hash, rewind and the shadow simulation, so desyncs it causes could not be found."
+msgstr "Um membro comum sem `MEALKIT_FIELD` compilaria e até pareceria funcionar, mas ficaria de fora do hash de estado, do rewind e da simulação sombra, então as dessincronizações causadas por ele não poderiam ser encontradas."
+
+msgid "3. Change the system function"
+msgstr "3. Altere a função de sistema"
+
+#, python-brace-format
+msgid "Moving is in `movePawn` in `source/sim/Pawns.cpp`: it hands the intent to the engine's `move()`, which does the ground jump for every movement mode ({doc}`../manual/game_code`, \"Character movement modes\"). Add the air jump just before that call:"
+msgstr "A movimentação está em `movePawn`, em `source/sim/Pawns.cpp`: ela passa a intenção para o `move()` da engine, que faz o pulo a partir do chão em todos os modos de movimento ({doc}`../manual/game_code`, \"Modos de movimento de personagens\"). Adicione o pulo no ar logo antes dessa chamada:"
+
+#, python-brace-format
+msgid ""
+"const bool jumpPressed = intent.move.jump && !p.jumpHeld; // pressed this tick, not held from the last one\n"
+"p.jumpHeld = intent.move.jump;\n"
+"if (p.mover.grounded) {\n"
+"    p.airJumpsLeft = t.airJumps;\n"
+"} else if (jumpPressed && p.airJumpsLeft > 0) {\n"
+"    --p.airJumpsLeft;\n"
+"    Vec3 v = mealkit::sim::moverVelocity(world.physics, p.mover);\n"
+"    v.y = t.move.jumpSpeed;\n"
+"    mealkit::sim::setMoverVelocity(world.physics, p.mover, v);\n"
+"    world.events.push(makeEvent(EventKind::Jump, player, p.position, 0.0f));\n"
+"}\n"
+msgstr ""
+"const bool jumpPressed = intent.move.jump && !p.jumpHeld; // pressionado neste tick, não mantido desde o anterior\n"
+"p.jumpHeld = intent.move.jump;\n"
+"if (p.mover.grounded) {\n"
+"    p.airJumpsLeft = t.airJumps;\n"
+"} else if (jumpPressed && p.airJumpsLeft > 0) {\n"
+"    --p.airJumpsLeft;\n"
+"    Vec3 v = mealkit::sim::moverVelocity(world.physics, p.mover);\n"
+"    v.y = t.move.jumpSpeed;\n"
+"    mealkit::sim::setMoverVelocity(world.physics, p.mover, v);\n"
+"    world.events.push(makeEvent(EventKind::Jump, player, p.position, 0.0f));\n"
+"}\n"
+
+msgid "The rule reads only the state, the tuning and this tick's input (`intent`), so every peer computes the same result. `setMoverVelocity` works the same whichever movement mode the body uses."
+msgstr "A regra lê apenas o estado, os ajustes e a entrada deste tick (`intent`), então todos os peers calculam o mesmo resultado. `setMoverVelocity` funciona da mesma forma, seja qual for o modo de movimento usado pelo corpo."
+
+#, python-brace-format
+msgid "The air jump pushes the same `Jump` tick event as a ground jump, so the jump sound and effects from the feedback file play with no view code. To give it its own sound, add a kind to `MEALKIT_ENUM(EventKind, ...)` and a reaction for it in the Feedback panel ({doc}`../manual/sound`)."
+msgstr "O pulo no ar dispara o mesmo evento de tick `Jump` que um pulo do chão, então o som de pulo e os efeitos do arquivo de realimentação tocam sem nenhum código de view. Para dar a ele um som próprio, adicione um tipo a `MEALKIT_ENUM(EventKind, ...)` e uma reação para ele no painel Realimentação ({doc}`../manual/sound`)."
+
+msgid "AI characters go through the same `movePawn`, so they follow the new rule too."
+msgstr "Os personagens de IA passam pelo mesmo `movePawn`, então também seguem a nova regra."
+
+msgid "4. Build and try it in the editor"
+msgstr "4. Compile e teste no editor"
+
+msgid "Press `Ctrl+R` in the editor (or `Ctrl+Shift+B` in VS Code). The game code is rebuilt and swapped in without closing the editor. Before the build, **SimCheck** checks `sim/`; if a rule is broken, the build stops with `error SIMnnn` and the line."
+msgstr "Pressione `Ctrl+R` no editor (ou `Ctrl+Shift+B` no VS Code). O código do jogo é recompilado e substituído sem fechar o editor. Antes do build, o **SimCheck** verifica `sim/`; se uma regra for violada, o build para com `error SIMnnn` e a linha."
+
+msgid "Open the Tuning panel: \"Air jumps\" is on the Game page (open Tuning from **Assets > Data**)."
+msgstr "Abra o painel Ajustes: \"Air jumps\" está na página Jogo (abra Ajustes em **Assets > Dados**)."
+
+msgid "Press `F5` to play and press `Space` twice: the second jump happens in the air."
+msgstr "Pressione `F5` para jogar e pressione `Space` duas vezes: o segundo pulo acontece no ar."
+
+msgid "Open **Window > Simulation State** and look at a pawn: `Air jumps left` counts down in the air and comes back on landing. Pause play mode and step one tick at a time to watch it change."
+msgstr "Abra **Janela > Estado da simulação** e observe um peão: `Air jumps left` diminui no ar e volta ao aterrissar. Pause o modo de jogo e avance um tick por vez para vê-lo mudar."
+
+msgid "Change \"Air jumps\" to 2 in the Tuning panel. During solo play the change applies at once; the panel's Save button writes it to `assets/game.tuning`."
+msgstr "Mude \"Air jumps\" para 2 no painel Ajustes. No jogo solo, a mudança vale na hora; o botão Salvar do painel grava em `assets/game.tuning`."
+
+msgid "5. Check determinism"
+msgstr "5. Verifique o determinismo"
+
+msgid "Build the release game (`build.bat` in the project folder) and run the one-process check:"
+msgstr "Compile o jogo em Release (`build.bat` na pasta do projeto) e execute a verificação em um único processo:"
+
+msgid "build\\windows\\Release\\bin\\<name>.exe --bot --exit-tick 900 --shadow --rewind-test --vsync 0\n"
+msgstr "build\\windows\\Release\\bin\\<name>.exe --bot --exit-tick 900 --shadow --rewind-test --vsync 0\n"
+
+msgid "It must print `SHADOW ok` and `REWIND ok`. Then run the multiplayer test with several peers from the engine folder:"
+msgstr "Deve imprimir `SHADOW ok` e `REWIND ok`. Depois, execute o teste multiplayer com vários peers a partir da pasta da engine:"
+
+msgid "powershell -ExecutionPolicy Bypass -File tools\\mp_test.ps1 -Exe <project>\\build\\windows\\Release\\bin\\<name>.exe -Clients 3 -Ticks 900\n"
+msgstr "powershell -ExecutionPolicy Bypass -File tools\\mp_test.ps1 -Exe <project>\\build\\windows\\Release\\bin\\<name>.exe -Clients 3 -Ticks 900\n"
+
+msgid "It must print `PASS`."
+msgstr "Deve imprimir `PASS`."
+
+msgid "What changed for players"
+msgstr "O que muda para os jogadores"
+
+#, python-brace-format
+msgid "The new tuning value is part of the **content hash**, and the changed `sim/` code changes the **simulation version**. A player with an older build or older data is refused when joining, with the reason (see {doc}`../manual/multiplayer`)."
+msgstr "O novo valor de ajuste faz parte do **hash de conteúdo**, e o código alterado em `sim/` muda a **versão da simulação**. Um jogador com um build ou dados mais antigos é recusado ao entrar, com o motivo (consulte {doc}`../manual/multiplayer`)."
+
+msgid "Input recordings made before the change no longer replay the same match. If the project keeps recordings for checks, record them again."
+msgstr "Gravações de entrada feitas antes da mudança não reproduzem mais a mesma partida. Se o projeto mantém gravações para verificações, grave-as novamente."
+
+msgid "Next steps"
+msgstr "Próximos passos"
+
+#, python-brace-format
+msgid "Show the remaining air jumps on the HUD: add a field to the HUD view model and bind it in `assets/ui/hud.ui` ({doc}`../manual/ui`)."
+msgstr "Mostre no HUD os pulos no ar restantes: adicione um campo ao view model do HUD e vincule-o em `assets/ui/hud.ui` ({doc}`../manual/ui`)."
+
+#, python-brace-format
+msgid "Give each character body its own number of air jumps: add a column to the bodies table and read it with `bodyOf(world, player)` instead of the tuning value ({doc}`../manual/assets`, \"Definition tables\")."
+msgstr "Dê a cada corpo de personagem seu próprio número de pulos no ar: adicione uma coluna à tabela de corpos e leia-a com `bodyOf(world, player)` em vez do valor de ajuste ({doc}`../manual/assets`, \"Tabelas de definição\")."
+

@@ -1,0 +1,91 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit Engine package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit Engine 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 15:33+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_TW\n"
+"Language-Team: zh_TW <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Workflow (VS Code + editor)"
+msgstr "工作流程（VS Code + 編輯器）"
+
+msgid "Work in the **game project folder** when making a game, and in the engine folder when changing the engine."
+msgstr "製作遊戲時在 **遊戲專案資料夾** 中作業，修改引擎時在引擎資料夾中作業。"
+
+msgid "**Open the editor**: the project's `editor.bat`, or the project manager. The first time takes a few minutes while the engine editor and the game code are built."
+msgstr "**開啟編輯器** ：使用專案的 `editor.bat` 或專案管理器。第一次開啟需要幾分鐘，用來建置引擎編輯器和遊戲程式碼。"
+
+msgid "**Open the project folder in VS Code** (keep the editor open). When VS Code suggests the recommended extension (C/C++), install it. The project's `.vscode/` and `.clangd` are written for your OS by the engine's `tools/ide.ps1` when the project is created; run `pwsh -NoProfile -File <engine>/tools/ide.ps1 -Project <folder>` to write them again (a file you edited is kept and the new text goes to `<name>.new`)."
+msgstr "**在 VS Code 中開啟專案資料夾** （編輯器保持開啟）。當 VS Code 建議安裝推薦的擴充功能（C/C++）時，請安裝它。專案的 `.vscode/` 與 `.clangd` 是在建立專案時由引擎的 `tools/ide.ps1` 依你的作業系統寫入的；執行 `pwsh -NoProfile -File <engine>/tools/ide.ps1 -Project <folder>` 可重新寫入（你編輯過的檔案會保留，新內容寫到 `<name>.new`）。"
+
+msgid "Split the work like this:"
+msgstr "工作可以這樣分配："
+
+msgid "What you want to do"
+msgstr "想做的事"
+
+msgid "Where"
+msgstr "在哪裡做"
+
+msgid "Lay out the map (boxes, models, spawn points, lighting and fog)"
+msgstr "配置地圖（箱子、模型、出生點、光照與霧）"
+
+msgid "Editor → `Ctrl+S` saves `assets/scenes/*.scene`"
+msgstr "編輯器 → `Ctrl+S` 儲存 `assets/scenes/*.scene`"
+
+msgid "Game rules (movement, jumping, pushing, physics)"
+msgstr "遊戲規則（移動、跳躍、推擠、物理）"
+
+msgid "VS Code → the project's `source/sim/` (in the engine example, `samples/sandbox/sim/`). One file per system, run order in `World::step()`"
+msgstr "VS Code → 專案的 `source/sim/`（在引擎範例中為 `samples/sandbox/sim/`）。每個系統一個檔案，執行順序見 `World::step()`"
+
+msgid "Camera, controls, what is drawn on screen"
+msgstr "攝影機、操控方式、畫面上繪製的內容"
+
+msgid "VS Code → the project's `source/view/` (one match is run by `source/app/GameSession.cpp`)"
+msgstr "VS Code → 專案的 `source/view/`（單場對戰由 `source/app/GameSession.cpp` 執行）"
+
+msgid "Add engine or editor features"
+msgstr "新增引擎或編輯器功能"
+
+msgid "VS Code → `engine/` (core), `editor/` (MkEditor) or `modules/<name>/` (engine modules) in the engine folder → `build.bat Editor` (close the editor first)"
+msgstr "VS Code → 引擎資料夾中的 `engine/`（核心）、`editor/`（MkEditor）或 `modules/<name>/`（引擎模組）→ `build.bat Editor`（先關閉編輯器）"
+
+msgid "Make the game for release"
+msgstr "製作發行版遊戲"
+
+msgid "Editor → Build → Release Build (`Ctrl+B`) → `export/<os>/<game>/`"
+msgstr "編輯器 → 建置 → 發行版建置（`Ctrl+B`）→ `export/<os>/<game>/`"
+
+msgid "Make 3D models"
+msgstr "製作 3D 模型"
+
+msgid "Blender → export glTF (.glb) into `assets/models/`"
+msgstr "Blender → 將 glTF（.glb）匯出到 `assets/models/`"
+
+msgid "**After changing game code**: VS Code `Ctrl+Shift+B` (build game code) or `Ctrl+R` in the editor. The editor swaps in the new code without closing. Compiler errors (MSVC, clang-cl, clang, gcc) appear in VS Code's Problems list; in the editor's build log and [Log] window, a `file:line` opens in your code editor."
+msgstr "**修改遊戲程式碼之後** ：在 VS Code 中按 `Ctrl+Shift+B`（建置遊戲程式碼），或在編輯器中按 `Ctrl+R`。編輯器不需關閉即可換入新程式碼。編譯器錯誤（MSVC、clang-cl、clang、gcc）會出現在 VS Code 的「問題」清單；在編輯器的建置日誌與 [日誌] 視窗中，`file:line` 會在你的程式碼編輯器中開啟。"
+
+msgid "**Debugging**: VS Code `F5` → `Editor (debug game code)` (game code inside the editor) or `Game (Debug)` (the shipped exe). To debug an editor that is already open, use `Attach to Editor or Game` and pick `MkEditor` (the game code is loaded into it)."
+msgstr "**偵錯** ：在 VS Code 中按 `F5` → `Editor (debug game code)`（偵錯編輯器內的遊戲程式碼）或 `Game (Debug)`（出貨版 exe）。若要偵錯已經開啟的編輯器，請使用 `Attach to Editor or Game` 並選擇 `MkEditor`（遊戲程式碼載入在其中）。"
+
+#, python-brace-format
+msgid "**Check multiplayer**: run the engine's `tools\\mp_test.ps1 -Exe <project>\\build\\<os>\\Release\\bin\\<name> -Clients 3 -Ticks 900` (it must print PASS; {doc}`first_gameplay`). The engine repository's own `.vscode` also has a `Multiplayer Determinism Test` task, but the `.vscode` that `tools/ide.ps1` writes for a project has only the build tasks (`Build Game Code`, `Build Release`, `Build Debug`, `Build Profile (Tracy)`, `Export Game`) and the launch configurations."
+msgstr "**檢查多人連線** ：執行引擎的 `tools\\mp_test.ps1 -Exe <project>\\build\\<os>\\Release\\bin\\<name> -Clients 3 -Ticks 900`（必須輸出 PASS；{doc}`first_gameplay`）。引擎儲存庫本身的 `.vscode` 另有 `Multiplayer Determinism Test` 工作，但 `tools/ide.ps1` 為專案寫入的 `.vscode` 只有建置工作（`Build Game Code`、`Build Release`、`Build Debug`、`Build Profile (Tracy)`、`Export Game`）和啟動組態。"
+
+msgid "**Other code editors**: in the editor, Preferences → Code editor takes `code`, `devenv` (Visual Studio), `rider`, `clion`, `zed`, `subl`, `kate` or `notepad++` (a name or a full path); files open at the right line. Visual Studio and Rider open the project folder as a CMake project (`CMakePresets.json`; on Linux the `linux-*` presets). Zed, Neovim, Helix and CLion read `.clangd`."
+msgstr "**其他程式碼編輯器** ：在編輯器中，偏好設定 → 程式碼編輯器 可填入 `code`、`devenv`（Visual Studio）、`rider`、`clion`、`zed`、`subl`、`kate` 或 `notepad++`（名稱或完整路徑）；檔案會開啟到正確的行。Visual Studio 和 Rider 會將專案資料夾當作 CMake 專案開啟（`CMakePresets.json`；Linux 上使用 `linux-*` 預設組合）。Zed、Neovim、Helix 和 CLion 會讀取 `.clangd`。"
+

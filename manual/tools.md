@@ -15,7 +15,9 @@ A grayed-out tool cannot be opened; hover over it to see why:
 
 ## Installing a tool
 
-The tools made so far are **MkAudio** (sound events, {doc}`sound`), **MkUI** (game screens, {doc}`ui`), **MkRender** (scenes, look dev and lighting, {doc}`scene_editor`), **MkFx** (particle effects, `assets/effects/*.fx`) and **MkQA** (bug reports, crash reports and replays of a game, and its scenario and multiplayer tests). Each opens the project's files with `--project <folder>`; MkManager installs and updates them ({doc}`projects`). Building the MkAudio repository puts `MkAudio` and its `mealkit-tool.txt` in `build/windows/bin/` (`build/linux/bin/` on Linux); copy that folder as described below.
+The tools made so far are **MkAudio** (sound events, {doc}`mkaudio`), **MkUI** (game screens, {doc}`mkui`), **MkRender** (scenes, look dev and lighting, {doc}`scene_editor`), **MkFx** (particle effects, `assets/effects/*.fx`) and **MkQA** (bug reports, crash reports and replays of a game, and its scenario and multiplayer tests). Each opens the project's files with `--project <folder>`; MkManager installs and updates them ({doc}`manager`). Building the MkAudio repository puts `MkAudio` and its `mealkit-tool.txt` in `build/windows/bin/` (`build/linux/bin/` on Linux); copy that folder as described below.
+
+Opening a folder that has nothing of the tool's yet in MkUI, MkFx or MkAudio asks whether to start there, and makes the folder the tool keeps its files in.
 
 A tool is a folder with a manifest file `mealkit-tool.txt` next to its program. Put the folder in `%LOCALAPPDATA%\MealKit\tools\` (for example `%LOCALAPPDATA%\MealKit\tools\audio\`), then open **Project > Settings > Tools**: it shows up there.
 
@@ -80,16 +82,18 @@ With MkQA installed, the assistant can read a bug report or crash report of your
 
 The editor, MkManager and the tools share one language. The first time, they take the language of your system, or English if they have no translation for it. To change it, use the language icon at the right end of a tool's menu bar or MkManager's **Settings > General**; programs that are open follow within a second.
 
-Korean and English come with every tool. MkManager's **Settings > General** also lists **Language packs** when there are any: a pack adds its language to the editor and the tools, which show it from their next start. Text a pack doesn't translate stays in English.
+English, Korean, Japanese, Chinese (Simplified and Traditional), Spanish, French, German and Brazilian Portuguese come with every tool. All but English and Korean are machine translated. MkManager's **Settings > General** also lists **Language packs** when there are any: a pack adds its language to the editor and the tools, which show it from their next start. Text a pack doesn't translate stays in English.
+
+On Linux, Japanese and Chinese text needs a font of the system that has those characters, such as Noto Sans CJK (`fonts-noto-cjk` on Ubuntu and Debian). Without it, some characters show as `?`.
 
 ### Translating into another language
 
-A language pack is one text file, `%LOCALAPPDATA%\MealKit\languages\<code>.txt`, for example `de.txt`. It starts with the language's own name, then has one line per text, with the English on the left:
+A language pack is one text file, `%LOCALAPPDATA%\MealKit\languages\<code>.txt`, for example `it.txt`. It starts with the language's own name, then has one line per text, with the English on the left:
 
 ```text
-#name = Deutsch
-Save = Speichern
-%d files = %d Dateien
+#name = Italiano
+Save = Salva
+%d files = %d file
 ```
 
 Keep marks such as `%d` and `%s` as they are and in the same order; a line where they differ is ignored. To see all texts, open the `strings/ko.txt` next to a tool's program, and the engine's `engine/res/strings/ko.txt` for the editor.

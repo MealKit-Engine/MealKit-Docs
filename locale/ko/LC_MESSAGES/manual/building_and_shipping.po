@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-21 20:26+0900\n"
+"POT-Creation-Date: 2027-01-01 22:06+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -78,12 +78,33 @@ msgid "The release folder, built without the debug UI"
 msgstr "출시 폴더 (디버그 UI 없이 빌드)"
 
 #, python-brace-format
-msgid "Other configurations of the build script: `ClangCL`, `Vulkan`, `VulkanEditor`, `WebGPU`, `WebGPUEditor`, `EOS`, `VulkanExport`, `WebGPUExport`, `WebExport`, `WindowsExport` (cross-compiled on Linux), `Headless`, `AndroidExport` and `profile:<name>` ({ref}`build-profiles`); `build.ps1` lists them all in its header. On Linux every configuration builds the X11 front end with the Vulkan backend (`Export` writes to `export/linux/<game>/`), and the build folders are `build/<os>/<Config>`."
-msgstr "빌드 스크립트의 다른 구성: `ClangCL`, `Vulkan`, `VulkanEditor`, `WebGPU`, `WebGPUEditor`, `EOS`, `VulkanExport`, `WebGPUExport`, `WebExport`, `WindowsExport`(Linux에서 크로스 컴파일), `Headless`, `AndroidExport`, `profile:<name>`({ref}`build-profiles`). `build.ps1`의 머리말에 전부 나열돼 있다. Linux에서는 모든 구성이 Vulkan 백엔드로 X11 프런트 엔드를 빌드하고(`Export`는 `export/linux/<game>/`에 쓴다), 빌드 폴더는 `build/<os>/<Config>`다."
+msgid "Other configurations of the build script: `ClangCL`, `Vulkan`, `VulkanEditor`, `WebGPU`, `WebGPUEditor`, `EOS`, `VulkanExport`, `WebGPUExport`, `WebExport`, `WindowsExport` (cross-compiled on Linux), `Headless`, `AndroidExport`, `IosSimulator`, `IosExport` and `profile:<name>` ({ref}`build-profiles`); `build.ps1` lists them all in its header. On Linux every configuration builds the X11 front end with the Vulkan backend (`Export` writes to `export/linux/<game>/`), and the build folders are `build/<os>/<Config>`."
+msgstr "빌드 스크립트의 다른 구성: `ClangCL`, `Vulkan`, `VulkanEditor`, `WebGPU`, `WebGPUEditor`, `EOS`, `VulkanExport`, `WebGPUExport`, `WebExport`, `WindowsExport`(Linux에서 크로스 컴파일), `Headless`, `AndroidExport`, `IosSimulator`, `IosExport`, `profile:<name>`({ref}`build-profiles`). `build.ps1`의 머리말에 전부 나열돼 있다. Linux에서는 모든 구성이 Vulkan 백엔드로 X11 프런트 엔드를 빌드하고(`Export`는 `export/linux/<game>/`에 쓴다), 빌드 폴더는 `build/<os>/<Config>`다."
 
 #, python-brace-format
 msgid "The Editor and Release builds use different CRTs and library kinds, so they live in separate folders. The shipped exe stays a single static file and never links the editor. Dear ImGui is only in development builds and the editor (see {doc}`debug_ui`): the export builds the game again in its own folder with the debug UI turned off, so the first export takes longer."
 msgstr "Editor와 Release 빌드는 CRT와 라이브러리 형태가 달라 폴더가 나뉜다. 출시 exe는 정적 단일 파일을 유지하고 에디터를 링크하지 않는다. Dear ImGui는 개발 빌드와 에디터에만 있다({doc}`debug_ui` 참고): 출시 빌드는 디버그 UI를 끄고 자기 폴더에서 게임을 다시 빌드하므로 처음 한 번은 오래 걸린다."
+
+msgid "Built engine libraries"
+msgstr "미리 빌드된 엔진 라이브러리"
+
+msgid "An engine installed by MkManager brings its libraries already built, so the Release, Export and (on Linux) Headless builds of a project compile only the game. The engine is compiled from source, which takes several minutes the first time, when its built libraries don't fit:"
+msgstr "MkManager로 설치한 엔진에는 라이브러리가 미리 빌드되어 들어 있어서, 프로젝트의 Release, Export, (Linux의) Headless 빌드는 게임만 컴파일한다. 미리 빌드된 라이브러리가 맞지 않으면 엔진을 소스에서 컴파일하며, 처음 한 번은 몇 분이 걸린다. 다음 경우다:"
+
+msgid "The project leaves out an engine module, or its copy in `modules/` was edited or has another version than the engine's."
+msgstr "프로젝트에 빠진 엔진 모듈이 있거나, `modules/`에 있는 사본을 고쳤거나 그 버전이 엔진의 것과 다르다."
+
+msgid "The project uses Steam or Epic Online Services and their SDK is in the engine folder."
+msgstr "프로젝트가 Steam이나 Epic Online Services를 쓰고 그 SDK가 엔진 폴더에 있다."
+
+msgid "The compiler is older than the one that built the engine, or, on Linux, not Clang."
+msgstr "컴파일러가 엔진을 빌드한 것보다 오래됐거나, Linux에서 Clang이 아니다."
+
+msgid "The build is for another configuration, such as Debug, Profile, the browser or Android."
+msgstr "Debug, Profile, 브라우저, Android 같은 다른 구성의 빌드다."
+
+msgid "The build output says which of these it was, in a line that starts with \"Compiling the engine from source\". The built libraries are not optimized together with the game's code. For the last bit of speed in a release, set `MEALKIT_PREBUILT=0` in the environment: the engine is then compiled from source and link-time optimization covers both."
+msgstr "어느 경우인지는 빌드 출력의 \"Compiling the engine from source\"로 시작하는 줄에 나온다. 미리 빌드된 라이브러리는 게임 코드와 함께 최적화되지 않는다. 출시 빌드에서 마지막 속도까지 끌어내려면 환경 변수 `MEALKIT_PREBUILT=0`을 설정한다. 그러면 엔진을 소스에서 컴파일하고 링크 타임 최적화가 양쪽에 적용된다."
 
 msgid "Release build (export)"
 msgstr "출시 빌드 (export)"
@@ -98,6 +119,9 @@ msgstr "명령줄: 프로젝트 폴더에서 `build.bat Export`."
 msgid "Result: `export\\windows\\<game>\\` (or `export\\windows\\<game>-<version>\\` when `exportVersionFolder` is on in `mealkit.project`) with `<game>.exe`, `<game>.pak`, `build.txt`, `steam_api64.dll` and `THIRD_PARTY_NOTICES.txt` (plus `steam_appid.txt` when the app ID is 480). Distribute the whole folder."
 msgstr "결과: `export\\windows\\<game>\\`(`mealkit.project`의 `exportVersionFolder`가 켜져 있으면 `export\\windows\\<game>-<version>\\`)에 `<game>.exe`, `<game>.pak`, `build.txt`, `steam_api64.dll`, `THIRD_PARTY_NOTICES.txt`(앱 ID가 480이면 `steam_appid.txt`도). 폴더 전체를 배포한다."
 
+msgid "`THIRD_PARTY_NOTICES.txt` names the libraries and fonts in the game, and the author and license that each VRM avatar in it says of itself. Read it before you share the game: it repeats what the file says and does not check that you may use the avatar that way."
+msgstr "`THIRD_PARTY_NOTICES.txt`에는 게임에 들어간 라이브러리와 글꼴, 그리고 게임에 들어간 VRM 아바타마다 파일에 적힌 제작자와 라이선스가 적힌다. 게임을 나누기 전에 읽어 본다. 파일에 적힌 내용을 옮길 뿐, 그 아바타를 그렇게 써도 되는지는 확인하지 않는다."
+
 msgid "`build.txt` records the engine version, the project's git commit (with `+` when files were modified) and the content hash of the pack. `<game>.exe --help` prints it, and bug reports include it."
 msgstr "`build.txt`에는 엔진 버전, 프로젝트의 git 커밋(수정된 파일이 있으면 끝에 `+`), 팩의 콘텐츠 해시가 기록된다. `<game>.exe --help`가 이것을 보여 주고, 버그 리포트에도 들어간다."
 
@@ -105,8 +129,8 @@ msgid "Exporting from MkManager"
 msgstr "MkManager에서 내보내기"
 
 #, python-brace-format
-msgid "A project's **More > Build & Export...** in MkManager ({doc}`projects`) runs the same configurations as the build script: this system, a web browser, Android, and on Linux also Windows. It checks first whether the tools for a target are there. The result is in the project's `export` folder."
-msgstr "MkManager({doc}`projects`)에서 프로젝트의 **더 보기 > 빌드 및 내보내기...**는 빌드 스크립트와 같은 구성을 실행한다. 대상은 이 시스템, 웹 브라우저, Android이고 Linux에서는 Windows도 있다. 대상에 필요한 도구가 있는지 먼저 확인한다. 결과는 프로젝트의 `export` 폴더에 있다."
+msgid "A project's **More > Build & Export...** in MkManager ({doc}`manager`) runs the same configurations as the build script: this system, a web browser, Android, and on Linux also Windows. It checks first whether the tools for a target are there. The result is in the project's `export` folder."
+msgstr "MkManager({doc}`manager`)에서 프로젝트의 **더 보기 > 빌드 및 내보내기...**는 빌드 스크립트와 같은 구성을 실행한다. 대상은 이 시스템, 웹 브라우저, Android이고 Linux에서는 Windows도 있다. 대상에 필요한 도구가 있는지 먼저 확인한다. 결과는 프로젝트의 `export` 폴더에 있다."
 
 msgid "Windows export on Linux"
 msgstr "Linux에서 Windows용 내보내기"
@@ -135,8 +159,70 @@ msgstr "명령줄: 프로젝트 폴더에서 `pwsh build.ps1 -Config AndroidExpo
 msgid "Result: `export/android/<game>.apk`, signed with a debug key made on the first export. Install it with `adb install -r export/android/<game>.apk`."
 msgstr "결과: `export/android/<game>.apk`. 첫 내보내기 때 만든 디버그 키로 서명된다. `adb install -r export/android/<game>.apk`로 설치한다."
 
-msgid "Touch works like a mouse: tapping clicks, dragging one finger moves the mouse, a second finger is the right button. The back button is Esc. On-screen controls for playing are not there yet."
-msgstr "터치는 마우스처럼 동작한다. 탭은 클릭, 한 손가락 드래그는 마우스 이동, 두 번째 손가락은 오른쪽 버튼이다. 뒤로 버튼은 Esc다. 플레이용 화면 컨트롤은 아직 없다."
+#, python-brace-format
+msgid "Touch works like a mouse: tapping clicks, dragging one finger moves the mouse, a second finger is the right button. The back button is Esc. On-screen controls for playing are a screen of your game ({doc}`input`)."
+msgstr "터치는 마우스처럼 동작한다. 탭하면 클릭, 한 손가락으로 끌면 마우스 이동, 두 번째 손가락은 오른쪽 버튼이다. 뒤로 버튼은 Esc다. 플레이용 화면 조작 버튼은 게임의 화면 하나로 만든다({doc}`input`)."
+
+msgid "iPhone and iPad"
+msgstr "iPhone과 iPad"
+
+msgid "iOS builds are made on a Mac with Apple silicon. The game runs full screen in landscape, on iOS 16.3 or newer, and draws with Vulkan through MoltenVK, which the build downloads and packs into the app. In the iOS Simulator it draws with WebGPU instead, as in a browser, because the Simulator can't do what the engine needs from Vulkan: some effects are missing there. Trying a game in the Simulator needs neither an iPhone nor an Apple account. The engine has not been tried on a real iPhone or iPad yet."
+msgstr "iOS 빌드는 Apple 실리콘 Mac에서 만든다. 게임은 iOS 16.3 이상에서 가로 전체 화면으로 돌고, MoltenVK를 거친 Vulkan으로 그린다. MoltenVK는 빌드가 내려받아 앱 안에 넣는다. iOS Simulator에서는 브라우저처럼 WebGPU로 그린다. 엔진이 Vulkan에 요구하는 기능을 Simulator가 지원하지 않기 때문이며, 그래서 일부 효과는 나오지 않는다. Simulator에서 게임을 시험하는 데는 iPhone도 Apple 계정도 필요 없다. 아직 실제 iPhone이나 iPad에서는 엔진을 돌려 본 적이 없다."
+
+msgid "Install once:"
+msgstr "한 번만 설치한다:"
+
+msgid "Xcode from the App Store. Start it once and add an iOS Simulator under **Xcode > Settings > Components**."
+msgstr "App Store의 Xcode. 한 번 실행하고 **Xcode > Settings > Components**에서 iOS Simulator를 추가한다."
+
+msgid "The [Vulkan SDK](https://vulkan.lunarg.com/) for macOS."
+msgstr "macOS용 [Vulkan SDK](https://vulkan.lunarg.com/)."
+
+msgid "CMake, Ninja and PowerShell, with [Homebrew](https://brew.sh): `brew install cmake ninja powershell`."
+msgstr "CMake, Ninja, PowerShell. [Homebrew](https://brew.sh)로 설치한다: `brew install cmake ninja powershell`."
+
+msgid "Run a game in the Simulator"
+msgstr "Simulator에서 게임 실행"
+
+msgid "In the engine folder:"
+msgstr "엔진 폴더에서:"
+
+msgid "pwsh tools/ios_simulator.ps1 -Project ~/MyGame\n"
+msgstr "pwsh tools/ios_simulator.ps1 -Project ~/MyGame\n"
+
+msgid "It builds the game, starts a simulated iPhone, installs the game there and shows its log. Without `-Project` it runs the sandbox sample. `-Device iPad` picks another simulated device, and `-NoBuild` starts the last build again. The first time takes longest, because the game is also built for the Mac to pack its assets, and a shader converter is built once."
+msgstr "게임을 빌드하고, 가상 iPhone을 켜고, 게임을 설치한 뒤 로그를 보여 준다. `-Project`가 없으면 sandbox 샘플을 실행한다. `-Device iPad`는 다른 가상 기기를 고르고, `-NoBuild`는 마지막 빌드를 다시 실행한다. 처음이 가장 오래 걸린다. 에셋을 팩으로 묶으려고 게임을 Mac용으로도 빌드하고, 셰이더 변환기도 한 번 빌드하기 때문이다."
+
+msgid "The mouse is a finger: click to tap, hold and move to drag, and hold `Option` for two fingers. The Simulator runs on the Mac's processor and graphics, so its speed says nothing about a phone."
+msgstr "마우스가 손가락이다. 클릭하면 탭, 누른 채 움직이면 드래그, `Option`을 누르고 있으면 두 손가락이다. Simulator는 Mac의 프로세서와 그래픽으로 돌기 때문에 여기서의 속도로는 휴대폰 성능을 알 수 없다."
+
+msgid "Put a game on your device"
+msgstr "내 기기에 게임 넣기"
+
+msgid "Get a signing identity and a provisioning profile for the app's ID from your Apple account. A free account is enough for your own devices; such an app stops starting after 7 days. TestFlight and the App Store need the paid Apple Developer Program."
+msgstr "Apple 계정에서 서명 인증서와 앱 ID용 프로비저닝 프로파일을 받는다. 내 기기에서만 쓸 때는 무료 계정으로 충분하지만, 그렇게 넣은 앱은 7일이 지나면 실행되지 않는다. TestFlight와 App Store에는 유료 Apple Developer Program이 필요하다."
+
+msgid "Set `MEALKIT_IOS_IDENTITY` (a name that `security find-identity -v -p codesigning` lists), `MEALKIT_IOS_PROFILE` (the `.mobileprovision` file) and `MEALKIT_IOS_BUNDLE_ID` (the app's ID)."
+msgstr "`MEALKIT_IOS_IDENTITY`(`security find-identity -v -p codesigning`이 보여 주는 이름), `MEALKIT_IOS_PROFILE`(`.mobileprovision` 파일), `MEALKIT_IOS_BUNDLE_ID`(앱 ID)를 설정한다."
+
+msgid "Run `pwsh build.ps1 -Config IosExport` in the project folder. The result is `export/ios/<game>.app`. Without the signing values it is built too, but a device doesn't take it."
+msgstr "프로젝트 폴더에서 `pwsh build.ps1 -Config IosExport`를 실행한다. 결과는 `export/ios/<game>.app`이다. 서명 값이 없어도 빌드되지만 기기에는 설치되지 않는다."
+
+msgid "Install it from Xcode's **Window > Devices and Simulators**."
+msgstr "Xcode의 **Window > Devices and Simulators**에서 설치한다."
+
+msgid "What is different on iOS"
+msgstr "iOS에서 다른 점"
+
+#, python-brace-format
+msgid "The first finger moves the mouse and clicks, and a second finger is the right button. On-screen controls for playing are a screen of your game ({doc}`input`). Gamepads and Bluetooth keyboards work as on a Mac."
+msgstr "첫 손가락은 마우스를 움직이고 클릭하며, 두 번째 손가락은 오른쪽 버튼이다. 플레이용 화면 조작 버튼은 게임의 화면 하나로 만든다({doc}`input`). 게임패드와 블루투스 키보드는 Mac에서처럼 동작한다."
+
+msgid "Screens keep clear of the notch and the home bar. Game code reads those edges with `input.safeArea()`."
+msgstr "화면 UI는 노치와 홈 바를 피해서 놓인다. 게임 코드는 그 여백을 `input.safeArea()`로 읽는다."
+
+msgid "iOS stops a game that is in the background. When the host of a match leaves the app, the match stops for everyone."
+msgstr "iOS는 백그라운드에 있는 게임을 멈춘다. 매치의 호스트가 앱을 벗어나면 모두의 매치가 멈춘다."
 
 msgid "Build profiles"
 msgstr "빌드 프로필"
@@ -212,3 +298,4 @@ msgstr "실행 파일 크기에는 제한이 없고, 익스포트가 크기를 �
 
 msgid "To see what takes the space, run `tools\\size_report.ps1` of the engine after an export (`-Project <project folder>` for your game). It reads the linker map the export writes beside the executable and lists the size of each library and module (Windows and Linux)."
 msgstr "무엇이 용량을 차지하는지 보려면 익스포트한 뒤 엔진의 `tools\\size_report.ps1`을 실행한다(게임은 `-Project <프로젝트 폴더>`). 익스포트가 실행 파일 옆에 쓰는 링커 맵을 읽어 라이브러리와 모듈별 크기를 보여 준다(Windows와 Linux)."
+

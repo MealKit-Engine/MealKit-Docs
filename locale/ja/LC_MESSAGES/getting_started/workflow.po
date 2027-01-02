@@ -1,0 +1,91 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit Engine package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit Engine 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 15:33+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Workflow (VS Code + editor)"
+msgstr "ワークフロー(VS Code + エディター)"
+
+msgid "Work in the **game project folder** when making a game, and in the engine folder when changing the engine."
+msgstr "ゲームを作るときは**ゲームプロジェクトフォルダー**で、エンジンを変更するときはエンジンフォルダーで作業します。"
+
+msgid "**Open the editor**: the project's `editor.bat`, or the project manager. The first time takes a few minutes while the engine editor and the game code are built."
+msgstr "**エディターを開く**: プロジェクトの`editor.bat`、またはプロジェクトマネージャーから開きます。初回はエンジンのエディターとゲームコードをビルドするため、数分かかります。"
+
+msgid "**Open the project folder in VS Code** (keep the editor open). When VS Code suggests the recommended extension (C/C++), install it. The project's `.vscode/` and `.clangd` are written for your OS by the engine's `tools/ide.ps1` when the project is created; run `pwsh -NoProfile -File <engine>/tools/ide.ps1 -Project <folder>` to write them again (a file you edited is kept and the new text goes to `<name>.new`)."
+msgstr "**VS Codeでプロジェクトフォルダーを開く**(エディターは開いたままにします)。VS Codeが推奨拡張機能(C/C++)を提案したら、インストールします。プロジェクトの`.vscode/`と`.clangd`は、プロジェクト作成時にエンジンの`tools/ide.ps1`が使用中のOS向けに書き出します。書き直すには`pwsh -NoProfile -File <engine>/tools/ide.ps1 -Project <folder>`を実行します(編集したファイルは残り、新しい内容は`<name>.new`に出力されます)。"
+
+msgid "Split the work like this:"
+msgstr "作業は次のように分担します:"
+
+msgid "What you want to do"
+msgstr "やりたいこと"
+
+msgid "Where"
+msgstr "場所"
+
+msgid "Lay out the map (boxes, models, spawn points, lighting and fog)"
+msgstr "マップを配置する(箱、モデル、スポーンポイント、ライティングとフォグ)"
+
+msgid "Editor → `Ctrl+S` saves `assets/scenes/*.scene`"
+msgstr "エディター → `Ctrl+S`で`assets/scenes/*.scene`を保存"
+
+msgid "Game rules (movement, jumping, pushing, physics)"
+msgstr "ゲームルール(移動、ジャンプ、押し出し、物理)"
+
+msgid "VS Code → the project's `source/sim/` (in the engine example, `samples/sandbox/sim/`). One file per system, run order in `World::step()`"
+msgstr "VS Code → プロジェクトの`source/sim/`(エンジンのサンプルでは`samples/sandbox/sim/`)。システムごとに1ファイル、実行順は`World::step()`"
+
+msgid "Camera, controls, what is drawn on screen"
+msgstr "カメラ、操作、画面に描画するもの"
+
+msgid "VS Code → the project's `source/view/` (one match is run by `source/app/GameSession.cpp`)"
+msgstr "VS Code → プロジェクトの`source/view/`(1試合は`source/app/GameSession.cpp`が実行します)"
+
+msgid "Add engine or editor features"
+msgstr "エンジンやエディターの機能を追加する"
+
+msgid "VS Code → `engine/` (core), `editor/` (MkEditor) or `modules/<name>/` (engine modules) in the engine folder → `build.bat Editor` (close the editor first)"
+msgstr "VS Code → エンジンフォルダーの`engine/`(コア)、`editor/`(MkEditor)、`modules/<name>/`(エンジンモジュール) → `build.bat Editor`(先にエディターを閉じます)"
+
+msgid "Make the game for release"
+msgstr "リリース用のゲームを作る"
+
+msgid "Editor → Build → Release Build (`Ctrl+B`) → `export/<os>/<game>/`"
+msgstr "エディター → ビルド → Releaseビルド(`Ctrl+B`) → `export/<os>/<game>/`"
+
+msgid "Make 3D models"
+msgstr "3Dモデルを作る"
+
+msgid "Blender → export glTF (.glb) into `assets/models/`"
+msgstr "Blender → glTF(.glb)を`assets/models/`に書き出す"
+
+msgid "**After changing game code**: VS Code `Ctrl+Shift+B` (build game code) or `Ctrl+R` in the editor. The editor swaps in the new code without closing. Compiler errors (MSVC, clang-cl, clang, gcc) appear in VS Code's Problems list; in the editor's build log and [Log] window, a `file:line` opens in your code editor."
+msgstr "**ゲームコードを変更した後**: VS Codeで`Ctrl+Shift+B`(ゲームコードをビルド)、またはエディターで`Ctrl+R`を押します。エディターは閉じることなく新しいコードに差し替えます。コンパイラーのエラー(MSVC、clang-cl、clang、gcc)はVS Codeの「問題」一覧に表示されます。エディターのビルドログと[ログ]ウィンドウでは、`file:line`を開くとコードエディターで表示されます。"
+
+msgid "**Debugging**: VS Code `F5` → `Editor (debug game code)` (game code inside the editor) or `Game (Debug)` (the shipped exe). To debug an editor that is already open, use `Attach to Editor or Game` and pick `MkEditor` (the game code is loaded into it)."
+msgstr "**デバッグ**: VS Codeで`F5` → `Editor (debug game code)`(エディター内のゲームコード)または`Game (Debug)`(出荷するexe)。すでに開いているエディターをデバッグするには、`Attach to Editor or Game`を使い、`MkEditor`を選びます(ゲームコードはその中に読み込まれています)。"
+
+#, python-brace-format
+msgid "**Check multiplayer**: run the engine's `tools\\mp_test.ps1 -Exe <project>\\build\\<os>\\Release\\bin\\<name> -Clients 3 -Ticks 900` (it must print PASS; {doc}`first_gameplay`). The engine repository's own `.vscode` also has a `Multiplayer Determinism Test` task, but the `.vscode` that `tools/ide.ps1` writes for a project has only the build tasks (`Build Game Code`, `Build Release`, `Build Debug`, `Build Profile (Tracy)`, `Export Game`) and the launch configurations."
+msgstr "**マルチプレイを確認**: エンジンの`tools\\mp_test.ps1 -Exe <project>\\build\\<os>\\Release\\bin\\<name> -Clients 3 -Ticks 900`を実行します(PASSと出力されるはずです。{doc}`first_gameplay`)。エンジンリポジトリ自体の`.vscode`には`Multiplayer Determinism Test`タスクもありますが、`tools/ide.ps1`がプロジェクト用に書き出す`.vscode`には、ビルドタスク(`Build Game Code`、`Build Release`、`Build Debug`、`Build Profile (Tracy)`、`Export Game`)と起動構成しかありません。"
+
+msgid "**Other code editors**: in the editor, Preferences → Code editor takes `code`, `devenv` (Visual Studio), `rider`, `clion`, `zed`, `subl`, `kate` or `notepad++` (a name or a full path); files open at the right line. Visual Studio and Rider open the project folder as a CMake project (`CMakePresets.json`; on Linux the `linux-*` presets). Zed, Neovim, Helix and CLion read `.clangd`."
+msgstr "**ほかのコードエディター**: エディターの環境設定 → コードエディターには、`code`、`devenv`(Visual Studio)、`rider`、`clion`、`zed`、`subl`、`kate`、`notepad++`を指定できます(名前またはフルパス)。ファイルは該当行で開きます。Visual StudioとRiderは、プロジェクトフォルダーをCMakeプロジェクトとして開きます(`CMakePresets.json`。Linuxでは`linux-*`プリセット)。Zed、Neovim、Helix、CLionは`.clangd`を読み込みます。"
+

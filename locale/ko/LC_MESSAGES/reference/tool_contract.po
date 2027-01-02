@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 23:53+0000\n"
+"POT-Creation-Date: 2027-01-02 02:24+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -127,8 +127,8 @@ msgstr "`assets/dialogue/*.dialogue` (`dialogue` 소스 모듈이 읽음)"
 msgid "`scene`"
 msgstr "`scene`"
 
-msgid "`assets/scenes/*.scene` (now version 5; older versions still read)"
-msgstr "`assets/scenes/*.scene` (현재 버전 5; 이전 버전도 읽는다)"
+msgid "`assets/scenes/*.scene` (now version 6; older versions still read)"
+msgstr "`assets/scenes/*.scene` (지금 버전 6. 옛 버전도 읽힘)"
 
 msgid "`prefab`"
 msgstr "`prefab`"
@@ -168,6 +168,24 @@ msgstr "`module`"
 #, python-brace-format
 msgid "`modules/<name>/module.txt` ({doc}`../manual/modules`)"
 msgstr "`modules/<name>/module.txt` ({doc}`../manual/modules`)"
+
+msgid "`import`"
+msgstr "`import`"
+
+msgid "`<model file>.import`"
+msgstr "`<model file>.import`"
+
+msgid "`material`"
+msgstr "`material`"
+
+msgid "`assets/**/*.material`"
+msgstr "`assets/**/*.material`"
+
+msgid "`ui-test`"
+msgstr "`ui-test`"
+
+msgid "`art/ui/tests/*.uitest` (MkUI click tests)"
+msgstr "`art/ui/tests/*.uitest` (MkUI 클릭 테스트)"
 
 msgid "`ui`"
 msgstr "`ui`"

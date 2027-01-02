@@ -1,0 +1,62 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit Engine package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit Engine 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 15:33+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Building the engine"
+msgstr "构建引擎"
+
+msgid "Run these from the engine folder (the engine repository):"
+msgstr "在引擎文件夹（引擎仓库）中运行以下命令："
+
+msgid ""
+"build.bat Editor     :: general-purpose editor: build\\windows\\Editor\\bin\\MkEditor.exe + mealkit.dll + sandbox_game.dll\n"
+"build.bat            :: Release: build\\windows\\Release\\bin\\sandbox.exe (shipped game, engine linked statically) + sandbox_headless.exe (simulation without a window)\n"
+"build.bat Debug      :: Debug (the D3D12 debug layer is turned on automatically)\n"
+"build.bat Profile    :: Release + Tracy profiling\n"
+"build.bat Export     :: release folder of each reference sample: samples\\sandbox\\export\\windows\\sandbox\\ (and samples\\coop\\...)\n"
+"build.bat ClangCL    :: clang-cl Release: build\\windows\\ClangCL\\bin (to compare determinism with the MSVC build, not shipped)\n"
+"build.bat Vulkan     :: Release with the Vulkan graphics backend: build\\windows\\Vulkan\\bin (to compare with Direct3D 12, not shipped on Windows)\n"
+"build.bat VulkanEditor :: the editor with the Vulkan backend: build\\windows\\VulkanEditor\\bin\n"
+"build.bat EOS        :: Release with the EOS online backend: build\\windows\\EOS (needs third_party\\eos)\n"
+msgstr ""
+"build.bat Editor     :: 通用编辑器：build\\windows\\Editor\\bin\\MkEditor.exe + mealkit.dll + sandbox_game.dll\n"
+"build.bat            :: Release：build\\windows\\Release\\bin\\sandbox.exe（发布版游戏，静态链接引擎）+ sandbox_headless.exe（无窗口模拟）\n"
+"build.bat Debug      :: Debug（自动启用 D3D12 调试层）\n"
+"build.bat Profile    :: Release + Tracy 性能分析\n"
+"build.bat Export     :: 各参考示例的发布文件夹：samples\\sandbox\\export\\windows\\sandbox\\（以及 samples\\coop\\...）\n"
+"build.bat ClangCL    :: clang-cl Release：build\\windows\\ClangCL\\bin（用于与 MSVC 构建比较确定性，不对外发布）\n"
+"build.bat Vulkan     :: 使用 Vulkan 图形后端的 Release：build\\windows\\Vulkan\\bin（用于与 Direct3D 12 比较，Windows 上不发布）\n"
+"build.bat VulkanEditor :: 使用 Vulkan 后端的编辑器：build\\windows\\VulkanEditor\\bin\n"
+"build.bat EOS        :: 使用 EOS 在线后端的 Release：build\\windows\\EOS（需要 third_party\\eos）\n"
+
+#, python-brace-format
+msgid "`build.bat` calls `tools\\build_project.bat`, which runs the shared build script `tools\\build.ps1`: it loads the Visual Studio environment (vcvars64) and builds with Ninja into `build\\<os>\\<Config>`. On Linux and macOS the same script runs with PowerShell 7 and clang: `pwsh build.ps1 Editor` and `pwsh build.ps1` (Release) build the X11 front end with the Vulkan backend on Linux (editor, game and `sandbox_headless`), and `pwsh build.ps1 Headless` builds only the headless game and the tests (what CI compiles on Linux and macOS). On macOS the front end is the game only for now, without the editor. Other configurations (`WebGPU`, `WebExport`, `AndroidExport`, `IosSimulator`, `WindowsExport`, ...) are listed in the header of `tools/build.ps1` ({doc}`../manual/building_and_shipping`). `ClangCL` needs the Visual Studio component \"C++ Clang tools for Windows\" (clang-cl on PATH; otherwise it is looked up in Visual Studio installations, preview versions included)."
+msgstr "`build.bat` 调用 `tools\\build_project.bat`，后者运行共享构建脚本 `tools\\build.ps1`：它会加载 Visual Studio 环境（vcvars64），并用 Ninja 构建到 `build\\<os>\\<Config>` 中。在 Linux 和 macOS 上，同一脚本通过 PowerShell 7 和 clang 运行：`pwsh build.ps1 Editor` 和 `pwsh build.ps1`（Release）在 Linux 上构建使用 Vulkan 后端的 X11 前端（编辑器、游戏和 `sandbox_headless`），而 `pwsh build.ps1 Headless` 只构建无窗口版游戏和测试（即 CI 在 Linux 和 macOS 上编译的内容）。在 macOS 上，前端目前只有游戏，没有编辑器。其他配置（`WebGPU`、`WebExport`、`AndroidExport`、`IosSimulator`、`WindowsExport` 等）列在 `tools/build.ps1` 的文件头中（{doc}`../manual/building_and_shipping`）。`ClangCL` 需要 Visual Studio 组件 \"C++ Clang tools for Windows\"（PATH 中有 clang-cl；否则会在各个 Visual Studio 安装中查找，包括预览版）。"
+
+msgid "The first build downloads a pinned version of the DXC shader compiler (about 32 MB, checked against a SHA-256 hash) into `%LOCALAPPDATA%\\MealKit\\tools` (on Linux `~/.local/share/MealKit/tools`); later builds reuse it. The DXC in the Windows SDK cannot make Vulkan shaders, so it is not used. Every build compiles each shader for both Direct3D 12 (DXIL) and Vulkan (SPIR-V), so a shader that breaks either backend fails the build. To use another DXC with SPIR-V support, pass `-DMEALKIT_SHADER_DXC=<path to dxc.exe>` to CMake. The `Vulkan` builds need no Vulkan SDK: the headers are in `third_party`, and the Vulkan loader comes with the GPU driver."
+msgstr "首次构建会将固定版本的 DXC 着色器编译器（约 32 MB，并用 SHA-256 哈希校验）下载到 `%LOCALAPPDATA%\\MealKit\\tools`（Linux 上为 `~/.local/share/MealKit/tools`）；之后的构建会重复使用它。Windows SDK 中的 DXC 无法生成 Vulkan 着色器，因此不使用它。每次构建都会为 Direct3D 12（DXIL）和 Vulkan（SPIR-V）两者编译每个着色器，因此任何一个后端编译失败，构建都会失败。若要使用另一个支持 SPIR-V 的 DXC，请向 CMake 传递 `-DMEALKIT_SHADER_DXC=<path to dxc.exe>`。`Vulkan` 构建不需要 Vulkan SDK：头文件位于 `third_party` 中，Vulkan 加载器随显卡驱动提供。"
+
+msgid "Each game project has its own `build.bat` that takes the same arguments (its build folder is `build\\` inside the project). A project's `build.bat Editor` builds only the game DLL, and builds the engine editor first if it is out of date. Close the editor before rebuilding the engine (`mealkit.dll`): while it runs, the file is locked and linking fails. The game DLL can be rebuilt with the editor open."
+msgstr "每个游戏项目都有自己的 `build.bat`，接受相同的参数（其构建文件夹是项目内的 `build\\`）。项目的 `build.bat Editor` 只构建游戏 DLL，如果引擎编辑器已过期，会先构建它。重新构建引擎（`mealkit.dll`）前请关闭编辑器：编辑器运行时该文件被锁定，链接会失败。游戏 DLL 可以在编辑器打开时重新构建。"
+
+#, python-brace-format
+msgid "To open the editor after building, see {doc}`first_project`."
+msgstr "构建完成后如何打开编辑器，请参阅 {doc}`first_project`。"
+

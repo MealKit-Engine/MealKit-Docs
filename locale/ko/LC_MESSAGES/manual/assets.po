@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 23:26+0000\n"
+"POT-Creation-Date: 2027-01-01 23:06+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -15,7 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Assets"
 msgstr "에셋"
@@ -32,8 +32,14 @@ msgstr "씬에는 `models/tree.glb`처럼 **`assets/` 기준 상대 경로**로 
 msgid "On load, meshoptimizer optimizes the vertex cache, overdraw and fetch order, and builds **two more LOD levels** for models with many triangles. Distant objects use the lighter LODs automatically."
 msgstr "불러올 때 meshoptimizer가 정점 캐시·오버드로·페치 순서를 최적화하고, 삼각형이 많으면 **LOD를 2단계 더** 만든다. 멀어지면 자동으로 가벼운 LOD를 쓴다."
 
-msgid "Materials are glTF PBR metallic-roughness, which is what Blender's Principled BSDF exports: base color, normal, metallic-roughness and emissive **textures and factors**, the vertex color (multiplied with the base color) and **alpha clip** (glTF alpha mode `MASK`). Other material features (clearcoat, transmission, sheen, alpha blend, double-sided, occlusion, a second UV set or texture transform) are ignored with a warning in the log."
-msgstr "머티리얼은 Blender의 Principled BSDF가 내보내는 glTF PBR metallic-roughness다: 기본 색·법선·금속/거칠기·발광 **텍스처와 계수**, 정점 색(기본 색과 곱한다), **알파 클립**(glTF 알파 모드 `MASK`). 그 밖의 머티리얼 기능(클리어코트, 투과, 쉰, 알파 블렌드, 양면, 오클루전, 두 번째 UV, 텍스처 변환)은 로그에 경고하고 무시한다."
+msgid "Materials are glTF PBR metallic-roughness, which is what Blender's Principled BSDF exports: base color, normal, metallic-roughness and emissive **textures and factors**, the vertex color (multiplied with the base color), **alpha clip** (glTF alpha mode `MASK`), **alpha blend** (`BLEND`) and **double-sided**. **Unlit** materials (`KHR_materials_unlit`) show their base color whatever the light. Other material features (clearcoat, transmission, sheen, occlusion) are ignored with a warning in the log."
+msgstr "머티리얼은 Blender의 Principled BSDF가 내보내는 glTF PBR metallic-roughness다: 기본 색·법선·금속/거칠기·발광 **텍스처와 계수**, 정점 색(기본 색과 곱한다), **알파 클립**(glTF 알파 모드 `MASK`), **알파 블렌드**(`BLEND`), **양면**. **언릿** 머티리얼(`KHR_materials_unlit`)은 조명과 관계없이 기본 색 그대로 보인다. 그 밖의 머티리얼 기능(클리어코트, 투과, 쉰, 오클루전)은 로그에 경고하고 무시한다."
+
+msgid "A material may use the second UV set or a texture transform (moved, scaled or turned). All its textures have to use the same one: a texture that stands elsewhere than the base color is left out with a warning."
+msgstr "머티리얼은 두 번째 UV나 텍스처 변환(이동·배율·회전)을 쓸 수 있다. 한 머티리얼의 텍스처는 모두 같은 것을 써야 한다. 기본 색과 다른 자리에 놓인 텍스처는 경고를 남기고 뺀다."
+
+msgid "See-through (`BLEND`) parts are lit like the rest and drawn after everything solid, far to near. Inside one model the layers are drawn in material order, so put the top layer (eyelashes over a brow) last. A `BLEND` material with an emissive color on a model without a skeleton keeps the glowing magic look."
+msgstr "반투명(`BLEND`) 부분은 다른 부분처럼 조명을 받고, 불투명한 것을 모두 그린 뒤 먼 것부터 그린다. 한 모델 안에서는 머티리얼 순서대로 겹쳐 그리므로 맨 위에 올 층(눈썹 위의 속눈썹)을 마지막에 둔다. 스켈레톤이 없는 모델의 발광 색이 있는 `BLEND` 머티리얼은 빛나는 마법 효과 모습을 그대로 유지한다."
 
 #, python-brace-format
 msgid "Textures inside the model (PNG or JPEG) are compressed once with mipmaps, to BC7 for color and BC5 for normal maps, and kept in `build/cache/textures` of the project. The first load of a new texture takes a moment; later loads read the cache. Delete the folder to rebuild it. The release build puts the compressed textures into the pack file (see {ref}`pack-files`)."
@@ -44,6 +50,38 @@ msgstr "충돌 상자에 붙인 모델은 **모델 정점의 볼록 껍질**로 
 
 msgid "The sample models (tree, rock, ring, the textured `props/crate` and alpha-clipped `props/fence` used by `scenes/materials.scene`, and the `props/style_*` models of `scenes/styles.scene`) can be regenerated with `python tools/make_sample_models.py`."
 msgstr "예제 모델(tree, rock, ring, `scenes/materials.scene`이 쓰는 텍스처 `props/crate`와 알파 클립 `props/fence`, `scenes/styles.scene`의 `props/style_*`)은 `python tools/make_sample_models.py`로 다시 만들 수 있다."
+
+msgid "VRM avatars"
+msgstr "VRM 아바타"
+
+msgid "Put a `.vrm` file (VRM 0.x or 1.0, for example from VRoid Studio) under `assets/models/` and use it like a `.glb`, in scenes and in code. The engine reads more from it than from other models:"
+msgstr "`.vrm` 파일(VRM 0.x 또는 1.0, 예: VRoid Studio에서 만든 것)을 `assets/models/` 아래에 두고 씬과 코드에서 `.glb`처럼 쓴다. 엔진은 다른 모델보다 더 많은 것을 읽는다."
+
+msgid "**Expressions** are shape keys with the names of VRM 1.0: `happy`, `angry`, `sad`, `relaxed`, `surprised`, `blink`, and `aa`, `ih`, `ou`, `ee`, `oh` for the mouth. So `asset::setMorph(model.morphs, weights, \"happy\", 1.0f)` works, and [mouth shapes](#mouth-shapes) fit without setup. Names of VRM 0.x are translated (`joy` becomes `happy`). Rules the author set, such as a smile that stops the blinking, apply when the character is drawn. Try the expressions with the sliders under **Shape keys** in MkRender's **Look Dev** window; the rules don't apply there."
+msgstr "**표정**은 VRM 1.0 이름의 셰이프 키가 된다: `happy`, `angry`, `sad`, `relaxed`, `surprised`, `blink`, 그리고 입 모양 `aa`, `ih`, `ou`, `ee`, `oh`. 그래서 `asset::setMorph(model.morphs, weights, \"happy\", 1.0f)`가 통하고, [입 모양](#mouth-shapes)도 따로 설정할 것 없이 맞는다. VRM 0.x의 이름은 바꿔서 읽는다(`joy`는 `happy`가 된다). 웃는 동안 눈을 깜빡이지 않는 것처럼 제작자가 정한 규칙은 캐릭터를 그릴 때 적용된다. MkRender의 **룩데브** 창에 있는 **셰이프 키** 슬라이더로 표정을 시험해 볼 수 있다. 거기서는 이 규칙이 적용되지 않는다."
+
+msgid "**Bones** have their standard names: `asset::humanJoint(model.vrm, \"head\")` gives the joint, whatever the author called it."
+msgstr "**뼈**에는 표준 이름이 있다. `asset::humanJoint(model.vrm, \"head\")`는 제작자가 뼈를 뭐라고 불렀든 그 관절을 준다."
+
+msgid "**Eyes**: `asset::lookAt(model, target, pose, weights)` turns them to a place, by as much as the author allows. Call it on the pose before drawing, like IK. The target is in the model's skeleton space."
+msgstr "**눈**: `asset::lookAt(model, target, pose, weights)`는 제작자가 허용한 만큼 눈을 어떤 곳으로 돌린다. IK처럼 그리기 전에 자세에 대해 부른다. 목표는 모델의 스켈레톤 공간 좌표다."
+
+msgid "**Direction**: every avatar faces forward (+z). A VRM 1.0 looks the other way in its file and is turned while loading, and so are the animation files you add to it."
+msgstr "**방향**: 아바타는 모두 앞(+z)을 본다. VRM 1.0은 파일 안에서 반대쪽을 보므로 불러올 때 돌리고, 그 아바타에 더한 애니메이션 파일도 함께 돌린다."
+
+msgid "**Spring bones**: hair, tails and skirts swing as the author set them up, and stay out of the body's spheres and capsules ([swinging hair and skirts](#swinging-hair-and-skirts))."
+msgstr "**스프링 본**: 머리카락, 꼬리, 치마가 제작자가 설정한 대로 흔들리고, 몸에 붙은 구와 캡슐 안으로 들어가지 않는다([흔들리는 머리카락과 치마](#swinging-hair-and-skirts))."
+
+#, python-brace-format
+msgid "If hair looks flat black or colors look dull, press **Anime look** in MkRender's **Environment** window ({doc}`scene_editor`). New projects from the templates **Empty** and **Rules in Luau** start with that look."
+msgstr "머리카락이 새까맣게 뭉개지거나 색이 탁해 보이면 MkRender의 **Environment** 창({doc}`scene_editor`)에서 **Anime look**을 누른다. **Empty**와 **Rules in Luau** 템플릿으로 만든 새 프로젝트는 처음부터 이 룩으로 시작한다."
+
+#, python-brace-format
+msgid "Not read yet: expressions that change colors or move textures, and the author's license (an exported game's notices list it, {doc}`building_and_shipping`). MToon materials keep their toon shading, outlines, rim light and matcap (see [material features](#material-features)), but not their moving textures."
+msgstr "아직 읽지 않는 것: 색을 바꾸거나 텍스처를 움직이는 표정, 제작자의 라이선스(내보낸 게임의 고지문에는 적힌다, {doc}`building_and_shipping`). MToon 머티리얼은 툰 음영, 외곽선, 림 라이트, 매트캡을 유지하지만([머티리얼 기능](#material-features) 참고), 움직이는 텍스처는 유지하지 않는다."
+
+msgid "A VRM file names its author and license. The engine doesn't check them. Read them in the program the avatar comes from or on the page you got it from before you put an avatar in a game: some forbid sharing the file, violent scenes or commercial use."
+msgstr "VRM 파일에는 제작자와 라이선스가 적혀 있지만 엔진은 확인하지 않는다. 아바타를 게임에 넣기 전에 아바타를 만든 프로그램이나 내려받은 페이지에서 직접 읽어 본다. 파일 공유, 폭력적인 장면, 상업적 이용을 금지하는 것도 있다."
 
 msgid "Art style: lighting model and material features"
 msgstr "아트 스타일: 조명 모델과 머티리얼 기능"
@@ -93,12 +131,42 @@ msgstr "**반사 프로브**: 실내나 그늘에서는 유광 표면에 트인 
 msgid "**Point lights**: add a **Point light** object (**Add** in MkRender) for torches, lamps and other local light. Its fields are **Light color**, **Intensity** and **Range (m)** (the light fades to nothing at that distance); the editor shows it as a small box in its color. Each object takes the strongest lights that reach it, 4 by default (**Point lights per object** in the project settings, up to 8). A cone angle makes it a spot light, and lights can cast shadows ({doc}`scene_editor`). Game view code can also add short lights, such as an explosion flash, to `FrameParams::lights` for a few frames (the sandbox lights up every push). `scenes/lights.scene` shows three colored lights at night."
 msgstr "**점광원**: 횃불·등불 같은 국소 조명은 **점광원** 물체(MkRender의 **Add**)로 놓는다. 필드는 **빛 색**, **세기**, **거리 (m)**(그 거리에서 빛이 없어진다)이고, 에디터는 빛 색의 작은 상자로 보여 준다. 물체마다 닿는 빛 중 센 것을 기본 4개 받는다(프로젝트 설정 **물체당 점광원**, 8개까지). 원뿔 각도를 주면 스포트 조명이 되고, 조명은 그림자를 만들 수 있다({doc}`scene_editor`). 게임 화면 코드는 폭발 빛 같은 잠깐 빛을 몇 프레임 동안 `FrameParams::lights`에 더할 수 있다(sandbox는 밀칠 때마다 빛난다). `scenes/lights.scene`에 밤의 색 빛 셋이 있다."
 
-msgid "**Sun shadows**: the scene's sun casts soft shadows up to **Shadow distance** (40 m) from the camera, fading out at the end. The project settings choose **Shadow cascades** (2: a sharp map near the camera and a coarser one further away, or 1 for the cheapest) and **Shadow map size** (1024 px per cascade); **Sun shadows** turns them off. Every visible object casts and receives them, including alpha-masked holes; point lights do not cast shadows. On the reference PC the shadow pass should stay under 1.5 ms (`--benchmark` reports it as `shadow`)."
-msgstr "**태양 그림자**: 씬의 태양이 카메라에서 **그림자 거리**(40 m)까지 부드러운 그림자를 드리우고 끝에서 옅어진다. 프로젝트 설정의 **그림자 단계**(2: 카메라 가까이 선명한 맵과 멀리 거친 맵, 가장 싸게는 1)와 **그림자 맵 크기**(단계마다 1024 px)를 고르고, **태양 그림자**로 끈다. 보이는 모든 물체가 그림자를 드리우고 받으며 알파 마스크 구멍도 그대로다. 점광원은 그림자가 없다. 기준 PC에서 그림자 패스는 1.5 ms 안이어야 한다(`--benchmark`가 `shadow`로 보여 준다)."
+msgid "**Sun shadows**: the scene's sun casts soft shadows up to **Shadow distance** (40 m) from the camera, fading out at the end. The project settings choose **Shadow cascades** (2: a sharp map near the camera and a coarser one further away, 1 for the cheapest, 3 or 4 to stay sharp over a longer distance) and **Shadow map size** (1024 px per cascade); **Sun shadows** turns them off. **Shadow cascades: crossfade between them** (about 0.15) hides the line where one map takes over from the next, and **Smoother hard shadow edges** makes edges crawl less at the cost of more reads per pixel. **Virtual sun shadows** keeps shadows sharp both near the camera and far away: it draws a very fine map in small pieces, only where something is on screen, and keeps the pieces while nothing in them moves. It uses more video memory (at most about 1 MB for each of **most pages kept**) and does not work in browsers or at the Low quality level. Every visible object casts and receives them, including alpha-masked holes; point lights do not cast shadows. On the reference PC the shadow pass should stay under 1.5 ms (`--benchmark` reports it as `shadow`)."
+msgstr "**태양 그림자**: 씬의 태양은 카메라에서 **Shadow distance**(40 m)까지 부드러운 그림자를 드리우며, 끝부분에서 서서히 사라집니다. 프로젝트 설정에서 **Shadow cascades**(2: 카메라 근처의 선명한 맵과 더 먼 곳의 거친 맵, 1은 가장 가벼움, 3이나 4는 더 먼 거리까지 선명함)와 **Shadow map size**(캐스케이드당 1024 px)를 고르며, **Sun shadows**로 끕니다. **Shadow cascades: crossfade between them**(0.15 정도)은 한 맵에서 다음 맵으로 넘어가는 경계선을 감추고, **Smoother hard shadow edges**는 픽셀당 읽기가 늘어나는 대신 경계의 흔들림을 줄입니다. **Virtual sun shadows**는 카메라 가까이와 먼 곳의 그림자를 모두 선명하게 유지합니다. 아주 세밀한 맵을 화면에 보이는 곳에만 작은 조각으로 그리고, 조각 안에서 움직이는 것이 없는 동안 그대로 다시 씁니다. 비디오 메모리를 더 쓰며(**most pages kept** 하나당 최대 약 1 MB), 브라우저와 Low 품질에서는 동작하지 않습니다. 보이는 모든 물체는 알파 마스크의 구멍까지 그림자를 드리우고 받으며, 점광원은 그림자를 만들지 않습니다. 기준 PC에서 그림자 패스는 1.5 ms 아래여야 합니다(`--benchmark`에 `shadow`로 표시됩니다)."
+
+msgid "**Higher quality graphics**: these project settings are off by default, so a game looks the same until you turn them on."
+msgstr "**더 높은 품질의 그래픽**: 다음 프로젝트 설정은 기본으로 꺼져 있어, 켜기 전까지 게임의 모습은 그대로입니다."
+
+msgid "**Physically based shading** (PBR lighting model only): metal and rough surfaces keep their true brightness, highlights stop sparkling on detailed normal maps, and each material's glTF ambient occlusion map and clear coat are used. The shaded side of objects gets darker."
+msgstr "**Physically based shading**(PBR 조명 모델만): 금속과 거친 표면이 실제 밝기를 유지하고, 세밀한 노멀 맵 위의 하이라이트가 반짝거리지 않으며, 재질마다 glTF 앰비언트 오클루전 맵과 클리어 코트가 적용됩니다. 물체의 그늘진 쪽은 더 어두워집니다."
+
+msgid "**Automatic exposure**: the picture adapts to bright and dark places the way an eye does. The scene's **Exposure** still applies on top, and the darkest and brightest correction and the two speeds are settings too. Browsers do not have it."
+msgstr "**Automatic exposure**: 눈처럼 밝은 곳과 어두운 곳에 화면이 적응합니다. 씬의 **Exposure**는 그 위에 더해지며, 가장 어둡고 밝게 보정하는 값과 두 속도도 설정할 수 있습니다. 브라우저에는 없습니다."
+
+msgid "**Procedural sky**: in a scene without a sky HDRI, the sky is worked out from the sun. It is blue by day and red at sunrise and sunset, and it lights the scene and its reflections, so changing the sun needs nothing baked. **Haze**, **brightness** and the size of the sun disk are settings."
+msgstr "**Procedural sky**: 하늘 HDRI가 없는 씬에서는 태양으로부터 하늘을 계산합니다. 낮에는 파랗고 일출과 일몰에는 붉으며, 장면과 반사를 비추므로 태양을 바꿔도 다시 구울 것이 없습니다. **Haze**(연무), **brightness**(밝기), 태양 원반 크기는 설정입니다."
+
+msgid "**Upscaling**: how a reduced 3D picture (dynamic resolution, or the player's render scale) is brought back to full size. **Bilinear**, the default, stretches and sharpens it. **Edge** follows edges and is meant to go with temporal anti-aliasing. **Temporal** builds the full-size picture from several frames, which looks closest to full resolution; it also smooths edges at full size, and falls back to Bilinear in browsers without a depth texture."
+msgstr "**업스케일링**: 줄여서 그린 3D 화면(동적 해상도 또는 플레이어의 렌더 스케일)을 원래 크기로 되돌리는 방법입니다. 기본값인 **Bilinear**는 늘린 뒤 선명하게 만듭니다. **Edge**는 윤곽을 따라 늘리며 템포럴 안티앨리어싱과 함께 쓰는 것을 전제로 합니다. **Temporal**은 여러 프레임으로 원래 크기의 화면을 만들어 원래 해상도에 가장 가깝게 보입니다. 원래 크기에서도 윤곽을 다듬고, 깊이 텍스처가 없는 브라우저에서는 Bilinear로 동작합니다."
+
+msgid "**Reflection probe blending**: with a distance above 0, probes fade into each other and into the sky over that many meters inside their boxes, instead of each object switching from one probe to the next."
+msgstr "**리플렉션 프로브 블렌딩**: 거리를 0보다 크게 하면, 물체마다 프로브가 뚝 바뀌는 대신 각 프로브 상자 안쪽의 그 거리(m)에 걸쳐 프로브끼리, 그리고 하늘과 부드럽게 섞입니다."
 
 #, python-brace-format
-msgid "**Skeletal animation**: a model with an armature (exported from Blender with its actions, {doc}`blender`) is a skinned model: up to 64 bones, four bones per vertex, and every action becomes a clip baked at 30 frames per second. MkRender's inspector **Clip** box lists the clips; choosing one stores it in the object's `anim` field and MkRender, the editor and the game loop it (the field is view-only and not part of the content hash; `anim run 0.2` starts 0.2 s into the clip). Game view code picks clips through the animation states (below), or plays them itself: `asset::samplePose` for a time, `asset::blendPoses` for cross-fades, `asset::skinPalette`, then `DrawList::addSkinned`. Animation is only drawn: hit boxes and game rules use the simulation's shapes. Code under `sim/` that needs a pose (for example an active ragdoll's target) uses `asset::samplePoseTick`, which gives the same bits on every machine. `scenes/anim.scene` shows the sample figure `models/characters/rig_figure.glb` in its rest pose and three clips."
-msgstr "**스켈레탈 애니메이션**: 아마추어가 있는 모델(Blender에서 액션과 함께 내보낸 것, {doc}`blender`)은 스킨 모델이다: 뼈 64개까지, 정점마다 뼈 넷, 액션마다 30 프레임/초로 구운 클립 하나. MkRender 인스펙터의 **Clip** 상자가 클립을 보여 주고, 하나를 고르면 물체의 `anim` 필드에 저장되어 MkRender, 에디터, 게임이 반복 재생한다(화면 전용 필드라 콘텐츠 해시에 들어가지 않는다. `anim run 0.2`는 클립의 0.2초부터). 게임 화면 코드는 애니메이션 상태(아래)로 클립을 고르거나 직접 재생한다: 시간으로 `asset::samplePose`, 크로스페이드는 `asset::blendPoses`, `asset::skinPalette`, 그다음 `DrawList::addSkinned`다. 애니메이션은 그리기만 한다: 히트 박스와 게임 규칙은 시뮬레이션의 모양을 쓴다. 포즈가 필요한 `sim/` 코드(예: 액티브 래그돌의 목표 자세)는 모든 PC에서 같은 비트를 주는 `asset::samplePoseTick`을 쓴다. `scenes/anim.scene`에 예제 인형 `models/characters/rig_figure.glb`의 쉬는 자세와 클립 셋이 있다."
+msgid "**Skeletal animation**: a model with an armature (exported from Blender with its actions, {doc}`blender`) is a skinned model: up to 256 bones over all its skins, four bones per vertex, and every action becomes a clip baked at 30 frames per second. MkRender's inspector **Clip** box lists the clips; choosing one stores it in the object's `anim` field and MkRender, the editor and the game loop it (the field is view-only and not part of the content hash; `anim run 0.2` starts 0.2 s into the clip). Game view code picks clips through the animation states (below), or plays them itself: `asset::samplePose` for a time, `asset::blendPoses` for cross-fades, `asset::skinPalette`, then `DrawList::addSkinned`. Animation is only drawn: hit boxes and game rules use the simulation's shapes. Code under `sim/` that needs a pose (for example an active ragdoll's target) uses `asset::samplePoseTick`, which gives the same bits on every machine. `scenes/anim.scene` shows the sample figure `models/characters/rig_figure.glb` in its rest pose and three clips."
+msgstr "**스켈레탈 애니메이션**: 아마추어가 있는 모델(Blender에서 액션과 함께 내보낸 것, {doc}`blender`)은 스킨 모델이다: 모든 스킨을 합쳐 뼈 256개까지, 정점마다 뼈 넷, 액션마다 30 프레임/초로 구운 클립 하나. MkRender 인스펙터의 **Clip** 상자가 클립을 보여 주고, 하나를 고르면 물체의 `anim` 필드에 저장되어 MkRender, 에디터, 게임이 반복 재생한다(화면 전용 필드라 콘텐츠 해시에 들어가지 않는다. `anim run 0.2`는 클립의 0.2초부터). 게임 화면 코드는 애니메이션 상태(아래)로 클립을 고르거나 직접 재생한다: 시간으로 `asset::samplePose`, 크로스페이드는 `asset::blendPoses`, `asset::skinPalette`, 그다음 `DrawList::addSkinned`다. 애니메이션은 그리기만 한다: 히트 박스와 게임 규칙은 시뮬레이션의 모양을 쓴다. 포즈가 필요한 `sim/` 코드(예: 액티브 래그돌의 목표 자세)는 모든 PC에서 같은 비트를 주는 `asset::samplePoseTick`을 쓴다. `scenes/anim.scene`에 예제 인형 `models/characters/rig_figure.glb`의 쉬는 자세와 클립 셋이 있다."
+
+msgid "**Sharing clips between characters**: several characters can play clips from one file, also when their skeletons differ. Export the armature with its actions and no meshes, for example to `models/moves.glb`, select an object with the character's model in MkRender and add the file under **Animation files** in the inspector. Its clips are then in the **Clip** box, and animation states and game code find them by name like the model's own. On the same skeleton, bones are matched by name; a bone the file does not move keeps the character's rest pose, so a character may have extra hair or skirt bones. If two files have a clip of the same name, the model's own clip wins, then the file added first. The poses are in memory once for all characters with the same skeleton. Only bones are shared, not the values of shape keys. The choice is saved as an `animations` line in the model's `.import` file."
+msgstr "**캐릭터끼리 클립 나눠 쓰기**: 여러 캐릭터가 파일 하나에 든 클립을 함께 쓸 수 있다. 스켈레톤이 달라도 된다. 메시 없이 아마추어와 액션만 예를 들어 `models/moves.glb`로 내보내고, MkRender에서 그 캐릭터 모델을 쓰는 물체를 선택한 뒤 인스펙터의 **Animation files**에 파일을 추가한다. 그러면 그 클립이 **Clip** 상자에 나오고, 애니메이션 상태와 게임 코드도 모델 자신의 클립처럼 이름으로 찾는다. 스켈레톤이 같으면 뼈를 이름으로 맞춘다. 파일이 움직이지 않는 뼈는 캐릭터의 기본 자세를 유지하므로, 캐릭터마다 머리카락이나 치마 뼈가 더 있어도 된다. 이름이 같은 클립이 여럿이면 모델 자신의 클립이 먼저이고, 그다음은 먼저 추가한 파일의 것이다. 스켈레톤이 같은 캐릭터가 몇이든 자세 데이터는 메모리에 한 번만 올라간다. 뼈만 나눠 쓰며 셰이프 키 값은 나눠 쓰지 않는다. 이 설정은 모델의 `.import` 파일에 `animations` 줄로 저장된다."
+
+msgid "Every 3D project has `models/animations/starter_clips.glb`: a plain figure with elbows and knees and the clips `idle`, `walk`, `run`, `sit`, `clap`, `nod` and `cheer`. Add it under **Animation files** to give them to a character. A clip whose name the character already has is left out, and a character without elbows or knees shows less of `sit` and `clap`."
+msgstr "모든 3D 프로젝트에는 `models/animations/starter_clips.glb`가 있다. 팔꿈치와 무릎이 있는 단순한 인형과 클립 `idle`, `walk`, `run`, `sit`, `clap`, `nod`, `cheer`가 들어 있다. **Animation files**에 추가하면 캐릭터에게 이 클립이 생긴다. 캐릭터에 이미 같은 이름의 클립이 있으면 그 클립은 빠지며, 팔꿈치나 무릎이 없는 캐릭터는 `sit`과 `clap`이 덜 드러난다."
+
+msgid "**Characters with different skeletons**: when the file's skeleton has other bone names or proportions, its clips are fitted to the character while the model loads. For example, a VRM avatar can play the sample figure's clips. MealKit recognizes the bones from the avatar's own list (VRM) or from common names: Blender and Rigify, Mixamo, Unreal, VRoid, 3ds Max and MMD. Bones keep the character's lengths, the movement of the hips is scaled by leg length, and a T-pose and hanging arms work together. Changes in the size of a bone are left out. Feet may slide a little, and hands may not touch exactly where they did on the original character."
+msgstr "**스켈레톤이 다른 캐릭터**: 파일의 스켈레톤이 뼈 이름이나 체형에서 다르면, 모델을 불러올 때 클립을 그 캐릭터에 맞춘다. 예를 들어 VRM 아바타가 샘플 캐릭터의 클립을 재생할 수 있다. MealKit은 아바타에 든 뼈 목록(VRM)이나 흔히 쓰는 이름(Blender와 Rigify, Mixamo, Unreal, VRoid, 3ds Max, MMD)으로 뼈를 알아본다. 뼈 길이는 캐릭터의 것을 그대로 쓰고, 골반의 이동은 다리 길이에 맞춰 늘리거나 줄이며, T자 자세와 팔을 내린 자세가 섞여도 된다. 뼈의 크기 변화는 옮기지 않는다. 발이 조금 미끄러지거나, 손이 원래 캐릭터에서 닿던 곳에 정확히 닿지 않을 수 있다."
+
+msgid "To see what was recognized, select the character, open **View > Animation** in MkRender and open **Bones**. Each row shows a bone, the joint of this model and the joint of the animation file. If a row is wrong or says **(none)**, pick the right joint. The choice is saved as a `bone` line in the `.import` file of that model, for example `bone leftUpperArm Arm_L_01`, or `bone jaw none` to leave a bone out. **Recognize again** removes these lines. Masks, root motion and IK in animation state files also find a bone under the other skeleton's name, so one state file can serve both characters."
+msgstr "무엇을 알아봤는지 보려면 캐릭터를 선택하고 MkRender에서 **View > Animation**을 연 뒤 **Bones**를 펼친다. 줄마다 뼈, 이 모델의 관절, 애니메이션 파일의 관절이 나온다. 잘못됐거나 **(none)** 인 줄은 맞는 관절을 고른다. 고른 것은 그 모델의 `.import` 파일에 `bone` 줄로 저장된다. 예를 들면 `bone leftUpperArm Arm_L_01`이고, 뼈를 빼려면 `bone jaw none`이다. **Recognize again**은 이 줄들을 지운다. 애니메이션 상태 파일의 마스크, 루트 모션, IK도 다른 스켈레톤의 이름으로 적힌 뼈를 찾으므로, 상태 파일 하나를 두 캐릭터가 함께 쓸 수 있다."
 
 msgid "**Animation states**: one file per character kind, `assets/animation/<set>.anim` (the set is the file name, for example `pawn.anim`), says which clip a character plays and when to switch, so idle/run/jump/attack switching is data instead of code. Double-click it in the **Assets** panel to edit it in the **Text** window, which checks it when you save. Each `state` block is one state, and the first one is where the set starts:"
 msgstr "**애니메이션 상태**: 캐릭터 종류마다 파일 하나, `assets/animation/<세트>.anim`(세트는 파일 이름, 예: `pawn.anim`)이 캐릭터가 어떤 클립을 언제 재생하고 바꿀지 정한다. 그래서 대기/달리기/점프/공격 전환이 코드가 아니라 데이터다. [에셋] 패널에서 더블클릭하면 [텍스트] 창에서 고치고, 저장할 때 검사한다. `state` 블록 하나가 상태 하나이고, 첫 상태에서 세트가 시작한다:"
@@ -141,6 +209,61 @@ msgstr ""
 msgid "`clip` plays one clip; `blend <parameter>` followed by indented `clip value` lines blends clips by a parameter (for example `speed`). `->` lines are transitions, checked in order, and the first one that holds wins: compare a parameter with `> < >= <= == !=`, `grounded` / `!grounded` for on and off, `end` when a non-looping clip has finished, join conditions with `and`, or `on <trigger>` for one-off triggers. `blendIn` cross-fades into the state, `loop false` plays a clip once, `speed` changes the playback speed. `event <point> <reaction>` plays a feedback reaction at the character at that point of the clip's cycle (0 to below 1): the reaction's sound and effect. Game view code sets the parameters every frame and calls `asset::updateAnim` and `asset::animPose` (`AnimParams::set(\"speed\", ...)`, `AnimParams::trigger(\"attack\")`); the sandbox pawns use the `pawn` set with `speed`, `grounded` and a `push` trigger. Changes to the files apply while the game runs. Like clips, states are only drawn and never change the game's rules."
 msgstr "`clip`은 클립 하나를 재생한다. `blend <파라미터>` 아래에 `클립 값` 줄을 들여 쓰면 파라미터(예: `speed`)로 클립을 섞는다. `->` 줄은 전환이고 순서대로 검사해 처음 맞는 것이 이긴다: 파라미터를 `> < >= <= == !=`로 비교, 켜고 끄는 값은 `grounded` / `!grounded`, 반복하지 않는 클립이 끝나면 `end`, 조건은 `and`로 잇고, 한 번짜리 트리거는 `on <트리거>`. `blendIn`은 상태로 들어갈 때 섞는 시간, `loop false`는 클립을 한 번만 재생, `speed`는 재생 속도다. `event <위치> <연출>`은 클립 주기의 그 위치(0 이상 1 미만)에서 캐릭터 위치에 연출을 낸다: 그 연출의 소리와 효과. 게임 화면 코드는 매 프레임 파라미터를 넣고 `asset::updateAnim`과 `asset::animPose`를 부른다(`AnimParams::set(\"speed\", ...)`, `AnimParams::trigger(\"attack\")`). sandbox의 Pawn은 `speed`, `grounded`, `push` 트리거로 `pawn` 세트를 쓴다. 파일을 고치면 게임이 도는 중에도 바로 반영된다. 클립처럼 상태도 보이기만 하고 게임 규칙은 바꾸지 않는다."
 
+msgid "**Animation layers**: a layer plays on top of the states, for example an attack with the upper body while the legs keep running. Write it in the same `.anim` file, after the character's own states:"
+msgstr "**애니메이션 레이어**: 레이어는 상태 위에서 재생된다. 예를 들어 다리는 계속 달리면서 상체로 공격할 수 있다. 같은 `.anim` 파일에서 캐릭터의 상태들 뒤에 적는다."
+
+msgid ""
+"layer upper\n"
+"  mask spine\n"
+"state none\n"
+"  empty\n"
+"  -> shoot on fire\n"
+"state shoot\n"
+"  clip shoot\n"
+"  loop false\n"
+"  -> none if end\n"
+"\n"
+"layer breath\n"
+"  additive\n"
+"state breathe\n"
+"  clip breathe\n"
+msgstr ""
+"layer upper\n"
+"  mask spine\n"
+"state none\n"
+"  empty\n"
+"  -> shoot on fire\n"
+"state shoot\n"
+"  clip shoot\n"
+"  loop false\n"
+"  -> none if end\n"
+"\n"
+"layer breath\n"
+"  additive\n"
+"state breathe\n"
+"  clip breathe\n"
+
+msgid "The states after a `layer` line belong to that layer, up to the next one, and work like the others: clips, blends, transitions and events. The first is the layer's entry state. Transitions stay inside the layer. Layers apply from top to bottom."
+msgstr "`layer` 줄 뒤의 상태는 다음 `layer` 줄까지 그 레이어에 속하고, 클립, 블렌드, 전환, 이벤트를 다른 상태와 똑같이 쓴다. 첫 상태가 레이어의 시작 상태다. 전환은 레이어 안에서만 일어난다. 레이어는 위에서 아래 순서로 적용된다."
+
+msgid "`mask <joint>` limits the layer to that joint and everything under it. `mask <joint> 0.5` does so by half. Write several lines to add joints or to leave some out (`mask head 0`); the nearest named joint above a bone counts. Without a mask the layer moves the whole body."
+msgstr "`mask <관절>`은 레이어를 그 관절과 그 아래 전체로 제한한다. `mask <관절> 0.5`는 절반만 적용한다. 여러 줄을 써서 관절을 더하거나 뺄 수 있다(`mask head 0`). 뼈에서 위로 올라가며 가장 가까운, 이름이 적힌 관절의 값을 따른다. 마스크가 없으면 레이어가 몸 전체를 움직인다."
+
+msgid "`empty` in place of a clip: the state shows what is under the layer. `blendIn` fades the layer in and out."
+msgstr "클립 대신 `empty`를 쓰면 그 상태에서는 레이어 아래의 자세가 그대로 보인다. `blendIn`으로 레이어가 서서히 나타나고 사라진다."
+
+msgid "`weight <parameter>` sets how strongly the layer shows, from 0 to 1. A number works too. At 0 its events don't play."
+msgstr "`weight <파라미터>`는 레이어가 얼마나 강하게 보이는지를 0에서 1까지로 정한다. 숫자를 바로 써도 된다. 0이면 레이어의 이벤트도 재생되지 않는다."
+
+msgid "`additive` adds the clip's movement to the pose under it instead of replacing it, for breathing, recoil or a flinch. The movement is counted from the clip's first frame. `additive <clip>` counts from the first frame of another clip: for aiming up and down, use `additive aim_center` and a state that blends `aim_down`, `aim_center` and `aim_up` by a `pitch` parameter."
+msgstr "`additive`는 아래 자세를 바꿔치기하지 않고 클립의 움직임을 더한다. 숨쉬기, 반동, 움찔하는 동작에 쓴다. 움직임은 클립의 첫 프레임을 기준으로 잰다. `additive <클립>`은 다른 클립의 첫 프레임을 기준으로 잰다. 위아래로 조준하려면 `additive aim_center`를 쓰고, `aim_down`, `aim_center`, `aim_up`을 `pitch` 파라미터로 블렌드하는 상태를 둔다."
+
+msgid "Shape keys follow a layer whose clips move any, whatever its mask. `rootMotion` works only in the states before the first layer."
+msgstr "셰이프 키를 움직이는 클립이 있는 레이어는 마스크와 관계없이 셰이프 키도 움직인다. `rootMotion`은 첫 레이어보다 앞에 있는 상태에서만 쓸 수 있다."
+
+msgid "The game code stays the same: every layer sees the same parameters and triggers. In multiplayer, set both from the simulation (the pawn's state and tick events), as for the other states, so every player sees the attack. A trigger is missed by someone who joins late; for something that lasts, such as aiming, use a parameter (`-> aim if aiming`). Hit boxes don't follow layers."
+msgstr "게임 코드는 바꾸지 않아도 된다. 모든 레이어가 같은 파라미터와 트리거를 본다. 멀티플레이에서는 다른 상태와 마찬가지로 둘 다 시뮬레이션의 값(폰의 상태와 틱 이벤트)으로 정해야 모든 플레이어에게 공격이 보인다. 늦게 들어온 플레이어는 지나간 트리거를 받지 못하므로, 조준처럼 계속되는 동작에는 파라미터를 쓴다(`-> aim if aiming`). 히트 박스는 레이어를 따라 움직이지 않는다."
+
 msgid "**Blend spaces, IK and root motion**: `blend <x> <y>` with two parameters makes a 2D blend space: the indented lines are `clip x y` (`idle 0 0`, `walk 0 1`, `left -1 1`) and the clips are mixed by how close the two parameters are to each point. `rootMotion <joint>` names a root joint (`hips`) in a state: the clip's horizontal travel is taken out of the pose, so the character stays where the game put it, and `asset::animRootDelta` gives the travel of the last update. Add it to an `asset::RootOffset` (it eases back to zero) and draw the model displaced by it; the game's own movement never reads it. `asset::MotionWarp::make(clipTravel, wantedTravel)` turns and stretches that travel so a melee swing lands on its target. **Two-bone IK** (feet on terrain, hands on objects, aiming) is set up in `assets/tables/ik.table`: row id `<set>.<chain>` and the joint names **Root**, **Mid**, **Tip** (thigh, knee, ankle), an optional **Pole** direction the knee bends towards, a default **Weight** and the **Ankle** height above the sole. Game view code finds the chain with `asset::IkChains::find`, picks a target (`asset::groundTarget` for a foot, with the terrain height under it) and calls `asset::solveTwoBone` on the pose before drawing. All three are view side only and never change the game's rules."
 msgstr "**블렌드 공간, IK, 루트 모션**: 파라미터 둘로 `blend <x> <y>`를 쓰면 2D 블렌드 공간이다. 들여 쓴 줄은 `클립 x y`(`idle 0 0`, `walk 0 1`, `left -1 1`)이고, 두 파라미터가 각 점에 가까운 정도로 클립을 섞는다. 상태에 `rootMotion <관절>`로 루트 관절(`hips`)을 적으면 클립의 수평 이동이 포즈에서 빠져서 캐릭터는 게임이 놓은 자리에 머물고, `asset::animRootDelta`가 마지막 갱신의 이동량을 준다. 이 값을 `asset::RootOffset`에 더하고(0으로 서서히 돌아온다) 모델을 그만큼 옮겨 그린다. 게임의 실제 이동은 이 값을 읽지 않는다. `asset::MotionWarp::make(클립이동, 원하는이동)`은 그 이동을 돌리고 늘려서 근접 공격이 목표에 닿게 한다. **투 본 IK**(지형 위의 발, 물건 위의 손, 조준)는 `assets/tables/ik.table`에서 정한다: 행 id는 `<세트>.<체인>`, 관절 이름 **Root**, **Mid**, **Tip**(허벅지, 무릎, 발목), 무릎이 굽는 쪽 **Pole** 방향(선택), 기본 **Weight**, 발바닥 위 **Ankle** 높이. 게임 뷰 코드가 `asset::IkChains::find`로 체인을 찾고, 목표를 정하고(발은 그 아래 지형 높이로 `asset::groundTarget`), 그리기 전에 포즈에 `asset::solveTwoBone`을 부른다. 셋 다 뷰 쪽에서만 쓰이고 게임 규칙은 바꾸지 않는다."
 
@@ -159,12 +282,97 @@ msgstr "**입 모양**: `mouth true`인 사운드 이벤트({doc}`sound`)에서�
 msgid "**Cloth**: a material with the **Cloth reach** feature in Blender swings: a character's cape follows the body and slides over it, a flag on a scene object moves in the wind. For scene objects, keep one `asset::DeformStates` in the view, call `begin(viewTime, wind)` once per frame and pass it to `render::addModel` with the object's id. The scene view of the editor moves cloth too. Cloth touches the body it hangs on and the floor height you give it, not the walls or other characters."
 msgstr "**천**: Blender에서 **Cloth reach** 기능을 준 재질은 흔들린다. 캐릭터의 망토는 몸을 따라가며 몸 위로 미끄러지고, 씬 물체의 깃발은 바람에 움직인다. 씬 물체에는 뷰에 `asset::DeformStates` 하나를 두고, 프레임마다 `begin(viewTime, wind)`를 한 번 부른 뒤 물체의 id와 함께 `render::addModel`에 넘긴다. 에디터의 씬 뷰도 천을 움직인다. 천은 자기가 달린 몸과 넘겨준 바닥 높이에만 닿고, 벽이나 다른 캐릭터에는 닿지 않는다."
 
+msgid "**Swinging hair, tails and skirts**: bones of a model can swing after the character. A VRM avatar brings them along. For any other model with a skeleton, or to change an avatar's, write lines in the `.import` file next to the model (`models/hero.glb.import`, the file MkRender also keeps its import settings in):"
+msgstr "**흔들리는 머리카락, 꼬리, 치마**: 모델의 뼈가 캐릭터의 움직임을 뒤따라 흔들리게 할 수 있다. VRM 아바타에는 이 설정이 들어 있다. 스켈레톤이 있는 다른 모델에 쓰거나 아바타의 설정을 바꾸려면 모델 옆의 `.import` 파일에 줄을 쓴다(`models/hero.glb.import`. MkRender가 임포트 설정을 저장하는 그 파일이다)."
+
+msgid ""
+"@format import 1\n"
+"spring 1.5 0.4 0.1 0.02 hair_root\n"
+"spring 0.8 0.3 0.3 0.03 skirt front\n"
+"springcollider 0 0 0  0 0.15 0.02  0.1 head\n"
+msgstr ""
+"@format import 1\n"
+"spring 1.5 0.4 0.1 0.02 hair_root\n"
+"spring 0.8 0.3 0.3 0.03 skirt front\n"
+"springcollider 0 0 0  0 0.15 0.02  0.1 head\n"
+
+msgid "`spring <stiffness> <drag> <gravity> <radius> <bone>`: this bone and all bones below it swing. Stiffness pulls them back to the animated pose (0.5 is loose, 4 is stiff), drag from 0 to 1 stops them sooner, gravity from 0 to about 1 makes them hang, and the radius in meters is how thick they are against the colliders. When two lines cover the same bone, the later one counts."
+msgstr "`spring <강성> <감쇠> <중력> <반지름> <뼈>`: 이 뼈와 그 아래의 모든 뼈가 흔들린다. 강성은 애니메이션된 자세로 되돌리는 힘이고(0.5는 느슨하고 4는 뻣뻣하다), 0에서 1 사이의 감쇠는 클수록 빨리 멈추게 하며, 0에서 1 정도의 중력은 아래로 처지게 한다. 미터 단위의 반지름은 콜라이더에 닿을 때의 굵기다. 두 줄이 같은 뼈에 해당하면 나중 줄을 따른다."
+
+msgid "`springcollider <x y z> <x y z> <radius> <bone>`: a capsule between two points that moves with the bone and keeps the swinging bones out. Give the same point twice for a sphere. The points are in meters from the bone, along its own axes."
+msgstr "`springcollider <x y z> <x y z> <반지름> <뼈>`: 두 점 사이의 캡슐로, 뼈와 함께 움직이며 흔들리는 뼈를 밀어낸다. 같은 점을 두 번 쓰면 구가 된다. 점은 뼈에서 잰 미터 단위 위치이고, 뼈 자신의 축을 따른다."
+
+msgid "`springs off`: leaves out the spring bones of a VRM file."
+msgstr "`springs off`: VRM 파일의 스프링 본을 쓰지 않는다."
+
+msgid "The editor shows a changed file at once. The bones swing wherever a model is drawn with its `asset::DeformState`, as cloth does: `render::addDeformed`, `render::addModel` with `DeformStates`, or `SceneDraw` with `options.deforms`. Check `model.deforms()` to see whether a model needs that. Without it they keep the animated pose. A character that runs fast swings its hair less than the VRM specification says, so that it doesn't fly level behind it all the time. Wind does not move spring bones. Like cloth, they are only drawn: they never change the game's rules, replays or what other players' games compute, so each player may see a strand in a slightly different place. Don't use them for anything a rule depends on."
+msgstr "에디터는 파일을 고치면 바로 보여 준다. 뼈는 천처럼 모델을 `asset::DeformState`와 함께 그리는 곳에서 흔들린다. `render::addDeformed`, `DeformStates`를 넘긴 `render::addModel`, `options.deforms`를 준 `SceneDraw`가 그렇다. 모델에 이것이 필요한지는 `model.deforms()`로 확인한다. 이것 없이 그리면 애니메이션된 자세 그대로다. 빨리 달리는 캐릭터의 머리카락은 VRM 사양보다 덜 흔들린다. 달리는 내내 뒤로 수평으로 날리지 않게 하기 위해서다. 바람은 스프링 본을 움직이지 않는다. 천과 마찬가지로 그리기만 하는 것이라 게임 규칙, 리플레이, 다른 플레이어의 게임이 계산하는 결과를 바꾸지 않는다. 그래서 플레이어마다 머리카락 위치가 조금 다르게 보일 수 있다. 규칙이 의존하는 것에는 쓰지 않는다."
+
 msgid "Both are only drawn: they are never part of the game's rules or the content hash, and two players may see a different fold."
 msgstr "둘 다 그리기만 한다. 게임 규칙이나 콘텐츠 해시에 절대 들어가지 않으므로, 두 플레이어가 보는 주름이 서로 다를 수 있다."
 
+msgid "**Effects and weapon trails**: a sword that leaves an arc of light, a hand that sparks, a torch that burns. They stay at attach points of the model and need no game code. Add them in MkRender ([View] > Animation, **Effects and trails**) or write lines in the `.import` file next to the model:"
+msgstr "**이펙트와 무기 궤적**: 빛의 호를 남기는 검, 불꽃이 튀는 손, 타오르는 횃불 같은 것이다. 모델의 부착 지점을 따라다니며 게임 코드가 필요 없다. MkRender에서 추가하거나([View] > Animation의 **Effects and trails**) 모델 옆의 `.import` 파일에 줄을 쓴다."
+
+msgid ""
+"@format import 1\n"
+"attach blade_base 0 0.1 0 0 0 0 hand.R\n"
+"attach blade_tip 0 1.1 0 0 0 0 hand.R\n"
+"attach grip 0 0.05 0 0 0 0 hand.R\n"
+"trail blade_base blade_tip 0.25 #9FE8FF add on SwordOn off SwordOff\n"
+"effect sparks blade_tip on SwordOn off SwordOff\n"
+"effect aura blade_base\n"
+"hold models/weapons/sword.glb grip on Draw off Sheathe stay\n"
+msgstr ""
+"@format import 1\n"
+"attach blade_base 0 0.1 0 0 0 0 hand.R\n"
+"attach blade_tip 0 1.1 0 0 0 0 hand.R\n"
+"attach grip 0 0.05 0 0 0 0 hand.R\n"
+"trail blade_base blade_tip 0.25 #9FE8FF add on SwordOn off SwordOff\n"
+"effect sparks blade_tip on SwordOn off SwordOff\n"
+"effect aura blade_base\n"
+"hold models/weapons/sword.glb grip on Draw off Sheathe stay\n"
+
+msgid "`attach <name> <x y z> <rotation x y z> <joint>`: a place on the model, in meters and degrees from the joint, which MkRender writes with **Save attach point**. For a model without a skeleton, such as a sword of its own, write `-` as the joint."
+msgstr "`attach <이름> <x y z> <회전 x y z> <관절>`: 모델 위의 한 지점이다. 위치는 관절에서 잰 미터, 회전은 도 단위다. MkRender의 **Save attach point**가 이 줄을 쓴다. 따로 있는 검처럼 스켈레톤이 없는 모델이면 관절 자리에 `-`를 쓴다."
+
+msgid "`effect <effect> <attach point>`: plays `assets/effects/<effect>.fx` there, turning with the joint."
+msgstr "`effect <이펙트> <부착 지점>`: 그 자리에서 `assets/effects/<이펙트>.fx`를 재생한다. 관절과 함께 돈다."
+
+msgid "`trail <attach point> <attach point> <seconds> <color>`: a ribbon between the two points that fades within that time (up to 10 seconds). Add a second color for its end, `add` to make it glow, and `picture <file>` for a picture under `assets`: its top is the blade as it is now, its bottom the end of the trail, and its left side lies at the first attach point."
+msgstr "`trail <부착 지점> <부착 지점> <초> <색>`: 두 지점 사이에 생겨 그 시간 안에 사라지는 띠다(최대 10초). 두 번째 색을 쓰면 끝부분의 색이 되고, `add`는 빛나게 하며, `picture <파일>`은 `assets` 아래의 그림을 입힌다. 그림의 위쪽이 지금의 칼날, 아래쪽이 궤적의 끝이고, 왼쪽이 첫 번째 부착 지점이다."
+
 #, python-brace-format
-msgid "**Material features** are set per material in Blender's MealKit material panel ({doc}`blender`): outline, wind sway, rim light and dissolve. A model can mix materials with and without features. **View > View Mode > Material Features** in the editor shows which material uses which feature."
-msgstr "**머티리얼 기능**은 Blender의 MealKit 머티리얼 패널에서 머티리얼마다 정한다({doc}`blender`): 외곽선, 바람 흔들림, 림 라이트, 디졸브. 한 모델에 기능이 있는 머티리얼과 없는 머티리얼을 섞어도 된다. 에디터의 [보기] > [보기 모드] > [머티리얼 기능]이 어느 머티리얼이 어느 기능을 쓰는지 보여 준다."
+msgid "`hold <model> <attach point>`: keeps another model there, such as a sword in the hand, turned with the point and at the character's size. Its own effects and trails play with the character's events. What the held model itself holds is left out. MkRender writes the line with **Hold it in the game** ({doc}`scene_editor`), and an exported game packs the model."
+msgstr "`hold <model> <attach point>`: 손에 든 검처럼 다른 모델을 그 지점에 둔다. 지점과 함께 돌고 캐릭터의 크기를 따른다. 든 모델의 이펙트와 궤적은 캐릭터의 이벤트로 재생된다. 든 모델이 다시 들고 있는 것은 그리지 않는다. MkRender의 **Hold it in the game**이 이 줄을 쓰고({doc}`scene_editor`), 내보낸 게임에는 그 모델이 함께 들어간다."
+
+msgid "`on <event>` and `off <event>`: the `event` lines of the character's `.anim` file that start and end it. Without `on` it always plays. When the animation state that started it ends, it ends too, so an attack that is broken off leaves nothing behind; write `stay` at the end of the line to keep it until `off`."
+msgstr "`on <이벤트>`와 `off <이벤트>`: 시작하고 끝낼 때를 정하는, 캐릭터 `.anim` 파일의 `event` 줄이다. `on`이 없으면 항상 재생한다. 시작시킨 애니메이션 상태가 끝나면 함께 끝나므로 중간에 끊긴 공격이 아무것도 남기지 않는다. `off`까지 유지하려면 줄 끝에 `stay`를 쓴다."
+
+msgid ""
+"state slash\n"
+"  clip slash\n"
+"  loop false\n"
+"  event 0.2 SwordOn\n"
+"  event 0.6 SwordOff\n"
+"  -> idle if end\n"
+msgstr ""
+"state slash\n"
+"  clip slash\n"
+"  loop false\n"
+"  event 0.2 SwordOn\n"
+"  event 0.6 SwordOff\n"
+"  -> idle if end\n"
+
+msgid "An event at exactly 0 plays only when a clip repeats, not when the state starts: write `0.01` there. An event can switch a line and play a feedback reaction of the same name at once."
+msgstr "정확히 0에 둔 이벤트는 클립이 반복될 때만 재생되고 상태가 시작될 때는 재생되지 않는다. 그 자리에는 `0.01`을 쓴다. 이벤트 하나가 이 줄을 켜고 끄면서 같은 이름의 피드백 반응도 함께 재생할 수 있다."
+
+msgid "They play wherever a model is drawn with its `asset::DeformState`, like swinging hair, and on models in a scene. For lines with `on`, game code gives the character's animation to the draw call once: `render::addDeformed(..., floor, &anim.instance)`. A weapon drawn as a model of its own can have lines too: draw it with `addDeformed`, its own deform state and the character's animation. Effects and trails are only drawn: they never change the game's rules, replays or the content hash. The attach points themselves are part of the content hash. A mod's models must be cooked again after a change to these lines."
+msgstr "흔들리는 머리카락처럼 모델을 `asset::DeformState`와 함께 그리는 곳과 씬에 놓인 모델에서 재생된다. `on`이 있는 줄을 쓰려면 게임 코드가 캐릭터의 애니메이션을 그리기 호출에 한 번 넘겨준다: `render::addDeformed(..., floor, &anim.instance)`. 따로 그리는 무기 모델에도 줄을 쓸 수 있다. 무기 자신의 변형 상태와 캐릭터의 애니메이션을 넘겨 `addDeformed`로 그린다. 이펙트와 궤적은 그리기만 하므로 게임 규칙, 리플레이, 콘텐츠 해시를 바꾸지 않는다. 부착 지점 자체는 콘텐츠 해시에 들어간다. 이 줄들을 바꾼 뒤에는 모드의 모델을 다시 쿡해야 한다."
+
+#, python-brace-format
+msgid "**Material features** are set per material in Blender's MealKit material panel ({doc}`blender`): outline, toon shading, wind sway, rim light and dissolve. A model can mix materials with and without features. **View > View Mode > Material Features** in the editor shows which material uses which feature. Toon shading and outlines of a single material are set in MkRender ({doc}`scene_editor`)."
+msgstr "**머티리얼 기능**은 Blender의 MealKit 머티리얼 패널에서 머티리얼마다 정한다({doc}`blender`): 외곽선, 툰 셰이딩, 바람 흔들림, 림 라이트, 디졸브. 한 모델에 기능이 있는 머티리얼과 없는 머티리얼을 섞어도 된다. 에디터의 [보기] > [보기 모드] > [머티리얼 기능]이 어느 머티리얼이 어느 기능을 쓰는지 보여 준다. 머티리얼 하나의 툰 셰이딩과 외곽선은 MkRender에서 정한다({doc}`scene_editor`)."
 
 #, python-brace-format
 msgid "**Per-object values** change while the game runs: a white flash (for example when a character is hit) and the dissolve progress. The game's view code sets them on the object it draws ({doc}`game_code`)."
@@ -173,14 +381,15 @@ msgstr "**물체마다의 값**은 게임이 도는 동안 바뀐다: 흰색 번
 msgid "`scenes/styles.scene` in the engine folder shows all of it; the graphics tests draw it with each lighting model."
 msgstr "엔진 폴더의 `scenes/styles.scene`이 이 모두를 보여 주고, 그래픽 시험이 조명 모델마다 그린다."
 
-msgid "**Post processing and color grading**: the scene is drawn in HDR and one full-screen pass turns it into the picture: AgX tone mapping (the same family as Blender's default view, so colors match what you saw in Blender), exposure, bloom around light brighter than **Bloom threshold**, a color LUT, vignette, film grain, chromatic aberration and FXAA anti-aliasing. The values belong to the scene: the **Post-processing** section of MkRender's **Environment** window edits them and the scene file keeps them as `post` lines (view-only, not part of the content hash). To grade colors, press **Grading capture**: MkRender saves the view without a LUT to `art/grading/<scene>.png` with a neutral `neutral.cube`. Grade the picture in DaVinci Resolve, Photoshop or another tool, export a 3D `.cube` LUT (32 points is best; other sizes are resampled) into `assets/lut/`, and pick it under **Color LUT**; a changed file is picked up again while the editor is open. Players can turn bloom, film grain, chromatic aberration and anti-aliasing off in the settings, and the color-blind modes are folded into the same LUT. The pass should stay under 1 ms on the reference PC (`--benchmark` reports it as `post`). `scenes/post.scene` uses every effect with the sample LUT `lut/warm.cube`."
-msgstr "**포스트 프로세싱과 색 보정**: 장면은 HDR로 그려지고 전체 화면 패스 하나가 그림으로 바꾼다: AgX 톤 매핑(Blender 기본 보기와 같은 계열이라 Blender에서 본 색과 맞는다), 노출, **블룸 문턱**보다 밝은 빛 둘레의 블룸, 색 보정 LUT, 비네트, 필름 그레인, 색수차, FXAA 안티에일리어싱. 값은 씬에 속한다: MkRender **Environment** 창의 **Post-processing** 구역에서 고치고 씬 파일에는 `post` 줄로 남는다(화면 전용, 콘텐츠 해시에 들어가지 않는다). 색을 보정하려면 **Grading capture**를 누른다: MkRender가 화면을 LUT 없이 `art/grading/<씬>.png`로, 중립 `neutral.cube`와 함께 저장한다. DaVinci Resolve·Photoshop 등에서 그림을 보정하고 3D `.cube` LUT(32칸이 가장 좋고 다른 크기는 다시 뽑는다)로 `assets/lut/`에 내보낸 뒤 **Color LUT**에서 고른다. 열려 있는 동안 바뀐 파일은 다시 읽는다. 플레이어는 설정에서 블룸, 필름 그레인, 색수차, 안티에일리어싱을 끌 수 있고, 색각 이상 보정은 같은 LUT에 겹친다. 기준 PC에서 이 패스는 1 ms 안이어야 한다(`--benchmark`가 `post`로 보여 준다). `scenes/post.scene`이 예제 LUT `lut/warm.cube`와 모든 효과를 쓴다."
+#, python-brace-format
+msgid "**Post processing and color grading**: the scene is drawn in HDR and one full-screen pass turns it into the picture: AgX tone mapping (the same family as Blender's default view, so colors match what you saw in Blender) or the neutral one (toon colors as painted, {doc}`scene_editor`), exposure, bloom around light brighter than **Bloom threshold**, a color LUT, vignette, film grain, chromatic aberration and FXAA anti-aliasing. The values belong to the scene: the **Post-processing** section of MkRender's **Environment** window edits them and the scene file keeps them as `post` lines (view-only, not part of the content hash). To grade colors, press **Grading capture**: MkRender saves the view without a LUT to `art/grading/<scene>.png` with a neutral `neutral.cube`. Grade the picture in DaVinci Resolve, Photoshop or another tool, export a 3D `.cube` LUT (32 points is best; other sizes are resampled) into `assets/lut/`, and pick it under **Color LUT**; a changed file is picked up again while the editor is open. Players can turn bloom, film grain, chromatic aberration and anti-aliasing off in the settings, and the color-blind modes are folded into the same LUT. The pass should stay under 1 ms on the reference PC (`--benchmark` reports it as `post`). `scenes/post.scene` uses every effect with the sample LUT `lut/warm.cube`."
+msgstr "**포스트 프로세싱과 색 보정**: 장면은 HDR로 그려지고 전체 화면 패스 하나가 그림으로 바꾼다: AgX 톤 매핑(Blender 기본 보기와 같은 계열이라 Blender에서 본 색과 맞는다)이나 중립 톤 매핑(툰 색을 칠한 그대로, {doc}`scene_editor`), 노출, **블룸 문턱**보다 밝은 빛 둘레의 블룸, 색 보정 LUT, 비네트, 필름 그레인, 색수차, FXAA 안티에일리어싱. 값은 씬에 속한다: MkRender **Environment** 창의 **Post-processing** 구역에서 고치고 씬 파일에는 `post` 줄로 남는다(화면 전용, 콘텐츠 해시에 들어가지 않는다). 색을 보정하려면 **Grading capture**를 누른다: MkRender가 화면을 LUT 없이 `art/grading/<씬>.png`로, 중립 `neutral.cube`와 함께 저장한다. DaVinci Resolve·Photoshop 등에서 그림을 보정하고 3D `.cube` LUT(32칸이 가장 좋고 다른 크기는 다시 뽑는다)로 `assets/lut/`에 내보낸 뒤 **Color LUT**에서 고른다. 열려 있는 동안 바뀐 파일은 다시 읽는다. 플레이어는 설정에서 블룸, 필름 그레인, 색수차, 안티에일리어싱을 끌 수 있고, 색각 이상 보정은 같은 LUT에 겹친다. 기준 PC에서 이 패스는 1 ms 안이어야 한다(`--benchmark`가 `post`로 보여 준다). `scenes/post.scene`이 예제 LUT `lut/warm.cube`와 모든 효과를 쓴다."
 
 msgid "Cameras and cutscenes"
 msgstr "카메라와 컷신"
 
-msgid "**Virtual cameras**: add a **Virtual camera** object (**Add** in MkRender) for each way the game can be seen. The camera brain shows the active camera with the highest **Priority** and blends to a new one over its **Blend time** (`EaseInOut`, `Linear` or `Cut`). **Body kind** decides where it stands: `ThirdPerson` is a spring arm behind the target that the player turns and that pulls in when a wall is in between, `FirstPerson` sits at the target's eyes, `TopDown` looks down at a fixed angle, `Orbit` circles the target (or its own position) at **Orbit speed**, `Rail` moves along the objects named in **Rail path** to the point closest to the target, `Fixed` stays where it is placed, and `Free` is a spectator camera. **Follow target** and **Look-at target** are object names; an empty follow target means the Pawn the player possesses. **Dead zone** and **Follow damping** keep the camera calm while the target moves a little. A **Field of view** of 0 uses the player's setting. Without any active camera the game's own default camera is used (the sandbox: a third-person camera from `view.tuning`)."
-msgstr "**가상 카메라**: 게임을 보는 방법마다 **가상 카메라** 물체를 하나씩 둔다(MkRender의 **Add**). 카메라 브레인이 켜진 카메라 중 **우선순위**가 가장 높은 것을 보여 주고, 새 카메라로는 그 카메라의 **섞는 시간** 동안(`EaseInOut`, `Linear`, `Cut`) 섞어 넘어간다. **몸체 종류**가 서는 자리를 정한다: `ThirdPerson`은 대상 뒤의 스프링 암으로 플레이어가 돌리고 사이에 벽이 있으면 당겨지고, `FirstPerson`은 대상의 눈 위치, `TopDown`은 정해진 각도로 내려다보고, `Orbit`은 대상(없으면 자기 위치)을 **도는 속도**로 돌고, `Rail`은 **레일 경로**에 적은 물체들을 따라 대상에 가장 가까운 점으로 가고, `Fixed`는 놓은 자리에 있고, `Free`는 관전 카메라다. **따라갈 대상**과 **바라볼 대상**은 물체 이름이고, 따라갈 대상이 비면 플레이어가 조종 중인 Pawn이다. **데드존**과 **따라가기 감쇠**는 대상이 조금 움직일 때 카메라를 차분하게 한다. **시야각**이 0이면 플레이어 설정을 쓴다. 켜진 카메라가 없으면 게임의 기본 카메라를 쓴다(sandbox: `view.tuning`의 3인칭 카메라)."
+msgid "**Virtual cameras**: add a **Virtual camera** object (**Add** in MkRender) for each way the game can be seen. The camera brain shows the active camera with the highest **Priority** and blends to a new one over its **Blend time** (`EaseInOut`, `Linear` or `Cut`). **Body kind** decides where it stands: `ThirdPerson` is a spring arm behind the target that the player turns and that pulls in when a wall is in between (pulled in closer than **closeDistance**, as with a character backed against a wall, it rises by up to **closeRise** and tips down by up to **closePitch**, so it looks over the character's head instead of from inside it; from engine 0.9.117, `closeDistance 0` switches that off), `FirstPerson` sits at the target's eyes, `TopDown` looks down at a fixed angle, `Orbit` circles the target (or its own position) at **Orbit speed**, `Rail` moves along the objects named in **Rail path** to the point closest to the target, `Fixed` stays where it is placed, and `Free` is a spectator camera. **Follow target** and **Look-at target** are object names; an empty follow target means the Pawn the player possesses. **Dead zone** and **Follow damping** keep the camera calm while the target moves a little. A **Field of view** of 0 uses the player's setting. Without any active camera the game's own default camera is used (the sandbox: a third-person camera from `view.tuning`)."
+msgstr "**가상 카메라**: 게임을 보는 방법마다 **가상 카메라** 물체를 하나씩 둔다(MkRender의 **Add**). 카메라 브레인이 켜진 카메라 중 **우선순위**가 가장 높은 것을 보여 주고, 새 카메라로는 그 카메라의 **섞는 시간** 동안(`EaseInOut`, `Linear`, `Cut`) 섞어 넘어간다. **몸체 종류**가 서는 자리를 정한다: `ThirdPerson`은 대상 뒤의 스프링 암으로 플레이어가 돌리고 사이에 벽이 있으면 당겨지고(캐릭터가 벽에 등을 댔을 때처럼 **closeDistance**보다 가까이 당겨지면 **closeRise**까지 올라가고 **closePitch**까지 아래로 숙여, 캐릭터 속이 아니라 머리 너머를 본다. 엔진 0.9.117부터이며 `closeDistance 0`이면 끈다), `FirstPerson`은 대상의 눈 위치, `TopDown`은 정해진 각도로 내려다보고, `Orbit`은 대상(없으면 자기 위치)을 **도는 속도**로 돌고, `Rail`은 **레일 경로**에 적은 물체들을 따라 대상에 가장 가까운 점으로 가고, `Fixed`는 놓은 자리에 있고, `Free`는 관전 카메라다. **따라갈 대상**과 **바라볼 대상**은 물체 이름이고, 따라갈 대상이 비면 플레이어가 조종 중인 Pawn이다. **데드존**과 **따라가기 감쇠**는 대상이 조금 움직일 때 카메라를 차분하게 한다. **시야각**이 0이면 플레이어 설정을 쓴다. 켜진 카메라가 없으면 게임의 기본 카메라를 쓴다(sandbox: `view.tuning`의 3인칭 카메라)."
 
 msgid "Game code never moves the camera itself. Game view code keeps one `camera::Brain`, gives it the player's look and zoom input, the possessed Pawn's position, the feedback shake and a wall ray every frame (`BrainInput`), and only switches cameras with `setActive(name, on)` and `setPriority(name, value)`. The sandbox turns on the arena's `results` camera when the match reaches its results."
 msgstr "게임 코드는 카메라를 직접 움직이지 않는다. 게임 화면 코드는 `camera::Brain` 하나를 두고 매 프레임 플레이어의 회전·줌 입력, 조종 중인 Pawn 위치, 연출 흔들림, 벽 검사 광선을 넘기며(`BrainInput`), 카메라는 `setActive(이름, 켜기)`와 `setPriority(이름, 값)`로 바꾸기만 한다. sandbox는 매치가 결과 단계에 이르면 아레나의 `results` 카메라를 켠다."

@@ -9,7 +9,7 @@ powershell -ExecutionPolicy Bypass -File tools\check.ps1 -Quick              # b
 powershell -ExecutionPolicy Bypass -File tools\check.ps1 -Only render,editor # only these groups
 ```
 
-The steps are sorted into groups: `static` (check scripts), `unit`, `det` (determinism and multiplayer), `game`, `tools`, `render` (reference images and Vulkan), `editor`, `project` and `export`. `-Changed` reads the git working tree (with `-Base <commit>` also the commits after it) and picks the groups from the changed paths with the rules at the top of `tools\check.ps1`. Documentation changes pick nothing, and an audio change does not run the multiplayer tests. `-DryRun` only prints the groups. Run the full check only when you want every group, for example before a release.
+The steps are sorted into groups: `static` (check scripts), `unit`, `det` (determinism and multiplayer), `game`, `tools`, `render` (reference images and Vulkan), `editor`, `project`, `upgrade` (projects made with published releases, upgraded and built: `tools\upgrade_test.ps1`, needs the network) and `export`. `-Changed` reads the git working tree (with `-Base <commit>` also the commits after it) and picks the groups from the changed paths with the rules at the top of `tools\check.ps1`. Documentation changes pick nothing, and an audio change does not run the multiplayer tests. `-DryRun` only prints the groups. Run the full check only when you want every group, for example before a release.
 
 The determinism group always runs in the full check and with `-Only det`. Otherwise it runs only when the determinism key changed since its last pass: the simulation version of the Release build (a hash of the sources that reach the simulation) plus the tuning, scene, model, table and replay files. The key of the last pass is kept in `build\check-state\det.key`.
 
@@ -56,6 +56,17 @@ Normally a different executable is refused, so for this test the host accepts ot
 With `-Headless`, every peer runs without a window (`--headless`). It runs as fast as inputs allow: 900 ticks take about 5 seconds (about 30 seconds with windows).
 
 Inside one process: `sandbox.exe --bot --exit-tick 900 --shadow --rewind-test --vsync 0` must print `SHADOW ok` and `REWIND ok`.
+
+## Long sessions
+
+`tools/soak_test.ps1` plays each sample for a long time without a window, alone and with several players, and looks for memory that keeps growing and for players whose state drifts apart:
+
+```powershell
+pwsh -NoProfile -File tools/soak_test.ps1                 # 10 minutes of play per match, in about a minute
+pwsh -NoProfile -File tools/soak_test.ps1 -Minutes 240    # four hours of play per match
+```
+
+It needs the Headless build. `-Exe` runs your own game's `<name>_headless` instead. A process fails when its memory in the last quarter of the run is more than `-LimitKB` (512) above the second quarter.
 
 ## Build times
 

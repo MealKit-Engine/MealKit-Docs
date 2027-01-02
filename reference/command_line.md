@@ -23,6 +23,9 @@ The example game is called `sandbox`. In a game project, the executables carry t
 | `--size <w> <h>` | Window size |
 | `--render-scale <s>` | Fixed 3D resolution scale 0.25 to 1 (dynamic resolution off) |
 | `--debug` | Turn on the D3D12 debug layer |
+| `--quality <0-2>` | Graphics preset for this run: 0 low, 1 medium, 2 high (over the player's setting) |
+| `--touch` | The mouse is a finger, to try the on-screen controls ({doc}`../manual/input`) |
+| `--user-folder <folder>` | Read and write saves, settings and keys there instead of in the player's folder |
 | `--local` | Host on 127.0.0.1 only (testing on one PC) |
 | `--threads <n>` | Physics worker threads (default: automatic) |
 | `--auto-start <n>` | Host: start when n players are in the lobby |
@@ -37,6 +40,7 @@ The example game is called `sandbox`. In a game project, the executables carry t
 | `--fixed-fps <n>` | Every frame is 1/n seconds of game time however long it takes to draw, and nothing loads in the background, so the pictures of two runs can be compared (picture tests) |
 | `--frames <n>` | Draw n frames and exit (screens outside a match, such as the title) |
 | `--ui-press <frame:node,...>` | Press the UI widget with that node name at that frame (screen flow tests, e.g. `20:start,50:solo`) |
+| `--play-input <frame:action,...>` | At that frame move the pointer (`x y` on a 1920 x 1080 screen), `click` or press a key (screen flow tests) |
 | `--gpu-capture` | Load RenderDoc or PIX if installed; `F11` captures the next frame (development builds, {doc}`../manual/editor`) |
 | `--gpu-capture-at <frame>` | Capture that frame without opening RenderDoc (tests) |
 | `--perf-title` | Show performance numbers in the window title (development builds always do) |
@@ -61,7 +65,7 @@ The example game is called `sandbox`. In a game project, the executables carry t
 | `--new-mod <name>`, `--make-mod <folder> [--mod-out <file.pak>]` | Write a mod skeleton, or pack a mod folder into a `.pak`, and exit |
 | `--publish-mod <pack>` | Upload a mod pack to the Steam Workshop and exit (with `--workshop-id`, `--workshop-preview`, `--workshop-note`, `--workshop-public`) |
 | `--extract-asset <path> [--extract-to <folder>]` | Write the game's own file, a folder of them or `all` out of its pack, and exit |
-| `--cook <out.pak> [--cook-web]` | Cook the assets the game reaches into a pack and exit (development builds; the Export build runs it) |
+| `--cook <out.pak> [--cook-web\|--cook-android]` | Cook the assets the game reaches into a pack and exit (development builds; the Export build runs it) |
 | `--pack <file.pak>` | Play from this pack instead of the assets folder (default: the `.pak` next to the exe) |
 | `--modules` | List the engine modules built into the executable, in dependency order, and exit |
 | `--lang <code>` | Language of the game text (`assets/strings/<code>.txt`, default: `language` in `mealkit.project`) |
@@ -80,10 +84,12 @@ The example game is called `sandbox`. In a game project, the executables carry t
 | `--abort-host-at <t>` | The first player who took over as host exits at tick t without closing the session (host migration test) |
 | `--replay-inputs <file>` | Replay a recorded match and compare every tick hash (no network) |
 | `--verify-job <file>` [`--verify-max-ticks <n>`] | Verify one uploaded recording from its inputs alone; prints one `VERIFY` line (exit 0 ok, 2 recorded hashes differ, 3 rejected, 1 error) |
+| `--state-trace <file>` [`--state-trace-every <n>`] | With `--replay-inputs`: write every state value every n ticks (default 30), to compare runs field by field |
 | `--test <file>` [`--update-expected`] | Run a scenario test (`tests/*.scenario`) and check state values |
 | `--project <folder>` | Read `assets/` and `modules/` from this project folder instead of the one the program was built from |
 | `--bots <n>` | A match with n scripted players in one process, without a session (balance runs) |
 | `--bake-navmesh`, `--check-navmesh` | Bake the navigation mesh of the start scene (or `--scene <file>`) into `assets/navmesh/<scene>.navmesh` and exit; or only check that the file is what a bake would write now (exit 2 when it isn't) |
+| `--check-files` | Check `game.tuning` and its presets, `game.compose` and `tables/flow.table` against the game's code: names and values it doesn't take, systems that aren't in the build. Exit code 1 on an error. `MkQA --check` runs it too |
 | `--write-kinds`, `--final-state`, `--query` [`--query-path <path>`], `--gym` | Write `kinds.txt`/`systems.txt` for MkRender; print the final state numbers, and a `ROUND <n> ticks <t> winner <side>` line per finished round if the game reports rounds; print one JSON `QUERY` line (needs `--exit-tick`); learning-agent environment over stdin/stdout |
 
 Window options (`--bot`, `--vsync`, `--fps`, `--size`, `--debug`, `--mute`, `--debug-ui`, `--settings`, `--lang`) are accepted and ignored.
@@ -97,7 +103,7 @@ Window options (`--bot`, `--vsync`, `--fps`, `--size`, `--debug`, `--mute`, `--d
 | `[scene file]` | Open this scene |
 | `--lang <code>` | Editor language for this run only (the saved setting is not changed; used for documentation screenshots) |
 | `--frames <n>` | Exit after n frames |
-| `--check-files`, `--check-file <file>` | Check the project's table files, or one, without a window (exit 1 on an error) |
+| `--check-files`, `--check-file <file>` | Check the project's table, bindings, feedback, animation, cutscene and composition files, or one, without a window (exit 1 on an error) |
 | `--capture <png>` | Save a screenshot before exiting |
 | `--view-mode <n>` | Start in a view mode: 1 wireframe, 2 normals, 3 LOD level, 4 overdraw, 5 material features, and more numbers for the lighting debug views of MkRender ({doc}`../manual/editor`) |
 | `--gpu-capture` | Load RenderDoc or PIX if installed: the Profiler window's camera button and `F11` capture the next frame |
@@ -113,13 +119,17 @@ Window options (`--bot`, `--vsync`, `--fps`, `--size`, `--debug`, `--mute`, `--d
 | `--ui` | Start with the UI tab in front (the screen list; screens are edited in the MkUI Designer) |
 | `--ui-check` | Compare the screens exported from Penpot with Penpot's layout boxes, print `UI-CHECK` lines and exit (exit code 2 on a difference; with `--lang` for the text language) |
 | `--ui-render <ui/x.ui> <png>` | Draw one screen at half its board size, save it and exit (pixel comparison with the Penpot preview) |
+| `--portrait <model> <png>` | Draw a model (path under `assets`) from the front on a transparent background, save it and exit (engine 0.9.117). For dialogue portraits |
+| `--portrait-size <W>x<H>`, `--portrait-frame bust\|half\|full` | With `--portrait`: size of the picture (768x1024) and how much of the model is in it (`bust`) |
+| `--portrait-yaw <degrees>`, `--portrait-clip "<clip> <seconds>"` | With `--portrait`: turn the camera around the model, and pose it with a moment of one of its clips |
 | `--lookdev`, `--lookdev-model <model>` | Open the look dev preview at start, showing that model, for automated captures (the preview is not in the Window menu; look dev is in MkRender, {doc}`../manual/scene_editor`) |
 | `--look-through <id>` | Look through that virtual camera at start |
 | `--tool-path <folder>` | Also look for MealKit tools in this folder (repeatable; a tool you are building) ({doc}`../manual/tools`) |
 | `--list-tools` | Print the tools the Tools menu finds and exit (no window) |
 | `--bodies <n>`, `--debug` | As in the game |
 | `--scene <file>`, `--window <W>x<H>` | Open this scene; window size (default 1600x900) |
-| `--tuning`, `--composition` | Start with the Tuning or Composition page open |
+| `--tuning`, `--composition`, `--problems` | Start with the Tuning, Composition or Problems page open |
+| `--theme <name>` | Use this editor theme for this run only |
 | `--asset-grid`, `--asset-select <path>`, `--open-asset <path>`, `--compact`, `--layout <n>` | Asset browser and layout options for automated captures |
 | `--cutscene <name>`, `--palette <text>`, `--command <name>`, `--input <name>`, `--pixel <x,y>`, `--lookdev-material <n>`, `--lookdev-pixel <x,y>` | Further options for automated captures and tests |
 | `--coedit-host <port>`, `--coedit-join <addr:port>` | Start a table co-edit session at launch (automated runs) |
@@ -134,13 +144,14 @@ For example: `MkEditor.exe --project . --frames 60 --capture out.png`. The scene
 | `new_project.ps1 -Name <name> [-Path <folder>] [-Template <template>] [-Modules <names>]` | Create a game project from a template (`arena` = the example game, the default; `coop` = the co-op example; `racing` = the racing example; `empty`/`empty2d` = a floor, no menus; or the git address or folder of another sample repo) and add source modules (`screens,matchflow,camrig`) |
 | `sample.ps1 <command> [name ...]` | The example games in `samples/` (engine repository). Commands: `status`, `sync`, `bump <name> [tag]`, `local on` and `local off`. Compare with, fetch or move the versions pinned in `samples.lock`, or link a sibling checkout (`sample-<name>`) while changing it |
 | `rename_project.ps1 -Project <folder> -Name <name>` | Rename a project (and its exe) |
-| `upgrade_project.ps1 -Project <folder> [-DryRun] [-Force] [-Source]` | Upgrade a project to the current engine template (`-DryRun` only shows what would change, `-Force` also replaces files you edited, `-Source` replaces the game code with the example code, with a backup) |
+| `upgrade_project.ps1 -Project <folder> [-DryRun] [-Force] [-Source] [-KeepModules]` | Upgrade a project to the current engine template and engine modules (`-KeepModules` leaves the modules, `-DryRun` only shows what would change, `-Force` also replaces files you edited, `-Source` replaces the game code with the example code, with a backup) |
 | `move_project.ps1 -Project <folder> -To <new folder>` | Move a project folder (deletes its `build\` first; the project manager calls it) |
 | `module.ps1 search\|list\|add\|update\|remove\|resolve\|versions ...` | Add, update and remove the modules of a project ({doc}`../manual/modules`); `module.ps1 engine ...` handles the engine's own modules |
 | `kit.ps1 list`, `kit.ps1 add <kit> -Project <folder> -Kind <object kind>` | Add a module kit (modules, systems and settings on one object kind) to a project |
 | `ide.ps1 [-Project <folder>] [-Ide vscode\|clangd\|all] [-Os <os>] [-Force] [-DryRun]` | Write `.vscode/` and `.clangd` for a project ({doc}`../getting_started/workflow`) |
 | `check.ps1 [-Changed] [-Quick] [-Only <groups>] [-DryRun]` | The checks by group: builds, unit tests, determinism tests, captures (`-Changed` runs only the groups matching modified files, `-Quick` only build, unit and determinism tests, `-DryRun` with `-Changed` lists the groups) |
 | `mp_test.ps1 -Clients <n> -Ticks <t> [-Headless] [-Exe <path>] [-ClientExe <path>] [-Lag <ms>] [-Jitter <ms>] [-Loss <%>]` | Multiplayer determinism test (`-Lag`, `-Jitter`, `-Loss` pass the network simulation options to every peer) |
+| `soak_test.ps1 [-Minutes <n>] [-Players <n>] [-Exe <path>,...] [-Lag <ms>] [-Jitter <ms>] [-Loss <%>]` | Long matches without a window, alone and with several players: finds memory that keeps growing and players that drift apart ({doc}`../engine_dev/testing`) |
 | `record_replay.ps1` | Remake the committed input recordings after an intended simulation change |
 | `live_probe.ps1 [-Project <folder>] [-Kind game\|editor] [-Wait <s>] [-Events <n>] [-Topics stats]` | Find the running editor and game builds of a project, call `api/hello` and read state events ({doc}`tool_contract`) |
 | `ci_test.ps1`, `ci_compare.ps1` | What CI runs for each build, and the comparison between builds |

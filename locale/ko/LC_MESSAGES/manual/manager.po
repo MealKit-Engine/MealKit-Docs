@@ -1,0 +1,94 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit Engine package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit Engine 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 22:03+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ko\n"
+"Language-Team: ko <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "MkManager"
+msgstr "MkManager"
+
+msgid "MkManager is a separate hub app (repository MkManager) that lists your projects, the engines they use and the installed MealKit tools. It does not contain an engine, so one Manager works with every engine version. Before Manager 0.8 and engine 0.9.63 the programs were called MealKitManager and MealKitEditor; MkManager opens older engines too."
+msgstr "MkManager는 프로젝트, 프로젝트가 쓰는 엔진, 설치한 MealKit 도구를 보여 주는 별도 허브 앱이다(저장소 MkManager). 엔진을 담고 있지 않아 Manager 하나가 모든 엔진 버전과 같이 쓰인다. Manager 0.8과 엔진 0.9.63 이전에는 프로그램 이름이 MealKitManager와 MealKitEditor였다. MkManager는 이전 엔진도 연다."
+
+msgid "Install the Manager from its download, or with `build.bat install` in the MkManager folder (to `%LOCALAPPDATA%\\MealKit\\manager`). The editor also starts without it: `editor.bat` shows your recent projects, and `MkEditor --project <folder>` opens one directly."
+msgstr "내려받은 Manager로 설치하거나, MkManager 폴더에서 `build.bat install`로 설치한다(`%LOCALAPPDATA%\\MealKit\\manager`). 에디터는 Manager 없이도 시작된다. `editor.bat`은 최근 프로젝트를 보여 주고, `MkEditor --project <폴더>`는 프로젝트를 바로 연다."
+
+msgid "The top bar holds the logo and the name **MkManager** (click it to open the MealKit Engine page on GitHub), the **Projects**, **Tools** and **Learn** tabs, a **?** button (this manual and the keyboard shortcuts), **Jobs**, your GitHub account, and the settings gear (its tooltip shows the shortcut, `Ctrl+,`)."
+msgstr "위쪽 막대에는 로고와 **MkManager** 이름(누르면 GitHub의 MealKit Engine 페이지가 열린다), **프로젝트**·**도구**·**배우기** 탭, **?** 버튼(이 매뉴얼과 단축키), **작업**, GitHub 계정, 설정 톱니바퀴(도움말에 단축키 `Ctrl+,`가 나온다)가 있다."
+
+msgid "Projects"
+msgstr "프로젝트"
+
+msgid "**Projects**: the recent and favorite list the editor keeps. Click the star to mark a favorite (a filled star). Each row shows its tags, when it was last opened, its engine version, and for a git project the changed files and the commits that aren't sent yet. The tooltip on the time has the full dates. The list sorts by recent use, name, modified time or creation time, and the tags above it show only the projects with that tag. Double-click a project (or press Enter) to open it in its engine's editor; the Manager then closes, unless a job of its own is still running. When the engine's editor isn't built yet, the project's row and the strip at the bottom offer **Build Editor and Open**, which builds it and then opens the project. A project on a git branch other than `main` shows the branch name. **More > Play** (`Ctrl+Enter`) builds the game and starts it without the editor, and **Open in Code Editor** opens the folder in VS Code, set up for building and debugging (shown when VS Code is installed). On the selected project, click its name to rename it (the exe name changes too), its icon to pick a PNG, or its folder to move it; a project whose folder is gone gets **Find...**, one whose engine is not found gets **Find Engine...** (pick the engine folder), and the tools button opens it in a tool. **New Project** runs the chosen engine's `tools\\new_project.ps1` and lists the registry's source modules to tick; the modules they need come along, those of a sample game are ticked already (more can be added later in the editor), **Import...** adds a game's folder, or every game inside a folder that holds several (or drag the folder into the window), and a project made with an older engine shows **Upgrade**. The project's **More** menu groups its actions: opening it, building it, its folder on disk, its name and place, its icon, its tags, and removing it from the list."
+msgstr "**프로젝트**: 에디터가 관리하는 최근·즐겨찾기 목록이다. 별을 누르면 즐겨찾기가 된다(채워진 별). 줄마다 태그, 마지막으로 연 때, 엔진 버전이 나오고, git 프로젝트에는 바뀐 파일과 아직 보내지 않은 커밋도 나온다. 시각의 도움말에 날짜 전체가 있다. 목록은 최근 사용, 이름, 수정한 시각, 만든 시각으로 정렬되고, 목록 위의 태그를 누르면 그 태그가 있는 프로젝트만 보인다. 프로젝트를 더블클릭하면(또는 Enter를 누르면) 그 엔진의 에디터에서 열리고, Manager는 자기 작업이 아직 돌고 있지 않으면 닫힌다. 엔진의 에디터가 아직 빌드되지 않았으면 프로젝트 줄과 아래 띠에 **에디터 빌드 후 열기**가 나오며, 에디터를 빌드한 다음 프로젝트를 연다. `main`이 아닌 git 브랜치에 있는 프로젝트에는 브랜치 이름이 나온다. **더 보기 > 플레이**(`Ctrl+Enter`)는 게임을 빌드해서 에디터 없이 실행하고, **코드 편집기에서 열기**는 빌드와 디버깅을 설정한 상태로 폴더를 VS Code에서 연다(VS Code가 설치되어 있을 때 보인다). 선택한 프로젝트의 이름을 누르면 이름을 바꾸고(exe 이름도 바뀐다), 아이콘을 누르면 PNG를 고르고, 폴더를 누르면 옮긴다. 폴더가 없어진 프로젝트에는 **찾기...**가, 엔진이 없는 프로젝트에는 **엔진 찾기...**(엔진 폴더를 고른다)가 생기고, 도구 버튼은 프로젝트를 도구에서 연다. **새 프로젝트**는 고른 엔진의 `tools\\new_project.ps1`을 실행하고 체크해서 추가할 레지스트리의 소스 모듈을 나열하며(필요한 모듈도 같이 들어오고, 예제 게임에 든 모듈은 이미 체크되어 있다. 나중에 에디터에서 더 추가할 수 있다), **가져오기...**는 게임 폴더를, 게임 여러 개가 든 폴더라면 그 안의 모든 게임을 목록에 더하고(폴더를 창으로 끌어다 놓아도 된다), 예전 엔진으로 만든 프로젝트에는 **업그레이드**가 보인다. 프로젝트의 **더 보기** 메뉴는 동작을 묶어 보여 준다: 열기, 빌드, 디스크의 폴더, 이름과 위치, 아이콘, 태그, 목록에서 빼기."
+
+msgid "Changing a project's engine"
+msgstr "프로젝트의 엔진 바꾸기"
+
+msgid "**Changing a project's engine.** Choose **More > Change Engine...** and pick an engine. The window lists the files that change before anything does: files you never touched are replaced, and for the ones you changed yourself the new version is put beside yours as `<file>.new`. What is replaced is kept in `.upgrade_backup`. An older engine works too, but may not open files the project saved with the newer one, so commit or keep a copy first."
+msgstr "**프로젝트의 엔진 바꾸기.** **더 보기 > 엔진 바꾸기...**에서 엔진을 고른다. 실제로 바꾸기 전에 바뀔 파일이 창에 나온다. 손대지 않은 파일은 새 버전으로 바뀌고, 직접 고친 파일은 그대로 두고 새 버전을 옆에 `<file>.new`로 둔다. 바뀌기 전 파일은 `.upgrade_backup`에 남는다. 더 오래된 엔진도 고를 수 있지만, 새 엔진으로 저장한 파일을 열지 못할 수 있으니 먼저 커밋하거나 복사본을 만든다."
+
+msgid "Building and exporting"
+msgstr "빌드와 내보내기"
+
+#, python-brace-format
+msgid "**Build & Export...** in the **More** menu makes the game for this system, a web browser, Android or, on Linux, Windows, with the engine's own build script ({doc}`building_and_shipping`). A target whose tools are missing says which ones, and on Linux installs Emscripten or the Android tools for you. The strip at the bottom shows how far it is, then **Show Folder**."
+msgstr "**더 보기** 메뉴의 **빌드 및 내보내기...**는 엔진의 빌드 스크립트로 이 시스템, 웹 브라우저, Android용 게임을 만들고, Linux에서는 Windows용도 만든다({doc}`building_and_shipping`). 도구가 없는 대상에는 무엇이 없는지 나오고, Linux에서는 Emscripten이나 Android 도구를 대신 설치해 준다. 아래쪽 띠가 진행 상황을 보여 주고, 끝나면 **폴더 보기**가 나온다."
+
+msgid "Copies and space"
+msgstr "복사본과 저장 공간"
+
+msgid "**Copies and space.** **Duplicate...** makes a copy with a name of its own, without the builds and the git history. **Save as Template...** keeps a copy that **New Project** lists under **My templates**, so a new game can start from it; right-click its card to delete it. **Archive...** packs the project into one zip file, with its git history and without builds; the project stays. **Size on Disk...** shows what takes the space and clears the build folders, which the next build makes again."
+msgstr "**복사본과 용량.** **복제...**는 빌드와 git 기록 없이 새 이름의 복사본을 만든다. **템플릿으로 저장...**은 복사본을 남겨 **새 프로젝트**의 **내 템플릿**에 올리고, 새 게임을 거기서 시작할 수 있다. 카드를 오른쪽 클릭하면 지운다. **보관...**은 프로젝트를 git 기록까지 zip 파일 하나로 묶고 빌드는 뺀다. 프로젝트는 그대로 남는다. **디스크 크기...**는 무엇이 자리를 차지하는지 보여 주고 빌드 폴더를 비운다. 빌드 폴더는 다음 빌드가 다시 만든다."
+
+msgid "Tools"
+msgstr "도구"
+
+msgid "**Tools**: MkEditor, every MealKit tool the Manager can install (MkAudio, MkUI, MkRender, ...) and the installed ones, each with one button: install, update, or open with the project picked above the cards. MkEditor comes with an engine, so its card opens the project with the engine that project uses, or installs that engine; when that engine's editor isn't built yet, the card's button builds it (**Build Editor and Open**). A project's **More > Open with Tool** opens it in a tool, installing the tool first when needed. The editor's [Tools] menu lists the tools you haven't installed and opens the Manager for them."
+msgstr "**도구**: MkEditor, Manager가 설치할 수 있는 MealKit 도구(MkAudio, MkUI, MkRender 등)와 설치한 도구가 한 목록에 있고, 각각 버튼 하나(설치, 업데이트, 카드 위에서 고른 프로젝트로 열기)를 가진다. MkEditor는 엔진에 들어 있으므로, 이 카드는 프로젝트가 쓰는 엔진의 에디터로 프로젝트를 열거나 그 엔진을 설치한다. 그 엔진의 에디터가 아직 빌드되지 않았으면 카드의 버튼으로 빌드한다(**에디터 빌드 후 열기**). 프로젝트의 **더 보기 > 도구로 열기**는 그 프로젝트를 도구에서 열고, 필요하면 도구를 먼저 설치한다. 에디터의 [도구] 메뉴는 설치하지 않은 도구를 보여 주고 Manager를 연다."
+
+msgid "**Going back a tool version.** A tool's **More > Go Back to ...** switches to the version you had before the last update, and the update isn't offered again until a newer one is out. **What's New** shows its release notes."
+msgstr "**도구를 이전 버전으로 되돌리기.** 도구의 **더 보기 > ...(으)로 되돌리기**는 마지막 업데이트 전에 쓰던 버전으로 바꾼다. 더 새로운 버전이 나올 때까지 그 업데이트는 다시 권하지 않는다. **새로운 점**은 릴리스 노트를 보여 준다."
+
+msgid "Learn"
+msgstr "배우기"
+
+msgid "**Learn**: the tutorials of this manual, the sample games of your newest engine (**New Project...** starts from one) and what the new versions of the engine, MkManager and the tools changed."
+msgstr "**배우기**: 이 매뉴얼의 튜토리얼, 가장 새 엔진의 예제 게임(**새 프로젝트...**로 바로 시작한다), 엔진·MkManager·도구의 새 버전에서 바뀐 점을 보여 준다."
+
+msgid "Settings and support"
+msgstr "설정과 지원"
+
+msgid "**Settings** (the gear): the language, theme and sizes (shared with the editor and the tools), the default folder for new projects, the Manager's version and update, and the engines: the ones your projects point to (the `engine` line of `mealkit.project`), folders you add, and engines to install, with the tools for them. An engine's **More > Remove from List** takes it off the list when no listed project uses it; its folder stays on the disk. **Remove from this PC...** deletes an engine the Manager installed. **Check Files** compares such an engine with the files that were installed, and **Repair** downloads its package again and puts back what is missing or changed. Installing says at once when the disk has too little room. The list of engines to install shows the newest of each series; **Show Older Versions** shows the rest. The page button on a version shows its release notes. **Get preview versions** also offers versions that are still being tried out. MkManager updates itself: it downloads a new version in the background, and the next start switches to it. **Restart Now** switches at once, and **Update MkManager automatically** turns this off."
+msgstr "**설정**(톱니바퀴): 언어·테마·크기(에디터·도구와 같이 쓴다), 새 프로젝트 기본 폴더, Manager 버전과 업데이트, 그리고 엔진이 있다. 엔진은 프로젝트가 가리키는 엔진(`mealkit.project`의 `engine` 줄), 직접 더한 폴더, 설치할 수 있는 엔진(그 엔진용 도구와 함께)이다. 엔진의 **더 보기 > 목록에서 빼기**는 목록의 프로젝트가 쓰지 않는 엔진을 목록에서 뺀다. 폴더는 디스크에 그대로 남는다. **이 PC에서 제거...**는 Manager가 설치한 엔진을 지운다. **파일 검사**는 그런 엔진을 설치한 파일과 비교하고, **복구**는 패키지를 다시 내려받아 없거나 바뀐 파일을 되돌린다. 설치할 때 디스크 공간이 모자라면 바로 알려 준다. 설치할 수 있는 엔진 목록에는 시리즈마다 최신 버전만 나오고, **이전 버전 보기**가 나머지를 보여 준다. 버전 옆의 문서 버튼은 릴리스 노트를 연다. **미리 보기 버전 받기**를 켜면 아직 시험 중인 버전도 나온다. MkManager는 스스로 업데이트한다. 새 버전을 백그라운드에서 내려받고 다음에 시작할 때 바꾼다. **지금 다시 시작**은 바로 바꾸고, **MkManager 자동 업데이트**에서 끌 수 있다."
+
+msgid "**Support** (in Settings): **Save Diagnostics...** writes one zip file for a bug report, with versions, your engines and projects and their folders, settings, job output and crash reports; passwords in addresses are left out and nothing is sent. **Export Settings...** and **Import Settings...** move the language, theme, sizes, keyboard shortcuts and saved panel layouts of the whole suite to another PC. **Proxy** is for a network that reaches the internet through one."
+msgstr "**지원**(설정 안): **진단 정보 저장...**은 버그 신고에 쓰는 zip 파일 하나를 만든다. 버전, 엔진과 프로젝트의 폴더, 설정, 작업 출력, 충돌 보고서가 담기고, 주소 속 비밀번호는 빠지며, 아무것도 보내지 않는다. **설정 내보내기...**와 **설정 가져오기...**는 도구 전체의 언어, 테마, 크기, 단축키, 저장한 패널 배치를 다른 PC로 옮긴다. **프록시**는 프록시를 거쳐야 인터넷에 닿는 네트워크에서 쓴다."
+
+msgid "Work in the background"
+msgstr "백그라운드 작업"
+
+msgid "**Installs, Get Game and Sync** run in the background, and further installs wait their turn. The strip at the bottom shows how far the current one is and has a stop button. Afterwards **Resume** goes on where it stopped: a download keeps the part it has, and a game you were getting keeps the steps that were done. Choosing the same install or **Get Game...** again does the same, also after the Manager was closed. A stopped **Sync** leaves your changes saved on this PC and your last working version in place; the next sync goes on. **Jobs** in the top bar lists the last finished ones with what they printed."
+msgstr "**설치, 게임 받기, 동기화**는 뒤에서 돌고, 더 누른 설치는 차례를 기다린다. 아래쪽 줄에 지금 하는 작업이 얼마나 됐는지와 멈춤 버튼이 나온다. 멈춘 뒤 **이어서 하기**를 누르면 멈춘 곳부터 이어진다. 내려받기는 받아 둔 부분을 그대로 쓰고, 받던 게임은 끝난 단계를 다시 하지 않는다. Manager를 닫았다 연 뒤에도 같은 설치나 **게임 받기...**를 다시 고르면 똑같이 이어진다. **동기화**를 멈추면 내 변경은 이 PC에 저장돼 있고 마지막으로 잘 되던 버전이 그대로 남으며, 다음 동기화가 이어서 한다. 위쪽 막대의 **작업**에는 마지막으로 끝난 작업들과 그 출력이 나온다."
+
+msgid "Keyboard"
+msgstr "키보드"
+
+msgid "`F1` lists the keyboard shortcuts, where they can be changed too, and `Shift+F1` opens this page."
+msgstr "`F1`은 키보드 단축키를 보여 주며 거기서 바꿀 수도 있고, `Shift+F1`은 이 페이지를 연다."
+

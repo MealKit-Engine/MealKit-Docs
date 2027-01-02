@@ -19,5 +19,5 @@ msgstr ""
 msgid "Getting started"
 msgstr "시작하기"
 
-msgid "Build the engine, make your first project and add your first piece of gameplay. Read these pages in order."
-msgstr "엔진을 빌드하고, 첫 프로젝트를 만들고, 첫 게임플레이를 더한다. 이 페이지들은 순서대로 읽는다."
+msgid "Install MealKit Engine, make your first project and add your first piece of gameplay. Read these pages in order; building the engine yourself is only for working on the engine."
+msgstr "MealKit Engine을 설치하고, 첫 프로젝트를 만들고, 첫 게임플레이를 더한다. 이 페이지들은 순서대로 읽는다. 엔진을 직접 빌드하는 것은 엔진 자체를 고칠 때만 필요하다."

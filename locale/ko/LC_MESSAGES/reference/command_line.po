@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 23:53+0000\n"
+"POT-Creation-Date: 2027-01-02 02:24+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -134,6 +134,25 @@ msgstr "`--debug`"
 msgid "Turn on the D3D12 debug layer"
 msgstr "D3D12 디버그 레이어 켜기"
 
+msgid "`--quality <0-2>`"
+msgstr "`--quality <0-2>`"
+
+msgid "Graphics preset for this run: 0 low, 1 medium, 2 high (over the player's setting)"
+msgstr "이번 실행의 그래픽 프리셋: 0 낮음, 1 중간, 2 높음 (플레이어 설정보다 우선)"
+
+msgid "`--touch`"
+msgstr "`--touch`"
+
+#, python-brace-format
+msgid "The mouse is a finger, to try the on-screen controls ({doc}`../manual/input`)"
+msgstr "마우스를 손가락처럼 써서 화면 조작 버튼을 시험한다 ({doc}`../manual/input`)"
+
+msgid "`--user-folder <folder>`"
+msgstr "`--user-folder <folder>`"
+
+msgid "Read and write saves, settings and keys there instead of in the player's folder"
+msgstr "세이브, 설정, 키를 플레이어 폴더 대신 이 폴더에서 읽고 쓴다"
+
 msgid "`--local`"
 msgstr "`--local`"
 
@@ -218,6 +237,12 @@ msgstr "`--ui-press <frame:node,...>`"
 
 msgid "Press the UI widget with that node name at that frame (screen flow tests, e.g. `20:start,50:solo`)"
 msgstr "그 프레임에 그 노드 이름의 UI 위젯을 누른다(화면 흐름 시험, 예: `20:start,50:solo`)"
+
+msgid "`--play-input <frame:action,...>`"
+msgstr "`--play-input <frame:action,...>`"
+
+msgid "At that frame move the pointer (`x y` on a 1920 x 1080 screen), `click` or press a key (screen flow tests)"
+msgstr "그 프레임에 포인터를 옮기거나(1920 x 1080 화면의 `x y`), `click`하거나, 키를 누른다 (화면 흐름 테스트)"
 
 msgid "`--gpu-capture`"
 msgstr "`--gpu-capture`"
@@ -367,8 +392,8 @@ msgstr "`--extract-asset <path> [--extract-to <folder>]`"
 msgid "Write the game's own file, a folder of them or `all` out of its pack, and exit"
 msgstr "게임 자체의 파일 하나, 파일 폴더 또는 `all`을 팩에서 꺼내 쓰고 종료"
 
-msgid "`--cook <out.pak> [--cook-web]`"
-msgstr "`--cook <out.pak> [--cook-web]`"
+msgid "`--cook <out.pak> [--cook-web|--cook-android]`"
+msgstr "`--cook <out.pak> [--cook-web|--cook-android]`"
 
 msgid "Cook the assets the game reaches into a pack and exit (development builds; the Export build runs it)"
 msgstr "게임이 참조하는 에셋을 팩으로 쿠킹하고 종료 (개발 빌드; 출시 빌드가 실행한다)"
@@ -451,6 +476,12 @@ msgstr "`--verify-job <file>` [`--verify-max-ticks <n>`]"
 msgid "Verify one uploaded recording from its inputs alone; prints one `VERIFY` line (exit 0 ok, 2 recorded hashes differ, 3 rejected, 1 error)"
 msgstr "업로드된 녹화 하나를 입력만으로 검증한다. `VERIFY` 줄 하나를 출력한다 (종료 코드 0 정상, 2 기록된 해시가 다름, 3 거부, 1 오류)"
 
+msgid "`--state-trace <file>` [`--state-trace-every <n>`]"
+msgstr "`--state-trace <file>` [`--state-trace-every <n>`]"
+
+msgid "With `--replay-inputs`: write every state value every n ticks (default 30), to compare runs field by field"
+msgstr "`--replay-inputs`와 함께: n틱마다(기본 30) 모든 상태 값을 써서, 두 실행을 필드별로 비교한다"
+
 msgid "`--test <file>` [`--update-expected`]"
 msgstr "`--test <file>` [`--update-expected`]"
 
@@ -474,6 +505,12 @@ msgstr "`--bake-navmesh`, `--check-navmesh`"
 
 msgid "Bake the navigation mesh of the start scene (or `--scene <file>`) into `assets/navmesh/<scene>.navmesh` and exit; or only check that the file is what a bake would write now (exit 2 when it isn't)"
 msgstr "시작 씬(또는 `--scene <파일>`)의 내비게이션 메시를 `assets/navmesh/<씬>.navmesh`에 굽고 끝낸다. 또는 그 파일이 지금 굽는 결과와 같은지만 확인한다(다르면 종료 코드 2)"
+
+msgid "`--check-files`"
+msgstr "`--check-files`"
+
+msgid "Check `game.tuning` and its presets, `game.compose` and `tables/flow.table` against the game's code: names and values it doesn't take, systems that aren't in the build. Exit code 1 on an error. `MkQA --check` runs it too"
+msgstr "`game.tuning`과 그 프리셋, `game.compose`, `tables/flow.table`을 게임 코드와 맞춰 본다. 코드에 없는 이름, 맞지 않는 값, 빌드에 없는 시스템을 알려 준다. 오류가 있으면 종료 코드 1. `MkQA --check`도 이 검사를 실행한다"
 
 msgid "`--write-kinds`, `--final-state`, `--query` [`--query-path <path>`], `--gym`"
 msgstr "`--write-kinds`, `--final-state`, `--query` [`--query-path <path>`], `--gym`"
@@ -511,8 +548,8 @@ msgstr "n 프레임 뒤 종료"
 msgid "`--check-files`, `--check-file <file>`"
 msgstr "`--check-files`, `--check-file <file>`"
 
-msgid "Check the project's table files, or one, without a window (exit 1 on an error)"
-msgstr "창 없이 프로젝트의 테이블 파일 전체 또는 하나를 검사합니다 (오류가 있으면 종료 코드 1)"
+msgid "Check the project's table, bindings, feedback, animation, cutscene and composition files, or one, without a window (exit 1 on an error)"
+msgstr "창 없이 프로젝트의 테이블, 입력, 피드백, 애니메이션, 컷신, 구성 파일 전체 또는 하나를 검사합니다 (오류가 있으면 종료 코드 1)"
 
 msgid "`--capture <png>`"
 msgstr "`--capture <png>`"
@@ -599,6 +636,24 @@ msgstr "`--ui-render <ui/x.ui> <png>`"
 msgid "Draw one screen at half its board size, save it and exit (pixel comparison with the Penpot preview)"
 msgstr "화면 하나를 보드의 반 크기로 그려 저장하고 끝낸다(Penpot 미리보기와 픽셀 비교)"
 
+msgid "`--portrait <model> <png>`"
+msgstr "`--portrait <model> <png>`"
+
+msgid "Draw a model (path under `assets`) from the front on a transparent background, save it and exit (engine 0.9.117). For dialogue portraits"
+msgstr "모델(`assets` 아래 경로)을 앞에서 본 모습을 투명한 배경에 그려 저장하고 끝낸다(엔진 0.9.117). 대화 초상화용"
+
+msgid "`--portrait-size <W>x<H>`, `--portrait-frame bust|half|full`"
+msgstr "`--portrait-size <W>x<H>`, `--portrait-frame bust|half|full`"
+
+msgid "With `--portrait`: size of the picture (768x1024) and how much of the model is in it (`bust`)"
+msgstr "`--portrait`와 함께: 그림 크기(768x1024)와 모델을 어디까지 담을지(`bust`)"
+
+msgid "`--portrait-yaw <degrees>`, `--portrait-clip \"<clip> <seconds>\"`"
+msgstr "`--portrait-yaw <degrees>`, `--portrait-clip \"<clip> <seconds>\"`"
+
+msgid "With `--portrait`: turn the camera around the model, and pose it with a moment of one of its clips"
+msgstr "`--portrait`와 함께: 카메라를 모델 둘레로 돌리고, 모델의 클립 한 순간으로 자세를 잡는다"
+
 msgid "`--lookdev`, `--lookdev-model <model>`"
 msgstr "`--lookdev`, `--lookdev-model <model>`"
 
@@ -634,11 +689,17 @@ msgstr "`--scene <file>`, `--window <W>x<H>`"
 msgid "Open this scene; window size (default 1600x900)"
 msgstr "이 씬 열기; 창 크기 (기본 1600x900)"
 
-msgid "`--tuning`, `--composition`"
-msgstr "`--tuning`, `--composition`"
+msgid "`--tuning`, `--composition`, `--problems`"
+msgstr "`--tuning`, `--composition`, `--problems`"
 
-msgid "Start with the Tuning or Composition page open"
-msgstr "튜닝 또는 조합 페이지를 연 채로 시작"
+msgid "Start with the Tuning, Composition or Problems page open"
+msgstr "Tuning, Composition, Problems 페이지를 연 상태로 시작"
+
+msgid "`--theme <name>`"
+msgstr "`--theme <name>`"
+
+msgid "Use this editor theme for this run only"
+msgstr "이번 실행에서만 이 에디터 테마를 사용"
 
 msgid "`--asset-grid`, `--asset-select <path>`, `--open-asset <path>`, `--compact`, `--layout <n>`"
 msgstr "`--asset-grid`, `--asset-select <path>`, `--open-asset <path>`, `--compact`, `--layout <n>`"
@@ -695,11 +756,11 @@ msgstr "`rename_project.ps1 -Project <folder> -Name <name>`"
 msgid "Rename a project (and its exe)"
 msgstr "프로젝트(와 exe) 이름 바꾸기"
 
-msgid "`upgrade_project.ps1 -Project <folder> [-DryRun] [-Force] [-Source]`"
-msgstr "`upgrade_project.ps1 -Project <folder> [-DryRun] [-Force] [-Source]`"
+msgid "`upgrade_project.ps1 -Project <folder> [-DryRun] [-Force] [-Source] [-KeepModules]`"
+msgstr "`upgrade_project.ps1 -Project <folder> [-DryRun] [-Force] [-Source] [-KeepModules]`"
 
-msgid "Upgrade a project to the current engine template (`-DryRun` only shows what would change, `-Force` also replaces files you edited, `-Source` replaces the game code with the example code, with a backup)"
-msgstr "프로젝트를 지금 엔진 템플릿으로 올리기 (`-DryRun`은 무엇이 바뀔지 보여 주기만 하고, `-Force`는 직접 고친 파일도 바꾸고, `-Source`는 게임 코드를 예제 코드로 바꾼다, 백업함)"
+msgid "Upgrade a project to the current engine template and engine modules (`-KeepModules` leaves the modules, `-DryRun` only shows what would change, `-Force` also replaces files you edited, `-Source` replaces the game code with the example code, with a backup)"
+msgstr "프로젝트를 지금 엔진 템플릿과 엔진 모듈로 올리기 (`-KeepModules`는 모듈을 그대로 두고, `-DryRun`은 무엇이 바뀔지 보여 주기만 하고, `-Force`는 직접 고친 파일도 바꾸고, `-Source`는 게임 코드를 예제 코드로 바꾼다, 백업함)"
 
 msgid "`move_project.ps1 -Project <folder> -To <new folder>`"
 msgstr "`move_project.ps1 -Project <folder> -To <new folder>`"
@@ -738,6 +799,13 @@ msgstr "`mp_test.ps1 -Clients <n> -Ticks <t> [-Headless] [-Exe <path>] [-ClientE
 
 msgid "Multiplayer determinism test (`-Lag`, `-Jitter`, `-Loss` pass the network simulation options to every peer)"
 msgstr "멀티플레이 결정론 시험(`-Lag`, `-Jitter`, `-Loss`는 모든 피어에 네트워크 흉내 옵션을 넘긴다)"
+
+msgid "`soak_test.ps1 [-Minutes <n>] [-Players <n>] [-Exe <path>,...] [-Lag <ms>] [-Jitter <ms>] [-Loss <%>]`"
+msgstr "`soak_test.ps1 [-Minutes <n>] [-Players <n>] [-Exe <path>,...] [-Lag <ms>] [-Jitter <ms>] [-Loss <%>]`"
+
+#, python-brace-format
+msgid "Long matches without a window, alone and with several players: finds memory that keeps growing and players that drift apart ({doc}`../engine_dev/testing`)"
+msgstr "창 없이 혼자서 그리고 여러 명으로 하는 긴 매치: 계속 늘어나는 메모리와 서로 어긋나는 플레이어를 찾는다 ({doc}`../engine_dev/testing`)"
 
 msgid "`record_replay.ps1`"
 msgstr "`record_replay.ps1`"

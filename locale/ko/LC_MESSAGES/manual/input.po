@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 10:17+0000\n"
+"POT-Creation-Date: 2027-01-01 12:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -152,6 +152,33 @@ msgstr "게임패드"
 #, python-brace-format
 msgid "On Windows the engine reads Xbox and XInput-compatible gamepads (four slots) and passes the first connected one to the actions. With several players on one PC each gets one ({doc}`split_screen`). Unconnected slots are checked once a second, because checking an empty slot is slow. A `-` in front of a gamepad input makes it the negative side, so two buttons make one axis: `pad DPadUp -DPadDown`. A trigger bound to a `Button` action is pressed from halfway. Gamepads are only read while the game window has focus (in the editor, while the game view has the keyboard). PlayStation and Switch controllers are not supported yet."
 msgstr "Windows에서 엔진은 Xbox·XInput 호환 게임패드(슬롯 4개)를 읽어 연결된 첫 패드를 액션에 넘긴다. 한 PC에서 여럿이 하면 한 명이 하나씩 쓴다({doc}`split_screen`). 빈 슬롯은 확인이 느려서 1초에 한 번만 본다. 게임패드 입력 앞에 `-`를 붙이면 음수 쪽이라, 버튼 둘로 축 하나를 만든다: `pad DPadUp -DPadDown`. `Button` 액션에 묶은 트리거는 절반부터 눌림이다. 게임패드는 게임 창에 포커스가 있을 때(에디터에서는 게임 뷰가 키보드를 받을 때)만 읽는다. PlayStation·Switch 컨트롤러는 아직 지원하지 않는다."
+
+msgid "On-screen controls"
+msgstr "화면 조작 버튼"
+
+msgid "On a phone or tablet the controls are a screen of your game, `assets/ui/touch.ui`, made in MkUI like any other. Name a box after a part of a gamepad and it is that part:"
+msgstr "휴대폰과 태블릿의 조작 버튼은 게임의 화면 `assets/ui/touch.ui`이고, 다른 화면처럼 MkUI에서 만든다. 상자에 게임패드 부분의 이름을 붙이면 그 부분이 된다:"
+
+msgid "`LeftStick`, `RightStick`"
+msgstr "`LeftStick`, `RightStick`"
+
+msgid "`A`, `B`, `X`, `Y`, `LeftShoulder`, `RightShoulder`, `LeftTrigger`, `RightTrigger`, `LeftThumb`, `RightThumb`"
+msgstr "`A`, `B`, `X`, `Y`, `LeftShoulder`, `RightShoulder`, `LeftTrigger`, `RightTrigger`, `LeftThumb`, `RightThumb`"
+
+msgid "`Start`, `Back`, `DPadUp`, `DPadDown`, `DPadLeft`, `DPadRight`"
+msgstr "`Start`, `Back`, `DPadUp`, `DPadDown`, `DPadLeft`, `DPadRight`"
+
+msgid "What the box does comes from `pad` in the bindings, so a box named `A` jumps when `jump` has `pad A`. Other boxes are only for looks. Dragging a finger beside the controls turns the camera, through the action that has `pad RightStick`."
+msgstr "상자가 하는 일은 바인딩의 `pad`에서 온다. `jump`에 `pad A`가 있으면 이름이 `A`인 상자가 점프다. 다른 상자는 모양일 뿐이다. 조작 버튼 옆을 손가락으로 끌면 `pad RightStick`이 있는 액션을 통해 카메라가 돈다."
+
+msgid "The engine shows the screen during a match while the settings are closed. Using a gamepad hides it, and the next touch brings it back. A menu in front of it takes the finger. Without the file the first finger is the mouse."
+msgstr "엔진은 매치 중에 설정이 닫혀 있는 동안 이 화면을 보여 준다. 게임패드를 쓰면 숨고, 다시 터치하면 나타난다. 앞에 메뉴가 있으면 메뉴가 손가락을 받는다. 이 파일이 없으면 첫 손가락이 마우스다."
+
+msgid "The screen can show what is held through its view model `TouchControlsVm`: `offsetField leftX leftY` moves a stick's knob, and `opacityField a` shows a part only while that button is held. The fields are `leftX`, `leftY`, `rightX`, `rightY`, `a`, `b`, `x`, `y`, `leftShoulder`, `rightShoulder`, `leftTrigger` and `rightTrigger`. The samples' `touch.ui` use both."
+msgstr "화면은 뷰 모델 `TouchControlsVm`으로 무엇이 눌려 있는지 보여 줄 수 있다. `offsetField leftX leftY`는 스틱 손잡이를 움직이고, `opacityField a`는 그 버튼을 누르는 동안에만 해당 부분을 보여 준다. 필드는 `leftX`, `leftY`, `rightX`, `rightY`, `a`, `b`, `x`, `y`, `leftShoulder`, `rightShoulder`, `leftTrigger`, `rightTrigger`이다. 샘플의 `touch.ui`는 둘 다 쓴다."
+
+msgid "Start the game with `--touch` to try the controls on a PC: the mouse is the finger."
+msgstr "PC에서 조작 버튼을 시험하려면 게임을 `--touch`로 시작한다. 마우스가 손가락이다."
 
 msgid "Player bindings"
 msgstr "플레이어 바인딩"

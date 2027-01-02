@@ -1,0 +1,50 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit Engine package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit Engine 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 15:33+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "About"
+msgstr "关于"
+
+msgid "Game developer guide"
+msgstr "游戏开发者指南"
+
+msgid "Engine developer guide"
+msgstr "引擎开发者指南"
+
+msgid "MealKit Engine documentation"
+msgstr "MealKit Engine 文档"
+
+msgid "MealKit Engine is a lightweight **3D multiplayer game engine** with a light default that runs fast even on integrated graphics, and heavier features you turn on per project. It runs on Windows (DirectX 12 or Vulkan), Linux (Vulkan or WebGPU), Android (Vulkan) and the browser (WebGPU); macOS and consoles come in stage 5 of the roadmap."
+msgstr "MealKit Engine 是一款轻量级的 **3D 多人游戏引擎** ，默认配置轻巧，即使在集成显卡上也能流畅运行，更重的功能则按项目开启。它可运行于 Windows（DirectX 12 或 Vulkan）、Linux（Vulkan 或 WebGPU）、Android（Vulkan）和浏览器（WebGPU）；macOS 和游戏主机将在路线图的第 5 阶段支持。"
+
+msgid "This documentation is written in English and translated into Korean. Rules that change together with engine code (the coding model, the determinism rules, the external library table) live in the engine repository, and these pages link to them."
+msgstr "本文档以英文撰写，并翻译为韩文。随引擎代码一起变化的规则（编码模型、确定性规则、外部库表）保存在引擎仓库中，这些页面会链接到它们。"
+
+msgid "The documentation has two parts:"
+msgstr "文档分为两部分："
+
+#, python-brace-format
+msgid "**Game developer guide**: making a game with MealKit. Start with {doc}`getting_started/index`, then look up topics in the {doc}`manual/index`."
+msgstr "**游戏开发者指南** ：使用 MealKit 制作游戏。从 {doc}`getting_started/index` 开始，然后在 {doc}`manual/index` 中查阅各主题。"
+
+#, python-brace-format
+msgid "**Engine developer guide**: working on the engine and the editor themselves. Start with {doc}`engine_dev/index`, then read {doc}`engine_dev/internals/index` folder by folder."
+msgstr "**引擎开发者指南** ：开发引擎和编辑器本身。从 {doc}`engine_dev/index` 开始，然后按文件夹阅读 {doc}`engine_dev/internals/index`。"
+

@@ -3,17 +3,17 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: MealKit\n"
+"Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-29 15:10+0000\n"
+"POT-Creation-Date: 2027-01-01 19:55+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
-"Language-Team: Korean\n"
 "Language: ko\n"
+"Language-Team: Korean\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Performance"
@@ -62,8 +62,8 @@ msgstr "숫자 읽기"
 msgid "The engine collects its performance numbers in one place, `game::FrameStats` (`mealkit/game/FrameStats.h`), and averages them over a quarter of a second. During a match the window title shows them as one line:"
 msgstr "엔진은 성능 숫자를 `game::FrameStats`(`mealkit/game/FrameStats.h`) 한 곳에 모아 0.25초마다 평균을 낸다. 매치 중에는 창 제목이 한 줄로 보여 준다:"
 
-msgid "60 fps 16.67 ms (worst 18.2) | gpu 0.31 ms | sim 0.42 ms/tick | tick 812 | P1 of 3 | rtt 34 ms | net 1.2/2.4 KB/s | 41 draws 2318 inst (1210 culled) | mem 231 MB | vram 59/8318 MB | audio 6+12 voices 0.08 ms | in sync\n"
-msgstr "60 fps 16.67 ms (worst 18.2) | gpu 0.31 ms | sim 0.42 ms/tick | tick 812 | P1 of 3 | rtt 34 ms | net 1.2/2.4 KB/s | 41 draws 2318 inst (1210 culled) | mem 231 MB | vram 59/8318 MB | audio 6+12 voices 0.08 ms | in sync\n"
+msgid "60 fps 16.67 ms (worst 18.2) | cpu 1.10 ms | gpu 0.31 ms | sim 0.42 ms/tick | tick 812 | P1 of 3 | rtt 34 ms | net 1.2/2.4 KB/s | 41 draws 2318 inst (1210 culled) | mem 231 MB | vram 59/8318 MB | audio 6+12 voices 0.08 ms | in sync\n"
+msgstr "60 fps 16.67 ms (worst 18.2) | cpu 1.10 ms | gpu 0.31 ms | sim 0.42 ms/tick | tick 812 | P1 of 3 | rtt 34 ms | net 1.2/2.4 KB/s | 41 draws 2318 inst (1210 culled) | mem 231 MB | vram 59/8318 MB | audio 6+12 voices 0.08 ms | in sync\n"
 
 msgid "Meaning"
 msgstr "뜻"
@@ -76,6 +76,12 @@ msgstr "평균 프레임 수와 프레임 시간, 그 주기 안에서 가장 �
 
 msgid "16.7 ms at 60 fps; a high `worst` is a hitch"
 msgstr "60 fps에서 16.7 ms. `worst`가 크면 끊김이다"
+
+msgid "`cpu`"
+msgstr "`cpu`"
+
+msgid "The main thread's work in a frame, without its waits for the graphics card, the screen and frame limits. Not shown in the browser"
+msgstr "메인 스레드가 한 프레임에 하는 일. 그래픽카드, 화면, 프레임 제한을 기다린 시간은 뺀다. 브라우저에서는 나오지 않는다"
 
 msgid "`gpu`"
 msgstr "`gpu`"
@@ -180,8 +186,12 @@ msgstr "고정 시드(주지 않으면 `--seed 1`)와 봇 입력으로 혼자 �
 msgid "It skips the first 3 seconds of the match (warm-up), measures for 30 seconds (or the given number), writes `benchmark.txt` (`--benchmark-out <file>` for another path) and exits. Player settings are not read, as in other automated runs."
 msgstr "매치의 처음 3초(데우기)는 버리고, 30초(또는 준 숫자) 동안 재고, `benchmark.txt`(다른 경로는 `--benchmark-out <파일>`)를 쓰고 끝난다. 다른 자동 실행처럼 플레이어 설정은 읽지 않는다."
 
-msgid "The console gets one line for scripts: `BENCHMARK frames=... avg=...ms p99=...ms worst=...ms sim=...ms gpu=...ms ... load=...ms`."
-msgstr "콘솔에는 스크립트용 한 줄이 나온다: `BENCHMARK frames=... avg=...ms p99=...ms worst=...ms sim=...ms gpu=...ms ... load=...ms`."
+msgid "The console gets one line for scripts: `BENCHMARK frames=... avg=...ms p99=...ms worst=...ms sim=...ms gpu=...ms ... load=...ms ... cpu=...ms`."
+msgstr "콘솔에는 스크립트용 한 줄이 나온다: `BENCHMARK frames=... avg=...ms p99=...ms worst=...ms sim=...ms gpu=...ms ... load=...ms ... cpu=...ms`."
+
+#, python-brace-format
+msgid "Beside the report it writes `<report>.frames`, the time of every measured frame, and `<report>.zones`, what each part of the game took of each one. MkQA reads them to name the part a hitch went into (\"Performance tests\" in {doc}`game_code`)."
+msgstr "보고서 옆에 측정한 모든 프레임의 시간인 `<report>.frames`와, 프레임마다 게임의 각 부분이 쓴 시간인 `<report>.zones`를 써요. MkQA는 이 파일로 끊김이 어느 부분 때문인지 알려 줘요({doc}`game_code`의 \"성능 테스트\")."
 
 #, python-brace-format
 msgid "To check every build against budgets and against the builds before, let MkQA run it: \"Performance tests\" in {doc}`game_code`."
@@ -199,6 +209,12 @@ msgstr "`frame`"
 #, python-format
 msgid "Average frame time and rate, **1% worst** (99th percentile: 1% of frames were slower) and the single worst frame"
 msgstr "평균 프레임 시간과 프레임률, **1% 최악**(99번째 백분위: 프레임의 1%가 이보다 느렸다), 가장 긴 프레임 하나"
+
+msgid "`processor`"
+msgstr "`processor`"
+
+msgid "The main thread's work per frame without its waits, and whether the processor or the graphics card limits this run"
+msgstr "메인 스레드가 프레임마다 하는 일(기다린 시간 제외)과, 이번 실행을 붙잡는 것이 프로세서인지 그래픽카드인지"
 
 msgid "`simulation`"
 msgstr "`simulation`"
@@ -302,6 +318,21 @@ msgstr "`gpuBudgetSpareMs`"
 msgid "A pass whose feature is off or not measured reads 0. The budgets do not change the simulation and are not part of the content hash."
 msgstr "기능이 꺼져 있거나 측정하지 않는 패스는 0이다. 예산은 시뮬레이션을 바꾸지 않고 콘텐츠 해시에 들어가지 않는다."
 
+msgid "What the engine saves by itself"
+msgstr "엔진이 스스로 아끼는 것"
+
+msgid "**Drawing a scene**: the samples and the `empty` template draw the scene with `render::SceneDraw` (`mealkit/render/SceneDraw.h`). It sorts the objects once when the scene is loaded, so a scene with thousands of objects costs little per frame. Characters that are small on the screen or outside the view update their pose less often."
+msgstr "**씬 그리기**: 샘플과 `empty` 템플릿은 `render::SceneDraw`(`mealkit/render/SceneDraw.h`)로 씬을 그린다. 씬을 불러올 때 오브젝트를 한 번만 정리해 두므로 오브젝트가 수천 개여도 프레임마다 드는 시간이 적다. 화면에 작게 보이거나 화면 밖에 있는 캐릭터는 포즈를 덜 자주 바꾼다."
+
+msgid "**Shadows**: objects whose shadow cannot fall into the picture are not drawn into the shadow map."
+msgstr "**그림자**: 그림자가 화면에 닿을 수 없는 오브젝트는 그림자 맵에 그리지 않는다."
+
+msgid "**Input delay**: the game waits for the graphics card before it reads the input, not after, so an action shows up sooner when the graphics card is the slower part."
+msgstr "**입력 지연**: 게임은 그래픽카드를 먼저 기다린 다음 입력을 읽는다. 그래서 그래픽카드가 더 느릴 때 조작이 화면에 더 빨리 나타난다."
+
+msgid "**In the background**: a game without focus runs at 30 frames per second at most, minimized at 15, and in a match with other players at 60 in both cases. The editor and the Mk tools slow down too: a tool whose picture stays the same draws 10 times a second until you touch it. Automated runs and benchmarks are never slowed down."
+msgstr "**뒤에 있을 때**: 포커스가 없는 게임은 초당 30프레임까지, 최소화하면 15프레임까지만 그리고, 다른 플레이어와 함께하는 매치에서는 두 경우 모두 60프레임까지 그린다. 에디터와 Mk 도구도 느려진다: 화면이 그대로인 도구는 만질 때까지 초당 10번만 그린다. 자동 실행과 벤치마크는 느려지지 않는다."
+
 msgid "A heavier scene"
 msgstr "더 무거운 장면"
 
@@ -326,11 +357,12 @@ msgstr "Tracy 프로파일러 앱(v0.14.1, https://github.com/wolfpld/tracy/rele
 msgid "You see CPU zones per frame (`Simulation`, `Physics step`, `Network`, `Render`, `Editor UI`) and the **GPU frame time**."
 msgstr "프레임별 CPU 구간(`Simulation`, `Physics step`, `Network`, `Render`, `Editor UI`)과 **GPU 프레임 시간**이 보인다."
 
-msgid "In normal builds the `MEALKIT_ZONE(\"name\")` markers produce no code at all, so add them to any function you want to measure."
-msgstr "일반 빌드에서는 `MEALKIT_ZONE(\"이름\")` 마커가 아무 코드도 만들지 않는다. 측정하고 싶은 함수에 마음껏 넣어도 된다."
+msgid "Add `MEALKIT_ZONE(\"name\")` to any function you want to measure. In normal builds a marker only tests a flag; `--benchmark` turns the flag on and adds up each marker's time, so a slow function also shows up by its name among MkQA's hitches. No Tracy is needed for that."
+msgstr "재고 싶은 함수에는 `MEALKIT_ZONE(\"name\")`을 넣어요. 일반 빌드에서 마커는 플래그 하나만 확인해요. `--benchmark`는 이 플래그를 켜고 마커마다 시간을 더하므로, 느린 함수는 MkQA의 끊김 목록에도 이름이 나와요. 여기에는 Tracy가 필요 없어요."
 
 msgid "Profile builds collect data only while a profiler is connected (`TRACY_ON_DEMAND`) and accept connections only from 127.0.0.1."
 msgstr "프로파일 빌드는 프로파일러가 붙었을 때만 수집하고(`TRACY_ON_DEMAND`), 127.0.0.1에서만 접속을 받는다."
 
 msgid "`MEALKIT_FRAME_MARK()` marks the end of a frame. Both macros are in `mealkit/core/Profile.h`."
 msgstr "`MEALKIT_FRAME_MARK()`는 프레임 끝을 표시한다. 두 매크로는 `mealkit/core/Profile.h`에 있다."
+

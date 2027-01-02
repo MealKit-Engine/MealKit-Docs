@@ -184,7 +184,7 @@ An AI character needs to know where it can walk. There are two kinds of map, and
 
 To use a navigation mesh:
 
-1. Open the scene in the editor and choose **Scene > Bake Navigation Mesh**. The editor starts a match in the background, takes the scene's static collision from it and writes the file. The first time, it builds the game's test program first, which takes a few minutes. The figures button in the viewport toolbar shows the result: yellow lines are the edges of the walkable floor.
+1. Open the scene in the editor and choose **Scene > Bake Navigation Mesh**. The editor starts a match in the background, takes the scene's static collision from it and writes the file. The first time, it builds the game's test program first, which takes a few minutes. The figures button in the viewport toolbar shows the result: yellow lines are the edges of the walkable floor. MkRender bakes too, without building the game ({doc}`scene_editor`).
 2. Load it in `World::reset`, after the scene's static bodies are made: `asset::loadSceneNavMesh(scene, physics, navMesh)` returns false when the scene has no file, and the game can fall back to a grid.
 3. Ask for a path with `sim::findNavPath(navMesh, search, fromFeet, toFeet, points, maxPoints, count)`. The `ai` module's `ai::follow` accepts both kinds of map.
 
@@ -220,6 +220,8 @@ Navigation grids and meshes keep the unbroken thing as an obstacle.
 - To tune it, add a `SwimTuning` field to your tuning and pass it to `move()`.
 
 What you see and hear is view code. Fill `FrameParams::ripples` with the points where something recently touched a surface (at most 32, each with its age and strength), and the water draws rings there. The example's `view/Water.cpp` does this, plays the `Splash` row of the {doc}`feedback file <sound>` when a character or box falls in, and turns on water fog while the camera is below a surface (colors and strength in `view.tuning`, `water`).
+
+The surface itself is drawn by the engine when the object's **Draw the water surface** is on ({doc}`scene_editor`), with its current, caustics, wet shore and mirroring. The next lines are for a game that draws its own.
 
 The rest of the look is opt-in. `FrameParams::waterAreas` (each volume's box, flow, caustics and wet band) makes the surface travel with the current, puts moving light on what is under it and makes a band at the waterline look wet. `FrameParams::planarReflection` with `reflectionHeight` draws the scene a second time, mirrored, so the surface at that height reflects it; this costs one more scene pass and only runs at quality High. For sound, the example switches the `underwater` snapshot and loops an ambience while the camera is under (`sounds.events`).
 
@@ -286,6 +288,8 @@ out.add(box, {pos, color.value, facing, pl.bodySize, render::instanceFlash(0, fl
 
 `render::instanceDissolve(flags, progress)` works the same way (progress 1 is fully gone).
 
+`render::instanceEmissive(flags, strength)` makes one object shine in its own color however dark it is around it: a lit lantern, a window at night, a button that is on. 1 is as bright as the color itself, from about 1.5 bloom spreads it, and 7.75 is the most. It lights nothing around it, so add a point light for that.
+
 ## Input
 
 The tick input is 8 bytes per player (`net::kInputBytes`). The example packs it as a `GameInput`: a movement direction already turned into world space and quantized to `i8` by the view (so `sim/` needs no camera or trigonometry), and a byte of buttons.
@@ -342,7 +346,15 @@ MkQA uses this: in its report list, **Save as Scenario** turns a bug report's, c
 - **Random input** presses random buttons for every player and fails when the game crashes, hangs or doesn't come out the same twice. The recording that failed is kept.
 - **The multiplayer test** (`mp_test`) runs every combination of clients, lag, jitter and loss you type in.
 
-Without a window: `MkQA --run-tests --project <folder>`, with `--suite quick`, `--retry 1`, `--random 50` or `--mp-test --clients 1,3 --lag 0,80`. `--junit <file.xml>` writes the results for a CI service, `--html <file>` a page to read. A nightly run is this line in a scheduled job of your CI.
+**Build first, then test.** **Build first** in the run settings (or `--build` on the command line) builds the game with the engine's build script before the tests, so they never run an old game. A build that fails stops the run.
+
+**Which change broke it.** On a failing test, **Find the Change** (or `MkQA --bisect <test>`) builds earlier commits in a copy of your repository and runs the test on each until it can name the commit that broke it. Your own files are not touched, and a commit that does not build is stepped over. It works for a game project in a git repository; **Search the Engine** (`--engine`) goes through the engine's commits instead, for a test that broke after an engine update; it needs the engine as a git checkout. The first build in the copy takes as long as a full build.
+
+**Code coverage.** **Measure Coverage** in **Build History** (or `MkQA --run-tests --coverage --build`) shows which lines of your game's code the scenarios and random input ran, the least covered files first, with a page that marks every line. It works on Linux and macOS and needs LLVM's `llvm-cov`, `llvm-profdata` and clang's profile runtime.
+
+**Known failures.** **Mute...** keeps a failure you already know about from failing the run while somebody works on it. The test still runs and shows what it found. The mute is written to `qa/muted.txt` for the whole team and ends after 14 days unless you choose otherwise.
+
+Without a window: `MkQA --run-tests --project <folder>`, with `--suite quick`, `--retry 1`, `--random 50` or `--mp-test --clients 1,3 --lag 0,80`. `--junit <file.xml>` writes the results for a CI service, `--html <file>` a page to read. A nightly run is this line in a scheduled job of your CI. `--shard 2/4` runs the second quarter of the tests, to share them between four machines. `--notify <address>` (or the `MKQA_NOTIFY` environment variable) posts failures to a Slack, Discord or Teams channel through an incoming webhook; keep that address out of the repository.
 
 **Performance tests.** `qa/performance.txt` of the project names matches to measure and what they may cost:
 
@@ -353,7 +365,9 @@ budget frame 16.6
 budget arena memory 800
 ```
 
-MkQA plays each one with `--benchmark` ({doc}`performance`) three times and takes the middle of every value. The test fails over a budget (`frame`, `p99`, `worst`, `tick`, `gpu` and `load` in milliseconds, `memory` and `gpumemory` in MB, `allocations`), or when a value is 20% more than in the last builds on the same PC. A chart shows each value over the builds. When the game does more on purpose, **Accept as Usual** starts from the new numbers.
+MkQA plays each one with `--benchmark` ({doc}`performance`) three times and takes the middle of every value. The test fails over a budget (`frame`, `p99`, `worst`, `tick`, `gpu` and `load` in milliseconds, `memory` and `gpumemory` in MB, `allocations`), or when a value is 20% more than in the last builds on the same PC. A chart shows each value over the builds. When the game does more on purpose, **Accept as Usual** starts from the new numbers. The last run is also drawn frame by frame, and **hitches** (frames over twice the usual one and 8 ms over it) are counted, so `budget hitches 3` can fail a run that stutters.
+
+**Which part of the game stuttered.** For the hitches, MkQA also names what took the time, with its milliseconds beside what the same part takes in a normal frame (the middle value over all frames): in the test's detail under **What took the time in the hitches of all runs**, in the lines of `--run-tests` and in the `--html` page; a missed `hitches` budget names the worst one. Each hitch counts for the one part that took the most more than usual. The parts are your registered systems by their names in `game.compose`, every `MEALKIT_ZONE` in your code ({doc}`performance`) and parts of the engine such as `Physics step`, `Draw list` or `Present`; the time of a part does not include the parts inside it. Your game rules outside any of these show as `Simulation`. `Present` and `Wait for the graphics card` mean the frame waited for the graphics card or the screen, and **Not in a timed part** that nothing above explains it. This needs module game 0.2.115: build the game again after an update.
 
 **Picture tests.** `tests/golden/shots.txt` names shots, and MkQA compares what is drawn now with the picture you approved:
 
@@ -378,4 +392,4 @@ More for a terminal, all with `--project <folder>`:
 | `MkQA --approve start` | the picture the last run drew is the right one (`all` for every one) |
 | `MkQA --accept-performance arena` | the numbers of the last run are the usual ones |
 
-**Results per build.** MkQA keeps the results of every build as text and says what broke since the build before, what was fixed and what got slower (**Build History**, or `MkQA --history`). They stay on your computer unless `results <folder>` in `qa/settings.txt` names another folder. **Checklists** are for what a person has to look at: text files in `qa/checklists/` with one `- item` per line, and MkQA notes who found what in which build.
+**Results per build.** MkQA keeps the results of every build as text and says what broke since the build before, what was fixed and what got slower (**Build History**, or `MkQA --history`). Above the results, **Reports by game version** (or `MkQA --health`) counts crashes, bug reports and desyncs for each version and marks the crash places no older version had. They stay on your computer unless `results <folder>` in `qa/settings.txt` names another folder. **Checklists** are for what a person has to look at: text files in `qa/checklists/` with one `- item` per line, and MkQA notes who found what in which build.

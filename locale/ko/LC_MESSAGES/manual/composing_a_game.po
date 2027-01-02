@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 06:39+0000\n"
+"POT-Creation-Date: 2027-01-01 22:53+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -85,8 +85,8 @@ msgstr "`Match`는 엔진에 늘 있는 종류로, 매치 자체입니다. 내 �
 msgid "Putting parts on a kind"
 msgstr "종류에 부품 붙이기"
 
-msgid "In MkRender, open the **Composition** window: pick a kind, **add** a system, set its numbers. The file `assets/game.compose` is written at once. Or add a ready-made set with a kit: press its button under **Kits** on the editor's **Data > Composition** page, or run"
-msgstr "MkRender에서 **조합** 창을 엽니다: 종류를 고르고, 시스템을 **추가**하고, 숫자를 정합니다. `assets/game.compose` 파일이 바로 저장됩니다. 또는 키트로 미리 짜인 묶음을 넣습니다. 에디터의 **데이터 > 조합** 페이지에서 **키트** 아래의 버튼을 누르거나, 다음을 실행합니다:"
+msgid "In MkRender, open the **Composition** window (**View > Panels > Composition**): pick a kind, **add** a system, set its numbers. The file `assets/game.compose` is written at once. Or add a ready-made set with a kit: press its button under **Kits** on the editor's **Data > Composition** page, or run"
+msgstr "MkRender에서 **조합** 창(**보기 > 패널 > 조합**)을 엽니다: 종류를 고르고, 시스템을 **추가**하고, 숫자를 정합니다. `assets/game.compose` 파일이 바로 저장됩니다. 또는 키트로 미리 짜인 묶음을 넣습니다. 에디터의 **데이터 > 조합** 페이지에서 **키트** 아래의 버튼을 누르거나, 다음을 실행합니다:"
 
 msgid ""
 "pwsh tools/kit.ps1 list\n"
@@ -186,6 +186,10 @@ msgstr "`with`는 `===` 뒤의 이름이고, `from`은 `<<event ...>>` 안의 �
 
 msgid "With several players everyone sees the same conversation. Any of them can go on or choose, and the first press counts. `lineTime` and `choiceTime` under `use dialogue` let it go on by itself, so a match never waits for a player who is away."
 msgstr "플레이어가 여럿이면 모두 같은 대화를 봅니다. 누구나 넘기거나 고를 수 있고, 먼저 누른 것이 적용됩니다. `use dialogue` 아래의 `lineTime`과 `choiceTime`을 쓰면 대화가 저절로 넘어가므로, 자리를 비운 플레이어를 매치가 기다리지 않습니다."
+
+#, python-brace-format
+msgid "From module `dialogue` 0.7.0 the speakers can have pictures. Declare them before the first `===` (`portrait Guard = textures/portraits/guard.png`, another for a look: `portrait Guard [angry] = ...`) and pick one on a line with `<<face angry>>` or `<<pose wave>>`. The pictures stand above the box, and from `dialogue` 0.7.4 they leave the top corners of the screen to the HUD. A picture with a transparent background can be made from a 3D model with {doc}`MkEditor --portrait <../reference/command_line>` (engine 0.9.117). The box also has a **Log** of what was said and a **Skip** button that goes to the next choice. The module's own documentation has the rules."
+msgstr "모듈 `dialogue` 0.7.0부터 말하는 사람에게 그림을 붙일 수 있다. 첫 `===` 앞에 선언하고(`portrait Guard = textures/portraits/guard.png`, 다른 모습은 `portrait Guard [angry] = ...`), 대사에서 `<<face angry>>`나 `<<pose wave>>`로 고른다. 그림은 상자 위에 서며, `dialogue` 0.7.4부터는 화면 위쪽 구석을 HUD에 남겨 둔다. 배경이 투명한 그림은 {doc}`MkEditor --portrait <../reference/command_line>`로 3D 모델에서 만들 수 있다(엔진 0.9.117). 대화 상자에는 지난 대사를 보는 **기록**과 다음 선택지까지 넘기는 **건너뛰기** 버튼도 있다. 규칙은 모듈의 문서에 있다."
 
 msgid "Quests"
 msgstr "퀘스트"
@@ -405,3 +409,4 @@ msgstr "플레이어가 보고 듣는 것."
 
 msgid "How to tell that it works. The developer turns this into tests."
 msgstr "제대로 되는지 아는 방법. 개발자가 이것을 테스트로 만듭니다."
+

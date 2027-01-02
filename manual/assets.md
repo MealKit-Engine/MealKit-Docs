@@ -5,10 +5,31 @@
 - Put `.glb` (recommended) or `.gltf` files under `assets/models/`. In Blender: File → Export → glTF 2.0, format glTF Binary.
 - Scenes store model paths **relative to `assets/`**, like `models/tree.glb`.
 - On load, meshoptimizer optimizes the vertex cache, overdraw and fetch order, and builds **two more LOD levels** for models with many triangles. Distant objects use the lighter LODs automatically.
-- Materials are glTF PBR metallic-roughness, which is what Blender's Principled BSDF exports: base color, normal, metallic-roughness and emissive **textures and factors**, the vertex color (multiplied with the base color) and **alpha clip** (glTF alpha mode `MASK`). Other material features (clearcoat, transmission, sheen, alpha blend, double-sided, occlusion, a second UV set or texture transform) are ignored with a warning in the log.
+- Materials are glTF PBR metallic-roughness, which is what Blender's Principled BSDF exports: base color, normal, metallic-roughness and emissive **textures and factors**, the vertex color (multiplied with the base color), **alpha clip** (glTF alpha mode `MASK`), **alpha blend** (`BLEND`) and **double-sided**. **Unlit** materials (`KHR_materials_unlit`) show their base color whatever the light. Other material features (clearcoat, transmission, sheen, occlusion) are ignored with a warning in the log.
+- A material may use the second UV set or a texture transform (moved, scaled or turned). All its textures have to use the same one: a texture that stands elsewhere than the base color is left out with a warning.
+- See-through (`BLEND`) parts are lit like the rest and drawn after everything solid, far to near. Inside one model the layers are drawn in material order, so put the top layer (eyelashes over a brow) last. A `BLEND` material with an emissive color on a model without a skeleton keeps the glowing magic look.
 - Textures inside the model (PNG or JPEG) are compressed once with mipmaps, to BC7 for color and BC5 for normal maps, and kept in `build/cache/textures` of the project. The first load of a new texture takes a moment; later loads read the cache. Delete the folder to rebuild it. The release build puts the compressed textures into the pack file (see {ref}`pack-files`).
 - A solid box with a model collides as the **convex hull of the model's vertices** (concave parts are filled in). Hull points are taken from the original vertices before optimization, so they are the same on every PC.
 - The sample models (tree, rock, ring, the textured `props/crate` and alpha-clipped `props/fence` used by `scenes/materials.scene`, and the `props/style_*` models of `scenes/styles.scene`) can be regenerated with `python tools/make_sample_models.py`.
+
+(vrm-avatars)=
+## VRM avatars
+
+Put a `.vrm` file (VRM 0.x or 1.0, for example from VRoid Studio) under `assets/models/` and use it like a `.glb`, in scenes and in code. The engine reads more from it than from other models:
+
+- **Expressions** are shape keys with the names of VRM 1.0: `happy`, `angry`, `sad`, `relaxed`, `surprised`, `blink`, and `aa`, `ih`, `ou`, `ee`, `oh` for the mouth. So `asset::setMorph(model.morphs, weights, "happy", 1.0f)` works, and [mouth shapes](#mouth-shapes) fit without setup. Names of VRM 0.x are translated (`joy` becomes `happy`). Rules the author set, such as a smile that stops the blinking, apply when the character is drawn. Try the expressions with the sliders under **Shape keys** in MkRender's **Look Dev** window; the rules don't apply there.
+- **Bones** have their standard names: `asset::humanJoint(model.vrm, "head")` gives the joint, whatever the author called it.
+- **Eyes**: `asset::lookAt(model, target, pose, weights)` turns them to a place, by as much as the author allows. Call it on the pose before drawing, like IK. The target is in the model's skeleton space.
+- **Direction**: every avatar faces forward (+z). A VRM 1.0 looks the other way in its file and is turned while loading, and so are the animation files you add to it.
+- **Spring bones**: hair, tails and skirts swing as the author set them up, and stay out of the body's spheres and capsules ([swinging hair and skirts](#swinging-hair-and-skirts)).
+
+If hair looks flat black or colors look dull, press **Anime look** in MkRender's **Environment** window ({doc}`scene_editor`). New projects from the templates **Empty** and **Rules in Luau** start with that look.
+
+Not read yet: expressions that change colors or move textures, and the author's license (an exported game's notices list it, {doc}`building_and_shipping`). MToon materials keep their toon shading, outlines, rim light and matcap (see [material features](#material-features)), but not their moving textures.
+
+:::{note}
+A VRM file names its author and license. The engine doesn't check them. Read them in the program the avatar comes from or on the page you got it from before you put an avatar in a game: some forbid sharing the file, violent scenes or commercial use.
+:::
 
 ## Art style: lighting model and material features
 
@@ -30,9 +51,25 @@ The editor shows a new lighting model or a changed ramp image at once. Every lig
 
 **Point lights**: add a **Point light** object (**Add** in MkRender) for torches, lamps and other local light. Its fields are **Light color**, **Intensity** and **Range (m)** (the light fades to nothing at that distance); the editor shows it as a small box in its color. Each object takes the strongest lights that reach it, 4 by default (**Point lights per object** in the project settings, up to 8). A cone angle makes it a spot light, and lights can cast shadows ({doc}`scene_editor`). Game view code can also add short lights, such as an explosion flash, to `FrameParams::lights` for a few frames (the sandbox lights up every push). `scenes/lights.scene` shows three colored lights at night.
 
-**Sun shadows**: the scene's sun casts soft shadows up to **Shadow distance** (40 m) from the camera, fading out at the end. The project settings choose **Shadow cascades** (2: a sharp map near the camera and a coarser one further away, or 1 for the cheapest) and **Shadow map size** (1024 px per cascade); **Sun shadows** turns them off. Every visible object casts and receives them, including alpha-masked holes; point lights do not cast shadows. On the reference PC the shadow pass should stay under 1.5 ms (`--benchmark` reports it as `shadow`).
+**Sun shadows**: the scene's sun casts soft shadows up to **Shadow distance** (40 m) from the camera, fading out at the end. The project settings choose **Shadow cascades** (2: a sharp map near the camera and a coarser one further away, 1 for the cheapest, 3 or 4 to stay sharp over a longer distance) and **Shadow map size** (1024 px per cascade); **Sun shadows** turns them off. **Shadow cascades: crossfade between them** (about 0.15) hides the line where one map takes over from the next, and **Smoother hard shadow edges** makes edges crawl less at the cost of more reads per pixel. **Virtual sun shadows** keeps shadows sharp both near the camera and far away: it draws a very fine map in small pieces, only where something is on screen, and keeps the pieces while nothing in them moves. It uses more video memory (at most about 1 MB for each of **most pages kept**) and does not work in browsers or at the Low quality level. Every visible object casts and receives them, including alpha-masked holes; point lights do not cast shadows. On the reference PC the shadow pass should stay under 1.5 ms (`--benchmark` reports it as `shadow`).
 
-**Skeletal animation**: a model with an armature (exported from Blender with its actions, {doc}`blender`) is a skinned model: up to 64 bones, four bones per vertex, and every action becomes a clip baked at 30 frames per second. MkRender's inspector **Clip** box lists the clips; choosing one stores it in the object's `anim` field and MkRender, the editor and the game loop it (the field is view-only and not part of the content hash; `anim run 0.2` starts 0.2 s into the clip). Game view code picks clips through the animation states (below), or plays them itself: `asset::samplePose` for a time, `asset::blendPoses` for cross-fades, `asset::skinPalette`, then `DrawList::addSkinned`. Animation is only drawn: hit boxes and game rules use the simulation's shapes. Code under `sim/` that needs a pose (for example an active ragdoll's target) uses `asset::samplePoseTick`, which gives the same bits on every machine. `scenes/anim.scene` shows the sample figure `models/characters/rig_figure.glb` in its rest pose and three clips.
+**Higher quality graphics**: these project settings are off by default, so a game looks the same until you turn them on.
+
+- **Physically based shading** (PBR lighting model only): metal and rough surfaces keep their true brightness, highlights stop sparkling on detailed normal maps, and each material's glTF ambient occlusion map and clear coat are used. The shaded side of objects gets darker.
+- **Automatic exposure**: the picture adapts to bright and dark places the way an eye does. The scene's **Exposure** still applies on top, and the darkest and brightest correction and the two speeds are settings too. Browsers do not have it.
+- **Procedural sky**: in a scene without a sky HDRI, the sky is worked out from the sun. It is blue by day and red at sunrise and sunset, and it lights the scene and its reflections, so changing the sun needs nothing baked. **Haze**, **brightness** and the size of the sun disk are settings.
+- **Upscaling**: how a reduced 3D picture (dynamic resolution, or the player's render scale) is brought back to full size. **Bilinear**, the default, stretches and sharpens it. **Edge** follows edges and is meant to go with temporal anti-aliasing. **Temporal** builds the full-size picture from several frames, which looks closest to full resolution; it also smooths edges at full size, and falls back to Bilinear in browsers without a depth texture.
+- **Reflection probe blending**: with a distance above 0, probes fade into each other and into the sky over that many meters inside their boxes, instead of each object switching from one probe to the next.
+
+**Skeletal animation**: a model with an armature (exported from Blender with its actions, {doc}`blender`) is a skinned model: up to 256 bones over all its skins, four bones per vertex, and every action becomes a clip baked at 30 frames per second. MkRender's inspector **Clip** box lists the clips; choosing one stores it in the object's `anim` field and MkRender, the editor and the game loop it (the field is view-only and not part of the content hash; `anim run 0.2` starts 0.2 s into the clip). Game view code picks clips through the animation states (below), or plays them itself: `asset::samplePose` for a time, `asset::blendPoses` for cross-fades, `asset::skinPalette`, then `DrawList::addSkinned`. Animation is only drawn: hit boxes and game rules use the simulation's shapes. Code under `sim/` that needs a pose (for example an active ragdoll's target) uses `asset::samplePoseTick`, which gives the same bits on every machine. `scenes/anim.scene` shows the sample figure `models/characters/rig_figure.glb` in its rest pose and three clips.
+
+**Sharing clips between characters**: several characters can play clips from one file, also when their skeletons differ. Export the armature with its actions and no meshes, for example to `models/moves.glb`, select an object with the character's model in MkRender and add the file under **Animation files** in the inspector. Its clips are then in the **Clip** box, and animation states and game code find them by name like the model's own. On the same skeleton, bones are matched by name; a bone the file does not move keeps the character's rest pose, so a character may have extra hair or skirt bones. If two files have a clip of the same name, the model's own clip wins, then the file added first. The poses are in memory once for all characters with the same skeleton. Only bones are shared, not the values of shape keys. The choice is saved as an `animations` line in the model's `.import` file.
+
+Every 3D project has `models/animations/starter_clips.glb`: a plain figure with elbows and knees and the clips `idle`, `walk`, `run`, `sit`, `clap`, `nod` and `cheer`. Add it under **Animation files** to give them to a character. A clip whose name the character already has is left out, and a character without elbows or knees shows less of `sit` and `clap`.
+
+**Characters with different skeletons**: when the file's skeleton has other bone names or proportions, its clips are fitted to the character while the model loads. For example, a VRM avatar can play the sample figure's clips. MealKit recognizes the bones from the avatar's own list (VRM) or from common names: Blender and Rigify, Mixamo, Unreal, VRoid, 3ds Max and MMD. Bones keep the character's lengths, the movement of the hips is scaled by leg length, and a T-pose and hanging arms work together. Changes in the size of a bone are left out. Feet may slide a little, and hands may not touch exactly where they did on the original character.
+
+To see what was recognized, select the character, open **View > Animation** in MkRender and open **Bones**. Each row shows a bone, the joint of this model and the joint of the animation file. If a row is wrong or says **(none)**, pick the right joint. The choice is saved as a `bone` line in the `.import` file of that model, for example `bone leftUpperArm Arm_L_01`, or `bone jaw none` to leave a bone out. **Recognize again** removes these lines. Masks, root motion and IK in animation state files also find a bone under the other skeleton's name, so one state file can serve both characters.
 
 **Animation states**: one file per character kind, `assets/animation/<set>.anim` (the set is the file name, for example `pawn.anim`), says which clip a character plays and when to switch, so idle/run/jump/attack switching is data instead of code. Double-click it in the **Assets** panel to edit it in the **Text** window, which checks it when you save. Each `state` block is one state, and the first one is where the set starts:
 
@@ -57,6 +94,34 @@ state move
 
 `clip` plays one clip; `blend <parameter>` followed by indented `clip value` lines blends clips by a parameter (for example `speed`). `->` lines are transitions, checked in order, and the first one that holds wins: compare a parameter with `> < >= <= == !=`, `grounded` / `!grounded` for on and off, `end` when a non-looping clip has finished, join conditions with `and`, or `on <trigger>` for one-off triggers. `blendIn` cross-fades into the state, `loop false` plays a clip once, `speed` changes the playback speed. `event <point> <reaction>` plays a feedback reaction at the character at that point of the clip's cycle (0 to below 1): the reaction's sound and effect. Game view code sets the parameters every frame and calls `asset::updateAnim` and `asset::animPose` (`AnimParams::set("speed", ...)`, `AnimParams::trigger("attack")`); the sandbox pawns use the `pawn` set with `speed`, `grounded` and a `push` trigger. Changes to the files apply while the game runs. Like clips, states are only drawn and never change the game's rules.
 
+**Animation layers**: a layer plays on top of the states, for example an attack with the upper body while the legs keep running. Write it in the same `.anim` file, after the character's own states:
+
+```text
+layer upper
+  mask spine
+state none
+  empty
+  -> shoot on fire
+state shoot
+  clip shoot
+  loop false
+  -> none if end
+
+layer breath
+  additive
+state breathe
+  clip breathe
+```
+
+- The states after a `layer` line belong to that layer, up to the next one, and work like the others: clips, blends, transitions and events. The first is the layer's entry state. Transitions stay inside the layer. Layers apply from top to bottom.
+- `mask <joint>` limits the layer to that joint and everything under it. `mask <joint> 0.5` does so by half. Write several lines to add joints or to leave some out (`mask head 0`); the nearest named joint above a bone counts. Without a mask the layer moves the whole body.
+- `empty` in place of a clip: the state shows what is under the layer. `blendIn` fades the layer in and out.
+- `weight <parameter>` sets how strongly the layer shows, from 0 to 1. A number works too. At 0 its events don't play.
+- `additive` adds the clip's movement to the pose under it instead of replacing it, for breathing, recoil or a flinch. The movement is counted from the clip's first frame. `additive <clip>` counts from the first frame of another clip: for aiming up and down, use `additive aim_center` and a state that blends `aim_down`, `aim_center` and `aim_up` by a `pitch` parameter.
+- Shape keys follow a layer whose clips move any, whatever its mask. `rootMotion` works only in the states before the first layer.
+
+The game code stays the same: every layer sees the same parameters and triggers. In multiplayer, set both from the simulation (the pawn's state and tick events), as for the other states, so every player sees the attack. A trigger is missed by someone who joins late; for something that lasts, such as aiming, use a parameter (`-> aim if aiming`). Hit boxes don't follow layers.
+
 **Blend spaces, IK and root motion**: `blend <x> <y>` with two parameters makes a 2D blend space: the indented lines are `clip x y` (`idle 0 0`, `walk 0 1`, `left -1 1`) and the clips are mixed by how close the two parameters are to each point. `rootMotion <joint>` names a root joint (`hips`) in a state: the clip's horizontal travel is taken out of the pose, so the character stays where the game put it, and `asset::animRootDelta` gives the travel of the last update. Add it to an `asset::RootOffset` (it eases back to zero) and draw the model displaced by it; the game's own movement never reads it. `asset::MotionWarp::make(clipTravel, wantedTravel)` turns and stretches that travel so a melee swing lands on its target. **Two-bone IK** (feet on terrain, hands on objects, aiming) is set up in `assets/tables/ik.table`: row id `<set>.<chain>` and the joint names **Root**, **Mid**, **Tip** (thigh, knee, ankle), an optional **Pole** direction the knee bends towards, a default **Weight** and the **Ankle** height above the sole. Game view code finds the chain with `asset::IkChains::find`, picks a target (`asset::groundTarget` for a foot, with the terrain height under it) and calls `asset::solveTwoBone` on the pose before drawing. All three are view side only and never change the game's rules.
 
 When the game itself should move the character as far as the clip does, write `rootMotion <joint> sim`. The travel is taken out of the pose and nothing is added when drawing, because the simulation plays the same clip's movement from `assets/tables/motion.table` ({doc}`game_code`). `rootMotion <joint> sim y` takes the up and down travel out too, for rows with **Vertical**.
@@ -68,19 +133,69 @@ When the game itself should move the character as far as the clip does, write `r
 
 **Cloth**: a material with the **Cloth reach** feature in Blender swings: a character's cape follows the body and slides over it, a flag on a scene object moves in the wind. For scene objects, keep one `asset::DeformStates` in the view, call `begin(viewTime, wind)` once per frame and pass it to `render::addModel` with the object's id. The scene view of the editor moves cloth too. Cloth touches the body it hangs on and the floor height you give it, not the walls or other characters.
 
+(swinging-hair-and-skirts)=
+**Swinging hair, tails and skirts**: bones of a model can swing after the character. A VRM avatar brings them along. For any other model with a skeleton, or to change an avatar's, write lines in the `.import` file next to the model (`models/hero.glb.import`, the file MkRender also keeps its import settings in):
+
+```
+@format import 1
+spring 1.5 0.4 0.1 0.02 hair_root
+spring 0.8 0.3 0.3 0.03 skirt front
+springcollider 0 0 0  0 0.15 0.02  0.1 head
+```
+
+- `spring <stiffness> <drag> <gravity> <radius> <bone>`: this bone and all bones below it swing. Stiffness pulls them back to the animated pose (0.5 is loose, 4 is stiff), drag from 0 to 1 stops them sooner, gravity from 0 to about 1 makes them hang, and the radius in meters is how thick they are against the colliders. When two lines cover the same bone, the later one counts.
+- `springcollider <x y z> <x y z> <radius> <bone>`: a capsule between two points that moves with the bone and keeps the swinging bones out. Give the same point twice for a sphere. The points are in meters from the bone, along its own axes.
+- `springs off`: leaves out the spring bones of a VRM file.
+
+The editor shows a changed file at once. The bones swing wherever a model is drawn with its `asset::DeformState`, as cloth does: `render::addDeformed`, `render::addModel` with `DeformStates`, or `SceneDraw` with `options.deforms`. Check `model.deforms()` to see whether a model needs that. Without it they keep the animated pose. A character that runs fast swings its hair less than the VRM specification says, so that it doesn't fly level behind it all the time. Wind does not move spring bones. Like cloth, they are only drawn: they never change the game's rules, replays or what other players' games compute, so each player may see a strand in a slightly different place. Don't use them for anything a rule depends on.
+
 Both are only drawn: they are never part of the game's rules or the content hash, and two players may see a different fold.
 
-**Material features** are set per material in Blender's MealKit material panel ({doc}`blender`): outline, wind sway, rim light and dissolve. A model can mix materials with and without features. **View > View Mode > Material Features** in the editor shows which material uses which feature.
+(effects-at-attach-points)=
+**Effects and weapon trails**: a sword that leaves an arc of light, a hand that sparks, a torch that burns. They stay at attach points of the model and need no game code. Add them in MkRender ([View] > Animation, **Effects and trails**) or write lines in the `.import` file next to the model:
+
+```
+@format import 1
+attach blade_base 0 0.1 0 0 0 0 hand.R
+attach blade_tip 0 1.1 0 0 0 0 hand.R
+attach grip 0 0.05 0 0 0 0 hand.R
+trail blade_base blade_tip 0.25 #9FE8FF add on SwordOn off SwordOff
+effect sparks blade_tip on SwordOn off SwordOff
+effect aura blade_base
+hold models/weapons/sword.glb grip on Draw off Sheathe stay
+```
+
+- `attach <name> <x y z> <rotation x y z> <joint>`: a place on the model, in meters and degrees from the joint, which MkRender writes with **Save attach point**. For a model without a skeleton, such as a sword of its own, write `-` as the joint.
+- `effect <effect> <attach point>`: plays `assets/effects/<effect>.fx` there, turning with the joint.
+- `trail <attach point> <attach point> <seconds> <color>`: a ribbon between the two points that fades within that time (up to 10 seconds). Add a second color for its end, `add` to make it glow, and `picture <file>` for a picture under `assets`: its top is the blade as it is now, its bottom the end of the trail, and its left side lies at the first attach point.
+- `hold <model> <attach point>`: keeps another model there, such as a sword in the hand, turned with the point and at the character's size. Its own effects and trails play with the character's events. What the held model itself holds is left out. MkRender writes the line with **Hold it in the game** ({doc}`scene_editor`), and an exported game packs the model.
+- `on <event>` and `off <event>`: the `event` lines of the character's `.anim` file that start and end it. Without `on` it always plays. When the animation state that started it ends, it ends too, so an attack that is broken off leaves nothing behind; write `stay` at the end of the line to keep it until `off`.
+
+```text
+state slash
+  clip slash
+  loop false
+  event 0.2 SwordOn
+  event 0.6 SwordOff
+  -> idle if end
+```
+
+An event at exactly 0 plays only when a clip repeats, not when the state starts: write `0.01` there. An event can switch a line and play a feedback reaction of the same name at once.
+
+They play wherever a model is drawn with its `asset::DeformState`, like swinging hair, and on models in a scene. For lines with `on`, game code gives the character's animation to the draw call once: `render::addDeformed(..., floor, &anim.instance)`. A weapon drawn as a model of its own can have lines too: draw it with `addDeformed`, its own deform state and the character's animation. Effects and trails are only drawn: they never change the game's rules, replays or the content hash. The attach points themselves are part of the content hash. A mod's models must be cooked again after a change to these lines.
+
+(material-features)=
+**Material features** are set per material in Blender's MealKit material panel ({doc}`blender`): outline, toon shading, wind sway, rim light and dissolve. A model can mix materials with and without features. **View > View Mode > Material Features** in the editor shows which material uses which feature. Toon shading and outlines of a single material are set in MkRender ({doc}`scene_editor`).
 
 **Per-object values** change while the game runs: a white flash (for example when a character is hit) and the dissolve progress. The game's view code sets them on the object it draws ({doc}`game_code`).
 
 `scenes/styles.scene` in the engine folder shows all of it; the graphics tests draw it with each lighting model.
 
-**Post processing and color grading**: the scene is drawn in HDR and one full-screen pass turns it into the picture: AgX tone mapping (the same family as Blender's default view, so colors match what you saw in Blender), exposure, bloom around light brighter than **Bloom threshold**, a color LUT, vignette, film grain, chromatic aberration and FXAA anti-aliasing. The values belong to the scene: the **Post-processing** section of MkRender's **Environment** window edits them and the scene file keeps them as `post` lines (view-only, not part of the content hash). To grade colors, press **Grading capture**: MkRender saves the view without a LUT to `art/grading/<scene>.png` with a neutral `neutral.cube`. Grade the picture in DaVinci Resolve, Photoshop or another tool, export a 3D `.cube` LUT (32 points is best; other sizes are resampled) into `assets/lut/`, and pick it under **Color LUT**; a changed file is picked up again while the editor is open. Players can turn bloom, film grain, chromatic aberration and anti-aliasing off in the settings, and the color-blind modes are folded into the same LUT. The pass should stay under 1 ms on the reference PC (`--benchmark` reports it as `post`). `scenes/post.scene` uses every effect with the sample LUT `lut/warm.cube`.
+**Post processing and color grading**: the scene is drawn in HDR and one full-screen pass turns it into the picture: AgX tone mapping (the same family as Blender's default view, so colors match what you saw in Blender) or the neutral one (toon colors as painted, {doc}`scene_editor`), exposure, bloom around light brighter than **Bloom threshold**, a color LUT, vignette, film grain, chromatic aberration and FXAA anti-aliasing. The values belong to the scene: the **Post-processing** section of MkRender's **Environment** window edits them and the scene file keeps them as `post` lines (view-only, not part of the content hash). To grade colors, press **Grading capture**: MkRender saves the view without a LUT to `art/grading/<scene>.png` with a neutral `neutral.cube`. Grade the picture in DaVinci Resolve, Photoshop or another tool, export a 3D `.cube` LUT (32 points is best; other sizes are resampled) into `assets/lut/`, and pick it under **Color LUT**; a changed file is picked up again while the editor is open. Players can turn bloom, film grain, chromatic aberration and anti-aliasing off in the settings, and the color-blind modes are folded into the same LUT. The pass should stay under 1 ms on the reference PC (`--benchmark` reports it as `post`). `scenes/post.scene` uses every effect with the sample LUT `lut/warm.cube`.
 
 ## Cameras and cutscenes
 
-**Virtual cameras**: add a **Virtual camera** object (**Add** in MkRender) for each way the game can be seen. The camera brain shows the active camera with the highest **Priority** and blends to a new one over its **Blend time** (`EaseInOut`, `Linear` or `Cut`). **Body kind** decides where it stands: `ThirdPerson` is a spring arm behind the target that the player turns and that pulls in when a wall is in between, `FirstPerson` sits at the target's eyes, `TopDown` looks down at a fixed angle, `Orbit` circles the target (or its own position) at **Orbit speed**, `Rail` moves along the objects named in **Rail path** to the point closest to the target, `Fixed` stays where it is placed, and `Free` is a spectator camera. **Follow target** and **Look-at target** are object names; an empty follow target means the Pawn the player possesses. **Dead zone** and **Follow damping** keep the camera calm while the target moves a little. A **Field of view** of 0 uses the player's setting. Without any active camera the game's own default camera is used (the sandbox: a third-person camera from `view.tuning`).
+**Virtual cameras**: add a **Virtual camera** object (**Add** in MkRender) for each way the game can be seen. The camera brain shows the active camera with the highest **Priority** and blends to a new one over its **Blend time** (`EaseInOut`, `Linear` or `Cut`). **Body kind** decides where it stands: `ThirdPerson` is a spring arm behind the target that the player turns and that pulls in when a wall is in between (pulled in closer than **closeDistance**, as with a character backed against a wall, it rises by up to **closeRise** and tips down by up to **closePitch**, so it looks over the character's head instead of from inside it; from engine 0.9.117, `closeDistance 0` switches that off), `FirstPerson` sits at the target's eyes, `TopDown` looks down at a fixed angle, `Orbit` circles the target (or its own position) at **Orbit speed**, `Rail` moves along the objects named in **Rail path** to the point closest to the target, `Fixed` stays where it is placed, and `Free` is a spectator camera. **Follow target** and **Look-at target** are object names; an empty follow target means the Pawn the player possesses. **Dead zone** and **Follow damping** keep the camera calm while the target moves a little. A **Field of view** of 0 uses the player's setting. Without any active camera the game's own default camera is used (the sandbox: a third-person camera from `view.tuning`).
 
 Game code never moves the camera itself. Game view code keeps one `camera::Brain`, gives it the player's look and zoom input, the possessed Pawn's position, the feedback shake and a wall ray every frame (`BrainInput`), and only switches cameras with `setActive(name, on)` and `setPriority(name, value)`. The sandbox turns on the arena's `results` camera when the match reaches its results.
 

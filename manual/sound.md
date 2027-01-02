@@ -219,7 +219,7 @@ curve swell volume 0:0 1:1
 
 | Kind | What it does | Settings |
 |---|---|---|
-| `lfo` | Goes up and down in a loop | `.rate` (times per second, up to about 20), `.shape` (`sine`, `triangle`, `square`, `saw`, `random`), `.phase` (0 to 1) |
+| `lfo` | Goes up and down in a loop | `.rate` (times per second, up to about 20), `.shape` (`sine`, `triangle`, `square`, `saw`, `random`, `noise` for a smooth random), `.phase` (0 to 1) |
 | `adsr` | Rises when the sound starts, falls to a level, and fades when the game stops the sound. That fade is only waited for when a curve puts it on the `volume` of the event itself, not on that of a part | `.attack`, `.decay`, `.release` (seconds), `.sustain` (0 to 1) |
 | `follower` | Follows how loud a bus is | `.bus`, `.min` and `.max` (the dB that count as 0 and 1), `.attack`, `.release` (seconds) |
 
@@ -263,104 +263,59 @@ ctx.audio.setPosition(m_motor, position);
 
 In MkAudio, **Add > Sound without a file** makes one, with a slider for each key and a gas pedal to try a motor. An older engine warns and leaves the part silent. The co-op sample has a quiet wind made this way.
 
-(mkaudio)=
-### MkAudio
+### Actions
 
-MkAudio is a separate program for sound designers ([MkAudio](https://github.com/MealKit-Engine/MkAudio), free, MIT). Open it from the editor's **Tools** menu once it is installed ({doc}`tools`), or start it with `MkAudio --project <project folder>`.
-
-- **Assets**: the project's sound files with thumbnails of their waveform. Drag one onto an event or a clip field, also from the editor's **Assets** ({doc}`tools`).
-- **Events**: the list of events, with add, duplicate and delete. Events with a missing clip are red. Double-click an event to play it. Ctrl and Shift click select several, and a change then goes to all of them. Events can have a folder, tags (search for `tag:combat`) and a color, and be muted or soloed while you listen.
-- **Event**: every setting of the selected event. Clips are picked from the `.wav` and `.ogg` files under `assets/`. Each clip shows its waveform and length; click it to hear that file alone. Parameters, modulators and curves have a graph each: double-click a curve to add a point, drag to move one, right-click for the shapes. The **Preset** row picks a preset; values that differ from it are bold. The 3D section draws the distance fade.
-- **Buses**: a mixer with a strip per bus: fader, level meter, mute, solo, effects and sends. Drag an effect to change the order. **Table** shows the buses as a list, where the effects button of a bus turns on reverb, sets ducking and holds the fixed effects (below).
-- **Music**: the music tracks with their stems, tempo, transition and stem parameter. **Play** starts the track (switching on its transition point when another plays), the bar and beat are shown, a slider moves the stem parameter, and the stinger buttons play the selected event on the next beat or bar.
-- **Mix**: snapshots, each with a **preview** box that turns it on in the preview, the output presets, and reverb sliders to hear buses with reverb.
-- **Loudness**: how loud the preview is to the ear (LUFS) and its highest peak. **Measure loudness** lists every event and track, so one that is much louder than the rest is easy to find. **Spectrum** shows how loud each pitch of a bus is now, with a line for the peaks.
-- **Preview**: plays the selected event through the same runtime the game uses, with a slider for each parameter (a list for one with states), the distance and the occlusion. It can also say the event as a dialogue line.
-- **Problems**: checks the events as you edit, for example missing or unreadable clips, buses nobody defined, settings that do nothing, music stems of different lengths and audio files nothing uses. Click one to go to the event.
-- **Profiler**: the last 30 seconds of the preview or of a running game: how many sounds were mixed, the level, a row per event, which sounds were dropped and why, and the memory each bank takes. It records only while it is open.
-- **Live**: the running development builds of the game and the editor for this project. **Play in game** plays the selected event in the game at the listener, and the game's voices and bus levels are shown.
-
-#### Hearing edits in the running game
-
-**Hear edits before saving** in the **Live** panel is on by default: unsaved edits, mute and solo go to the running game at once, and its playing sounds change. Nothing is written: the game goes back to the saved file when you turn it off or close MkAudio, at the latest 5 seconds later. In a multiplayer match only your own game changes. Saving makes the edit permanent.
-A game built with an older engine can't do this; save to hear changes there. When two copies of MkAudio are open, the game plays the one that was edited last, and the other says so in its **Live** panel.
-
-#### Dropping files
-
-Drop `.wav` or `.ogg` files on MkAudio:
-
-- On the event list they become events. Files that differ only in their number become one random event: `hit_1.wav` to `hit_5.wav` make `hit`. Dropped on an event, the new ones get its folder and bus; dropped on a folder, they go into it.
-- On the **Event** panel they are added to the selected event as clips.
-- On the **Music** panel they become one track, with the files as its stems.
-
-Files from outside the project are copied to `assets/sounds/`, with `_` for a space in the name. The same file is not copied twice, and a different one with a name that is taken gets a number, so nothing is overwritten. Undo takes back the events, not the copies. For more than 200 files or 500 MB, MkAudio asks first.
-
-When another program renders over a clip, MkAudio and the running game read it again by themselves. If it still can't be read after 10 seconds, MkAudio says so and the old sound stays.
-
-#### Loop points
-
-A clip that loops repeats whole. To play an attack first and then repeat only a part, turn on **Loop** for the clip and move the ends of the bar under its waveform, or write it in the file:
+An event can do things beside sounding, so a sound designer can change the mix, the music or other sounds without game code:
 
 ```text
-event engine
-clip motor sounds/motor.wav
-motor.loop true
-motor.loopFrom 0.8
-motor.loopTo 3.2
+event boss_roar
+clips sounds/roar.wav
+do start snapshot fear on
+do start stop birds fade 1
+do start play rumble with
+do start music boss after 0.5
+do end snapshot fear off
 ```
 
-It plays from the start to 3.2 seconds, and then 0.8 to 3.2 again and again. The WAV itself is not changed. Streamed clips always repeat whole.
-**Play the seam** starts one second before the loop goes back and keeps playing while you move the points. The lines at the sides of the waveform trim the clip, and the dots at the top fade it. A music track has the same editor for its loop.
+Each `do` line says when (`start` or `end` of the sound) and what:
 
-MkAudio also reads the markers and the loop an audio editor wrote into a WAV. **Copy into the event** takes them; the markers only when the event has a timeline.
+| Line | What happens |
+|---|---|
+| `play EVENT` | Another event plays at the same place with the same parameters. With `with`, it follows this sound and stops when this sound is over |
+| `stop EVENT` | Every sound of that event stops. An event that stops its own name stops the others, so only the newest is heard |
+| `snapshot NAME on` or `off` | Turns a snapshot on or off |
+| `set PARAMETER VALUE` | Sets a global parameter, to a number or a state |
+| `music TRACK` or `music none` | Switches the music, or stops it |
 
-#### Comparing versions
+- `after SECONDS` makes any of them wait, and `stop` and `music none` take `fade SECONDS`.
+- A `start` line that still waits is dropped when the sound is stopped, but not when it is simply over.
+- A sound that never started (a limit, a cooldown, its chance) does nothing, and stopping all sounds starts nothing.
+- MkAudio edits them in the **Actions** section of an event, and **Problems** reports names that don't exist and events that start each other for ever.
 
-The clock beside the name of an event lists what it was since MkAudio was opened. A click plays a version, and **Go back to this** brings it back.
-**Compare** next to it keeps the event as A while you go on in B, and the `` ` `` key switches between them. Saving always writes B. **Keep A** or **Keep B** ends it.
+### Events inside events
 
-#### Unused and unknown events
+A clip called `event:<name>` is not a file: where it would play, that event starts. A list can so choose between events, and a timeline or layer can hold one at its time:
 
-`MkAudio --check --project <project folder>` also reads the game's code, its feedback tables and scenes. It warns about names the code plays that no event has, and about events nothing plays. When the code lies somewhere else, add `--code <folder>`, once for each folder.
+```text
+event yell
+clips event:yell_angry event:yell_scared
 
-A name that the code puts together can't be seen. `play("step_" + ground)` counts for every event that starts with `step_`; for anything else write a comment with the names, where `*` stands for the rest:
-
-```cpp
-// sounds: boss.intro boss.phase*
+event blast
+container layer
+clips sounds/blast.wav
+clip debris event:debris
+debris.at 0.4
 ```
 
-#### Hearing sounds together
+The inner event keeps its own bus and settings and plays where the outer one is, with its parameters. The outer sound lasts until the inner ones are over, stopping it stops them, and they go at most 8 deep. In MkAudio use **Add event** under the clips.
 
-**Soundboard** and **Top view** are closed at first; open them in the **View** menu.
+### Sounds the game chooses
 
-- **Soundboard**: drag events onto a board and give each a volume, a place, a start time and a time after which it plays again. **Play all** starts them. With **In the game** they also play in the running game, at its listener and not at their places.
-- **Top view**: the sounds of the board, or the event you preview, and the listener from above. Drag them, or the tip of the listener's arrow to turn it, and the distance and direction are heard at once. The wheel zooms, and Shift snaps to 1 m.
+`ctx.audio.playWith("say", file, position)`, or `play2DWith`, plays an event with a sound file the game chose, such as a recording of the player. `file` is a full path. It takes the place of the part called `slot`, or without one of every clip that would play; bus, volume, effects and 3D are those of the event.
 
-Boards are kept in your user folder, not in the project.
+### MkAudio
 
-#### Recording and CPU
-
-The Profiler of MkAudio can **Record** a running game: which sounds played, how loud, what was dropped and why, the buses and the music, 30 times a second. Drag the time bar afterwards to see any moment again, which answers "why was this sound missing?". **Save...** keeps the recording as a file for somebody else. The sound itself is recorded only when you ask for it, and only the last 120 seconds.
-
-A phone or a browser has no connection to the tool. There the game records by itself, and you open the file in MkAudio:
-
-```cpp
-ctx.audio.startRecording();
-ctx.audio.saveRecording(userDataDirectory() + "/sound.mkas"); // later
-```
-
-The **CPU** table shows how busy the audio thread is and what the effects of each bus cost. Over 100 % the sound crackles. It is measured only while you look at the table, and the numbers of a debug build say little.
-
-#### Saving and checking
-
-Ctrl+S saves `assets/sounds.events`; a running game or editor reloads it at once. Ctrl+Z and Ctrl+Y undo and redo.
-
-To notice when a sound changes by accident, run the golden render tests: `MkAudio --golden --project <project folder>` plays every event alone without a sound device and compares how loud it is over time with `tests/audio/<event>.golden`. The first run writes the files; commit them. Later runs print `GOLDEN ok` or `GOLDEN FAIL <event>` with the time and level that differ (within 1.5 dB counts as the same). After an intended change, `--update` rewrites the files.
-
-`MkAudio --loudness --project <project folder>` prints how loud every event and track is; with `--max-peak -1` it fails when one peaks above -1 dB.
-**Bring to** in the Loudness panel sets the volume of an event, or of all of them, to a loudness you give.
-
-`MkAudio --check --project <project folder>` prints what the Problems panel shows and fails on an error, with `--strict` also on a warning, and with `--max-memory <MB>` when the clips need more memory than that. `MkAudio --render <folder> --project <project folder>` writes every event as a WAV file, as the game would play it alone.
+Sound events are edited in **MkAudio**, the audio tool. Its page is {doc}`mkaudio`.
 
 ### Footsteps by surface
 
@@ -547,6 +502,58 @@ set sfx eqHigh -12
 - `ctx.audio.setSnapshotIntensity("underwater", 0.5f)` lets half of it be heard, for example by how deep the player is.
 
 `ctx.audio.setEffect("weapons", "grit", "drive", 12.0f)` changes one value from code. It lasts until the file is read again or the match ends.
+
+### Game values that move the mix
+
+A value of the game can turn a bus down, open an effect or a send, or bring a snapshot in by degrees, with no code of yours for the sound. A `mixbus` or `snapshot` block declares a `parameter` and `curve` lines as an event does ([Parameters and curves](#parameters-and-curves)):
+
+```text
+mixbus sfx
+send hall 1
+parameter health
+health.max 100
+health.default 100
+curve health volume 0:0.4 100:1
+curve health lowpass 0:800:exp 100:20000
+curve health send.hall 0:0.8 100:0
+
+snapshot underwater
+parameter depth
+depth.max 5
+curve depth intensity 0:0 5:1
+volume music 0.4
+```
+
+The parameter's value is that of the global parameter with its name. Until the game gives one it is `.default`, without that `.min`; `.speed` limits how fast it moves.
+
+| Curve of | Target | What the value does |
+|---|---|---|
+| a bus | `volume` | Times the bus's volume |
+| a bus | `lowpass` | Hz, 0 is off. Of this and the snapshots, the lowest counts |
+| a bus | `send.<bus>` | Times the amount of that `send` line |
+| a bus | `<effect>.<key>`, `<effect>.on`, or a number of the bus (`eqHigh`, `compThreshold`) | Is the value. Snapshots set from there, and `setEffect` has no say |
+| a snapshot | `intensity` | 0 to 1: how much of it is heard. The snapshot is then on by itself (`setSnapshot` has no say), `setSnapshotIntensity` multiplies the curve, and it moves within the snapshot's `fade` |
+
+An output preset takes no curve.
+
+**Who gives the value.** Any of these:
+
+- A reaction of the [feedback file](#feedback-file) with `globalParam`: the event's strength field becomes the value. This also works for the events of Luau rules, so a game needs no C++ for it:
+
+  ```text
+  reaction Health
+    players local
+    globalParam health
+    strengthFrom strength
+  ```
+
+  with `emit("Health", p, p.hearts * 20)` in `assets/rules/main.luau` whenever the value changes. The event's player decides whose screen hears it (`players local`).
+- A `do start set depth 3` line of an event ([Actions](#actions)).
+- C++: `ctx.audio.setGlobalParam("health", 40.0f)` from view code.
+
+When a match ends the values these curves go by are forgotten, so a menu after it has the mix of the defaults. Only this PC hears the change: it is not part of the simulation.
+
+In MkAudio, **Mix > Game values > Move by a game value...** adds one to a bus or a snapshot: its name, range, default and speed, a **Try it** slider to hear it, and a graph for each curve.
 
 ### Output presets
 
@@ -756,6 +763,8 @@ The first word is a name you choose, the second the kind. `<name>.<key>` sets a 
 |---|---|---|
 | `eq` | Turns tones up or down | `highpass`, `eqLow`, `eqMid`, `eqHigh` and their `Hz` keys, as on a bus |
 | `compressor` | Turns loud parts down | `threshold`, `ratio`, `attack`, `release`, `makeup`, `sidechain` |
+| `parametric` | Four bands you place yourself | `freq1` to `freq4` (Hz), `gain1` to `gain4` (dB), `q1` to `q4` (higher is narrower) |
+| `multiband` | A compressor each for lows, mids and highs, so a boom doesn't turn down the whole sound | `lowSplit`, `highSplit` (Hz), `lowThreshold`, `midThreshold`, `highThreshold`, `ratio`, `attack`, `release`, `lowGain`, `midGain`, `highGain` |
 | `limiter` | Never lets the sound over the ceiling | `ceiling` |
 | `echo` | Repeats | `time`, `feedback`, `mix` |
 | `reverb` | A room, with its own values and not those of a reverb zone | `room`, `damp`, `width`, `wet`, `dry` |
@@ -766,10 +775,32 @@ The first word is a name you choose, the second the kind. `<name>.<key>` sets a 
 | `tremolo` | Volume goes up and down | `rate`, `depth` |
 | `pitch` | Higher or lower at the same speed. For voices and creatures, not for music; about 25 ms late | `semitones`, `mix` |
 | `stereo` | Narrower or wider; `cross` lets each ear hear some of the other side, which is easier on headphones | `width`, `cross` |
+| `filter` | One band with a resonance: `lowpass`, `highpass`, `bandpass`, `notch` or `peak` | `type`, `cutoff` (Hz), `q`, `gain` (dB, of a peak) |
+| `gate` | Silences what is quieter than the threshold, such as hiss and long tails | `threshold`, `range`, `attack`, `hold`, `release` |
+| `phaser` | A swirl of notches that wander | `rate`, `depth`, `feedback`, `mix` |
+| `crusher` | Fewer bits and a lower sample rate, like an old console or a broken radio | `bits`, `sampleRate` (Hz), `mix` |
+
+MkAudio draws the curve of an `eq`, `filter` or `parametric` above its values.
 
 - A bus has at most 8 effects and an event 4. Every sound of an event has its own copy, so put costly ones on a bus, above all `convolution`.
 - The effect of an event rings on after the sound has ended, up to 10 seconds. `playing` is already false then.
 - A curve can move a value of an event's effect: `curve far phone.noise 0:0 50:0.2`.
+
+### VCA faders
+
+A VCA is one volume over several buses, wherever they are in the tree. It does not change where their sound goes:
+
+```text
+vca effects 0.8
+
+mixbus weapons
+vca effects
+
+mixbus steps
+vca effects
+```
+
+`vca <name> <volume>` lines come before the first block. In MkAudio the faders are above the buses, and a bus picks one in its menu under **VCA fader**. Game code turns one with `ctx.audio.setVcaVolume("effects", 0.5f)`, on top of the volume in the file.
 
 ### Sends and returns
 
@@ -946,13 +977,35 @@ reaction Push.local
 | `strengthFrom`, `strengthFull` | An event field that scales the reaction, and its value at full strength (empty is always full) |
 | `positionFrom` | An event field holding the position (empty is everywhere) |
 | `sound`, `soundParam` | A sound event to play, and a sound parameter set to the strength field |
+| `globalParam` | A global sound parameter set to the strength field: moves [buses and snapshots](#game-values-that-move-the-mix), music and sounds that go by it |
 | `shake`, `shakeSeconds`, `shakeFrequency`, `shakeRange` | Camera shake: size at full strength, time, speed, and the distance where it fades out |
 | `flash`, `flashSeconds`, `flashColor` | Screen flash: strength, time and color |
 | `hitStop` | Hit stop: the view freezes for this many seconds |
+| `rumble`, `rumbleHigh`, `rumbleSeconds`, `rumbleFrom` | [Gamepad rumble](#gamepad-rumble): the heavy and the light motor at full strength (0 to 1), for how long, and whose gamepad |
 | `squash`, `squashFrequency`, `squashDamping`, `targetFrom` | Object squash and stretch: a spring kicked on the object whose id is in the `targetFrom` field (negative `squash` squashes, positive stretches), its frequency in Hz and damping (1 is no wobble). View code multiplies `ctx.feedback.objectSquash(id)` into the object's scale with `feedback::squashScale` |
+| `emissivePulse`, `emissivePulseSeconds` | Object glow: the object whose id is in the `targetFrom` field lights up in its own colors and fades. View code passes `ctx.feedback.objectGlow(id)` to `render::instanceGlow` when it draws the object |
 | `effect` | A particle effect played at the event position (`assets/effects/<name>.fx`, the strength scales the particle count) |
 
 **Hit stop freezes only the view.** The simulation keeps running in lockstep with the other players; when the stop ends, the view jumps back to the current state.
+
+(gamepad-rumble)=
+### Gamepad rumble
+
+A reaction with `rumble` or `rumbleHigh` shakes a gamepad. `rumble` is the heavy motor and `rumbleHigh` the light one, both from 0 to 1 and scaled by the reaction's strength; `rumbleSeconds` is 0.2 when left out. Several rumbles at once give the strongest of them.
+
+```text
+reaction Push.local
+  players local
+  rumble 0.5
+  rumbleHigh 0.4
+  rumbleSeconds 0.18
+```
+
+- **Whose gamepad**: that of the player named by the event's `player` field, if that player is on this PC (with split screen, each on their own gamepad). `rumbleFrom` names another event field, for example the attacker. An event without a player (the field is missing or below 0), a reaction played by an animation or cutscene, and `rumbleFrom all` rumble every gamepad on this PC.
+- A Luau rule needs nothing more: `emit("Hit", player, 0.5)` plays `reaction Hit` for that player ({doc}`rules_in_luau`). For a thing instead of a player, or no one, every gamepad on this PC rumbles.
+- Players turn it down or off with **Gamepad rumble** in the settings ({doc}`settings`).
+- It stops while the window is not in front, in photo mode and in a replay. Like all feedback it is only what this PC shows, and changes nothing in the match.
+- It works on Windows (XInput gamepads) and on Linux (gamepads whose driver has force feedback, when the game may write to the device). On macOS, Android and in the browser these fields do nothing yet.
 
 **At most three big flashes a second.** Fast flashing can cause seizures, so the engine limits it in every game: `flash`, `exposureKick`, `bloomKick` and event lights that reach the camera count when they change the brightness by about a tenth or more. A reaction past the limit skips those parts, and its sound, shake and particles play. The log says when a flash was left out. Lights of particles and what your own code draws are not counted, so keep those slow yourself.
 
@@ -963,90 +1016,4 @@ Assets > Data > Feedback lists the game's event kinds and their reactions. Edits
 (mkfx)=
 ### Particle effects
 
-A particle effect is one file, `assets/effects/<name>.fx`, with one or more **emitters**: an explosion can be smoke, fire and sparks, each with its own start time, movement and look.
-
-Edit effects in the **MkFx** tool ({doc}`tools`). It plays them with the same particle code as the game and starts a new effect from a preset such as sparks, smoke or an explosion. The `...` button of a value makes it change over the particle's life (a curve or a color ramp), lets each particle take its own value between two, or multiplies it by a **parameter**, a named number or color of the effect. Renaming an effect in MkFx also changes the reactions that use it. Its status bar shows how much one play draws: above 2 screens, use fewer or smaller particles.
-
-MkFx draws the effect with the game's renderer, so fog, tone mapping and light look as in the game. The `...` button of the preview puts a floor, a model or a scene of the project behind it, and **Overdraw** colors how often each pixel is drawn. While a game or the editor runs with the same project, it shows your edits before you save them (**Preview > Show edits in the game**). **File > Import pictures** packs the frames of an animation into one flipbook.
-
-**Assets > Data > Effects** in the editor (or the **Effects** command) shows the fields of an effect's emitters, with curves as text, and saves edits automatically. **Preview Effect** plays the effect at the camera focus. Put the effect name in a reaction's `effect` field to play it on that event. View code can also play one directly with `ctx.feedback.playEffect(name, position)`; an effect that loops then plays one round. Particles are view side only and freeze during hit stop.
-
-The file is text, and only values that differ from the defaults are in it:
-
-```text
-@format effect 2
-param power 1 0 3
-
-emitter smoke
-  count 14
-  delay 0.1
-  blend alpha
-
-emitter sparks
-  count 40 * power
-  gravity 4 | 9
-  size 0 0.1, 0.3 0.4 smooth, 1 0
-```
-
-An emitter starts from these fields. Their tooltips in MkFx say the rest.
-
-| Fields | What they do |
-|---|---|
-| `count`, `delay`, `rate`, `bursts`, `distance` | How many particles, and when: at the start, per second, at given moments, or per meter the effect moves |
-| `duration`, `loop`, `prewarm` | How long `rate` and `bursts` run, whether they start again, and how many seconds the effect seems to have run at its start |
-| `shape`, `radius`, `shapeSize`, `shapeMesh` | Where particles start: `sphere`, `cone`, `box`, `ring`, `edge`, or on the surface of a model (`mesh`) |
-| `from`, `when` | Plays the emitter at the `birth`, `death` or `collision` of each particle of another emitter, like sparks where a shard lands |
-| `space`, `inherit` | Whether particles move along with the effect (`local`), and the share of its speed they start with |
-| `gravity`, `drag`, `wind`, `vortex`, `attract`, `noise` | What moves them. Wind works through `drag` |
-| `collide`, `bounce`, `friction`, `hitLoss` | Bouncing off a `floor` under the effect or the `world`, the game's physics |
-| `draw` | `sprite`, `stretched` along the way, a `ribbon` through the particles, a `beam` to a point, a `mesh`, or a `distortion` of the picture behind |
-| `texture`, `columns`, `rows`, `fps`, `frameBlend` | A PNG under `assets/`, or a flipbook of that many cells |
-| `blend`, `lit`, `light`, `sort` | Glowing (`add`), covering (`alpha`) or darkening (`multiply`), lit by the scene, giving light themselves, and what is in front |
-| `shader` | A particle shader of the project (below) |
-| `gpu` | `yes`: moved by the graphics card, for thousands of particles |
-
-An effect can also start from another one: `base fire` has all of `fire`, and the file keeps only what is different.
-
-#### Effects that stay
-
-For a torch, an engine's smoke or a charging beam, hold on to the effect with `startEffect` and move it every frame:
-
-```cpp
-m_torch = ctx.feedback.startEffect("torch", hand);      // when it is lit (feedback::EffectHandle)
-ctx.feedback.moveEffect(m_torch, hand);                 // every frame
-ctx.feedback.setEffectParam(m_torch, "power", 0.5f);    // a `param` line of the effect, for this one only
-ctx.feedback.stopEffect(m_torch);                       // no new particles, the ones there fade out
-```
-
-`placeEffect` jumps to a place without a trail of particles, `aimEffect` sets where beams end, `setEffectStrength` changes the strength and `removeEffect` takes the effect away at once. The calls do nothing once the effect is over.
-
-#### Many particles
-
-- `reach 20 40` in an effect keeps all particles up to 20 m from the camera and none beyond 40 m. The Low and Medium graphics presets leave 40% and 70% of the particles.
-- A frame draws at most 16,384 particles that the processor moves. When there are more, effects with a lower `priority` lose theirs first, and the log says so. `cap 500` limits one effect, all its plays together.
-- An emitter with `gpu yes` may have up to 262,144. With `collide world` they bounce off what the camera sees, not off the physics, and they can't play other emitters.
-
-#### Particle shaders
-
-`shader rings` uses `assets/shaders/rings.particle.hlsl`. The file has one function that changes the color and opacity of each pixel; a running game picks up edits.
-
-```hlsl
-// Rings that open over the particle's life
-void surfParticle(inout ParticleSurface s)
-{
-    float d = length(s.uv - 0.5) * 2.0;
-    s.alpha *= step(abs(d - 0.2 - s.life * 0.6), 0.1);
-    s.color *= 1.0 + s.random;
-}
-```
-
-It can read `uv`, `worldPos` (meters), `life` (0 at birth, 1 at the end), `random` (each particle has its own) and `time` (seconds). A color above 1 blooms.
-
-#### Checking effects
-
-- `MkFx --check <file.fx>` lists problems and values the game would change.
-- `MkFx --golden --project <folder>` draws every effect and compares it with the pictures in the project's `tests/effects/`. Add `--update` to record them. A picture that looks different goes to `build/effects/` with the difference in red.
-
-#### Older files
-
-Files from before engine 0.9.64 (`@format effect 1`) still work and look the same. MkFx and the editor write the new format when they save one, and `upgrade_project.ps1` converts all of them.
+An `effect` of a reaction is a particle effect, `assets/effects/<name>.fx`. They are made in MkFx: {doc}`effects`.

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 20:26+0900\n"
+"POT-Creation-Date: 2027-01-01 22:39+0000\n"
 "PO-Revision-Date: 2026-10-19 13:15+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -73,6 +73,12 @@ msgstr "`sound`, `soundParam`"
 msgid "A sound event to play, and a sound parameter that gets the strength field's value"
 msgstr "낼 소리 이벤트와, 세기 필드 값을 받을 소리 파라미터"
 
+msgid "`globalParam`"
+msgstr "`globalParam`"
+
+msgid "A global sound parameter that gets the strength field's value (`audio::Engine::setGlobalParam`), which the curves of buses and snapshots go by"
+msgstr "세기 필드의 값을 받는 전역 소리 파라미터(`audio::Engine::setGlobalParam`). 버스와 스냅샷의 곡선이 이것을 따른다"
+
 msgid "`shake`, `shakeSeconds`, `shakeFrequency`, `shakeRange`"
 msgstr "`shake`, `shakeSeconds`, `shakeFrequency`, `shakeRange`"
 
@@ -90,6 +96,12 @@ msgstr "`hitStop`"
 
 msgid "Seconds the view freezes"
 msgstr "화면이 멈추는 초"
+
+msgid "`rumble`, `rumbleHigh`, `rumbleSeconds`, `rumbleFrom`"
+msgstr "`rumble`, `rumbleHigh`, `rumbleSeconds`, `rumbleFrom`"
+
+msgid "Gamepad rumble: heavy and light motor at full strength, time, and the event field with the player (`all` is every gamepad)"
+msgstr "게임패드 진동: 최대 세기일 때 무거운 모터와 가벼운 모터, 시간, 플레이어가 담긴 이벤트 필드(`all`은 모든 게임패드)"
 
 msgid "The file is view-only, outside the content hash. `Player::update` checks its write time every 0.25 seconds and reads it again when it changed, so an edit shows during play."
 msgstr "파일은 보기 전용이라 콘텐츠 해시 밖이다. `Player::update`가 0.25초마다 수정 시각을 보고 바뀌었으면 다시 읽으므로, 플레이 중에 고친 것이 바로 보인다."
@@ -113,8 +125,8 @@ msgstr "세기를 읽는다: `strengthFrom` 필드를 `strengthFull`로 나누�
 msgid "Reads the position from `positionFrom` (a `Vec3` field). Without it, the reaction is not positioned."
 msgstr "`positionFrom`(`Vec3` 필드)에서 위치를 읽는다. 없으면 위치 없는 연출이다."
 
-msgid "Fires the reaction: plays the sound (3D when positioned, with `soundParam` set to the raw field value), adds a shake, adds a flash and extends the hit stop."
-msgstr "연출을 낸다: 소리를 내고(위치가 있으면 3D, `soundParam`에 필드 값 그대로), 흔들림을 더하고, 번쩍임을 더하고, 화면 정지를 늘린다."
+msgid "Fires the reaction: sets `globalParam` to the raw field value, plays the sound (3D when positioned, with `soundParam` set to the raw field value), adds a shake, adds a flash and extends the hit stop."
+msgstr "연출을 낸다: `globalParam`에 필드 값을 그대로 넣고, 소리를 내고(위치가 있으면 3D, `soundParam`에 필드 값 그대로), 흔들림을 더하고, 번쩍임을 더하고, 화면 정지를 늘린다."
 
 msgid "Event fields are found by name through reflection (`reflect::resolvePath`), so the file works with any event type the game declares, and the engine needs no code per game."
 msgstr "이벤트 필드는 필드 선언으로 이름으로 찾으므로(`reflect::resolvePath`), 게임이 선언한 어느 이벤트 타입에도 파일이 동작하고 엔진에 게임마다의 코드가 필요 없다."
@@ -155,6 +167,12 @@ msgstr "`hitStop()`은 가장 늦은 화면 정지가 끝날 때까지 true다. 
 
 msgid "`setAccessibility(shake, flash, hitStop)` comes from the player settings (the settings service calls it): the shake offset and the flash amount are multiplied by 0..1, and `hitStop()` stays false when hit stop is off. The file itself is not changed."
 msgstr "`setAccessibility(shake, flash, hitStop)`는 플레이어 설정에서 온다(설정 서비스가 부른다): 흔들림 값과 번쩍임 양에 0..1을 곱하고, 화면 정지를 끄면 `hitStop()`이 늘 false다. 파일 자체는 바뀌지 않는다."
+
+msgid "Gamepad rumble"
+msgstr "게임패드 진동"
+
+msgid "`trigger` and `play` keep one record per rumbling reaction: start, length, the two levels and a player number (-1: everyone). `rumble(player)` returns the strongest levels of the records that are running and are for that player, times the player's setting (`setRumbleScale`), and zero after an `update` with no time in it (paused). `game::Frontend` asks it every frame for each local player and hands the levels to `Gamepads::rumble` of the platform layer, which writes the device only on a change: `XInputSetState` on Windows, an evdev `FF_RUMBLE` effect of 500 ms, played again while it goes on, on Linux."
+msgstr "`trigger`와 `play`는 진동하는 반응마다 기록 하나를 남긴다: 시작 시각, 길이, 두 세기, 플레이어 번호(-1: 모두). `rumble(player)`는 아직 진행 중이고 그 플레이어의 것인 기록 중 가장 센 값에 플레이어 설정(`setRumbleScale`)을 곱해 돌려주며, 시간이 흐르지 않은 `update` 뒤(일시정지)에는 0이다. `game::Frontend`가 매 프레임 이 PC의 플레이어마다 물어 플랫폼 계층의 `Gamepads::rumble`에 넘기고, 이 함수는 값이 바뀔 때만 장치에 쓴다: Windows는 `XInputSetState`, Linux는 500 ms짜리 evdev `FF_RUMBLE` 효과(계속되는 동안 다시 재생)."
 
 msgid "Editor support"
 msgstr "에디터 지원"

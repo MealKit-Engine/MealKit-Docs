@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 23:49+0000\n"
+"POT-Creation-Date: 2027-01-01 23:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -540,8 +540,8 @@ msgstr "`lfo`"
 msgid "Goes up and down in a loop"
 msgstr "오르내리기를 되풀이한다"
 
-msgid "`.rate` (times per second, up to about 20), `.shape` (`sine`, `triangle`, `square`, `saw`, `random`), `.phase` (0 to 1)"
-msgstr "`.rate`(초당 횟수, 20 정도까지), `.shape`(`sine`, `triangle`, `square`, `saw`, `random`), `.phase`(0~1)"
+msgid "`.rate` (times per second, up to about 20), `.shape` (`sine`, `triangle`, `square`, `saw`, `random`, `noise` for a smooth random), `.phase` (0 to 1)"
+msgstr "`.rate` (초당 횟수, 약 20까지), `.shape` (`sine`, `triangle`, `square`, `saw`, `random`, 부드러운 랜덤은 `noise`), `.phase` (0~1)"
 
 msgid "`adsr`"
 msgstr "`adsr`"
@@ -639,164 +639,117 @@ msgstr "재생할 때마다 조금씩 다르다. `.seed 1`(또는 0보다 큰 �
 msgid "In MkAudio, **Add > Sound without a file** makes one, with a slider for each key and a gas pedal to try a motor. An older engine warns and leaves the part silent. The co-op sample has a quiet wind made this way."
 msgstr "MkAudio에서는 **추가 > 파일 없는 소리**로 만들고, 키마다 슬라이더가 있으며, 엔진은 가속 페달로 시험할 수 있다. 오래된 엔진은 경고를 남기고 그 부분을 소리 없이 둔다. 협동 샘플에는 이렇게 만든 조용한 바람이 있다."
 
+msgid "Actions"
+msgstr "액션"
+
+msgid "An event can do things beside sounding, so a sound designer can change the mix, the music or other sounds without game code:"
+msgstr "이벤트는 소리를 내는 것 말고도 다른 일을 할 수 있어요. 게임 코드 없이 사운드 디자이너가 믹스, 음악, 다른 소리를 바꿀 수 있어요."
+
+msgid ""
+"event boss_roar\n"
+"clips sounds/roar.wav\n"
+"do start snapshot fear on\n"
+"do start stop birds fade 1\n"
+"do start play rumble with\n"
+"do start music boss after 0.5\n"
+"do end snapshot fear off\n"
+msgstr ""
+"event boss_roar\n"
+"clips sounds/roar.wav\n"
+"do start snapshot fear on\n"
+"do start stop birds fade 1\n"
+"do start play rumble with\n"
+"do start music boss after 0.5\n"
+"do end snapshot fear off\n"
+
+msgid "Each `do` line says when (`start` or `end` of the sound) and what:"
+msgstr "`do` 줄 하나에 언제(`start` 소리가 시작할 때, `end` 끝날 때)와 무엇을 할지 써요."
+
+msgid "What happens"
+msgstr "하는 일"
+
+msgid "`play EVENT`"
+msgstr "`play EVENT`"
+
+msgid "Another event plays at the same place with the same parameters. With `with`, it follows this sound and stops when this sound is over"
+msgstr "다른 이벤트를 같은 자리에서 같은 파라미터로 재생해요. `with`를 붙이면 이 소리를 따라가고, 이 소리가 끝나면 함께 멈춰요"
+
+msgid "`stop EVENT`"
+msgstr "`stop EVENT`"
+
+msgid "Every sound of that event stops. An event that stops its own name stops the others, so only the newest is heard"
+msgstr "그 이벤트의 소리를 모두 멈춰요. 자기 이름을 멈추면 다른 것들만 멈춰서, 가장 새 소리만 들려요"
+
+msgid "`snapshot NAME on` or `off`"
+msgstr "`snapshot NAME on` 또는 `off`"
+
+msgid "Turns a snapshot on or off"
+msgstr "스냅샷을 켜거나 꺼요"
+
+msgid "`set PARAMETER VALUE`"
+msgstr "`set PARAMETER VALUE`"
+
+msgid "Sets a global parameter, to a number or a state"
+msgstr "전역 파라미터를 숫자나 상태로 바꿔요"
+
+msgid "`music TRACK` or `music none`"
+msgstr "`music TRACK` 또는 `music none`"
+
+msgid "Switches the music, or stops it"
+msgstr "음악을 바꾸거나 멈춰요"
+
+msgid "`after SECONDS` makes any of them wait, and `stop` and `music none` take `fade SECONDS`."
+msgstr "`after 초`를 붙이면 그만큼 기다렸다가 해요. `stop`과 `music none`에는 `fade 초`를 쓸 수 있어요."
+
+msgid "A `start` line that still waits is dropped when the sound is stopped, but not when it is simply over."
+msgstr "아직 기다리는 `start` 줄은 소리를 멈추면 취소돼요. 소리가 그냥 끝난 경우에는 그대로 실행돼요."
+
+msgid "A sound that never started (a limit, a cooldown, its chance) does nothing, and stopping all sounds starts nothing."
+msgstr "시작하지 못한 소리(개수 제한, 재사용 대기, 확률)는 아무것도 하지 않아요. 모든 소리를 멈출 때도 아무것도 시작하지 않아요."
+
+msgid "MkAudio edits them in the **Actions** section of an event, and **Problems** reports names that don't exist and events that start each other for ever."
+msgstr "MkAudio에서는 이벤트의 **액션** 부분에서 고쳐요. **문제**에는 없는 이름과, 서로를 끝없이 재생하는 이벤트가 나와요."
+
+msgid "Events inside events"
+msgstr "이벤트 안의 이벤트"
+
+msgid "A clip called `event:<name>` is not a file: where it would play, that event starts. A list can so choose between events, and a timeline or layer can hold one at its time:"
+msgstr "`event:<이름>`이라는 클립은 파일이 아닙니다. 그 클립이 재생될 자리에서 해당 이벤트가 시작됩니다. 그래서 목록이 이벤트들 중에서 고를 수 있고, 타임라인이나 레이어가 정한 시각에 이벤트를 둘 수 있습니다:"
+
+msgid ""
+"event yell\n"
+"clips event:yell_angry event:yell_scared\n"
+"\n"
+"event blast\n"
+"container layer\n"
+"clips sounds/blast.wav\n"
+"clip debris event:debris\n"
+"debris.at 0.4\n"
+msgstr ""
+"event yell\n"
+"clips event:yell_angry event:yell_scared\n"
+"\n"
+"event blast\n"
+"container layer\n"
+"clips sounds/blast.wav\n"
+"clip debris event:debris\n"
+"debris.at 0.4\n"
+
+msgid "The inner event keeps its own bus and settings and plays where the outer one is, with its parameters. The outer sound lasts until the inner ones are over, stopping it stops them, and they go at most 8 deep. In MkAudio use **Add event** under the clips."
+msgstr "안쪽 이벤트는 자기 버스와 설정을 유지하고, 바깥 이벤트의 위치에서 그 파라미터로 재생됩니다. 바깥 소리는 안쪽 소리가 끝날 때까지 이어지고, 바깥을 멈추면 안쪽도 멈춥니다. 겹침은 8단계까지입니다. MkAudio에서는 클립 아래의 **이벤트 추가**를 씁니다."
+
+msgid "Sounds the game chooses"
+msgstr "게임이 고르는 소리"
+
+msgid "`ctx.audio.playWith(\"say\", file, position)`, or `play2DWith`, plays an event with a sound file the game chose, such as a recording of the player. `file` is a full path. It takes the place of the part called `slot`, or without one of every clip that would play; bus, volume, effects and 3D are those of the event."
+msgstr "`ctx.audio.playWith(\"say\", file, position)` 또는 `play2DWith`는 플레이어의 녹음처럼 게임이 고른 소리 파일로 이벤트를 재생합니다. `file`은 전체 경로입니다. 이 파일은 `slot`이라는 부분을 대신하고, 그런 부분이 없으면 재생될 모든 클립을 대신합니다. 버스, 음량, 효과, 3D 설정은 이벤트의 것입니다."
+
 msgid "MkAudio"
 msgstr "MkAudio"
 
 #, python-brace-format
-msgid "MkAudio is a separate program for sound designers ([MkAudio](https://github.com/MealKit-Engine/MkAudio), free, MIT). Open it from the editor's **Tools** menu once it is installed ({doc}`tools`), or start it with `MkAudio --project <project folder>`."
-msgstr "MkAudio는 사운드 디자이너용 별도 프로그램이다([MkAudio](https://github.com/MealKit-Engine/MkAudio), 무료, MIT). 설치하면 에디터 **도구** 메뉴에서 열거나({doc}`tools`) `MkAudio --project <프로젝트 폴더>`로 실행한다."
-
-msgid "**Assets**: the project's sound files with thumbnails of their waveform. Drag one onto an event or a clip field, also from the editor's **Assets** ({doc}`tools`)."
-msgstr "**에셋**: 프로젝트의 소리 파일을 파형 그림과 함께 보여 준다. 이벤트나 클립 칸에 끌어 놓는다. 에디터의 **Assets**에서 끌어와도 된다({doc}`tools`)."
-
-msgid "**Events**: the list of events, with add, duplicate and delete. Events with a missing clip are red. Double-click an event to play it. Ctrl and Shift click select several, and a change then goes to all of them. Events can have a folder, tags (search for `tag:combat`) and a color, and be muted or soloed while you listen."
-msgstr "**Events**: 이벤트 목록. 추가, 복제, 삭제를 한다. 클립이 없는 이벤트는 빨간색이다. 이벤트를 더블클릭하면 재생한다. Ctrl과 Shift를 누르고 클릭하면 여러 개를 고르고, 이때 값을 바꾸면 모두 바뀐다. 이벤트에 폴더, 태그(`tag:combat`으로 검색), 색을 줄 수 있고, 듣는 동안 음소거하거나 솔로로 들을 수 있다."
-
-msgid "**Event**: every setting of the selected event. Clips are picked from the `.wav` and `.ogg` files under `assets/`. Each clip shows its waveform and length; click it to hear that file alone. Parameters, modulators and curves have a graph each: double-click a curve to add a point, drag to move one, right-click for the shapes. The **Preset** row picks a preset; values that differ from it are bold. The 3D section draws the distance fade."
-msgstr "**Event**: 고른 이벤트의 모든 설정. 클립은 `assets/` 아래의 `.wav`·`.ogg` 파일에서 고른다. 클립마다 파형과 길이가 보이고, 누르면 그 파일만 들려준다. 파라미터, 모듈레이터, 곡선마다 그래프가 있다: 곡선은 두 번 눌러 점을 더하고, 끌어서 옮기고, 오른쪽 버튼으로 모양을 고른다. **Preset** 줄에서 프리셋을 고르며, 프리셋과 다른 값은 굵게 보인다. 3D 칸은 거리에 따른 감쇠를 그린다."
-
-msgid "**Buses**: a mixer with a strip per bus: fader, level meter, mute, solo, effects and sends. Drag an effect to change the order. **Table** shows the buses as a list, where the effects button of a bus turns on reverb, sets ducking and holds the fixed effects (below)."
-msgstr "**Buses**: 버스마다 한 줄씩 있는 믹서. 페이더, 레벨 미터, 음소거, 솔로, 효과, 보내기가 있고, 효과를 끌어 순서를 바꾼다. **Table**은 버스를 목록으로 보여 주며, 거기서 버스의 효과 버튼으로 잔향을 켜고 더킹과 고정 효과(아래)를 정한다."
-
-msgid "**Music**: the music tracks with their stems, tempo, transition and stem parameter. **Play** starts the track (switching on its transition point when another plays), the bar and beat are shown, a slider moves the stem parameter, and the stinger buttons play the selected event on the next beat or bar."
-msgstr "**Music**: 음악 트랙과 그 스템, 템포, 전환, 스템 파라미터. **Play**는 트랙을 시작하고(다른 트랙이 재생 중이면 전환 지점에서 바꾼다), 마디와 박자가 보이며, 슬라이더로 스템 파라미터를 움직이고, 스팅어 버튼은 고른 이벤트를 다음 박자나 마디에 재생한다."
-
-msgid "**Mix**: snapshots, each with a **preview** box that turns it on in the preview, the output presets, and reverb sliders to hear buses with reverb."
-msgstr "**Mix**: 스냅샷. 각각 미리 듣기에서 켜는 **preview** 상자가 있다. 출력 프리셋과, 잔향이 켜진 버스를 들어 보는 잔향 슬라이더도 있다."
-
-msgid "**Loudness**: how loud the preview is to the ear (LUFS) and its highest peak. **Measure loudness** lists every event and track, so one that is much louder than the rest is easy to find. **Spectrum** shows how loud each pitch of a bus is now, with a line for the peaks."
-msgstr "**Loudness**: 미리보기가 귀에 얼마나 크게 들리는지(LUFS)와 가장 높은 피크. **Measure loudness**는 모든 이벤트와 음악 트랙을 표로 보여 주므로, 나머지보다 훨씬 큰 소리를 쉽게 찾는다. **Spectrum**은 지금 버스의 소리가 음높이마다 얼마나 큰지와 피크 선을 보여 준다."
-
-msgid "**Preview**: plays the selected event through the same runtime the game uses, with a slider for each parameter (a list for one with states), the distance and the occlusion. It can also say the event as a dialogue line."
-msgstr "**Preview**: 게임과 같은 런타임으로 고른 이벤트를 재생하고, 파라미터마다(상태가 있으면 목록), 그리고 거리와 가림에 슬라이더가 있다. 이벤트를 대사로 재생할 수도 있다."
-
-msgid "**Problems**: checks the events as you edit, for example missing or unreadable clips, buses nobody defined, settings that do nothing, music stems of different lengths and audio files nothing uses. Click one to go to the event."
-msgstr "**Problems**: 편집하는 동안 이벤트를 검사한다. 예를 들어 없거나 읽을 수 없는 클립, 아무도 정의하지 않은 버스, 효과가 없는 설정, 길이가 다른 음악 스템, 아무 데서도 쓰지 않는 오디오 파일을 찾는다. 하나를 누르면 그 이벤트로 간다."
-
-msgid "**Profiler**: the last 30 seconds of the preview or of a running game: how many sounds were mixed, the level, a row per event, which sounds were dropped and why, and the memory each bank takes. It records only while it is open."
-msgstr "**Profiler**: 미리 듣기나 실행 중인 게임의 최근 30초: 섞은 소리 수, 레벨, 이벤트마다 한 줄, 버려진 소리와 그 이유, 뱅크마다 쓰는 메모리. 열려 있는 동안에만 기록한다."
-
-msgid "**Live**: the running development builds of the game and the editor for this project. **Play in game** plays the selected event in the game at the listener, and the game's voices and bus levels are shown."
-msgstr "**Live**: 이 프로젝트의 실행 중인 게임 개발 빌드와 에디터. **Play in game**은 고른 이벤트를 게임의 리스너 자리에서 재생하고, 게임의 목소리와 버스 레벨을 보여 준다."
-
-msgid "Hearing edits in the running game"
-msgstr "실행 중인 게임에서 편집한 소리 듣기"
-
-msgid "**Hear edits before saving** in the **Live** panel is on by default: unsaved edits, mute and solo go to the running game at once, and its playing sounds change. Nothing is written: the game goes back to the saved file when you turn it off or close MkAudio, at the latest 5 seconds later. In a multiplayer match only your own game changes. Saving makes the edit permanent. A game built with an older engine can't do this; save to hear changes there. When two copies of MkAudio are open, the game plays the one that was edited last, and the other says so in its **Live** panel."
-msgstr "**Live** 패널의 **Hear edits before saving**(저장 전에 편집 듣기)은 기본으로 켜져 있다. 저장하지 않은 편집, 음소거, 솔로가 실행 중인 게임에 바로 가고, 재생 중인 소리도 바뀐다. 파일은 쓰지 않는다. 이것을 끄거나 MkAudio를 닫으면 게임은 늦어도 5초 뒤에 저장된 파일로 돌아간다. 멀티플레이 중에는 내 게임만 바뀐다. 저장하면 편집이 남는다. 오래된 엔진으로 빌드한 게임은 이 기능을 쓸 수 없으니 저장해서 듣는다. MkAudio를 두 개 열어 두면 게임은 마지막에 편집한 쪽을 들려주고, 다른 쪽은 **Live** 패널에 그 사실을 표시한다."
-
-msgid "Dropping files"
-msgstr "파일 끌어다 놓기"
-
-msgid "Drop `.wav` or `.ogg` files on MkAudio:"
-msgstr "`.wav`나 `.ogg` 파일을 MkAudio에 끌어다 놓는다:"
-
-msgid "On the event list they become events. Files that differ only in their number become one random event: `hit_1.wav` to `hit_5.wav` make `hit`. Dropped on an event, the new ones get its folder and bus; dropped on a folder, they go into it."
-msgstr "이벤트 목록에 놓으면 이벤트가 된다. 번호만 다른 파일들은 무작위 이벤트 하나가 된다: `hit_1.wav`부터 `hit_5.wav`는 `hit`가 된다. 이벤트 위에 놓으면 새 이벤트가 그 폴더와 버스를 받고, 폴더 위에 놓으면 그 폴더에 들어간다."
-
-msgid "On the **Event** panel they are added to the selected event as clips."
-msgstr "**Event** 패널에 놓으면 고른 이벤트에 클립으로 더한다."
-
-msgid "On the **Music** panel they become one track, with the files as its stems."
-msgstr "**Music** 패널에 놓으면 파일들을 스템으로 하는 트랙 하나가 된다."
-
-msgid "Files from outside the project are copied to `assets/sounds/`, with `_` for a space in the name. The same file is not copied twice, and a different one with a name that is taken gets a number, so nothing is overwritten. Undo takes back the events, not the copies. For more than 200 files or 500 MB, MkAudio asks first."
-msgstr "프로젝트 밖의 파일은 `assets/sounds/`로 복사하고, 이름의 공백은 `_`로 바꾼다. 같은 파일은 두 번 복사하지 않고, 이름이 겹치는 다른 파일에는 번호를 붙이므로 덮어쓰는 파일이 없다. 실행 취소는 이벤트만 되돌리고 복사한 파일은 남긴다. 파일이 200개나 500 MB를 넘으면 먼저 묻는다."
-
-msgid "When another program renders over a clip, MkAudio and the running game read it again by themselves. If it still can't be read after 10 seconds, MkAudio says so and the old sound stays."
-msgstr "다른 프로그램이 클립을 다시 렌더링하면 MkAudio와 실행 중인 게임이 알아서 다시 읽는다. 10초가 지나도 읽을 수 없으면 MkAudio가 알려 주고, 전의 소리가 남는다."
-
-msgid "Loop points"
-msgstr "반복 지점"
-
-msgid "A clip that loops repeats whole. To play an attack first and then repeat only a part, turn on **Loop** for the clip and move the ends of the bar under its waveform, or write it in the file:"
-msgstr "반복하는 클립은 전체를 반복한다. 앞부분을 한 번 재생하고 일부만 반복하려면 클립의 **Loop**를 켜고 파형 아래 막대의 양 끝을 옮기거나 파일에 쓴다:"
-
-msgid ""
-"event engine\n"
-"clip motor sounds/motor.wav\n"
-"motor.loop true\n"
-"motor.loopFrom 0.8\n"
-"motor.loopTo 3.2\n"
-msgstr ""
-"event engine\n"
-"clip motor sounds/motor.wav\n"
-"motor.loop true\n"
-"motor.loopFrom 0.8\n"
-"motor.loopTo 3.2\n"
-
-msgid "It plays from the start to 3.2 seconds, and then 0.8 to 3.2 again and again. The WAV itself is not changed. Streamed clips always repeat whole. **Play the seam** starts one second before the loop goes back and keeps playing while you move the points. The lines at the sides of the waveform trim the clip, and the dots at the top fade it. A music track has the same editor for its loop."
-msgstr "처음부터 3.2초까지 재생한 다음 0.8초에서 3.2초를 계속 반복한다. WAV 파일은 바뀌지 않는다. 스트리밍하는 클립은 항상 전체를 반복한다. **Play the seam**(이음매 듣기)은 되돌아가기 1초 전부터 재생하고, 지점을 옮기는 동안에도 계속 재생한다. 파형 양옆의 선으로 클립을 자르고, 위쪽의 점으로 페이드를 준다. 음악 트랙의 반복 구간도 같은 편집기로 고친다."
-
-msgid "MkAudio also reads the markers and the loop an audio editor wrote into a WAV. **Copy into the event** takes them; the markers only when the event has a timeline."
-msgstr "MkAudio는 오디오 편집기가 WAV에 적어 둔 마커와 반복 구간도 읽는다. **Copy into the event**(이벤트로 복사)로 가져오며, 마커는 타임라인이 있는 이벤트에만 가져온다."
-
-msgid "Comparing versions"
-msgstr "버전 비교"
-
-msgid "The clock beside the name of an event lists what it was since MkAudio was opened. A click plays a version, and **Go back to this** brings it back. **Compare** next to it keeps the event as A while you go on in B, and the `` ` `` key switches between them. Saving always writes B. **Keep A** or **Keep B** ends it."
-msgstr "이벤트 이름 옆의 시계는 MkAudio를 연 뒤 그 이벤트가 어땠는지 보여 준다. 버전을 누르면 재생하고, **Go back to this**(이 버전으로)를 누르면 되돌린다. 그 옆의 **Compare**(비교)는 지금 이벤트를 A로 남기고 편집은 B에서 이어 가며, `` ` `` 키로 둘을 바꿔 듣는다. 저장하면 항상 B를 쓴다. **Keep A**나 **Keep B**로 끝낸다."
-
-msgid "Unused and unknown events"
-msgstr "쓰지 않는 이벤트와 모르는 이벤트"
-
-msgid "`MkAudio --check --project <project folder>` also reads the game's code, its feedback tables and scenes. It warns about names the code plays that no event has, and about events nothing plays. When the code lies somewhere else, add `--code <folder>`, once for each folder."
-msgstr "`MkAudio --check --project <프로젝트 폴더>`는 게임 코드와 피드백 표, 씬도 읽는다. 코드가 재생하는데 그런 이벤트가 없는 이름과, 아무 데서도 재생하지 않는 이벤트를 알려 준다. 코드가 다른 곳에 있으면 폴더마다 `--code <폴더>`를 더한다."
-
-msgid "A name that the code puts together can't be seen. `play(\"step_\" + ground)` counts for every event that starts with `step_`; for anything else write a comment with the names, where `*` stands for the rest:"
-msgstr "코드가 이어 붙여 만드는 이름은 알 수 없다. `play(\"step_\" + ground)`는 `step_`으로 시작하는 모든 이벤트를 쓰는 것으로 친다. 그 밖에는 이름을 주석으로 적는다. `*`는 나머지 아무 글자나 뜻한다:"
-
-msgid "// sounds: boss.intro boss.phase*\n"
-msgstr "// sounds: boss.intro boss.phase*\n"
-
-msgid "Hearing sounds together"
-msgstr "여러 소리 함께 듣기"
-
-msgid "**Soundboard** and **Top view** are closed at first; open them in the **View** menu."
-msgstr "**Soundboard**(사운드보드)와 **Top view**(위에서 보기)는 처음에 닫혀 있다. **View** 메뉴에서 연다."
-
-msgid "**Soundboard**: drag events onto a board and give each a volume, a place, a start time and a time after which it plays again. **Play all** starts them. With **In the game** they also play in the running game, at its listener and not at their places."
-msgstr "**Soundboard**: 이벤트를 보드에 끌어다 놓고 볼륨, 위치, 시작 시간, 다시 재생할 간격을 준다. **Play all**로 모두 시작한다. **In the game**을 켜면 실행 중인 게임에서도 재생하는데, 정한 위치가 아니라 게임의 리스너 자리에서 난다."
-
-msgid "**Top view**: the sounds of the board, or the event you preview, and the listener from above. Drag them, or the tip of the listener's arrow to turn it, and the distance and direction are heard at once. The wheel zooms, and Shift snaps to 1 m."
-msgstr "**Top view**: 보드의 소리들이나 미리 듣는 이벤트, 그리고 리스너를 위에서 본다. 끌어서 옮기거나 리스너의 화살표 끝을 끌어 돌리면 거리와 방향이 바로 들린다. 휠로 확대하고, Shift를 누르면 1 m에 맞춰 움직인다."
-
-msgid "Boards are kept in your user folder, not in the project."
-msgstr "보드는 프로젝트가 아니라 사용자 폴더에 저장된다."
-
-msgid "Recording and CPU"
-msgstr "녹화와 CPU"
-
-msgid "The Profiler of MkAudio can **Record** a running game: which sounds played, how loud, what was dropped and why, the buses and the music, 30 times a second. Drag the time bar afterwards to see any moment again, which answers \"why was this sound missing?\". **Save...** keeps the recording as a file for somebody else. The sound itself is recorded only when you ask for it, and only the last 120 seconds."
-msgstr "MkAudio의 프로파일러는 실행 중인 게임을 **녹화**할 수 있다. 어떤 소리가 얼마나 크게 났는지, 무엇이 왜 빠졌는지, 버스와 음악의 상태를 1초에 30번 담는다. 그 뒤 시간 막대를 끌면 어느 순간이든 다시 볼 수 있어서 \"이 소리가 왜 안 났지?\"에 답이 나온다. **저장...**은 녹화를 파일로 남겨 다른 사람에게 줄 수 있게 한다. 소리 자체는 원할 때만, 마지막 120초만 녹음한다."
-
-msgid "A phone or a browser has no connection to the tool. There the game records by itself, and you open the file in MkAudio:"
-msgstr "휴대폰과 브라우저에는 도구와의 연결이 없다. 그때는 게임이 스스로 녹화하고, 그 파일을 MkAudio에서 연다:"
-
-msgid ""
-"ctx.audio.startRecording();\n"
-"ctx.audio.saveRecording(userDataDirectory() + \"/sound.mkas\"); // later\n"
-msgstr ""
-"ctx.audio.startRecording();\n"
-"ctx.audio.saveRecording(userDataDirectory() + \"/sound.mkas\"); // later\n"
-
-msgid "The **CPU** table shows how busy the audio thread is and what the effects of each bus cost. Over 100 % the sound crackles. It is measured only while you look at the table, and the numbers of a debug build say little."
-msgstr "**CPU** 표는 오디오 스레드가 얼마나 바쁜지, 버스마다 효과가 얼마나 드는지 보여 준다. 100 %를 넘으면 소리가 지직거린다. 표를 보는 동안에만 재며, 디버그 빌드의 숫자는 별 뜻이 없다."
-
-msgid "Saving and checking"
-msgstr "저장과 검사"
-
-msgid "Ctrl+S saves `assets/sounds.events`; a running game or editor reloads it at once. Ctrl+Z and Ctrl+Y undo and redo."
-msgstr "Ctrl+S로 `assets/sounds.events`를 저장하면 실행 중인 게임·에디터가 바로 다시 읽는다. Ctrl+Z·Ctrl+Y는 되돌리기·다시 하기."
-
-msgid "To notice when a sound changes by accident, run the golden render tests: `MkAudio --golden --project <project folder>` plays every event alone without a sound device and compares how loud it is over time with `tests/audio/<event>.golden`. The first run writes the files; commit them. Later runs print `GOLDEN ok` or `GOLDEN FAIL <event>` with the time and level that differ (within 1.5 dB counts as the same). After an intended change, `--update` rewrites the files."
-msgstr "소리가 실수로 바뀐 것을 알아채려면 골든 렌더 테스트를 실행하세요. `MkAudio --golden --project <project folder>`는 사운드 장치 없이 이벤트를 하나씩 재생하고, 시간에 따른 크기를 `tests/audio/<event>.golden`과 비교합니다. 처음 실행하면 파일을 쓰니 커밋하세요. 이후 실행은 `GOLDEN ok`, 또는 달라진 시간과 레벨을 담은 `GOLDEN FAIL <event>`를 출력합니다(1.5 dB 안이면 같다고 봅니다). 일부러 바꿨다면 `--update`로 파일을 다시 씁니다."
-
-msgid "`MkAudio --loudness --project <project folder>` prints how loud every event and track is; with `--max-peak -1` it fails when one peaks above -1 dB. **Bring to** in the Loudness panel sets the volume of an event, or of all of them, to a loudness you give."
-msgstr "`MkAudio --loudness --project <project folder>`는 모든 이벤트와 트랙이 얼마나 큰지 출력한다. `--max-peak -1`을 붙이면 피크가 -1 dB를 넘는 소리가 있을 때 실패한다. Loudness 패널의 **Bring to**는 이벤트 하나나 전부의 볼륨을 정한 크기에 맞춘다."
-
-msgid "`MkAudio --check --project <project folder>` prints what the Problems panel shows and fails on an error, with `--strict` also on a warning, and with `--max-memory <MB>` when the clips need more memory than that. `MkAudio --render <folder> --project <project folder>` writes every event as a WAV file, as the game would play it alone."
-msgstr "`MkAudio --check --project <project folder>`는 Problems 패널의 내용을 출력하고 오류가 있으면 실패한다. `--strict`를 붙이면 경고에도 실패하고, `--max-memory <MB>`를 붙이면 클립이 그보다 많은 메모리를 쓸 때 실패한다. `MkAudio --render <folder> --project <project folder>`는 모든 이벤트를 게임이 하나만 재생할 때와 똑같은 소리의 WAV 파일로 쓴다."
+msgid "Sound events are edited in **MkAudio**, the audio tool. Its page is {doc}`mkaudio`."
+msgstr "사운드 이벤트는 오디오 도구 **MkAudio**에서 편집한다. 설명은 {doc}`mkaudio`에 있다."
 
 msgid "Footsteps by surface"
 msgstr "바닥 재질별 발소리"
@@ -1163,6 +1116,126 @@ msgstr "`ctx.audio.setSnapshotIntensity(\"underwater\", 0.5f)`는 스냅샷을 �
 
 msgid "`ctx.audio.setEffect(\"weapons\", \"grit\", \"drive\", 12.0f)` changes one value from code. It lasts until the file is read again or the match ends."
 msgstr "`ctx.audio.setEffect(\"weapons\", \"grit\", \"drive\", 12.0f)`는 코드에서 값 하나를 바꾸며, 파일을 다시 읽거나 매치가 끝날 때까지 유지된다."
+
+msgid "Game values that move the mix"
+msgstr "믹스를 움직이는 게임 값"
+
+msgid "A value of the game can turn a bus down, open an effect or a send, or bring a snapshot in by degrees, with no code of yours for the sound. A `mixbus` or `snapshot` block declares a `parameter` and `curve` lines as an event does ([Parameters and curves](#parameters-and-curves)):"
+msgstr "게임의 값이 소리를 위한 코드 없이 버스를 줄이고, 효과나 센드를 열고, 스냅샷을 조금씩 들려줄 수 있다. `mixbus`나 `snapshot` 블록에 이벤트처럼 `parameter`와 `curve` 줄을 적는다([파라미터와 곡선](#parameters-and-curves)):"
+
+msgid ""
+"mixbus sfx\n"
+"send hall 1\n"
+"parameter health\n"
+"health.max 100\n"
+"health.default 100\n"
+"curve health volume 0:0.4 100:1\n"
+"curve health lowpass 0:800:exp 100:20000\n"
+"curve health send.hall 0:0.8 100:0\n"
+"\n"
+"snapshot underwater\n"
+"parameter depth\n"
+"depth.max 5\n"
+"curve depth intensity 0:0 5:1\n"
+"volume music 0.4\n"
+msgstr ""
+"mixbus sfx\n"
+"send hall 1\n"
+"parameter health\n"
+"health.max 100\n"
+"health.default 100\n"
+"curve health volume 0:0.4 100:1\n"
+"curve health lowpass 0:800:exp 100:20000\n"
+"curve health send.hall 0:0.8 100:0\n"
+"\n"
+"snapshot underwater\n"
+"parameter depth\n"
+"depth.max 5\n"
+"curve depth intensity 0:0 5:1\n"
+"volume music 0.4\n"
+
+msgid "The parameter's value is that of the global parameter with its name. Until the game gives one it is `.default`, without that `.min`; `.speed` limits how fast it moves."
+msgstr "파라미터의 값은 같은 이름의 전역 파라미터 값이다. 게임이 알려 주기 전까지는 `.default`, 그것이 없으면 `.min`이다. `.speed`는 움직이는 빠르기를 제한한다."
+
+msgid "Curve of"
+msgstr "곡선의 대상"
+
+msgid "Target"
+msgstr "바꾸는 것"
+
+msgid "What the value does"
+msgstr "값이 하는 일"
+
+msgid "a bus"
+msgstr "버스"
+
+msgid "`volume`"
+msgstr "`volume`"
+
+msgid "Times the bus's volume"
+msgstr "버스 볼륨에 곱한다"
+
+msgid "`lowpass`"
+msgstr "`lowpass`"
+
+msgid "Hz, 0 is off. Of this and the snapshots, the lowest counts"
+msgstr "Hz, 0은 끔. 이것과 스냅샷 중 가장 낮은 값이 쓰인다"
+
+msgid "`send.<bus>`"
+msgstr "`send.<bus>`"
+
+msgid "Times the amount of that `send` line"
+msgstr "그 `send` 줄의 양에 곱한다"
+
+msgid "`<effect>.<key>`, `<effect>.on`, or a number of the bus (`eqHigh`, `compThreshold`)"
+msgstr "`<effect>.<key>`, `<effect>.on`, 또는 버스의 숫자(`eqHigh`, `compThreshold`)"
+
+msgid "Is the value. Snapshots set from there, and `setEffect` has no say"
+msgstr "곡선 값이 그 값이 된다. 스냅샷은 거기서부터 바꾸고, `setEffect`는 먹히지 않는다"
+
+msgid "a snapshot"
+msgstr "스냅샷"
+
+msgid "`intensity`"
+msgstr "`intensity`"
+
+msgid "0 to 1: how much of it is heard. The snapshot is then on by itself (`setSnapshot` has no say), `setSnapshotIntensity` multiplies the curve, and it moves within the snapshot's `fade`"
+msgstr "0~1: 얼마나 들리는지. 이때 스냅샷은 알아서 켜지고(`setSnapshot`은 먹히지 않는다), `setSnapshotIntensity`는 곡선에 곱해지며, 스냅샷의 `fade` 시간 안에서 움직인다"
+
+msgid "An output preset takes no curve."
+msgstr "출력 프리셋에는 곡선을 쓸 수 없다."
+
+msgid "**Who gives the value.** Any of these:"
+msgstr "**값을 주는 쪽.** 다음 중 아무것이나 쓴다:"
+
+msgid "A reaction of the [feedback file](#feedback-file) with `globalParam`: the event's strength field becomes the value. This also works for the events of Luau rules, so a game needs no C++ for it:"
+msgstr "`globalParam`이 있는 [피드백 파일](#feedback-file)의 반응: 이벤트의 세기 필드가 값이 된다. Luau 규칙의 이벤트에도 되므로 C++가 필요 없다:"
+
+msgid ""
+"reaction Health\n"
+"  players local\n"
+"  globalParam health\n"
+"  strengthFrom strength\n"
+msgstr ""
+"reaction Health\n"
+"  players local\n"
+"  globalParam health\n"
+"  strengthFrom strength\n"
+
+msgid "with `emit(\"Health\", p, p.hearts * 20)` in `assets/rules/main.luau` whenever the value changes. The event's player decides whose screen hears it (`players local`)."
+msgstr "그리고 값이 바뀔 때마다 `assets/rules/main.luau`에서 `emit(\"Health\", p, p.hearts * 20)`를 부른다. 누구 화면에서 들릴지는 이벤트의 플레이어가 정한다(`players local`)."
+
+msgid "A `do start set depth 3` line of an event ([Actions](#actions))."
+msgstr "이벤트의 `do start set depth 3` 줄([동작](#actions))."
+
+msgid "C++: `ctx.audio.setGlobalParam(\"health\", 40.0f)` from view code."
+msgstr "C++: 뷰 코드에서 `ctx.audio.setGlobalParam(\"health\", 40.0f)`."
+
+msgid "When a match ends the values these curves go by are forgotten, so a menu after it has the mix of the defaults. Only this PC hears the change: it is not part of the simulation."
+msgstr "매치가 끝나면 이 곡선들이 따르는 값은 잊히므로, 그 뒤의 메뉴는 기본값 믹스가 된다. 변화는 이 PC에서만 들린다: 시뮬레이션의 일부가 아니다."
+
+msgid "In MkAudio, **Mix > Game values > Move by a game value...** adds one to a bus or a snapshot: its name, range, default and speed, a **Try it** slider to hear it, and a graph for each curve."
+msgstr "MkAudio에서는 **Mix > Game values > Move by a game value...**로 버스나 스냅샷에 하나를 더한다: 이름, 범위, 기본값, 속도, 들어 보는 **Try it** 슬라이더, 곡선마다 그래프가 있다."
 
 msgid "Output presets"
 msgstr "출력 프리셋"
@@ -1555,6 +1628,24 @@ msgstr "큰 부분을 줄인다"
 msgid "`threshold`, `ratio`, `attack`, `release`, `makeup`, `sidechain`"
 msgstr "`threshold`, `ratio`, `attack`, `release`, `makeup`, `sidechain`"
 
+msgid "`parametric`"
+msgstr "`parametric`"
+
+msgid "Four bands you place yourself"
+msgstr "직접 위치를 정하는 밴드 네 개"
+
+msgid "`freq1` to `freq4` (Hz), `gain1` to `gain4` (dB), `q1` to `q4` (higher is narrower)"
+msgstr "`freq1`~`freq4` (Hz), `gain1`~`gain4` (dB), `q1`~`q4` (클수록 좁음)"
+
+msgid "`multiband`"
+msgstr "`multiband`"
+
+msgid "A compressor each for lows, mids and highs, so a boom doesn't turn down the whole sound"
+msgstr "저음, 중음, 고음을 각각 압축해서, 쿵 소리 하나가 전체 소리를 줄이지 않음"
+
+msgid "`lowSplit`, `highSplit` (Hz), `lowThreshold`, `midThreshold`, `highThreshold`, `ratio`, `attack`, `release`, `lowGain`, `midGain`, `highGain`"
+msgstr "`lowSplit`, `highSplit` (Hz), `lowThreshold`, `midThreshold`, `highThreshold`, `ratio`, `attack`, `release`, `lowGain`, `midGain`, `highGain`"
+
 msgid "`limiter`"
 msgstr "`limiter`"
 
@@ -1645,6 +1736,45 @@ msgstr "좁게 하거나 넓힌다. `cross`는 양쪽 귀에 반대쪽 소리를
 msgid "`width`, `cross`"
 msgstr "`width`, `cross`"
 
+msgid "`filter`"
+msgstr "`filter`"
+
+msgid "One band with a resonance: `lowpass`, `highpass`, `bandpass`, `notch` or `peak`"
+msgstr "공명이 있는 필터 하나: `lowpass`, `highpass`, `bandpass`, `notch`, `peak`"
+
+msgid "`type`, `cutoff` (Hz), `q`, `gain` (dB, of a peak)"
+msgstr "`type`, `cutoff`(Hz), `q`, `gain`(dB, peak에서만)"
+
+msgid "`gate`"
+msgstr "`gate`"
+
+msgid "Silences what is quieter than the threshold, such as hiss and long tails"
+msgstr "기준보다 작은 소리를 지워요. 잡음이나 긴 잔향 꼬리에 써요"
+
+msgid "`threshold`, `range`, `attack`, `hold`, `release`"
+msgstr "`threshold`, `range`, `attack`, `hold`, `release`"
+
+msgid "`phaser`"
+msgstr "`phaser`"
+
+msgid "A swirl of notches that wander"
+msgstr "움직이는 홈이 만드는 소용돌이 소리"
+
+msgid "`rate`, `depth`, `feedback`, `mix`"
+msgstr "`rate`, `depth`, `feedback`, `mix`"
+
+msgid "`crusher`"
+msgstr "`crusher`"
+
+msgid "Fewer bits and a lower sample rate, like an old console or a broken radio"
+msgstr "비트와 샘플 레이트를 낮춰요. 옛 게임기나 고장 난 라디오 같아요"
+
+msgid "`bits`, `sampleRate` (Hz), `mix`"
+msgstr "`bits`, `sampleRate`(Hz), `mix`"
+
+msgid "MkAudio draws the curve of an `eq`, `filter` or `parametric` above its values."
+msgstr "MkAudio는 `eq`, `filter`, `parametric`의 값 위에 곡선을 그립니다."
+
 msgid "A bus has at most 8 effects and an event 4. Every sound of an event has its own copy, so put costly ones on a bus, above all `convolution`."
 msgstr "효과는 버스에 8개, 이벤트에 4개까지다. 이벤트의 효과는 소리마다 따로 계산하므로, 무거운 효과, 특히 `convolution`은 버스에 둔다."
 
@@ -1653,6 +1783,32 @@ msgstr "이벤트의 효과는 소리가 끝난 뒤에도 최대 10초까지 울
 
 msgid "A curve can move a value of an event's effect: `curve far phone.noise 0:0 50:0.2`."
 msgstr "곡선으로 이벤트 효과의 값을 움직일 수 있다: `curve far phone.noise 0:0 50:0.2`."
+
+msgid "VCA faders"
+msgstr "VCA 페이더"
+
+msgid "A VCA is one volume over several buses, wherever they are in the tree. It does not change where their sound goes:"
+msgstr "VCA는 버스 트리의 어디에 있든 여러 버스의 음량을 하나로 조절합니다. 소리가 가는 길은 바꾸지 않습니다."
+
+msgid ""
+"vca effects 0.8\n"
+"\n"
+"mixbus weapons\n"
+"vca effects\n"
+"\n"
+"mixbus steps\n"
+"vca effects\n"
+msgstr ""
+"vca effects 0.8\n"
+"\n"
+"mixbus weapons\n"
+"vca effects\n"
+"\n"
+"mixbus steps\n"
+"vca effects\n"
+
+msgid "`vca <name> <volume>` lines come before the first block. In MkAudio the faders are above the buses, and a bus picks one in its menu under **VCA fader**. Game code turns one with `ctx.audio.setVcaVolume(\"effects\", 0.5f)`, on top of the volume in the file."
+msgstr "`vca <이름> <음량>` 줄은 첫 블록보다 앞에 씁니다. MkAudio에서는 페이더가 버스 위에 있고, 버스의 메뉴 **VCA 페이더**에서 하나를 고릅니다. 게임 코드는 `ctx.audio.setVcaVolume(\"effects\", 0.5f)`로 조절하며, 파일의 음량에 곱해집니다."
 
 msgid "Sends and returns"
 msgstr "보내기와 리턴"
@@ -1961,6 +2117,12 @@ msgstr "`sound`, `soundParam`"
 msgid "A sound event to play, and a sound parameter set to the strength field"
 msgstr "낼 소리 이벤트와 세기 필드 값을 넣을 소리 파라미터"
 
+msgid "`globalParam`"
+msgstr "`globalParam`"
+
+msgid "A global sound parameter set to the strength field: moves [buses and snapshots](#game-values-that-move-the-mix), music and sounds that go by it"
+msgstr "세기 필드 값을 넣을 전역 소리 파라미터: 그것을 따르는 [버스와 스냅샷](#game-values-that-move-the-mix), 음악, 소리가 움직인다"
+
 msgid "`shake`, `shakeSeconds`, `shakeFrequency`, `shakeRange`"
 msgstr "`shake`, `shakeSeconds`, `shakeFrequency`, `shakeRange`"
 
@@ -1979,11 +2141,23 @@ msgstr "`hitStop`"
 msgid "Hit stop: the view freezes for this many seconds"
 msgstr "화면 정지: 이 초만큼 화면이 멈춘다"
 
+msgid "`rumble`, `rumbleHigh`, `rumbleSeconds`, `rumbleFrom`"
+msgstr "`rumble`, `rumbleHigh`, `rumbleSeconds`, `rumbleFrom`"
+
+msgid "[Gamepad rumble](#gamepad-rumble): the heavy and the light motor at full strength (0 to 1), for how long, and whose gamepad"
+msgstr "[게임패드 진동](#gamepad-rumble): 최대 세기일 때 무거운 모터와 가벼운 모터(0~1), 시간, 누구의 게임패드인지"
+
 msgid "`squash`, `squashFrequency`, `squashDamping`, `targetFrom`"
 msgstr "`squash`, `squashFrequency`, `squashDamping`, `targetFrom`"
 
 msgid "Object squash and stretch: a spring kicked on the object whose id is in the `targetFrom` field (negative `squash` squashes, positive stretches), its frequency in Hz and damping (1 is no wobble). View code multiplies `ctx.feedback.objectSquash(id)` into the object's scale with `feedback::squashScale`"
 msgstr "물체 스쿼시와 스트레치: `targetFrom` 필드의 번호를 가진 물체에 스프링을 친다 (`squash`가 음수면 눌리고 양수면 늘어난다). 진동수(Hz)와 감쇠(1이면 출렁임 없음). 뷰 코드는 `ctx.feedback.objectSquash(id)`를 `feedback::squashScale`로 바꿔 물체의 scale에 곱한다"
+
+msgid "`emissivePulse`, `emissivePulseSeconds`"
+msgstr "`emissivePulse`, `emissivePulseSeconds`"
+
+msgid "Object glow: the object whose id is in the `targetFrom` field lights up in its own colors and fades. View code passes `ctx.feedback.objectGlow(id)` to `render::instanceGlow` when it draws the object"
+msgstr "물체 빛남: `targetFrom` 필드에 번호가 든 물체가 자기 색으로 밝아졌다가 사그라든다. 화면 코드가 물체를 그릴 때 `ctx.feedback.objectGlow(id)`를 `render::instanceGlow`에 넘긴다"
 
 msgid "`effect`"
 msgstr "`effect`"
@@ -1993,6 +2167,42 @@ msgstr "이벤트 위치에 띄울 파티클 효과 (`assets/effects/<이름>.fx
 
 msgid "**Hit stop freezes only the view.** The simulation keeps running in lockstep with the other players; when the stop ends, the view jumps back to the current state."
 msgstr "**화면 정지는 화면만 멈춘다.** 시뮬레이션은 다른 플레이어와 락스텝으로 계속 돌고, 정지가 끝나면 화면이 지금 상태로 바로 돌아온다."
+
+msgid "Gamepad rumble"
+msgstr "게임패드 진동"
+
+msgid "A reaction with `rumble` or `rumbleHigh` shakes a gamepad. `rumble` is the heavy motor and `rumbleHigh` the light one, both from 0 to 1 and scaled by the reaction's strength; `rumbleSeconds` is 0.2 when left out. Several rumbles at once give the strongest of them."
+msgstr "`rumble`이나 `rumbleHigh`가 있는 반응은 게임패드를 진동시킨다. `rumble`은 무거운 모터, `rumbleHigh`는 가벼운 모터이며, 둘 다 0~1이고 반응의 세기에 비례한다. `rumbleSeconds`를 적지 않으면 0.2다. 여러 진동이 겹치면 가장 센 것이 적용된다."
+
+msgid ""
+"reaction Push.local\n"
+"  players local\n"
+"  rumble 0.5\n"
+"  rumbleHigh 0.4\n"
+"  rumbleSeconds 0.18\n"
+msgstr ""
+"reaction Push.local\n"
+"  players local\n"
+"  rumble 0.5\n"
+"  rumbleHigh 0.4\n"
+"  rumbleSeconds 0.18\n"
+
+msgid "**Whose gamepad**: that of the player named by the event's `player` field, if that player is on this PC (with split screen, each on their own gamepad). `rumbleFrom` names another event field, for example the attacker. An event without a player (the field is missing or below 0), a reaction played by an animation or cutscene, and `rumbleFrom all` rumble every gamepad on this PC."
+msgstr "**누구의 게임패드인지**: 이벤트의 `player` 필드가 가리키는 플레이어의 것이며, 그 플레이어가 이 PC에 있을 때만이다(화면 분할이면 각자 자기 게임패드). `rumbleFrom`으로 공격자처럼 다른 이벤트 필드를 가리킬 수 있다. 플레이어가 없는 이벤트(필드가 없거나 0보다 작음), 애니메이션이나 컷신이 재생한 반응, `rumbleFrom all`은 이 PC의 모든 게임패드를 진동시킨다."
+
+#, python-brace-format
+msgid "A Luau rule needs nothing more: `emit(\"Hit\", player, 0.5)` plays `reaction Hit` for that player ({doc}`rules_in_luau`). For a thing instead of a player, or no one, every gamepad on this PC rumbles."
+msgstr "Luau 규칙에서는 더 할 일이 없다. `emit(\"Hit\", player, 0.5)`가 그 플레이어의 `reaction Hit`을 재생한다({doc}`rules_in_luau`). 플레이어가 아니라 물체를 넘기거나 아무것도 넘기지 않으면 이 PC의 모든 게임패드가 진동한다."
+
+#, python-brace-format
+msgid "Players turn it down or off with **Gamepad rumble** in the settings ({doc}`settings`)."
+msgstr "플레이어는 설정의 **게임패드 진동**에서 줄이거나 끌 수 있다({doc}`settings`)."
+
+msgid "It stops while the window is not in front, in photo mode and in a replay. Like all feedback it is only what this PC shows, and changes nothing in the match."
+msgstr "창이 맨 앞에 있지 않을 때, 사진 모드, 리플레이에서는 멈춘다. 다른 피드백처럼 이 PC에서만 일어나는 일이며 매치에는 아무 영향이 없다."
+
+msgid "It works on Windows (XInput gamepads) and on Linux (gamepads whose driver has force feedback, when the game may write to the device). On macOS, Android and in the browser these fields do nothing yet."
+msgstr "Windows(XInput 게임패드)와 Linux(드라이버가 포스 피드백을 지원하고 게임이 장치에 쓸 수 있을 때)에서 동작한다. macOS, Android, 브라우저에서는 아직 이 필드가 아무 일도 하지 않는다."
 
 msgid "**At most three big flashes a second.** Fast flashing can cause seizures, so the engine limits it in every game: `flash`, `exposureKick`, `bloomKick` and event lights that reach the camera count when they change the brightness by about a tenth or more. A reaction past the limit skips those parts, and its sound, shake and particles play. The log says when a flash was left out. Lights of particles and what your own code draws are not counted, so keep those slow yourself."
 msgstr "**큰 번쩍임은 1초에 세 번까지다.** 빠른 번쩍임은 발작을 일으킬 수 있어서 엔진이 모든 게임에서 제한한다. `flash`, `exposureKick`, `bloomKick`, 그리고 카메라에 닿는 이벤트 조명이 밝기를 10분의 1쯤 넘게 바꾸면 센다. 한도를 넘은 반응은 그 부분만 빠지고 소리, 흔들림, 파티클은 나온다. 번쩍임이 빠지면 로그에 남는다. 파티클의 조명과 게임 코드가 직접 그리는 것은 세지 않으니 그쪽은 직접 느리게 만든다."
@@ -2006,201 +2216,7 @@ msgstr "에셋 > 데이터 > 연출은 게임의 이벤트 종류와 그 연출�
 msgid "Particle effects"
 msgstr "파티클 효과"
 
-msgid "A particle effect is one file, `assets/effects/<name>.fx`, with one or more **emitters**: an explosion can be smoke, fire and sparks, each with its own start time, movement and look."
-msgstr "파티클 효과는 파일 하나다: `assets/effects/<name>.fx`. 안에는 **이미터**가 하나 이상 있다. 예를 들어 폭발 하나를 연기, 불, 불꽃으로 만들고 저마다 시작 시간, 움직임, 모양을 다르게 할 수 있다."
-
 #, python-brace-format
-msgid "Edit effects in the **MkFx** tool ({doc}`tools`). It plays them with the same particle code as the game and starts a new effect from a preset such as sparks, smoke or an explosion. The `...` button of a value makes it change over the particle's life (a curve or a color ramp), lets each particle take its own value between two, or multiplies it by a **parameter**, a named number or color of the effect. Renaming an effect in MkFx also changes the reactions that use it. Its status bar shows how much one play draws: above 2 screens, use fewer or smaller particles."
-msgstr "효과는 **MkFx** 도구({doc}`tools`)에서 편집한다. 게임과 같은 파티클 코드로 재생하고, 새 효과를 불꽃, 연기, 폭발 같은 프리셋에서 시작한다. 값 옆의 `...` 버튼으로 그 값을 파티클의 수명에 따라 바뀌게 하거나(곡선 또는 색 띠), 파티클마다 두 값 사이에서 고르게 하거나, 효과에 이름을 붙여 둔 숫자나 색인 **매개변수**를 곱할 수 있다. MkFx에서 효과 이름을 바꾸면 그 효과를 쓰는 반응도 함께 바뀐다. 상태 표시줄에는 한 번 재생할 때 그리는 양이 나온다. 화면 2장을 넘으면 파티클을 줄이거나 작게 한다."
+msgid "An `effect` of a reaction is a particle effect, `assets/effects/<name>.fx`. They are made in MkFx: {doc}`effects`."
+msgstr "반응의 `effect`는 파티클 이펙트(`assets/effects/<name>.fx`)예요. MkFx에서 만들어요: {doc}`effects`."
 
-msgid "MkFx draws the effect with the game's renderer, so fog, tone mapping and light look as in the game. The `...` button of the preview puts a floor, a model or a scene of the project behind it, and **Overdraw** colors how often each pixel is drawn. While a game or the editor runs with the same project, it shows your edits before you save them (**Preview > Show edits in the game**). **File > Import pictures** packs the frames of an animation into one flipbook."
-msgstr "MkFx는 효과를 게임의 렌더러로 그리므로 안개, 톤 매핑, 조명이 게임에서와 같다. 미리보기의 `...` 버튼으로 바닥, 모델, 프로젝트의 씬을 효과 뒤에 둘 수 있고, **겹쳐 그리기**는 픽셀마다 몇 번 그리는지를 색으로 보여 준다. 같은 프로젝트로 게임이나 에디터가 켜져 있으면 저장하기 전의 편집이 거기에 바로 보인다(**미리보기 > 게임에서 편집 보기**). **파일 > 그림 가져오기**는 애니메이션의 프레임들을 플립북 하나로 묶는다."
-
-msgid "**Assets > Data > Effects** in the editor (or the **Effects** command) shows the fields of an effect's emitters, with curves as text, and saves edits automatically. **Preview Effect** plays the effect at the camera focus. Put the effect name in a reaction's `effect` field to play it on that event. View code can also play one directly with `ctx.feedback.playEffect(name, position)`; an effect that loops then plays one round. Particles are view side only and freeze during hit stop."
-msgstr "에디터의 **에셋 > 데이터 > 효과**(또는 **효과** 명령)는 효과의 이미터별 값을 보여 주고(곡선은 글자로), 고친 값을 자동으로 저장한다. **효과 미리보기**를 누르면 카메라 초점에 띄운다. 반응의 `effect` 필드에 효과 이름을 넣으면 그 이벤트에 띄운다. 화면 코드에서 바로 띄우려면 `ctx.feedback.playEffect(name, position)`을 쓴다. 이때 반복하는 효과는 한 바퀴만 재생한다. 파티클은 화면 쪽에만 있고 히트 스톱 중에는 멈춘다."
-
-msgid "The file is text, and only values that differ from the defaults are in it:"
-msgstr "파일은 텍스트이고, 기본값과 다른 값만 들어 있다."
-
-msgid ""
-"@format effect 2\n"
-"param power 1 0 3\n"
-"\n"
-"emitter smoke\n"
-"  count 14\n"
-"  delay 0.1\n"
-"  blend alpha\n"
-"\n"
-"emitter sparks\n"
-"  count 40 * power\n"
-"  gravity 4 | 9\n"
-"  size 0 0.1, 0.3 0.4 smooth, 1 0\n"
-msgstr ""
-"@format effect 2\n"
-"param power 1 0 3\n"
-"\n"
-"emitter smoke\n"
-"  count 14\n"
-"  delay 0.1\n"
-"  blend alpha\n"
-"\n"
-"emitter sparks\n"
-"  count 40 * power\n"
-"  gravity 4 | 9\n"
-"  size 0 0.1, 0.3 0.4 smooth, 1 0\n"
-
-msgid "An emitter starts from these fields. Their tooltips in MkFx say the rest."
-msgstr "이미터에서 먼저 볼 필드는 다음과 같다. 나머지는 MkFx의 툴팁에 나온다."
-
-msgid "What they do"
-msgstr "하는 일"
-
-msgid "`count`, `delay`, `rate`, `bursts`, `distance`"
-msgstr "`count`, `delay`, `rate`, `bursts`, `distance`"
-
-msgid "How many particles, and when: at the start, per second, at given moments, or per meter the effect moves"
-msgstr "파티클이 언제 몇 개 나오는지: 시작할 때, 1초마다, 정한 순간에, 효과가 1미터 움직일 때마다"
-
-msgid "`duration`, `loop`, `prewarm`"
-msgstr "`duration`, `loop`, `prewarm`"
-
-msgid "How long `rate` and `bursts` run, whether they start again, and how many seconds the effect seems to have run at its start"
-msgstr "`rate`와 `bursts`가 이어지는 시간, 끝나면 다시 시작하는지, 시작할 때 이미 몇 초 지난 것처럼 보일지"
-
-msgid "`shape`, `radius`, `shapeSize`, `shapeMesh`"
-msgstr "`shape`, `radius`, `shapeSize`, `shapeMesh`"
-
-msgid "Where particles start: `sphere`, `cone`, `box`, `ring`, `edge`, or on the surface of a model (`mesh`)"
-msgstr "파티클이 나오는 곳: `sphere`(구), `cone`(원뿔), `box`(상자), `ring`(고리), `edge`(선분), 또는 모델의 표면(`mesh`)"
-
-msgid "`from`, `when`"
-msgstr "`from`, `when`"
-
-msgid "Plays the emitter at the `birth`, `death` or `collision` of each particle of another emitter, like sparks where a shard lands"
-msgstr "다른 이미터의 파티클이 태어날 때(`birth`), 사라질 때(`death`), 부딪힐 때(`collision`)마다 이 이미터를 재생한다. 예: 파편이 떨어진 자리에서 튀는 불꽃"
-
-msgid "`space`, `inherit`"
-msgstr "`space`, `inherit`"
-
-msgid "Whether particles move along with the effect (`local`), and the share of its speed they start with"
-msgstr "파티클이 효과를 따라 움직이는지(`local`), 효과의 속도를 얼마나 물려받아 시작하는지"
-
-msgid "`gravity`, `drag`, `wind`, `vortex`, `attract`, `noise`"
-msgstr "`gravity`, `drag`, `wind`, `vortex`, `attract`, `noise`"
-
-msgid "What moves them. Wind works through `drag`"
-msgstr "파티클을 움직이는 힘. 바람은 `drag`를 통해 작용한다"
-
-msgid "`collide`, `bounce`, `friction`, `hitLoss`"
-msgstr "`collide`, `bounce`, `friction`, `hitLoss`"
-
-msgid "Bouncing off a `floor` under the effect or the `world`, the game's physics"
-msgstr "효과 아래의 바닥(`floor`)이나 게임의 물리 세계(`world`)에 부딪혀 튄다"
-
-msgid "`draw`"
-msgstr "`draw`"
-
-msgid "`sprite`, `stretched` along the way, a `ribbon` through the particles, a `beam` to a point, a `mesh`, or a `distortion` of the picture behind"
-msgstr "`sprite`(기본), 움직이는 방향으로 늘인 `stretched`, 파티클을 잇는 띠 `ribbon`, 한 점까지의 빛줄기 `beam`, 모델 `mesh`, 뒤의 화면을 휘는 `distortion`"
-
-msgid "`texture`, `columns`, `rows`, `fps`, `frameBlend`"
-msgstr "`texture`, `columns`, `rows`, `fps`, `frameBlend`"
-
-msgid "A PNG under `assets/`, or a flipbook of that many cells"
-msgstr "`assets/` 아래의 PNG, 또는 그만큼의 칸으로 나뉜 플립북"
-
-msgid "`blend`, `lit`, `light`, `sort`"
-msgstr "`blend`, `lit`, `light`, `sort`"
-
-msgid "Glowing (`add`), covering (`alpha`) or darkening (`multiply`), lit by the scene, giving light themselves, and what is in front"
-msgstr "빛나게(`add`), 덮게(`alpha`), 어둡게(`multiply`) 섞기, 씬의 빛 받기, 스스로 주변 비추기, 무엇이 앞에 올지"
-
-msgid "`shader`"
-msgstr "`shader`"
-
-msgid "A particle shader of the project (below)"
-msgstr "프로젝트의 파티클 셰이더(아래)"
-
-msgid "`gpu`"
-msgstr "`gpu`"
-
-msgid "`yes`: moved by the graphics card, for thousands of particles"
-msgstr "`yes`: 그래픽 카드가 움직인다. 파티클이 수천 개일 때 쓴다"
-
-msgid "An effect can also start from another one: `base fire` has all of `fire`, and the file keeps only what is different."
-msgstr "효과는 다른 효과에서 시작할 수도 있다. `base fire`라고 쓰면 `fire`의 모든 것을 가지고, 파일에는 다른 점만 남는다."
-
-msgid "Effects that stay"
-msgstr "계속 남아 있는 효과"
-
-msgid "For a torch, an engine's smoke or a charging beam, hold on to the effect with `startEffect` and move it every frame:"
-msgstr "횃불, 엔진 연기, 모으는 빛줄기처럼 계속 있는 효과는 `startEffect`로 잡아 두고 매 프레임 움직인다."
-
-msgid ""
-"m_torch = ctx.feedback.startEffect(\"torch\", hand);      // when it is lit (feedback::EffectHandle)\n"
-"ctx.feedback.moveEffect(m_torch, hand);                 // every frame\n"
-"ctx.feedback.setEffectParam(m_torch, \"power\", 0.5f);    // a `param` line of the effect, for this one only\n"
-"ctx.feedback.stopEffect(m_torch);                       // no new particles, the ones there fade out\n"
-msgstr ""
-"m_torch = ctx.feedback.startEffect(\"torch\", hand);      // 불을 붙일 때 (feedback::EffectHandle)\n"
-"ctx.feedback.moveEffect(m_torch, hand);                 // 매 프레임\n"
-"ctx.feedback.setEffectParam(m_torch, \"power\", 0.5f);    // 효과의 `param` 줄, 이 효과에만\n"
-"ctx.feedback.stopEffect(m_torch);                       // 새 파티클은 없고, 있던 것은 사라져 간다\n"
-
-msgid "`placeEffect` jumps to a place without a trail of particles, `aimEffect` sets where beams end, `setEffectStrength` changes the strength and `removeEffect` takes the effect away at once. The calls do nothing once the effect is over."
-msgstr "`placeEffect`는 지나간 자리에 파티클을 남기지 않고 바로 옮기고, `aimEffect`는 빛줄기가 끝나는 곳을 정한다. `setEffectStrength`는 세기를 바꾸고, `removeEffect`는 효과를 바로 없앤다. 효과가 끝난 뒤에는 불러도 아무 일도 하지 않는다."
-
-msgid "Many particles"
-msgstr "많은 파티클"
-
-#, python-format
-msgid "`reach 20 40` in an effect keeps all particles up to 20 m from the camera and none beyond 40 m. The Low and Medium graphics presets leave 40% and 70% of the particles."
-msgstr "효과에 `reach 20 40`이라고 쓰면 카메라에서 20m까지는 파티클이 모두 나오고 40m부터는 나오지 않는다. 그래픽 프리셋이 낮음이면 40%, 중간이면 70%만 나온다."
-
-msgid "A frame draws at most 16,384 particles that the processor moves. When there are more, effects with a lower `priority` lose theirs first, and the log says so. `cap 500` limits one effect, all its plays together."
-msgstr "프로세서가 움직이는 파티클은 한 프레임에 16,384개까지 그린다. 그보다 많으면 `priority`가 낮은 효과부터 파티클을 잃고, 로그에 그 사실이 나온다. `cap 500`은 효과 하나의 파티클 수를 재생 중인 것을 모두 합쳐 제한한다."
-
-msgid "An emitter with `gpu yes` may have up to 262,144. With `collide world` they bounce off what the camera sees, not off the physics, and they can't play other emitters."
-msgstr "`gpu yes`인 이미터는 262,144개까지 낼 수 있다. `collide world`를 쓰면 물리 세계가 아니라 카메라에 보이는 것에 튕기고, 다른 이미터를 재생하지는 못한다."
-
-msgid "Particle shaders"
-msgstr "파티클 셰이더"
-
-msgid "`shader rings` uses `assets/shaders/rings.particle.hlsl`. The file has one function that changes the color and opacity of each pixel; a running game picks up edits."
-msgstr "`shader rings`는 `assets/shaders/rings.particle.hlsl`을 쓴다. 이 파일에는 픽셀마다 색과 불투명도를 바꾸는 함수가 하나 있다. 고치면 실행 중인 게임에 바로 반영된다."
-
-#, python-brace-format
-msgid ""
-"// Rings that open over the particle's life\n"
-"void surfParticle(inout ParticleSurface s)\n"
-"{\n"
-"    float d = length(s.uv - 0.5) * 2.0;\n"
-"    s.alpha *= step(abs(d - 0.2 - s.life * 0.6), 0.1);\n"
-"    s.color *= 1.0 + s.random;\n"
-"}\n"
-msgstr ""
-"// 파티클의 수명에 따라 벌어지는 고리\n"
-"void surfParticle(inout ParticleSurface s)\n"
-"{\n"
-"    float d = length(s.uv - 0.5) * 2.0;\n"
-"    s.alpha *= step(abs(d - 0.2 - s.life * 0.6), 0.1);\n"
-"    s.color *= 1.0 + s.random;\n"
-"}\n"
-
-msgid "It can read `uv`, `worldPos` (meters), `life` (0 at birth, 1 at the end), `random` (each particle has its own) and `time` (seconds). A color above 1 blooms."
-msgstr "읽을 수 있는 값은 `uv`, `worldPos`(미터), `life`(태어날 때 0, 끝날 때 1), `random`(파티클마다 다른 값), `time`(초)이다. 색이 1보다 크면 번져 빛난다."
-
-msgid "Checking effects"
-msgstr "효과 검사"
-
-msgid "`MkFx --check <file.fx>` lists problems and values the game would change."
-msgstr "`MkFx --check <file.fx>`는 문제와 게임이 바꿔 쓸 값을 알려 준다."
-
-msgid "`MkFx --golden --project <folder>` draws every effect and compares it with the pictures in the project's `tests/effects/`. Add `--update` to record them. A picture that looks different goes to `build/effects/` with the difference in red."
-msgstr "`MkFx --golden --project <folder>`는 모든 효과를 그려서 프로젝트의 `tests/effects/`에 있는 그림과 비교한다. 그림을 새로 기록하려면 `--update`를 붙인다. 다르게 보이는 그림은 다른 곳을 빨갛게 표시해 `build/effects/`에 남긴다."
-
-msgid "Older files"
-msgstr "예전 파일"
-
-msgid "Files from before engine 0.9.64 (`@format effect 1`) still work and look the same. MkFx and the editor write the new format when they save one, and `upgrade_project.ps1` converts all of them."
-msgstr "엔진 0.9.64 이전의 파일(`@format effect 1`)도 그대로 쓸 수 있고 모습도 같다. MkFx와 에디터는 저장할 때 새 형식으로 쓰고, `upgrade_project.ps1`은 모든 파일을 한 번에 바꾼다."

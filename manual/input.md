@@ -54,6 +54,22 @@ On Windows the engine reads Xbox and XInput-compatible gamepads (four slots) and
 A `-` in front of a gamepad input makes it the negative side, so two buttons make one axis: `pad DPadUp -DPadDown`. A trigger bound to a `Button` action is pressed from halfway.
 Gamepads are only read while the game window has focus (in the editor, while the game view has the keyboard). PlayStation and Switch controllers are not supported yet.
 
+## On-screen controls
+
+On a phone or tablet the controls are a screen of your game, `assets/ui/touch.ui`, made in MkUI like any other. Name a box after a part of a gamepad and it is that part:
+
+- `LeftStick`, `RightStick`
+- `A`, `B`, `X`, `Y`, `LeftShoulder`, `RightShoulder`, `LeftTrigger`, `RightTrigger`, `LeftThumb`, `RightThumb`
+- `Start`, `Back`, `DPadUp`, `DPadDown`, `DPadLeft`, `DPadRight`
+
+What the box does comes from `pad` in the bindings, so a box named `A` jumps when `jump` has `pad A`. Other boxes are only for looks. Dragging a finger beside the controls turns the camera, through the action that has `pad RightStick`.
+
+The engine shows the screen during a match while the settings are closed. Using a gamepad hides it, and the next touch brings it back. A menu in front of it takes the finger. Without the file the first finger is the mouse.
+
+The screen can show what is held through its view model `TouchControlsVm`: `offsetField leftX leftY` moves a stick's knob, and `opacityField a` shows a part only while that button is held. The fields are `leftX`, `leftY`, `rightX`, `rightY`, `a`, `b`, `x`, `y`, `leftShoulder`, `rightShoulder`, `leftTrigger` and `rightTrigger`. The samples' `touch.ui` use both.
+
+Start the game with `--touch` to try the controls on a PC: the mouse is the finger.
+
 ## Player bindings
 
 Keys a player changes are saved in the user folder (`%LOCALAPPDATA%\<game>\input.bindings` on Windows), holding only the actions that differ from the project. They are applied on top of the project file, so a game update that adds actions keeps the player's other keys.

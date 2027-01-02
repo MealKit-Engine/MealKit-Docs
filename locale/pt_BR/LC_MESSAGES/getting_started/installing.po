@@ -1,0 +1,50 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
+# This file is distributed under the same license as the MealKit Engine package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MealKit Engine 0.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 15:33+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: pt_BR\n"
+"Language-Team: pt_BR <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Installing MealKit Engine"
+msgstr "Instalando o MealKit Engine"
+
+#, python-brace-format
+msgid "MealKit comes ready-made for Windows x64 and Linux x64. You don't need to build the engine to make a game; {doc}`building_the_engine` is for working on the engine itself."
+msgstr "O MealKit vem pronto para uso em Windows x64 e Linux x64. Você não precisa compilar a engine para fazer um jogo; {doc}`building_the_engine` é para trabalhar na própria engine."
+
+msgid "Get MkManager from the [download page](https://mealkit-engine.github.io/download/) and unzip it. The same files are on the [releases page](https://github.com/MealKit-Engine/MealKit-Releases/releases)."
+msgstr "Obtenha o MkManager na [página de download](https://mealkit-engine.github.io/download/) e descompacte-o. Os mesmos arquivos estão na [página de versões](https://github.com/MealKit-Engine/MealKit-Releases/releases)."
+
+msgid "On Windows, run `MkManager.exe`. On Linux, install PowerShell 7 (`pwsh`) first, then run `./MkManager` from a terminal. It adds itself to the application menu."
+msgstr "No Windows, execute `MkManager.exe`. No Linux, instale primeiro o PowerShell 7 (`pwsh`) e depois execute `./MkManager` em um terminal. Ele se adiciona ao menu de aplicativos."
+
+msgid "In **Settings**, install an engine. It comes with the editor."
+msgstr "Em **Configurações**, instale uma engine. Ela vem com o editor."
+
+msgid "In the **Tools** tab, install the tools you want: MkRender for scenes, MkUI for screens, MkAudio for sound, MkFx for effects and MkQA for tests."
+msgstr "Na aba **Ferramentas**, instale as ferramentas que quiser: MkRender para cenas, MkUI para telas, MkAudio para som, MkFx para efeitos e MkQA para testes."
+
+#, python-brace-format
+msgid "In the **Projects** tab, choose **New Project** and go on with {doc}`first_project`."
+msgstr "Na aba **Projetos**, escolha **Novo projeto** e continue com {doc}`first_project`."
+
+msgid "Game code is C++, so building your game needs a compiler. MkManager checks for one and can install it, on Windows and on Linux. The Linux builds are made on Ubuntu 24.04 and need its C library (glibc 2.39) or a newer one, and a graphics driver with Vulkan 1.1."
+msgstr "O código do jogo é em C++, então compilar seu jogo exige um compilador. O MkManager verifica se há um e pode instalá-lo, no Windows e no Linux. Os builds para Linux são feitos no Ubuntu 24.04 e precisam da biblioteca C dele (glibc 2.39) ou de uma mais nova, além de um driver gráfico com Vulkan 1.1."
+
+msgid "New versions show up in MkManager. **Settings > Get preview versions** also offers versions that are still being tried out."
+msgstr "As novas versões aparecem no MkManager. **Configurações > Receber versões prévias** também oferece versões que ainda estão sendo testadas."
+

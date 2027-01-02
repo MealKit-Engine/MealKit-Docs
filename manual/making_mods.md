@@ -20,7 +20,7 @@ A file in your mod replaces the game's file with the same path, as a whole: a st
 | Images and skins | `.png` | An image editor |
 | Scenes and levels | `assets/**/*.scene` | A text editor, or MkRender |
 
-3D models (`.glb`), camera files and HDR images need one more step, described below. A mod can carry view scripts (see "Scripts" below), but it can't change the rules of a match: that needs simulation scripting, which the engine doesn't have yet.
+3D models (`.glb`, `.vrm`), camera files and HDR images need one more step, described below. A mod can carry view scripts (see "Scripts" below), which can't change the match. In a game whose rules are written in Luau ({doc}`rules_in_luau`), a mod can replace the rules files, and everyone in the match then needs that mod. A mod can't change C++ code.
 
 ## 1. Start a mod folder
 
@@ -67,13 +67,13 @@ Nothing outside `assets/` is allowed (`mod.info` is the one exception): the proj
 
 ### 3D models, cameras and HDR images
 
-A shipped game can't read `.glb`, camera files and `.hdr` images as they are, so convert them first with the cook tool `mealkit_modcook`, which comes with the engine's development build:
+A shipped game can't read `.glb`, `.vrm`, camera files and `.hdr` images as they are, so convert them first with the cook tool `mealkit_modcook`, which comes with the engine's development build:
 
 ```bash
 mealkit_modcook my-mod
 ```
 
-It writes a converted file next to each source (`tree.glb.mkmodel`, and `.mkcam` or `.mkenv` for camera clips and HDR images) and skips the ones that are up to date. Run it again after you change a source. The next step then packs the converted files and leaves the sources out, and refuses a model that has no converted file or an older one. A model's collision shape is part of what the simulation reads, so a mod with a model is one that everyone in the match needs.
+It writes a converted file next to each source (`tree.glb.mkmodel`, and `.mkcam` or `.mkenv` for camera clips and HDR images) and skips the ones that are up to date. Run it again after you change a source. The pictures of your mod that a `.material` file names are converted too. The next step then packs the converted files and leaves the sources out, and refuses a model that has no converted file or an older one. A model's collision shape is part of what the simulation reads, so a mod with a model is one that everyone in the match needs. Engine updates can change the format of converted models; the game then refuses the old ones with a message. Run `mealkit_modcook` of the new engine on the mod folder and pack the mod again.
 
 ## 2. Make the pack
 
