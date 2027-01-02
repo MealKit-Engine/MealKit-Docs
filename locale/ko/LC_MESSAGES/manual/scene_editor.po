@@ -1058,8 +1058,8 @@ msgstr "**흔들리는 머리카락과 옷**, 깜박이는 얼굴, 그리고 **�
 msgid "**A place in the game**: **In the game it is** lists the model settings of your project's `.tuning` files, such as **Player model**. Choose **Nobody yet (only for scenes)** to leave the game as it is."
 msgstr "**게임에서의 자리**: **게임에서의 역할**에는 **플레이어 모델**처럼 프로젝트의 `.tuning` 파일에 있는 모델 설정이 나온다. 게임을 그대로 두려면 **아직 없음 (씬에서만 사용)**을 고른다."
 
-msgid "**The height of the game's body** is off at first, because it changes the rules of the game: recordings made before no longer play."
-msgstr "**게임 속 몸의 키**는 처음에 꺼져 있다. 게임의 규칙을 바꾸므로 전에 만든 녹화가 더는 재생되지 않기 때문이다."
+msgid "**The height of the game's body** makes what the character bumps into things with as tall as the character. This changes the rules of the game, so recordings made before no longer play: switch it off to keep them. In a game where players and other characters share that height, such as **Co-op third person**, it stays as it is and the list tells you."
+msgstr "**게임 속 몸의 키**는 다른 물체와 부딪히는 몸의 높이를 캐릭터의 키에 맞춘다. 게임의 규칙이 바뀌어 전에 만든 녹화는 더는 재생되지 않으니, 녹화를 계속 쓰려면 끈다. **Co-op third person**처럼 플레이어와 다른 캐릭터가 같은 높이를 쓰는 게임에서는 그대로 두고 목록에서 알려 준다."
 
 msgid "Afterwards the window lists what was done and, under **Needs your hand**, what you have to look at yourself, such as a bone that wasn't recognized, a missing texture or a body of another height. **Undo setup** puts the changed files back, except those you changed since."
 msgstr "끝나면 창에 한 일이 나오고, **직접 해야 할 일**에는 알아보지 못한 뼈, 빠진 텍스처, 키가 다른 몸처럼 직접 살펴볼 것이 나온다. **설정 되돌리기**는 바뀐 파일을 되돌린다. 그 뒤에 직접 고친 파일은 그대로 둔다."

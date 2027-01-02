@@ -461,7 +461,7 @@ Drop a character into MkRender, for example a `.vrm` avatar from VRoid Studio, a
 - **Hair and clothes that swing**, a face that blinks, and a standing capsule as its **collision** shape, without the spread arms.
 - **A place in the game**: **In the game it is** lists the model settings of your project's `.tuning` files, such as **Player model**. Choose **Nobody yet (only for scenes)** to leave the game as it is.
 
-**The height of the game's body** is off at first, because it changes the rules of the game: recordings made before no longer play.
+**The height of the game's body** makes what the character bumps into things with as tall as the character. This changes the rules of the game, so recordings made before no longer play: switch it off to keep them. In a game where players and other characters share that height, such as **Co-op third person**, it stays as it is and the list tells you.
 
 Afterwards the window lists what was done and, under **Needs your hand**, what you have to look at yourself, such as a bone that wasn't recognized, a missing texture or a body of another height. **Undo setup** puts the changed files back, except those you changed since.
 
