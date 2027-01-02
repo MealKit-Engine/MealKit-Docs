@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit Engine 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 06:30+0000\n"
+"POT-Creation-Date: 2027-01-02 10:19+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -64,8 +64,8 @@ msgstr "프로젝트를 더블클릭한다. 에디터가 열리고 게임 코드
 msgid "Press **F5** to play what you start with: a hill, grass, chasers and a goal. On the title screen press any key, then choose **Play solo** and **Start**. Walk with `W` `A` `S` `D`, jump with `Space`, and hold the right mouse button to turn the camera. Press **F5** again to stop."
 msgstr "**F5**를 눌러 지금 상태를 해 본다. 언덕, 풀밭, 추격자, 목표가 있다. 제목 화면에서 아무 키나 누르고 **혼자 하기**, **시작**을 차례로 고른다. `W` `A` `S` `D`로 걷고 `Space`로 뛰며, 마우스 오른쪽 버튼을 누른 채 움직여 카메라를 돌린다. **F5**를 다시 누르면 멈춘다."
 
-msgid "The folder of your project is where all the files below go. Paths such as `assets/game.compose` are inside it; MkManager shows the folder under the project's name. Make any folder in a path that is not there yet. The game's default language is the `language` line in `mealkit.project`: `language en` is English, `language ko` Korean."
-msgstr "아래의 모든 파일은 프로젝트 폴더에 넣는다. `assets/game.compose` 같은 경로는 그 폴더 안이다. MkManager에서 프로젝트 이름 아래에 폴더 위치가 보인다. 경로에 아직 없는 폴더는 만든다. 게임의 기본 언어는 `mealkit.project`의 `language` 줄이다. `language ko`는 한국어, `language en`은 영어다."
+msgid "The folder of your project is where all the files below go. Paths such as `assets/game.compose` are inside it; MkManager shows the folder under the project's name. Make any folder in a path that is not there yet. The game's default language is the `language` line in `mealkit.project`: `language en` is English, `language ko` Korean. A new project says `en`; set it to the language you write your game's text in."
+msgstr "아래의 모든 파일은 프로젝트 폴더에 넣는다. `assets/game.compose` 같은 경로는 그 폴더 안이다. MkManager에서 프로젝트 이름 아래에 폴더 위치가 보인다. 경로에 아직 없는 폴더는 만든다. 게임의 기본 언어는 `mealkit.project`의 `language` 줄이다. `language ko`는 한국어, `language en`은 영어다. 새 프로젝트에는 `en`으로 되어 있으니, 한국어 게임을 만들려면 `language ko`로 바꾼다."
 
 msgid "2. Put in your anime character"
 msgstr "2. 애니메이션 캐릭터 넣기"
@@ -73,8 +73,8 @@ msgstr "2. 애니메이션 캐릭터 넣기"
 msgid "Download [Seed-san.vrm](https://github.com/vrm-c/vrm-specification/raw/master/samples/Seed-san/vrm/Seed-san.vrm). A character made in VRoid Studio works the same way."
 msgstr "[Seed-san.vrm](https://github.com/vrm-c/vrm-specification/raw/master/samples/Seed-san/vrm/Seed-san.vrm)을 내려받는다. VRoid Studio에서 만든 캐릭터도 같은 방법으로 쓴다."
 
-msgid "Open **Tools > MkRender** and drop the file from your file manager onto the **Assets** window."
-msgstr "**도구 > MkRender**를 열고 파일 탐색기에서 이 파일을 **에셋** 창으로 끌어다 놓는다."
+msgid "In the editor, open **Tools > MkRender** and drop the file from your file manager onto the **models** heading in the **Assets** window at the bottom. The file goes into the folder you drop it on, and the steps below expect `assets/models/Seed-san.vrm`."
+msgstr "에디터에서 **도구 > MkRender**를 열고, 파일 탐색기에서 이 파일을 아래쪽 **에셋** 창의 **models** 제목 위로 끌어다 놓는다. 파일은 놓은 폴더에 들어가며, 아래 단계는 `assets/models/Seed-san.vrm`에 있다고 가정한다."
 
 msgid "The window **Character Setup** opens. **In the game it is** says **Player model**, so leave everything as it is and press **Set up**."
 msgstr "**캐릭터 설정** 창이 열린다. **게임에서의 역할**이 **플레이어 모델**로 되어 있으니 모두 그대로 두고 **설정하기**를 누른다."
@@ -107,17 +107,17 @@ msgstr "![MkRender에서 본 완성한 레벨](../_static/tutorial/level.jpg)"
 msgid "The finished level in MkRender"
 msgstr "MkRender에서 본 완성한 레벨"
 
-msgid "**Clear the old goal.** In the list on the left, select **Goal**, the six **Goal Plank** objects and **Chasers Goal** (hold `Ctrl` while you click) and press `Delete`. Select **Chasers Middle** and, in the **Inspector** on the right, set **Position** to `12`, `4.5`, `14`."
-msgstr "**원래 목표 지점 치우기.** 왼쪽 목록에서 **Goal**, **Goal Plank** 여섯 개, **Chasers Goal**을 고르고(`Ctrl`을 누른 채 클릭) `Delete`를 누른다. **Chasers Middle**을 고르고 오른쪽 **인스펙터**에서 **위치**를 `12`, `4.5`, `14`로 한다."
+msgid "**Clear the old goal.** In the list on the left, select **Goal**, the six **Goal Plank** objects and **Chasers Goal** (hold `Ctrl` while you click) and press `Delete`. Select **Chasers Middle** and, in the **Inspector** on the right, set **Position** to `12`, `4.5`, `14` (double-click a number to type it)."
+msgstr "**원래 목표 지점 치우기.** 왼쪽 목록에서 **Goal**, **Goal Plank** 여섯 개, **Chasers Goal**을 고르고(`Ctrl`을 누른 채 클릭) `Delete`를 누른다. **Chasers Middle**을 고르고 오른쪽 **인스펙터**에서 **위치**를 `12`, `4.5`, `14`로 한다(숫자를 더블클릭하면 입력할 수 있다)."
 
 msgid "**Make the first zone.** A zone is an invisible box that notices when a player walks in."
 msgstr "**첫 구역 만들기.** 구역은 플레이어가 들어오면 알아채는 보이지 않는 상자다."
 
 msgid "Press **+** above the list and choose **Zone**, at the bottom under **Game**."
-msgstr "목록 위의 **+**를 누르고 맨 아래 **게임** 묶음에서 **구역**을 고른다."
+msgstr "목록 위의 **+**를 누르고 맨 아래 **게임** 묶음에서 **Zone**을 고른다."
 
-msgid "In the Inspector, set **Name** to `Lantern 1`, **Position** to `-18`, `-0.5`, `-18` (double-click a number to type it), **Scale** to `4`, `3`, `4` and **Tag** to `lantern_1`. The middle number of **Position** is the height, and `-0.5` puts the box on the ground at this spot."
-msgstr "인스펙터에서 **이름**을 `Lantern 1`, **위치**를 `-18`, `-0.5`, `-18`(숫자를 더블클릭하면 입력할 수 있다), **크기**를 `4`, `3`, `4`, **태그**를 `lantern_1`로 한다. **위치**의 가운데 숫자가 높이이고, `-0.5`면 이 자리에서 상자가 땅에 놓인다."
+msgid "In the Inspector, set **Name** to `Lantern 1`, **Position** to `-18`, `-0.5`, `-18`, **Scale** to `4`, `3`, `4` and **tag** (under **Fields**) to `lantern_1`. The middle number of **Position** is the height, and `-0.5` puts the box on the ground at this spot."
+msgstr "인스펙터에서 **이름**을 `Lantern 1`, **위치**를 `-18`, `-0.5`, `-18`, **크기**를 `4`, `3`, `4`, **필드** 아래의 **tag**를 `lantern_1`로 한다. **위치**의 가운데 숫자가 높이이고, `-0.5`면 이 자리에서 상자가 땅에 놓인다."
 
 msgid "Press `Ctrl+S` to save."
 msgstr "`Ctrl+S`로 저장한다."
@@ -587,8 +587,8 @@ msgid "`matchflow` runs the rounds, `dialogue` the conversations, `quest` the li
 msgstr "`matchflow`는 라운드를, `dialogue`는 대화를, `quest`는 할 일 목록을, `objects.trigger`는 구역을 맡는다. 이 파일은 {doc}`../manual/composing_a_game`에서 설명한다."
 
 #, python-brace-format
-msgid "**The keeper.** Save a picture of the keeper, such as {download}`this one <../_static/tutorial/keeper.png>` (Seed-san by VirtualCast, Inc.), as `assets/textures/portraits/keeper.png`. From engine 0.9.117 the editor can make such a picture from your own character: `MkEditor --project <folder> --portrait models/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. Make the file `assets/dialogue/shrine.dialogue`:"
-msgstr "**신사지기.** {download}`이 그림 <../_static/tutorial/keeper.png>`(VirtualCast, Inc.의 Seed-san) 같은 신사지기 그림을 `assets/textures/portraits/keeper.png`로 저장한다. 엔진 0.9.117부터는 에디터로 내 캐릭터의 그림을 만들 수 있다: `MkEditor --project <folder> --portrait models/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. `assets/dialogue/shrine.dialogue` 파일을 만든다."
+msgid "**The keeper.** Save a picture of the keeper, such as {download}`this one <../_static/tutorial/keeper.png>` (Seed-san by VirtualCast, Inc.), as `assets/textures/portraits/keeper.png`. From engine 0.9.117 the editor can also make such a picture from your own character, from a terminal: `MkEditor --project <folder> --portrait models/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. `MkEditor` is in `build/<system>/Editor/bin/` inside the engine's folder, which the `engine` line of `mealkit.project` names; `<folder>` is your project's folder. Make the file `assets/dialogue/shrine.dialogue`:"
+msgstr "**신사지기.** {download}`이 그림 <../_static/tutorial/keeper.png>`(VirtualCast, Inc.의 Seed-san) 같은 신사지기 그림을 `assets/textures/portraits/keeper.png`로 저장한다. 엔진 0.9.117부터는 터미널에서 에디터로 내 캐릭터의 그림을 만들 수도 있다: `MkEditor --project <folder> --portrait models/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. `MkEditor`는 엔진 폴더(`mealkit.project`의 `engine` 줄에 적힌 곳)의 `build/<system>/Editor/bin/`에 있고, `<folder>`는 프로젝트 폴더다. `assets/dialogue/shrine.dialogue` 파일을 만든다."
 
 msgid ""
 "@format dialogue 1\n"
@@ -814,8 +814,8 @@ msgstr "끝으로 게임 이름을 붙인다. `assets/strings/ko.txt`(영어로 
 msgid "5. Play it"
 msgstr "5. 해 보기"
 
-msgid "Press **F5**. The keeper greets you, and the list of lanterns is on the right. Start a solo game as before and click to shove the shadows away."
-msgstr "**F5**를 누른다. 신사지기가 인사하고 오른쪽에 등불 목록이 나온다. 앞에서처럼 혼자 하기로 시작하고, 클릭해서 그림자를 밀쳐 낸다."
+msgid "Press **F5** and start a solo game as before. The keeper greets you, and the list of lanterns is on the right. Click to shove the shadows away. Playing alone, the round is lost as soon as you go down, because nobody is there to lift you up."
+msgstr "**F5**를 누르고 앞에서처럼 혼자 하기로 시작한다. 신사지기가 인사하고 오른쪽에 등불 목록이 나온다. 클릭해서 그림자를 밀쳐 낸다. 혼자 할 때는 일으켜 줄 사람이 없어서 쓰러지는 순간 라운드에서 진다."
 
 msgid "![A lantern, the quest list and a choice](../_static/tutorial/lantern.jpg)"
 msgstr "![등불, 퀘스트 목록, 선택지](../_static/tutorial/lantern.jpg)"
@@ -850,8 +850,8 @@ msgstr "너무 어렵거나 쉽다면, 에디터의 **데이터 > 튜닝 > 게�
 msgid "6. Play together"
 msgstr "6. 함께 하기"
 
-msgid "Set the player count to 2 in the play options at the top of the editor and press **F5** to try the game with two at once on your PC. The editor checks that both stay the same and says **In sync**."
-msgstr "에디터 위쪽의 플레이 옵션에서 플레이어 수를 2로 하고 **F5**를 누르면 내 PC에서 두 명으로 해 볼 수 있다. 에디터가 둘이 똑같이 돌아가는지 확인하고 **동기화됨**이라고 알려 준다."
+msgid "At the top of the editor, open the play options (the list next to the play button, which says **Solo**), choose **2 players** and press **F5** to try the game with two at once on your PC. A second window opens, played by a bot: it walks around on its own, so a lantern may light without you. Untick **Bots in player windows** in the same list if you want to play the second window yourself. The editor checks that both stay the same and says **In sync**."
+msgstr "에디터 위쪽의 플레이 옵션(플레이 버튼 옆에서 **혼자**라고 적힌 목록)을 열어 **2명**을 고르고 **F5**를 누르면 내 PC에서 두 명으로 해 볼 수 있다. 두 번째 창이 열리고 봇이 조종한다. 봇은 혼자 돌아다니므로 내가 가지 않아도 등불이 켜질 수 있다. 두 번째 창을 직접 조작하려면 같은 목록의 **참가 창 봇**을 끈다. 에디터가 둘이 똑같이 돌아가는지 확인하고 **동기화됨**이라고 알려 준다."
 
 msgid "![Two players in the editor](../_static/tutorial/two-players.jpg)"
 msgstr "![에디터에서 두 명이 하는 모습](../_static/tutorial/two-players.jpg)"
