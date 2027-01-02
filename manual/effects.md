@@ -8,11 +8,11 @@ Edit effects in the **MkFx** tool ({doc}`tools`). It plays them with the same pa
 
 MkFx draws the effect with the game's renderer, so fog, tone mapping and light look as in the game. The `...` button of the preview puts a floor, a model or a scene of the project behind it, and **Overdraw** colors how often each pixel is drawn. **Count graph** in the preview's options shows how many particles there are over time. While a game or the editor runs with the same project, it shows your edits before you save them (**Preview > Show edits in the game**). **File > Import pictures** packs the frames of an animation into one flipbook.
 
-**New effect** also offers finished templates (muzzle flash, hit impact, fireball, campfire, rain, snow, portal, firework and more), sorted into categories and found by a search; the one under the mouse plays. In an emitter's settings, the groups **Emission**, **Motion** and **Look** fold, **Search settings** finds one by name, and a dot marks a value that differs from the default (or from the effect it starts from): click the dot to set it back. A curve has its values at the side and the share of the particle's life below; **Curve shape** starts it from a common one and **Larger** makes the graph bigger.
+**New effect** also offers finished templates (muzzle flash, hit impact, fireball, campfire, rain, snow, portal, tornado, firework and more), sorted into categories and found by a search; the one under the mouse plays. In an emitter's settings, the groups **Emission**, **Motion** and **Look** fold, **Search settings** finds one by name, and a dot marks a value that differs from the default (or from the effect it starts from): click the dot to set it back. A curve has its values at the side and the share of the particle's life below; **Curve shape** starts it from a common one and **Larger** makes the graph bigger.
 
 In the preview, drag to turn the camera, drag with the middle button or Shift to slide it, and press F to frame the selected emitter. Ctrl and drag moves the effect, and Home puts camera and effect back. Where the game's renderer can't be used, the corner of the preview says that it is a simple one, and why.
 
-The button beside **Picture** has built-in pictures: soft dot, ring, spark, star, smoke, flame and others, two of them flipbooks. The ones an effect uses are written into `assets/textures/mkfx/`. **Edit > Resize or retime** makes the whole effect larger or smaller, faster or slower. **File > Bake to flipbook** draws it from the front into one picture with transparency, a cell per moment, for far away or for many copies at once.
+The button beside **Picture** has built-in pictures: soft dot, ring, spark, star, smoke, flame and others, two of them flipbooks. The ones an effect uses are written into `assets/textures/mkfx/`. **Edit > Resize or retime** makes the whole effect larger or smaller, faster or slower. (Numbers in a node graph stay as they are.) **File > Bake to flipbook** draws it from the front into one picture with transparency, a cell per moment, for far away or for many copies at once.
 
 **Assets > Data > Effects** in the editor (or the **Effects** command) shows the fields of an effect's emitters, with curves as text, and saves edits automatically. **Preview Effect** plays the effect at the camera focus. Put the effect name in a reaction's `effect` field to play it on that event. View code can also play one directly with `ctx.feedback.playEffect(name, position)`; an effect that loops then plays one round. Particles are view side only and freeze during hit stop.
 
@@ -64,6 +64,7 @@ An emitter starts from these fields. Their tooltips in MkFx say the rest.
 | `blend`, `lit`, `light`, `sort` | Glowing (`add`), covering (`alpha`) or darkening (`multiply`), lit by the scene, giving light themselves, and what is in front |
 | `shader` | A particle shader of the project (below) |
 | `gpu` | `yes`: moved by the graphics card, for thousands of particles |
+| `graph` | A node graph: behavior of your own (below) |
 
 Particles can also come unevenly over the duration. `rateOverTime` is a curve from its start (0) to its end (1), and a burst can come again and again or only by chance:
 
@@ -111,6 +112,48 @@ emitter rain
 Particles bounce off them with the emitter's `bounce`, `friction` and `hitLoss`. With `kill` a particle is gone where it touches one, also one that is born inside; a solid one lets a particle born inside leave. An emitter `from` this one with `when collision` plays at each hit, so rain can splash on a roof. Colliders work together with `collide`. The processor moves such particles, also with `gpu yes`. MkFx draws them in the preview while **Guides** are on, red for the ones that kill.
 
 An engine before this one skips the `aspect`, `orient`, `meshAngle` and `colliders` lines.
+
+## Node graphs: behavior of your own
+
+Where the settings of an emitter end, a **node graph** goes on: a tornado, particles that gather and then burst, a color that follows the speed. It needs no C++. Select an emitter and open the **Graph** tab beside the timeline, then pick one of the eight examples or start empty. The preview plays every edit at once, and so does a running game.
+
+Right-click the canvas to add a node, and pull a line from one node's dot to another's to connect them. Delete removes what is selected, Ctrl+C and Ctrl+V copy nodes, and Ctrl+Z undoes. Three nodes are the results, each at most once in a graph:
+
+| Node | When it runs | What it can set |
+|---|---|---|
+| **At birth** | Once for each particle | Position, velocity, lifetime, angle |
+| **Every step** | While the particle lives | A force that adds to its motion, a velocity or a position that takes its place, and `kill`: above 0 the particle is gone |
+| **Look** | Whenever it is drawn | Size, color, alpha, angle |
+
+A result that nothing is connected to stays as the emitter's settings say, so a graph can change one thing and leave the rest. Positions and directions are seen from the effect, with y up. **At birth** and **Every step** also have `a` to `d`, four numbers a particle keeps; the **Memory** node reads them.
+
+The other nodes give a particle's position, velocity, age, random number and birth number, the effect's place and **parameters**, curves and color ramps, math, noise and swirls, a pull to a point and the directions around an axis. **Formula** is often shorter than many nodes: it calculates with its inputs `a` to `d`, for example `a * 4 + vec(0, 1.2, 0)`. It knows `life`, `sin`, `cos`, `abs`, `floor`, `frac`, `mod`, `min`, `max`, `clamp`, `mix`, `smoothstep`, `pow`, `sqrt`, `length`, `normalize`, `dot`, `cross`, `vec`, `noise` and `swirl`.
+
+In the file, the graph is text below its emitter. This one makes particles circle around the middle while they rise:
+
+```text
+emitter spiral
+  rate 60
+  loop yes
+  gravity 0
+  graph
+    node 1 step 33 0
+    node 2 axis 0 0
+    node 3 formula 13 0
+    set 3 text a * 4 + vec(0, 1.2, 0)
+    link 2.around 3.a
+    link 3.result 1.velocity
+```
+
+A `node` line has its number, its kind and its place on the canvas, `set` a value of a node, and `link` goes from an output to an input.
+
+What to know before you build on one:
+
+- The processor runs graphs. With `gpu yes` the graphics card runs the same graph, for many more particles. In a browser it is always the processor.
+- A graph costs more than settings that do the same: use it for what they can't do. An emitter without one costs nothing extra.
+- A lifetime from a graph can be shorter than the emitter's setting, not longer.
+- A graph can't read pictures, the camera or other particles.
+- Like all particles, graphs are only seen: they take nothing from the game's simulation.
 
 ## Effects that start from another
 

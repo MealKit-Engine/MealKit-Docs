@@ -128,7 +128,7 @@ Window options (`--bot`, `--vsync`, `--fps`, `--size`, `--debug`, `--mute`, `--d
 | `--list-tools` | Print the tools the Tools menu finds and exit (no window) |
 | `--bodies <n>`, `--debug` | As in the game |
 | `--scene <file>`, `--window <W>x<H>` | Open this scene; window size (default 1600x900) |
-| `--tuning`, `--composition`, `--problems` | Start with the Tuning, Composition or Problems page open |
+| `--tuning`, `--composition`, `--event-graph`, `--problems` | Start with the Tuning, Composition, Event Graph or Problems page open |
 | `--theme <name>` | Use this editor theme for this run only |
 | `--asset-grid`, `--asset-select <path>`, `--open-asset <path>`, `--compact`, `--layout <n>` | Asset browser and layout options for automated captures |
 | `--cutscene <name>`, `--palette <text>`, `--command <name>`, `--input <name>`, `--pixel <x,y>`, `--lookdev-material <n>`, `--lookdev-pixel <x,y>` | Further options for automated captures and tests |

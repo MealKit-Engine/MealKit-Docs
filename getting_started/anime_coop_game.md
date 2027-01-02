@@ -6,8 +6,8 @@ You will make **Star Shrine**, a small game for one to eight players: a keeper a
 
 You need:
 
-- MealKit **0.9.112 or newer** ({doc}`installing`; if MkManager does not list it yet, tick **Settings > Get preview versions**).
-- The tool **MkRender** (MkManager, **Tools** tab).
+- MealKit **0.9.123 or newer** ({doc}`installing`; if MkManager does not list it yet, tick **Settings > Get preview versions**).
+- The tool **MkRender**, 0.74.0 or newer (MkManager, **Tools** tab).
 - A text editor. Visual Studio Code is a good one ({doc}`workflow`).
 
 The character is **Seed-san** by VirtualCast, Inc., the sample avatar of the VRM format. Its [license](https://vrm.dev/licenses/1.0/) lets you use and change it if you give credit, so name VirtualCast, Inc. in your game. The pictures on this page show it.
@@ -23,43 +23,25 @@ The folder of your project is where all the files below go. Paths such as `asset
 
 ## 2. Put in your anime character
 
-Download [Seed-san.vrm](https://github.com/vrm-c/vrm-specification/raw/master/samples/Seed-san/vrm/Seed-san.vrm) and copy it to `assets/models/characters/`. A character made in VRoid Studio works the same way ({ref}`VRM avatars <vrm-avatars>`).
+Download [Seed-san.vrm](https://github.com/vrm-c/vrm-specification/raw/master/samples/Seed-san/vrm/Seed-san.vrm). A character made in VRoid Studio works the same way.
 
-An avatar has a body but no movements. Borrow the ones of the sample's figure: make a new file `assets/models/characters/Seed-san.vrm.import` with these two lines.
+1. Open **Tools > MkRender** and drop the file from your file manager onto the **Assets** window.
+2. The window **Character Setup** opens. **In the game it is** says **Player model**, so leave everything as it is and press **Set up**.
+3. Press `Ctrl+S`, because the scene's light has changed too.
 
-```text
-@format import 1
-animations models/characters/rig_figure.glb
-```
+An avatar has a body but no movements. Character Setup has given it those of the sample's figures, fitted to its skeleton, and it keeps the toon look and the swinging hair its author made. The list in the window says what was done. Under **Needs your hand** it mentions that Seed-san is a little shorter than the sample's hero, which doesn't matter here ({ref}`Character Setup <character-setup>`).
 
-The engine fits the movements to your character's skeleton when it loads it. Now tell the game to use the character. In `assets/view.tuning`, add these two lines under `pawn.bodySize`. The second one is empty on purpose: it switches off the sample's own hero.
-
-```text
-pawn.model models/characters/Seed-san.vrm
-pawn.playerModel
-```
-
-The sample's characters fall over like rag dolls, which needs its own hero model. Let yours walk upright: in `assets/tables/bodies.table`, change all three `movement Ragdoll` lines to `movement Capsule`.
-
-The sample also tints each character with its player's color, which would paint your avatar solid blue or red. Still in `assets/view.tuning`, change the colors to light ones, and make the chasers purple so they look like shadows. Replace the lines that start with `playerColors` and `pawn.aiColor`:
+Your enemies are the sample's grey figures. Make them purple so they look like shadows: in `assets/view.tuning`, replace the line that starts with `pawn.aiColor`:
 
 ```text
 pawn.aiColor #6A4A9C
-playerColors[0] #FFFFFF
-playerColors[1] #FFD6D6
-playerColors[2] #D6FFD9
-playerColors[3] #FFF3C4
-playerColors[4] #EBD9FF
-playerColors[5] #FFD9EC
-playerColors[6] #CFF7F1
-playerColors[7] #FFE0C7
 ```
 
 The editor reads `view.tuning` only when it starts, so close the editor and double-click the project in MkManager again. Press **F5** and start a solo game as before: you are playing as Seed-san.
 
 ## 3. Build the shrine
 
-Open **Tools > MkRender**. It opens the level, `assets/scenes/hills.scene`.
+MkRender still shows the level, `assets/scenes/hills.scene`.
 
 ![The finished level in MkRender](../_static/tutorial/level.jpg)
 
@@ -307,7 +289,7 @@ order
 
 `matchflow` runs the rounds, `dialogue` the conversations, `quest` the list of things to do, and `objects.trigger` the zones. {doc}`../manual/composing_a_game` explains the file.
 
-**The keeper.** Save a picture of the keeper, such as {download}`this one <../_static/tutorial/keeper.png>` (Seed-san by VirtualCast, Inc.), as `assets/textures/portraits/keeper.png`. From engine 0.9.117 the editor can make such a picture from your own character: `MkEditor --project <folder> --portrait models/characters/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. Make the file `assets/dialogue/shrine.dialogue`:
+**The keeper.** Save a picture of the keeper, such as {download}`this one <../_static/tutorial/keeper.png>` (Seed-san by VirtualCast, Inc.), as `assets/textures/portraits/keeper.png`. From engine 0.9.117 the editor can make such a picture from your own character: `MkEditor --project <folder> --portrait models/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. Make the file `assets/dialogue/shrine.dialogue`:
 
 ```text
 @format dialogue 1

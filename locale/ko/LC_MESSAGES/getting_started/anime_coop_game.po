@@ -1,6 +1,7 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
-# This file is distributed under the same license as the MealKit Engine package.
+# This file is distributed under the same license as the MealKit Engine
+# package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
 #
 #, fuzzy
@@ -8,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit Engine 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 05:34+0000\n"
+"POT-Creation-Date: 2027-01-02 06:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -35,11 +36,11 @@ msgid "You need:"
 msgstr "필요한 것:"
 
 #, python-brace-format
-msgid "MealKit **0.9.112 or newer** ({doc}`installing`; if MkManager does not list it yet, tick **Settings > Get preview versions**)."
-msgstr "MealKit **0.9.112 이상** ({doc}`installing`. MkManager에 아직 보이지 않으면 **설정 > 미리 보기 버전 받기**를 켠다)."
+msgid "MealKit **0.9.123 or newer** ({doc}`installing`; if MkManager does not list it yet, tick **Settings > Get preview versions**)."
+msgstr "MealKit **0.9.123 이상** ({doc}`installing`. MkManager에 아직 보이지 않으면 **설정 > 미리 보기 버전 받기**를 켠다)."
 
-msgid "The tool **MkRender** (MkManager, **Tools** tab)."
-msgstr "도구 **MkRender** (MkManager의 **도구** 탭)."
+msgid "The tool **MkRender**, 0.74.0 or newer (MkManager, **Tools** tab)."
+msgstr "도구 **MkRender** 0.74.0 이상 (MkManager의 **도구** 탭)."
 
 #, python-brace-format
 msgid "A text editor. Visual Studio Code is a good one ({doc}`workflow`)."
@@ -69,56 +70,27 @@ msgstr "아래의 모든 파일은 프로젝트 폴더에 넣는다. `assets/gam
 msgid "2. Put in your anime character"
 msgstr "2. 애니메이션 캐릭터 넣기"
 
+msgid "Download [Seed-san.vrm](https://github.com/vrm-c/vrm-specification/raw/master/samples/Seed-san/vrm/Seed-san.vrm). A character made in VRoid Studio works the same way."
+msgstr "[Seed-san.vrm](https://github.com/vrm-c/vrm-specification/raw/master/samples/Seed-san/vrm/Seed-san.vrm)을 내려받는다. VRoid Studio에서 만든 캐릭터도 같은 방법으로 쓴다."
+
+msgid "Open **Tools > MkRender** and drop the file from your file manager onto the **Assets** window."
+msgstr "**도구 > MkRender**를 열고 파일 탐색기에서 이 파일을 **에셋** 창으로 끌어다 놓는다."
+
+msgid "The window **Character Setup** opens. **In the game it is** says **Player model**, so leave everything as it is and press **Set up**."
+msgstr "**캐릭터 설정** 창이 열린다. **게임에서의 역할**이 **플레이어 모델**로 되어 있으니 모두 그대로 두고 **설정하기**를 누른다."
+
+msgid "Press `Ctrl+S`, because the scene's light has changed too."
+msgstr "씬의 빛도 바뀌었으니 `Ctrl+S`를 누른다."
+
 #, python-brace-format
-msgid "Download [Seed-san.vrm](https://github.com/vrm-c/vrm-specification/raw/master/samples/Seed-san/vrm/Seed-san.vrm) and copy it to `assets/models/characters/`. A character made in VRoid Studio works the same way ({ref}`VRM avatars <vrm-avatars>`)."
-msgstr "[Seed-san.vrm](https://github.com/vrm-c/vrm-specification/raw/master/samples/Seed-san/vrm/Seed-san.vrm)을 내려받아 `assets/models/characters/`에 복사한다. VRoid Studio에서 만든 캐릭터도 같은 방법으로 쓴다 ({ref}`VRM 아바타 <vrm-avatars>`)."
+msgid "An avatar has a body but no movements. Character Setup has given it those of the sample's figures, fitted to its skeleton, and it keeps the toon look and the swinging hair its author made. The list in the window says what was done. Under **Needs your hand** it mentions that Seed-san is a little shorter than the sample's hero, which doesn't matter here ({ref}`Character Setup <character-setup>`)."
+msgstr "아바타에는 몸은 있지만 동작이 없다. 캐릭터 설정이 샘플 인형들의 동작을 아바타의 골격에 맞춰 넣었고, 제작자가 만든 툰 룩과 흔들리는 머리카락은 그대로 남는다. 한 일은 창의 목록에 나온다. **직접 해야 할 일**에는 Seed-san이 샘플의 주인공보다 키가 조금 작다고 나오는데, 여기서는 문제가 되지 않는다 ({ref}`캐릭터 설정 <character-setup>`)."
 
-msgid "An avatar has a body but no movements. Borrow the ones of the sample's figure: make a new file `assets/models/characters/Seed-san.vrm.import` with these two lines."
-msgstr "아바타에는 몸은 있지만 동작이 없다. 예제 인형의 동작을 빌려 온다. `assets/models/characters/Seed-san.vrm.import` 파일을 새로 만들고 아래 두 줄을 적는다."
+msgid "Your enemies are the sample's grey figures. Make them purple so they look like shadows: in `assets/view.tuning`, replace the line that starts with `pawn.aiColor`:"
+msgstr "적은 샘플의 회색 인형이다. 그림자처럼 보이게 보라색으로 바꾼다. `assets/view.tuning`에서 `pawn.aiColor`로 시작하는 줄을 아래처럼 바꾼다."
 
-msgid ""
-"@format import 1\n"
-"animations models/characters/rig_figure.glb\n"
-msgstr ""
-"@format import 1\n"
-"animations models/characters/rig_figure.glb\n"
-
-msgid "The engine fits the movements to your character's skeleton when it loads it. Now tell the game to use the character. In `assets/view.tuning`, add these two lines under `pawn.bodySize`. The second one is empty on purpose: it switches off the sample's own hero."
-msgstr "엔진은 캐릭터를 불러올 때 동작을 그 뼈대에 맞춰 준다. 이제 게임이 이 캐릭터를 쓰게 한다. `assets/view.tuning`의 `pawn.bodySize` 줄 아래에 이 두 줄을 더한다. 둘째 줄을 비워 둔 것은 일부러다. 예제에 들어 있는 주인공 모델을 끈다."
-
-msgid ""
-"pawn.model models/characters/Seed-san.vrm\n"
-"pawn.playerModel\n"
-msgstr ""
-"pawn.model models/characters/Seed-san.vrm\n"
-"pawn.playerModel\n"
-
-msgid "The sample's characters fall over like rag dolls, which needs its own hero model. Let yours walk upright: in `assets/tables/bodies.table`, change all three `movement Ragdoll` lines to `movement Capsule`."
-msgstr "예제의 캐릭터는 봉제 인형처럼 쓰러지는데, 그러려면 전용 주인공 모델이 필요하다. 내 캐릭터는 똑바로 서서 걷게 하자. `assets/tables/bodies.table`에서 `movement Ragdoll` 세 줄을 모두 `movement Capsule`로 바꾼다."
-
-msgid "The sample also tints each character with its player's color, which would paint your avatar solid blue or red. Still in `assets/view.tuning`, change the colors to light ones, and make the chasers purple so they look like shadows. Replace the lines that start with `playerColors` and `pawn.aiColor`:"
-msgstr "예제는 캐릭터마다 플레이어 색을 입히기 때문에 아바타가 온통 파랗거나 빨갛게 된다. `assets/view.tuning`에서 색을 밝게 바꾸고, 추격자는 그림자처럼 보이게 보라색으로 한다. `playerColors`와 `pawn.aiColor`로 시작하는 줄을 아래로 바꾼다."
-
-msgid ""
-"pawn.aiColor #6A4A9C\n"
-"playerColors[0] #FFFFFF\n"
-"playerColors[1] #FFD6D6\n"
-"playerColors[2] #D6FFD9\n"
-"playerColors[3] #FFF3C4\n"
-"playerColors[4] #EBD9FF\n"
-"playerColors[5] #FFD9EC\n"
-"playerColors[6] #CFF7F1\n"
-"playerColors[7] #FFE0C7\n"
-msgstr ""
-"pawn.aiColor #6A4A9C\n"
-"playerColors[0] #FFFFFF\n"
-"playerColors[1] #FFD6D6\n"
-"playerColors[2] #D6FFD9\n"
-"playerColors[3] #FFF3C4\n"
-"playerColors[4] #EBD9FF\n"
-"playerColors[5] #FFD9EC\n"
-"playerColors[6] #CFF7F1\n"
-"playerColors[7] #FFE0C7\n"
+msgid "pawn.aiColor #6A4A9C\n"
+msgstr "pawn.aiColor #6A4A9C\n"
 
 msgid "The editor reads `view.tuning` only when it starts, so close the editor and double-click the project in MkManager again. Press **F5** and start a solo game as before: you are playing as Seed-san."
 msgstr "에디터는 `view.tuning`을 시작할 때만 읽는다. 에디터를 닫고 MkManager에서 프로젝트를 다시 더블클릭한다. **F5**를 누르고 앞에서처럼 혼자 하기로 시작하면 Seed-san으로 플레이한다."
@@ -126,14 +98,17 @@ msgstr "에디터는 `view.tuning`을 시작할 때만 읽는다. 에디터를 �
 msgid "3. Build the shrine"
 msgstr "3. 신사 짓기"
 
-msgid "Open **Tools > MkRender**. It opens the level, `assets/scenes/hills.scene`."
-msgstr "**도구 > MkRender**를 연다. 레벨 `assets/scenes/hills.scene`이 열린다."
+msgid "MkRender still shows the level, `assets/scenes/hills.scene`."
+msgstr "MkRender에는 아직 레벨 `assets/scenes/hills.scene`이 열려 있다."
 
 msgid "![The finished level in MkRender](../_static/tutorial/level.jpg)"
 msgstr "![MkRender에서 본 완성한 레벨](../_static/tutorial/level.jpg)"
 
 msgid "The finished level in MkRender"
 msgstr "MkRender에서 본 완성한 레벨"
+
+msgid "**Clear the old goal.** In the list on the left, select **Goal**, the six **Goal Plank** objects and **Chasers Goal** (hold `Ctrl` while you click) and press `Delete`. Select **Chasers Middle** and, in the **Inspector** on the right, set **Position** to `12`, `4.5`, `14`."
+msgstr "**원래 목표 지점 치우기.** 왼쪽 목록에서 **Goal**, **Goal Plank** 여섯 개, **Chasers Goal**을 고르고(`Ctrl`을 누른 채 클릭) `Delete`를 누른다. **Chasers Middle**을 고르고 오른쪽 **인스펙터**에서 **위치**를 `12`, `4.5`, `14`로 한다."
 
 msgid "**Make the first zone.** A zone is an invisible box that notices when a player walks in."
 msgstr "**첫 구역 만들기.** 구역은 플레이어가 들어오면 알아채는 보이지 않는 상자다."
@@ -612,8 +587,8 @@ msgid "`matchflow` runs the rounds, `dialogue` the conversations, `quest` the li
 msgstr "`matchflow`는 라운드를, `dialogue`는 대화를, `quest`는 할 일 목록을, `objects.trigger`는 구역을 맡는다. 이 파일은 {doc}`../manual/composing_a_game`에서 설명한다."
 
 #, python-brace-format
-msgid "**The keeper.** Save a picture of the keeper, such as {download}`this one <../_static/tutorial/keeper.png>` (Seed-san by VirtualCast, Inc.), as `assets/textures/portraits/keeper.png`. From engine 0.9.117 the editor can make such a picture from your own character: `MkEditor --project <folder> --portrait models/characters/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. Make the file `assets/dialogue/shrine.dialogue`:"
-msgstr "**신사지기.** {download}`이 그림 <../_static/tutorial/keeper.png>`(VirtualCast, Inc.의 Seed-san) 같은 신사지기 그림을 `assets/textures/portraits/keeper.png`로 저장한다. 엔진 0.9.117부터는 에디터로 내 캐릭터의 그림을 만들 수 있다: `MkEditor --project <folder> --portrait models/characters/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. `assets/dialogue/shrine.dialogue` 파일을 만든다."
+msgid "**The keeper.** Save a picture of the keeper, such as {download}`this one <../_static/tutorial/keeper.png>` (Seed-san by VirtualCast, Inc.), as `assets/textures/portraits/keeper.png`. From engine 0.9.117 the editor can make such a picture from your own character: `MkEditor --project <folder> --portrait models/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. Make the file `assets/dialogue/shrine.dialogue`:"
+msgstr "**신사지기.** {download}`이 그림 <../_static/tutorial/keeper.png>`(VirtualCast, Inc.의 Seed-san) 같은 신사지기 그림을 `assets/textures/portraits/keeper.png`로 저장한다. 엔진 0.9.117부터는 에디터로 내 캐릭터의 그림을 만들 수 있다: `MkEditor --project <folder> --portrait models/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. `assets/dialogue/shrine.dialogue` 파일을 만든다."
 
 msgid ""
 "@format dialogue 1\n"
@@ -848,6 +823,9 @@ msgstr "![등불, 퀘스트 목록, 선택지](../_static/tutorial/lantern.jpg)"
 msgid "A lantern, the quest list and a choice"
 msgstr "등불, 퀘스트 목록, 선택지"
 
+msgid "You can change the tables, `game.compose`, the dialogue and the quests while you play alone: save, and the running game takes them. If a file has a mistake, a message names the line and the game keeps the old one. `view.tuning` is different: the editor reads it when it starts."
+msgstr "혼자 플레이하는 동안에도 표, `game.compose`, 대화, 퀘스트를 고칠 수 있다. 저장하면 실행 중인 게임이 받아들인다. 파일에 실수가 있으면 몇 번째 줄인지 알려 주고 이전 내용을 계속 쓴다. `view.tuning`은 다르다. 에디터가 시작할 때 읽는다."
+
 msgid "The console warns that the scene has no goal area. That is fine: your rules end the round."
 msgstr "콘솔에는 씬에 목표 영역이 없다는 경고가 나온다. 괜찮다. 작성한 규칙이 라운드를 끝낸다."
 
@@ -902,10 +880,4 @@ msgstr "MkRender로 나만의 언덕을 만들고({doc}`../manual/scene_editor`)
 #, python-brace-format
 msgid "Add a rule of your own in code ({doc}`first_gameplay`)."
 msgstr "코드로 나만의 규칙을 더해 본다 ({doc}`first_gameplay`)."
-
-msgid "You can change the tables, `game.compose`, the dialogue and the quests while you play alone: save, and the running game takes them. If a file has a mistake, a message names the line and the game keeps the old one. `view.tuning` is different: the editor reads it when it starts."
-msgstr "혼자 플레이하는 동안에도 표, `game.compose`, 대화, 퀘스트를 고칠 수 있다. 저장하면 실행 중인 게임이 받아들인다. 파일에 실수가 있으면 몇 번째 줄인지 알려 주고 이전 내용을 계속 쓴다. `view.tuning`은 다르다. 에디터가 시작할 때 읽는다."
-
-msgid "**Clear the old goal.** In the list on the left, select **Goal**, the six **Goal Plank** objects and **Chasers Goal** (hold `Ctrl` while you click) and press `Delete`. Select **Chasers Middle** and, in the **Inspector** on the right, set **Position** to `12`, `4.5`, `14`."
-msgstr "**원래 목표 지점 치우기.** 왼쪽 목록에서 **Goal**, **Goal Plank** 여섯 개, **Chasers Goal**을 고르고(`Ctrl`을 누른 채 클릭) `Delete`를 누른다. **Chasers Middle**을 고르고 오른쪽 **인스펙터**에서 **위치**를 `12`, `4.5`, `14`로 한다."
 

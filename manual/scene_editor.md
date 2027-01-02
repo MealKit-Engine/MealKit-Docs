@@ -201,8 +201,41 @@ A scatter layer paints thousands of copies of one model, such as grass, rocks or
 - **Add**: **Add > Scatter layer**, then **New instance file** in the inspector. Set its **Model**, **Density** and size range.
 - **Paint**: with the layer selected, click **Paint** in the inspector and drag with the left mouse button. Copies land on whatever is below. Hold Shift (or click **Erase**) to remove them. Each stroke is one undo step.
 - The copies are saved to `assets/terrain/<scene>_<id>.scatter` when you save the scene. Make one layer per model.
-
 - **Limit slope** and **Limit height** keep new copies on ground within those ranges; the readout beside the cursor shows what is under the brush. **Sink** pushes new copies a little into the ground so they don't float on slopes. They always stand upright.
+
+### Placement rules
+
+Placement rules fill a level for you: "trees on gentle slopes, none near paths". They belong to a scatter layer and use its **Model**, **Density** and size range.
+
+1. Add a scatter layer (**Add > Scatter layer**) and choose its **Model** under **Fields**.
+2. Click **Fill by rules** in the inspector. The usual rules are already on: terrain only, slopes up to 30 degrees, and some distance to paths, objects, water and spawn points.
+3. Click **Place**. From then on, every change of a rule places again at once (**Update live**), as one undo step. The line below the buttons says how many were placed and which rules turned spots down.
+
+**Place as** decides what the copies are:
+
+- **Looks only**: copies in the scatter layer, for grass and flowers. Players walk through them. Up to 100,000 in a layer.
+- **Solid objects (collide)** or **Decoration objects**: each one is an object of the scene, in the folder `Placed by rules/<layer>`, for trees and rocks. You can select and move them. Up to 2,000 in a layer.
+
+| Rule | What it does |
+|---|---|
+| **Only on terrain** | Off: also on floors, roofs and other objects |
+| **Only inside** | Only inside a closed path or an area box. Draw a path around a wood and choose it |
+| **Slope**, **Height** | Only on ground this steep, or between these world heights |
+| **Only on layer**, **Not on layer** | Where a ground layer is painted on the terrain, or where it isn't, such as a painted dirt road |
+| **Path distance**, **Object distance**, **Spawn distance** | This far from every path object, from walls and other objects, and from spawn points |
+| **Near paths** | Only this close to a path, for bushes and lamps along a road |
+| **Above water** | Inside a water box, only on ground this much higher than the surface |
+| **Layer distance** | This far from what the scatter layers above this one in the Hierarchy hold |
+| **In groups** | Groups with open ground between them |
+| **Variation** | Another number gives another arrangement |
+
+**Your own changes stay.** When the rules run again, whatever you painted, moved, turned or colored stays as it is, and spots you erased or moved something away from stay empty. **Fill emptied spots** lets the rules use those again. **Take away** removes only what the rules placed.
+
+**The same rules give the same result.** Where things go depends only on the rules and the scene, so after you move a road, only the things near it change. After you changed the terrain or moved paths and buildings, run **Edit > Run all placement rules**.
+
+What the rules placed last is kept in `assets/terrain/<scene>_<id>_placed.scatter`. Commit it together with the scene: without it, everything counts as placed by hand. During a co-edit session a layer's rules can run again, but not for the first time, and **Update live** is off.
+
+This needs MkRender 0.72.0 or newer. A game with a scene module older than 0.13.0 plays such a scene the same, but logs a warning about the unknown fields `rules` and `placed`.
 
 ## Sprites
 
@@ -285,15 +318,24 @@ The **Environment** window edits the open scene's sun, sky, fog, sky HDRI and po
 
 ## Global illumination
 
-Light bounces: a red wall tints the floor beside it, and a corner the sun does not reach still gets some light. Without a volume, shaded surfaces only get the light of the sky.
+Light bounces: a red wall tints the floor beside it, and a corner the sun does not reach still gets some light. Without the features on this page, shaded surfaces only get the light of the sky, also inside a closed room.
+
+**Everywhere, without placing anything**: turn on **View > Project Settings > Dynamic global illumination**. It works around the camera wherever it goes, with the Pbr and Toon lighting models.
+
+- It follows lamps, the sun, doors and other moving objects with a short delay. Characters, water and see-through things are lit by it but do not pass light on.
+- **Dynamic light reach (m)**: how far from the camera it works. Shorter is finer. 48 fits most levels, 24 suits small rooms. Beyond it, surfaces get the light of the sky.
+- Give rooms walls and a ceiling with some thickness, 20 cm or more. Light can come through thinner ones.
+- It costs graphics card time while something moves, little in a still scene, and works only at the **High** quality level, not in browsers.
+
+**In one box**: for a single room or yard, a volume is enough and costs less. The dynamic one takes its place when both are on.
 
 - **Add > Global illumination volume**, then scale the box over the room or yard that needs it. Turning the box has no effect.
 - **Strength**: how strong the bounced light is. 1 is natural.
-- The box holds a fixed grid of 8 x 4 x 8 measuring points, so a small box is more exact than a large one. Walls thinner than the distance between two points let a little light through.
+- The box holds a fixed grid of 8 x 6 x 8 measuring points, so a small box is more exact than a large one.
 - One volume is lit at a time: the smallest one the camera is inside, or else the nearest. On entering another one, its light fades in over about half a second.
 - It follows moving objects and lights with a short delay. It costs graphics card time while something moves and works only at the **High** quality level.
 
-**Without a volume**: **View > Project Settings > Screen space global illumination** lets everything lit on screen color its surroundings. Nothing has to be placed and small details bounce light too, but only what is in the picture counts: turn the camera away from a red wall and its tint goes. It works with the Pbr lighting model at the **High** quality level, not in browsers, and is one of the most costly effects. Both can be on together.
+**From the picture itself**: **View > Project Settings > Screen space global illumination** lets everything lit on screen color its surroundings. Nothing has to be placed and small details bounce light too, but only what is in the picture counts: turn the camera away from a red wall and its tint goes. It works with the Pbr lighting model at the **High** quality level, not in browsers, and is one of the most costly effects. It can be on together with either of the others.
 
 The scene view shows it while the game look is on. Games that call `render::applyPostAreas` (see **Post areas**) need no other code.
 
@@ -347,7 +389,6 @@ To see how a state plays, choose **State preview**, then a state file and a stat
 
 Open **Bones** to see which joint of the model is its hips, left upper arm and so on, and which joint of an animation file moves it. Pick another joint if one was not recognized ({doc}`assets`).
 
-
 To see a character holding something, open **Hold a model at a joint** below the timeline, then pick a joint (a humanoid's are also listed by body part, such as `rightHand`) and a model, and play or drag along the ruler. Drag the handle in the view to place it, with **Move** or **Rotate** (or the W and E keys), or type numbers under **Offset** and **Rotation**. Type a name and press **Save attach point** to keep the joint, offset and rotation in the model's `.import` file. Changes to a saved point are then saved at once, and **Undo import change** takes the last one back. Game code asks for the point by name and places things there with `asset::attachPlace`. The model held in the window is only a preview until you press **Hold it in the game**.
 
 **Hold it in the game** makes the character hold the model in the game and in scenes too, without game code. It saves the attach point if you haven't, and a `hold` line in the model's `.import` file. Each held model is listed below, where you can change the model and its attach point, and choose the events that show and hide it under **Starts on event** and **Ends on event**: without them it is always held. Take out the line with **Remove**.
@@ -369,15 +410,28 @@ To change the transitions, pick a state or one of its arrows. On the right, choo
 
 ## Cutscenes
 
-**View > Cutscene** shows the project's cutscene files (`assets/cutscenes/<name>.cutscene`). **New cutscene** makes one: give it a name and press **Create** to key the camera here, or first pick a glTF with an animated camera (best kept in `assets/models/cutscenes`) and, if the file has several, the animation. The view becomes the cutscene's camera: press **Play** or drag along the ruler. Turn off **Look through the camera**, or fly the view with the mouse, to go back to your own camera.
+**View > Cutscene** is a timeline for everything in a cutscene: the camera, characters, objects of the scene, sounds, voice, effects, subtitles and events. It edits the project's cutscene files (`assets/cutscenes/<name>.cutscene`, all lines in {doc}`assets`), and the game plays them without code for what is on them.
 
-Events are changed on the track like in the Animation window, at a time in seconds. **Clip** picks the camera animation, and **Blend in** and **Blend out** set how long the game takes to move to and from its own camera. A change is written to the file at once, and **Undo cutscene change** takes it back.
+![The Cutscene window](../_static/cutscene-timeline.png)
 
-A camera made here has a track of keys under the events. The first key is the view as it was when you created the cutscene. To add one, fly the view to where the camera should be, click the time on the ruler and press **Key from view**. A key at the same time is replaced. Click a key to look at it, drag it to another time, or press **Remove key**. **Smooth** moves the camera along curves through the keys instead of straight lines, and **Field of view** is the same for the whole cutscene. The keys are saved in `assets/models/cutscenes/<name>.gltf`.
+**New cutscene** makes one: give it a name and press **Create** to key the camera here. Or first pick **No camera** (the game's own camera goes on), or a glTF with an animated camera (best kept in `assets/models/cutscenes`) and, if the file has several, the animation. Press **Play** or drag along the ruler to see it in the view. Turn off **Look through the camera**, or fly the view with the mouse, to go back to your own camera.
+
+**Adding something**: put the line where it should happen, then press **Add**. Or double-click a row at the time you want, or drag a model from **Assets** onto the timeline.
+
+- **Character or model** puts a model in the middle of the view that only this cutscene shows. Move it with the usual arrows in the view: each move writes a key at the shown time. Go on in time and move it again, and it walks there; the line in the view shows its way.
+- **Object of the scene** takes one that is already in the level, to move it, hide it or animate it. At the end it is back in its place.
+- Under each one are its rows: **Animation** (from there until the next one; drag the border), **Face** (expressions and shape keys) and **Shown**. Double-click a name to fly to it.
+- **Sound**, **Voice**, **Effect**, **Subtitle** and **Event** have a row each. A sound, voice line or effect can come from a character or object. A subtitle can have a speaker, whose mouth then moves.
+
+Drag an item to another time, drag the end of one that has a length, press `Delete` to remove it and `Ctrl+D` to copy it to the shown time. Everything about the chosen item is on the right. Ctrl+wheel zooms the timeline and Shift+wheel moves along it. A change is written to the file at once; **Undo** or `Ctrl+Z` takes it back.
+
+**Cutscene settings** on the right has **Clip**, **Blend in** and **Blend out** (how long the game takes to move to and from its own camera), the length, whether players can move meanwhile and whether their characters are hidden. The preview names sounds and effects at their places; press **Play in the editor** to hear and see them.
+
+A camera made here has keys on its row. The first key is the view as it was when you created the cutscene. To add one, fly the view to where the camera should be, click the time on the ruler and press **Key from view**. A key at the same time is replaced. Click a key to look at it, drag it to another time, or remove it. **Smooth** moves the camera along curves through the keys instead of straight lines, and **Field of view** is the same for the whole cutscene. The keys are saved in `assets/models/cutscenes/<name>.gltf`.
 
 A camera can also be animated in a 3D tool such as Blender and exported as glTF. Its keys are changed there.
 
-A cutscene plays when the game asks for it. In the sample games and projects copied from them, a flow row does that without code: turn the system on in `assets/game.compose` (`use camrig.cutscene` under `kind Match`, and `camrig.cutscene` before `flow` in `order`), then add a row with `run camrig.cutscene.play` and `with <name>`. The empty project templates have no flow rows, so there the game's own code plays it.
+A cutscene plays when the game asks for it. In the sample games and projects copied from them, a flow row does that without code: turn the system on in `assets/game.compose` (`use camrig.cutscene` under `kind Match`, and `camrig.cutscene` before `flow` in `order`), then add a row with `run camrig.cutscene.play` and `with <name>`. The empty project templates have no flow rows, so there the game's own code plays it. In multiplayer such a row starts it on the same tick for everyone.
 
 ## Project Settings
 
@@ -396,6 +450,24 @@ The **Assets** window lists models, prefabs, images and scenes, with pictures of
 Drag a file into the viewport to place it on the surface under the mouse; right-click it for **Find uses in this scene**. Files are grouped by folder; a search shows one flat list.
 
 Right-click a folder or the empty part of the list to make a new folder, and drag an asset onto a folder name to move it; every place that names it is updated. **Delete** lists the places that use the asset and then moves it to the project's `build/trash` folder without erasing it. **Edit > Undo asset delete** brings back the most recently deleted one.
+
+(character-setup)=
+## Character Setup
+
+Drop a character into MkRender, for example a `.vrm` avatar from VRoid Studio, and the **Character Setup** window opens. It also opens by right-clicking a model with a skeleton in the **Assets** window and choosing **Set up as a character...**. Press **Set up** and the character gets:
+
+- **Animations**: when the file has none of its own, those of the project's figures and of `models/animations/starter_clips.glb`, fitted to its skeleton ({doc}`assets`).
+- **The toon look**: what an avatar brings is used as it is. Painted materials without one become toon materials, and the start scene gets the **Anime look** if it still has the light of a new project.
+- **Hair and clothes that swing**, a face that blinks, and a standing capsule as its **collision** shape, without the spread arms.
+- **A place in the game**: **In the game it is** lists the model settings of your project's `.tuning` files, such as **Player model**. Choose **Nobody yet (only for scenes)** to leave the game as it is.
+
+**The height of the game's body** makes what the character bumps into things with as tall as the character. This changes the rules of the game, so recordings made before no longer play: switch it off to keep them. In a game where players and other characters share that height, such as **Co-op third person**, it stays as it is and the list tells you.
+
+Afterwards the window lists what was done and, under **Needs your hand**, what you have to look at yourself, such as a bone that wasn't recognized, a missing texture or a body of another height. **Undo setup** puts the changed files back, except those you changed since.
+
+The setup writes the model's `.import` file and your `.tuning` files, which you can go on editing. It writes no code, so a game whose code doesn't draw characters from a model setting needs that first. The templates **Empty** and **Rules in Luau** and the samples **Arena** and **Co-op third person** do. Racing has cars instead.
+
+The window also says what a `.vrm` file states about its license: whom to credit, and whether it forbids commercial use or passing it on.
 
 ## Checking the whole project
 
@@ -461,6 +533,7 @@ In the Stats window, **RenderDoc capture** takes a frame when MkRender was start
 | `--check-prefabs <project>` | List broken links to prefabs and placed scenes, and scenes and prefabs that are behind. The exit code is 1 if there are any |
 | `--update-prefabs <project>` | Bring those scenes and prefabs up to date without a window |
 | `--merge <base> <ours> <theirs>` | Merge two people's changes to a scene into the second file (above) |
+| `--setup-character <model>` | Character Setup without a window, for the project of `--project`. A file from outside is copied into it first. `--character-slot <setting>` names the place in the game (`none`: no place) and `--dry-run` only lists what would be done. The exit code is 1 if it failed |
 | `--check-terrain <png\|scatter>` | The same for a heightmap or scatter file |
 | `--bake-probes`, `--grading-capture` | Bake every probe / save the grading capture once the scene is open |
 | `--editor-play` | Ask the running editor to play the scene once it is found |
