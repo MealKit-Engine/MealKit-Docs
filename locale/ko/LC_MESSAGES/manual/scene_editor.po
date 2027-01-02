@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 05:48+0000\n"
+"POT-Creation-Date: 2027-01-02 05:56+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -530,6 +530,105 @@ msgstr "복사본은 씬을 저장할 때 `assets/terrain/<씬>_<id>.scatter`에
 msgid "**Limit slope** and **Limit height** keep new copies on ground within those ranges; the readout beside the cursor shows what is under the brush. **Sink** pushes new copies a little into the ground so they don't float on slopes. They always stand upright."
 msgstr "**Limit slope**와 **Limit height**는 정한 범위의 땅에만 새 복사본을 놓는다. 커서 옆 표시에 브러시 아래의 값이 나온다. **Sink**는 새 복사본을 땅에 조금 묻어 비탈에서 뜨지 않게 한다. 복사본은 항상 똑바로 선다."
 
+msgid "Placement rules"
+msgstr "배치 규칙"
+
+msgid "Placement rules fill a level for you: \"trees on gentle slopes, none near paths\". They belong to a scatter layer and use its **Model**, **Density** and size range."
+msgstr "배치 규칙은 \"완만한 경사에는 나무, 경로 근처에는 없음\" 같은 규칙으로 레벨을 채워 줘요. 흩뿌리기 레이어에 딸려 있고, 그 레이어의 **모델**, **밀도**, 크기 범위를 써요."
+
+msgid "Add a scatter layer (**Add > Scatter layer**) and choose its **Model** under **Fields**."
+msgstr "흩뿌리기 레이어를 추가하고(**추가 > 흩뿌리기 레이어**) **필드**에서 **모델**을 고르세요."
+
+msgid "Click **Fill by rules** in the inspector. The usual rules are already on: terrain only, slopes up to 30 degrees, and some distance to paths, objects, water and spawn points."
+msgstr "인스펙터에서 **규칙으로 채우기**를 누르세요. 흔히 쓰는 규칙은 이미 켜져 있어요. 지형에만, 경사 30도까지, 그리고 경로, 오브젝트, 물, 스폰 지점에서 조금 떨어지게 놓아요."
+
+msgid "Click **Place**. From then on, every change of a rule places again at once (**Update live**), as one undo step. The line below the buttons says how many were placed and which rules turned spots down."
+msgstr "**놓기**를 누르세요. 그 뒤로는 규칙을 바꿀 때마다 바로 다시 놓고(**바로 반영**), 되돌리기 한 번으로 함께 취소돼요. 버튼 아래 줄에 몇 개를 놓았는지, 어떤 규칙 때문에 놓지 않은 자리가 있는지 나와요."
+
+msgid "**Place as** decides what the copies are:"
+msgstr "**놓는 방식**은 무엇으로 놓을지 정해요."
+
+msgid "**Looks only**: copies in the scatter layer, for grass and flowers. Players walk through them. Up to 100,000 in a layer."
+msgstr "**보이기만**: 흩뿌리기 레이어의 복사본이에요. 풀과 꽃에 좋아요. 플레이어가 지나갈 수 있어요. 레이어 하나에 100,000개까지예요."
+
+msgid "**Solid objects (collide)** or **Decoration objects**: each one is an object of the scene, in the folder `Placed by rules/<layer>`, for trees and rocks. You can select and move them. Up to 2,000 in a layer."
+msgstr "**단단한 오브젝트 (충돌)** 또는 **장식 오브젝트**: 하나하나가 씬의 오브젝트이고 `Placed by rules/<레이어>` 폴더에 들어가요. 나무와 바위에 좋아요. 고르고 옮길 수 있어요. 레이어 하나에 2,000개까지예요."
+
+msgid "Rule"
+msgstr "규칙"
+
+msgid "**Only on terrain**"
+msgstr "**지형에만**"
+
+msgid "Off: also on floors, roofs and other objects"
+msgstr "끄면 바닥, 지붕, 다른 오브젝트 위에도 놓아요"
+
+msgid "**Only inside**"
+msgstr "**안쪽에만**"
+
+msgid "Only inside a closed path or an area box. Draw a path around a wood and choose it"
+msgstr "닫힌 경로나 영역 상자 안에만 놓아요. 숲 둘레에 경로를 그리고 고르세요"
+
+msgid "**Slope**, **Height**"
+msgstr "**경사**, **높이**"
+
+msgid "Only on ground this steep, or between these world heights"
+msgstr "이만큼 기울어진 땅이나 이 월드 높이 사이에만 놓아요"
+
+msgid "**Only on layer**, **Not on layer**"
+msgstr "**이 레이어에만**, **이 레이어 빼고**"
+
+msgid "Where a ground layer is painted on the terrain, or where it isn't, such as a painted dirt road"
+msgstr "지형에 지면 레이어를 칠한 곳에만, 또는 칠하지 않은 곳에만 놓아요. 칠해 둔 흙길을 피할 때 써요"
+
+msgid "**Path distance**, **Object distance**, **Spawn distance**"
+msgstr "**경로와 거리**, **물체와 거리**, **스폰과 거리**"
+
+msgid "This far from every path object, from walls and other objects, and from spawn points"
+msgstr "모든 경로 오브젝트, 벽과 다른 오브젝트, 스폰 지점에서 이만큼 떨어뜨려요"
+
+msgid "**Near paths**"
+msgstr "**경로 근처만**"
+
+msgid "Only this close to a path, for bushes and lamps along a road"
+msgstr "경로에서 이 거리 안에만 놓아요. 길가의 덤불이나 가로등에 좋아요"
+
+msgid "**Above water**"
+msgstr "**물 위로**"
+
+msgid "Inside a water box, only on ground this much higher than the surface"
+msgstr "물 상자 안에서는 수면보다 이만큼 높은 땅에만 놓아요"
+
+msgid "**Layer distance**"
+msgstr "**레이어와 거리**"
+
+msgid "This far from what the scatter layers above this one in the Hierarchy hold"
+msgstr "계층 창에서 이 레이어보다 위에 있는 흩뿌리기 레이어의 물건에서 이만큼 떨어뜨려요"
+
+msgid "**In groups**"
+msgstr "**무리 지어**"
+
+msgid "Groups with open ground between them"
+msgstr "사이사이에 빈 땅을 두고 무리 지어 놓아요"
+
+msgid "**Variation**"
+msgstr "**변형**"
+
+msgid "Another number gives another arrangement"
+msgstr "숫자를 바꾸면 배치가 달라져요"
+
+msgid "**Your own changes stay.** When the rules run again, whatever you painted, moved, turned or colored stays as it is, and spots you erased or moved something away from stay empty. **Fill emptied spots** lets the rules use those again. **Take away** removes only what the rules placed."
+msgstr "**직접 바꾼 것은 그대로예요.** 규칙을 다시 실행해도 직접 칠하거나 옮기거나 돌리거나 색을 바꾼 것은 그대로 남고, 지우거나 옮겨서 비운 자리는 계속 비어 있어요. **비운 곳 채우기**를 누르면 규칙이 그 자리를 다시 써요. **치우기**는 규칙이 놓은 것만 치워요."
+
+msgid "**The same rules give the same result.** Where things go depends only on the rules and the scene, so after you move a road, only the things near it change. After you changed the terrain or moved paths and buildings, run **Edit > Run all placement rules**."
+msgstr "**규칙이 같으면 결과도 같아요.** 놓는 자리는 규칙과 씬에만 달려 있어서, 길을 옮기면 그 근처만 바뀌어요. 지형을 바꾸거나 경로와 건물을 옮긴 뒤에는 **편집 > 모든 배치 규칙 실행**을 쓰세요."
+
+msgid "What the rules placed last is kept in `assets/terrain/<scene>_<id>_placed.scatter`. Commit it together with the scene: without it, everything counts as placed by hand. During a co-edit session a layer's rules can run again, but not for the first time, and **Update live** is off."
+msgstr "규칙이 마지막으로 놓은 것은 `assets/terrain/<scene>_<id>_placed.scatter`에 적혀 있어요. 씬과 함께 커밋하세요. 이 파일이 없으면 모두 직접 놓은 것으로 여겨요. 공동 편집 중에는 레이어의 규칙을 다시 실행할 수 있지만 처음 실행할 수는 없고, **바로 반영**은 꺼져 있어요."
+
+msgid "This needs MkRender 0.72.0 or newer. A game with a scene module older than 0.13.0 plays such a scene the same, but logs a warning about the unknown fields `rules` and `placed`."
+msgstr "MkRender 0.72.0 이상이 필요해요. 씬 모듈이 0.13.0보다 오래된 게임에서도 이런 씬은 똑같이 플레이되지만, 모르는 필드 `rules`와 `placed`에 대한 경고가 로그에 남아요."
+
 msgid "Sprites"
 msgstr "스프라이트"
 
@@ -696,8 +795,26 @@ msgstr "**Lights 패널**: 씬의 모든 조명을 색, 세기, 거리, 원뿔, 
 msgid "Global illumination"
 msgstr "전역 조명"
 
-msgid "Light bounces: a red wall tints the floor beside it, and a corner the sun does not reach still gets some light. Without a volume, shaded surfaces only get the light of the sky."
-msgstr "빛은 튕긴다. 빨간 벽은 옆 바닥을 물들이고, 해가 닿지 않는 구석에도 빛이 조금 든다. 볼륨이 없으면 그늘진 면은 하늘빛만 받는다."
+msgid "Light bounces: a red wall tints the floor beside it, and a corner the sun does not reach still gets some light. Without the features on this page, shaded surfaces only get the light of the sky, also inside a closed room."
+msgstr "빛은 튕긴다. 빨간 벽은 옆 바닥을 물들이고, 해가 닿지 않는 구석에도 빛이 조금 든다. 이 항목의 기능을 켜지 않으면 그늘진 면은 닫힌 방 안에서도 하늘빛만 받는다."
+
+msgid "**Everywhere, without placing anything**: turn on **View > Project Settings > Dynamic global illumination**. It works around the camera wherever it goes, with the Pbr and Toon lighting models."
+msgstr "**아무것도 놓지 않고 어디서나**: **View > Project Settings > Dynamic global illumination**을 켠다. 카메라가 어디로 가든 그 둘레에서 동작하며, Pbr과 Toon 조명 모델에서 쓸 수 있다."
+
+msgid "It follows lamps, the sun, doors and other moving objects with a short delay. Characters, water and see-through things are lit by it but do not pass light on."
+msgstr "조명, 해, 문처럼 움직이는 것을 조금 늦게 따라간다. 캐릭터, 물, 비치는 물체는 이 빛을 받지만 다른 곳으로 튕기지는 않는다."
+
+msgid "**Dynamic light reach (m)**: how far from the camera it works. Shorter is finer. 48 fits most levels, 24 suits small rooms. Beyond it, surfaces get the light of the sky."
+msgstr "**Dynamic light reach (m)**: 카메라에서 얼마나 멀리까지 동작하는지 정한다. 짧을수록 세밀하다. 대부분의 레벨은 48, 작은 방은 24가 맞다. 그보다 먼 곳은 하늘빛을 받는다."
+
+msgid "Give rooms walls and a ceiling with some thickness, 20 cm or more. Light can come through thinner ones."
+msgstr "방의 벽과 천장은 20cm 이상 두껍게 만든다. 더 얇으면 빛이 새어 들어올 수 있다."
+
+msgid "It costs graphics card time while something moves, little in a still scene, and works only at the **High** quality level, not in browsers."
+msgstr "무언가 움직이는 동안 그래픽 카드 시간을 쓰고, 멈춘 장면에서는 적게 쓴다. **High** 품질에서만 동작하고 브라우저에서는 동작하지 않는다."
+
+msgid "**In one box**: for a single room or yard, a volume is enough and costs less. The dynamic one takes its place when both are on."
+msgstr "**상자 하나에서만**: 방이나 마당 하나라면 볼륨으로 충분하고 비용도 적다. 둘 다 켜면 실시간 전역 조명이 볼륨을 대신한다."
 
 msgid "**Add > Global illumination volume**, then scale the box over the room or yard that needs it. Turning the box has no effect."
 msgstr "**Add > Global illumination volume**으로 추가하고, 필요한 방이나 마당을 덮도록 상자 크기를 맞춘다. 상자를 돌려도 효과는 없다."
@@ -705,8 +822,8 @@ msgstr "**Add > Global illumination volume**으로 추가하고, 필요한 방�
 msgid "**Strength**: how strong the bounced light is. 1 is natural."
 msgstr "**Strength**: 튕긴 빛의 세기. 1이 자연스럽다."
 
-msgid "The box holds a fixed grid of 8 x 4 x 8 measuring points, so a small box is more exact than a large one. Walls thinner than the distance between two points let a little light through."
-msgstr "상자에는 측정점이 8 x 4 x 8개로 정해져 있으므로, 작은 상자가 큰 상자보다 정확하다. 두 점 사이 거리보다 얇은 벽은 빛을 조금 통과시킨다."
+msgid "The box holds a fixed grid of 8 x 6 x 8 measuring points, so a small box is more exact than a large one."
+msgstr "상자에는 측정점이 8 x 6 x 8개로 정해져 있으므로, 작은 상자가 큰 상자보다 정확하다."
 
 msgid "One volume is lit at a time: the smallest one the camera is inside, or else the nearest. On entering another one, its light fades in over about half a second."
 msgstr "한 번에 볼륨 하나만 비춘다. 카메라가 들어 있는 가장 작은 것, 없으면 가장 가까운 것이다. 다른 볼륨에 들어가면 그 빛이 약 0.5초에 걸쳐 나타난다."
@@ -714,8 +831,8 @@ msgstr "한 번에 볼륨 하나만 비춘다. 카메라가 들어 있는 가장
 msgid "It follows moving objects and lights with a short delay. It costs graphics card time while something moves and works only at the **High** quality level."
 msgstr "움직이는 물체와 조명을 조금 늦게 따라간다. 무언가 움직이는 동안 그래픽 카드 시간을 쓰고, **High** 품질에서만 작동한다."
 
-msgid "**Without a volume**: **View > Project Settings > Screen space global illumination** lets everything lit on screen color its surroundings. Nothing has to be placed and small details bounce light too, but only what is in the picture counts: turn the camera away from a red wall and its tint goes. It works with the Pbr lighting model at the **High** quality level, not in browsers, and is one of the most costly effects. Both can be on together."
-msgstr "**볼륨 없이**: **View > Project Settings > Screen space global illumination**을 켜면 화면에서 빛을 받은 모든 것이 주변을 자기 색으로 물들인다. 놓을 것이 없고 작은 부분에서도 빛이 반사되지만, 화면에 보이는 것만 계산한다. 붉은 벽이 화면에서 벗어나면 그 색도 사라진다. Pbr 조명 모델과 **High** 품질에서만 동작하고 브라우저에서는 동작하지 않으며, 가장 무거운 효과 가운데 하나다. 볼륨과 함께 켜도 된다."
+msgid "**From the picture itself**: **View > Project Settings > Screen space global illumination** lets everything lit on screen color its surroundings. Nothing has to be placed and small details bounce light too, but only what is in the picture counts: turn the camera away from a red wall and its tint goes. It works with the Pbr lighting model at the **High** quality level, not in browsers, and is one of the most costly effects. It can be on together with either of the others."
+msgstr "**화면에 보이는 것만으로**: **View > Project Settings > Screen space global illumination**을 켜면 화면에서 빛을 받은 모든 것이 주변을 자기 색으로 물들인다. 놓을 것이 없고 작은 부분에서도 빛이 반사되지만, 화면에 보이는 것만 계산한다. 붉은 벽이 화면에서 벗어나면 그 색도 사라진다. Pbr 조명 모델과 **High** 품질에서만 동작하고 브라우저에서는 동작하지 않으며, 가장 무거운 효과 가운데 하나다. 위의 두 방법 가운데 어느 것과도 함께 켤 수 있다."
 
 msgid "The scene view shows it while the game look is on. Games that call `render::applyPostAreas` (see **Post areas**) need no other code."
 msgstr "씬 뷰에서는 게임 모습이 켜져 있을 때 보인다. `render::applyPostAreas`를 부르는 게임(**Post areas** 참고)은 다른 코드가 필요 없다."
@@ -852,20 +969,48 @@ msgstr "전환을 바꾸려면 상태나 그 화살표를 고른다. 오른쪽�
 msgid "Cutscenes"
 msgstr "컷신"
 
-msgid "**View > Cutscene** shows the project's cutscene files (`assets/cutscenes/<name>.cutscene`). **New cutscene** makes one: give it a name and press **Create** to key the camera here, or first pick a glTF with an animated camera (best kept in `assets/models/cutscenes`) and, if the file has several, the animation. The view becomes the cutscene's camera: press **Play** or drag along the ruler. Turn off **Look through the camera**, or fly the view with the mouse, to go back to your own camera."
-msgstr "**View > Cutscene**은 프로젝트의 컷신 파일(`assets/cutscenes/<name>.cutscene`)을 보여 줍니다. **새 컷신**으로 새로 만듭니다. 이름을 정하고 **만들기**를 누르면 여기서 카메라 키를 찍습니다. 또는 먼저 카메라에 애니메이션이 있는 glTF를 고르고(`assets/models/cutscenes`에 두는 것이 좋습니다), 파일에 애니메이션이 여러 개면 하나를 고릅니다. 화면은 컷신의 카메라가 됩니다. **Play**를 누르거나 눈금자를 따라 끌어 보세요. **Look through the camera**를 끄거나 마우스로 화면을 날아다니면 내 카메라로 돌아옵니다."
+#, python-brace-format
+msgid "**View > Cutscene** is a timeline for everything in a cutscene: the camera, characters, objects of the scene, sounds, voice, effects, subtitles and events. It edits the project's cutscene files (`assets/cutscenes/<name>.cutscene`, all lines in {doc}`assets`), and the game plays them without code for what is on them."
+msgstr "**View > Cutscene**은 컷신에 나오는 모든 것을 다루는 타임라인이에요: 카메라, 캐릭터, 씬의 오브젝트, 소리, 음성, 이펙트, 자막, 이벤트. 프로젝트의 컷신 파일(`assets/cutscenes/<이름>.cutscene`, 모든 줄은 {doc}`assets`)을 고치고, 그 안에 있는 것은 게임이 코드 없이 재생해요."
 
-msgid "Events are changed on the track like in the Animation window, at a time in seconds. **Clip** picks the camera animation, and **Blend in** and **Blend out** set how long the game takes to move to and from its own camera. A change is written to the file at once, and **Undo cutscene change** takes it back."
-msgstr "이벤트는 애니메이션 창처럼 트랙에서 바꾸고, 시간은 초 단위예요. **Clip**에서 카메라 애니메이션을 고르고, **Blend in**과 **Blend out**으로 게임이 자기 카메라에서 옮겨 가고 돌아오는 시간을 정해요. 바꾼 내용은 바로 파일에 쓰이고, **Undo cutscene change**로 되돌려요."
+msgid "![The Cutscene window](../_static/cutscene-timeline.png)"
+msgstr "![컷신 창](../_static/cutscene-timeline.png)"
 
-msgid "A camera made here has a track of keys under the events. The first key is the view as it was when you created the cutscene. To add one, fly the view to where the camera should be, click the time on the ruler and press **Key from view**. A key at the same time is replaced. Click a key to look at it, drag it to another time, or press **Remove key**. **Smooth** moves the camera along curves through the keys instead of straight lines, and **Field of view** is the same for the whole cutscene. The keys are saved in `assets/models/cutscenes/<name>.gltf`."
-msgstr "여기서 만든 카메라는 이벤트 아래에 키 트랙이 있어요. 첫 키는 컷신을 만들 때 보던 화면이에요. 키를 더하려면 카메라를 둘 곳으로 화면을 옮기고, 눈금자에서 시간을 누른 뒤 **보는 화면으로 키 추가**를 누르세요. 같은 시간의 키는 바뀝니다. 키를 누르면 그 모습을 보고, 끌어서 다른 시간으로 옮기고, **키 지우기**로 지워요. **부드럽게**는 직선 대신 키를 지나는 곡선으로 카메라를 움직이고, **시야각**은 컷신 전체에서 같아요. 키는 `assets/models/cutscenes/<name>.gltf`에 저장돼요."
+msgid "The Cutscene window"
+msgstr "컷신 창"
+
+msgid "**New cutscene** makes one: give it a name and press **Create** to key the camera here. Or first pick **No camera** (the game's own camera goes on), or a glTF with an animated camera (best kept in `assets/models/cutscenes`) and, if the file has several, the animation. Press **Play** or drag along the ruler to see it in the view. Turn off **Look through the camera**, or fly the view with the mouse, to go back to your own camera."
+msgstr "**New cutscene**으로 하나 만들어요: 이름을 적고 **Create**를 누르면 여기서 카메라 키를 찍어요. 그 전에 **No camera**(게임 카메라가 그대로 가요)를 고르거나, 움직이는 카메라가 든 glTF(`assets/models/cutscenes`에 두는 게 좋아요)와 파일에 여럿이면 애니메이션을 골라도 돼요. **Play**를 누르거나 눈금자를 끌면 뷰에서 볼 수 있어요. **Look through the camera**를 끄거나 마우스로 뷰를 움직이면 내 카메라로 돌아와요."
+
+msgid "**Adding something**: put the line where it should happen, then press **Add**. Or double-click a row at the time you want, or drag a model from **Assets** onto the timeline."
+msgstr "**추가하기**: 일이 일어날 때에 선을 놓고 **Add**를 눌러요. 원하는 시간에서 행을 더블클릭하거나, **Assets**에서 모델을 타임라인으로 끌어도 돼요."
+
+msgid "**Character or model** puts a model in the middle of the view that only this cutscene shows. Move it with the usual arrows in the view: each move writes a key at the shown time. Go on in time and move it again, and it walks there; the line in the view shows its way."
+msgstr "**Character or model**은 이 컷신에만 나오는 모델을 뷰 한가운데에 놓아요. 뷰에서 평소 쓰던 화살표로 옮기면 그때마다 보고 있는 시간에 키가 생겨요. 시간을 앞으로 옮기고 다시 움직이면 그리로 가요. 뷰의 선이 지나갈 길이에요."
+
+msgid "**Object of the scene** takes one that is already in the level, to move it, hide it or animate it. At the end it is back in its place."
+msgstr "**Object of the scene**은 레벨에 이미 있는 것을 가져와 움직이거나 숨기거나 애니메이션을 재생해요. 끝나면 제자리로 돌아가요."
+
+msgid "Under each one are its rows: **Animation** (from there until the next one; drag the border), **Face** (expressions and shape keys) and **Shown**. Double-click a name to fly to it."
+msgstr "각각의 아래에 행이 있어요: **Animation**(다음 것이 나올 때까지예요. 경계를 끌어 바꿔요), **Face**(표정과 셰이프 키), **Shown**(보임). 이름을 더블클릭하면 그쪽으로 날아가요."
+
+msgid "**Sound**, **Voice**, **Effect**, **Subtitle** and **Event** have a row each. A sound, voice line or effect can come from a character or object. A subtitle can have a speaker, whose mouth then moves."
+msgstr "**Sound**, **Voice**, **Effect**, **Subtitle**, **Event**는 행이 하나씩 있어요. 소리, 음성, 이펙트는 캐릭터나 오브젝트에서 나오게 할 수 있어요. 자막에 말하는 이를 정하면 그 캐릭터의 입이 움직여요."
+
+msgid "Drag an item to another time, drag the end of one that has a length, press `Delete` to remove it and `Ctrl+D` to copy it to the shown time. Everything about the chosen item is on the right. Ctrl+wheel zooms the timeline and Shift+wheel moves along it. A change is written to the file at once; **Undo** or `Ctrl+Z` takes it back."
+msgstr "항목을 끌어 시간을 바꾸고, 길이가 있는 것은 끝을 끌어요. `Delete`로 지우고 `Ctrl+D`로 보고 있는 시간에 복사해요. 고른 항목의 모든 값은 오른쪽에 있어요. Ctrl+휠은 타임라인을 확대하고 Shift+휠은 옆으로 옮겨요. 바꾼 내용은 바로 파일에 쓰이고, **Undo**나 `Ctrl+Z`로 되돌려요."
+
+msgid "**Cutscene settings** on the right has **Clip**, **Blend in** and **Blend out** (how long the game takes to move to and from its own camera), the length, whether players can move meanwhile and whether their characters are hidden. The preview names sounds and effects at their places; press **Play in the editor** to hear and see them."
+msgstr "오른쪽의 **Cutscene settings**에는 **Clip**, **Blend in**과 **Blend out**(게임이 자기 카메라에서 옮겨 가고 돌아오는 시간), 길이, 그동안 플레이어가 움직일 수 있는지, 플레이어 캐릭터를 숨길지가 있어요. 미리보기는 소리와 이펙트의 이름을 제자리에 보여 줘요. 듣고 보려면 **Play in the editor**를 눌러요."
+
+msgid "A camera made here has keys on its row. The first key is the view as it was when you created the cutscene. To add one, fly the view to where the camera should be, click the time on the ruler and press **Key from view**. A key at the same time is replaced. Click a key to look at it, drag it to another time, or remove it. **Smooth** moves the camera along curves through the keys instead of straight lines, and **Field of view** is the same for the whole cutscene. The keys are saved in `assets/models/cutscenes/<name>.gltf`."
+msgstr "여기서 만든 카메라는 자기 행에 키가 있어요. 첫 키는 컷신을 만들 때의 뷰예요. 더하려면 카메라가 있을 곳으로 뷰를 옮기고 눈금자에서 시간을 누른 뒤 **Key from view**를 눌러요. 같은 시간의 키는 바뀌어요. 키를 누르면 그 모습을 보고, 끌면 시간이 바뀌고, 지울 수도 있어요. **Smooth**는 카메라를 직선 대신 키를 지나는 곡선으로 움직이고, **Field of view**는 컷신 전체에 하나예요. 키는 `assets/models/cutscenes/<이름>.gltf`에 저장돼요."
 
 msgid "A camera can also be animated in a 3D tool such as Blender and exported as glTF. Its keys are changed there."
 msgstr "Blender 같은 3D 도구에서 애니메이션해 glTF로 내보낸 카메라도 쓸 수 있어요. 그 키는 그 도구에서 바꿔요."
 
-msgid "A cutscene plays when the game asks for it. In the sample games and projects copied from them, a flow row does that without code: turn the system on in `assets/game.compose` (`use camrig.cutscene` under `kind Match`, and `camrig.cutscene` before `flow` in `order`), then add a row with `run camrig.cutscene.play` and `with <name>`. The empty project templates have no flow rows, so there the game's own code plays it."
-msgstr "컷신은 게임이 재생을 요청할 때 나와요. 샘플 게임과 그것을 복사한 프로젝트에서는 코드 없이 흐름 표 행으로 할 수 있어요. `assets/game.compose`에서 시스템을 켜고(`kind Match` 아래 `use camrig.cutscene`, `order`에서 `flow` 앞에 `camrig.cutscene`), `run camrig.cutscene.play`와 `with <name>`이 있는 행을 더해요. 빈 프로젝트 템플릿에는 흐름 표 행이 없으니 게임 코드에서 재생해요."
+msgid "A cutscene plays when the game asks for it. In the sample games and projects copied from them, a flow row does that without code: turn the system on in `assets/game.compose` (`use camrig.cutscene` under `kind Match`, and `camrig.cutscene` before `flow` in `order`), then add a row with `run camrig.cutscene.play` and `with <name>`. The empty project templates have no flow rows, so there the game's own code plays it. In multiplayer such a row starts it on the same tick for everyone."
+msgstr "컷신은 게임이 재생을 요청할 때 나와요. 샘플 게임과 그것을 복사한 프로젝트에서는 코드 없이 흐름 표 행으로 할 수 있어요. `assets/game.compose`에서 시스템을 켜고(`kind Match` 아래 `use camrig.cutscene`, `order`에서 `flow` 앞에 `camrig.cutscene`), `run camrig.cutscene.play`와 `with <name>`이 있는 행을 더해요. 빈 프로젝트 템플릿에는 흐름 표 행이 없으니 게임 코드에서 재생해요. 멀티플레이에서는 그런 행이 모두에게 같은 틱에 컷신을 시작해요."
 
 msgid "Project Settings"
 msgstr "프로젝트 설정"

@@ -7,7 +7,7 @@ You will make **Star Shrine**, a small game for one to eight players: a keeper a
 You need:
 
 - MealKit **0.9.122 or newer** ({doc}`installing`; if MkManager does not list it yet, tick **Settings > Get preview versions**).
-- The tool **MkRender**, 0.73.0 or newer (MkManager, **Tools** tab).
+- The tool **MkRender**, 0.74.0 or newer (MkManager, **Tools** tab).
 - A text editor. Visual Studio Code is a good one ({doc}`workflow`).
 
 The character is **Seed-san** by VirtualCast, Inc., the sample avatar of the VRM format. Its [license](https://vrm.dev/licenses/1.0/) lets you use and change it if you give credit, so name VirtualCast, Inc. in your game. The pictures on this page show it.
