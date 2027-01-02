@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 22:03+0000\n"
+"POT-Creation-Date: 2027-01-02 05:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -115,6 +115,9 @@ msgstr "**그림**: 렌더링한 씬, 이펙트, 에디터나 실행 중인 게�
 
 msgid "**This manual** and the list of the engine's functions: it searches them instead of guessing names."
 msgstr "**이 매뉴얼**과 엔진 함수 목록: 이름을 짐작하지 않고 찾아본다."
+
+msgid "**Game text in other languages**: it drafts the lines that are new or changed. They stay drafts until a person reviews them, and a reviewed line is never overwritten. See [Drafts in other languages](assets.md)."
+msgstr "**다른 언어의 게임 글**: 새로 생겼거나 바뀐 줄의 초벌 번역을 만듭니다. 사람이 검토하기 전까지는 초벌이며, 검토한 줄은 덮어쓰지 않습니다. [다른 언어의 초벌 번역](assets.md)을 보세요."
 
 msgid "**What each action does**: every one is marked as only reading or as changing something, so that your AI program can ask you before a change. While a long test or build runs, the program shows how far it is, and stopping it there also stops the test or build."
 msgstr "**동작마다 하는 일**: 읽기만 하는지 무언가를 바꾸는지가 모든 동작에 표시되어 있어, AI 프로그램이 바꾸기 전에 물어볼 수 있다. 오래 걸리는 테스트나 빌드는 진행 정도가 보이고, 거기서 중지하면 테스트나 빌드도 함께 멈춘다."
@@ -251,4 +254,3 @@ msgstr "도구가 같이 쓰는 파일"
 
 msgid "Tools read and write the project's files, so every MealKit text file (tables, tuning, scenes, `.ui` screens, string tables, bindings, feedback, animation states, cutscenes, dialogue scripts, `mealkit.project`) has a **format line** after its comment header, for example `@format table 1`. Keep that line when you edit a file by hand. When a format changes, the engine and the tools read the older versions and write the new one."
 msgstr "도구가 프로젝트 파일을 읽고 쓰므로, 모든 MealKit 텍스트 파일(표, 튜닝, 씬, `.ui` 화면, 문자열 표, 바인딩, 연출, 애니메이션 상태, 컷신, 대화 대본, `mealkit.project`)에는 주석 머리 다음에 **형식 줄**이 있다(예: `@format table 1`). 파일을 손으로 고칠 때 이 줄을 지우지 않는다. 형식이 바뀌면 엔진과 도구는 예전 버전을 읽고 새 버전으로 쓴다."
-

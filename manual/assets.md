@@ -343,6 +343,32 @@ The view side uses only keys: `ctx.strings.get("menu.start")`, or `ctx.strings.f
 
 The example uses Pretendard (SIL Open Font License) for Korean and English.
 
+### Drafts in other languages
+
+Write the text in your project's language, then let an AI assistant or a translator make first drafts of the other languages. `tools/translate.ps1` in the engine folder keeps track of what needs a translation and what a person has reviewed. It translates nothing itself and sends your text nowhere.
+
+With [MealKit-MCP](tools.md), ask the assistant for drafts, for example "draft the Japanese and French text". Without an assistant:
+
+```bat
+tools\translate.ps1 status  -Project D:\Games\MyGame
+tools\translate.ps1 todo    -Project D:\Games\MyGame -Language ja -Out ja.json
+tools\translate.ps1 write   -Project D:\Games\MyGame -Language ja -From drafts.json
+tools\translate.ps1 approve -Project D:\Games\MyGame -Language ja -Keys menu.start,hud.score
+```
+
+`todo` lists the lines that are new or whose source text changed, with the comment above each one, so a short comment helps the translator. `drafts.json` is one object of keys and translated text: `{"menu.start": "..."}`. `status` also accepts `-Languages all` to count what every language lacks.
+
+The rules:
+
+- `write` adds lines as **drafts** and records them in `art/translations/<language>.txt`. Keep that folder in version control. The game doesn't ship it.
+- A line you wrote by hand, approved, or edited is **reviewed** and is never overwritten. When its source text changes, a new draft is kept beside it as a suggestion. `approve -Keys ... -UseSuggestion` takes the suggestion, and `approve -Keys ...` keeps your line.
+- `approve -All` marks every up-to-date draft as reviewed.
+- Run `track` once on a project that already has translations, so that later changes of their source show.
+- A line is refused when its `{name}` places or `<1>` tags differ from the source, or when it has a character that none of your fonts has. For Japanese or Chinese, first add a font that has those characters to `assets/fonts`. A translation much longer than its source gets a warning.
+- MkUI's `--layout-check --game-lang ja` lists text that doesn't fit its screen.
+
+`check` goes through every translated line and fails on a mistake.
+
 ### Names of your fields in the editor
 
 The names that [Tuning], [Simulation State] and the inspector show for your own data come from the code: the label of a `MEALKIT_FIELD`, its `group=`, and a scene object's `kObjectLabel`. Write them in English. For an editor in another language add `assets/strings/editor.<language>.txt` with one `English = translation` per line:

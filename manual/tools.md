@@ -59,6 +59,7 @@ What the assistant sees and knows:
 
 - **Pictures**: a rendered scene, an effect, the editor or the running game, and the screenshot of a bug report come back as a picture it can look at.
 - **This manual** and the list of the engine's functions: it searches them instead of guessing names.
+- **Game text in other languages**: it drafts the lines that are new or changed. They stay drafts until a person reviews them, and a reviewed line is never overwritten. See [Drafts in other languages](assets.md).
 - **What each action does**: every one is marked as only reading or as changing something, so that your AI program can ask you before a change. While a long test or build runs, the program shows how far it is, and stopping it there also stops the test or build.
 
 #### Changes to files

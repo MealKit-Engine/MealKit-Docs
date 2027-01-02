@@ -36,8 +36,8 @@ msgid "You need:"
 msgstr "必要なもの:"
 
 #, python-brace-format
-msgid "MealKit **0.9.122 or newer** ({doc}`installing`; if MkManager does not list it yet, tick **Settings > Get preview versions**)."
-msgstr "MealKit **0.9.122以降** ({doc}`installing`。MkManagerの一覧にまだ表示されない場合は、 **設定 > プレビュー版を受け取る** にチェックを入れてください)。"
+msgid "MealKit **0.9.123 or newer** ({doc}`installing`; if MkManager does not list it yet, tick **Settings > Get preview versions**)."
+msgstr "MealKit **0.9.123以降** ({doc}`installing`。MkManagerの一覧にまだ表示されない場合は、 **設定 > プレビュー版を受け取る** にチェックを入れてください)。"
 
 msgid "The tool **MkRender**, 0.74.0 or newer (MkManager, **Tools** tab)."
 msgstr "ツール **MkRender** 0.74.0以降 (MkManagerの **ツール** タブ)。"
