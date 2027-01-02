@@ -309,6 +309,14 @@ The **Environment** window edits the open scene's sun, sky, fog, sky HDRI and po
 
 **Add > Decal** places a box that projects a picture onto every surface inside it, along the box's green axis: signs on a wall, dirt, road markings, scorch marks. Pick the picture (a PNG with transparency) in the inspector. The box's width and depth are the picture's size, and its height is how far it reaches through surfaces; turn the box to put the picture on a wall. **Order** decides which decal is on top where two overlap, and **Fades out at this distance** saves work in big levels. Decals are drawn without lighting, and the game shows them with no code or project setting.
 
+## Particle effects
+
+**Add > Particle effect** places an effect in the level: the flames of a brazier, mist over a waterfall, falling petals. Pick the effect in the inspector. The list has the files of the project's `assets/effects`, which you make in MkFx. The object's position says where it plays and turning it turns the effect; its size doesn't matter.
+
+The view plays the effect as the game does, with its light, while you move the object or save the file in MkFx. **View > Play particle effects** switches this off. An effect that doesn't loop plays again after a second in the view, so that you can look at it; in the game it plays once when the level starts. Three things only show in the game: particles that bounce off the level (they pass through it in the view), effects that start on the surface of a model (the view starts them in a ball) and particle shaders of your own.
+
+The game plays the effects with no code. An engine from before placed effects draws a box where the object is; MkRender says so on the object.
+
 ## Lights
 
 - **Spot lights**: **Add > Spot light** places a lamp that shines along its blue axis. Drag the handle on the cone's edge to change the angle. **Cookie** is a picture the light shines through, such as window bars or leaves.
@@ -529,6 +537,7 @@ In the Stats window, **RenderDoc capture** takes a frame when MkRender was start
 | `--file <scene\|model>` | Open this file |
 | `--select <id>[,<id>...]` | Select objects |
 | `--frames <n>`, `--capture <png>` | Exit after n frames, saving a screenshot |
+| `--hidden` | Never show the window; it still draws |
 | `--check-scene <file>` | Read and write a scene in memory and report whether it comes back the same |
 | `--check-prefabs <project>` | List broken links to prefabs and placed scenes, and scenes and prefabs that are behind. The exit code is 1 if there are any |
 | `--update-prefabs <project>` | Bring those scenes and prefabs up to date without a window |
