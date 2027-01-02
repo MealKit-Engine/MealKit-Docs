@@ -6,7 +6,7 @@ You will make **Star Shrine**, a small game for one to eight players: a keeper a
 
 You need:
 
-- MealKit **0.9.122 or newer** ({doc}`installing`; if MkManager does not list it yet, tick **Settings > Get preview versions**).
+- MealKit **0.9.123 or newer** ({doc}`installing`; if MkManager does not list it yet, tick **Settings > Get preview versions**).
 - The tool **MkRender**, 0.74.0 or newer (MkManager, **Tools** tab).
 - A text editor. Visual Studio Code is a good one ({doc}`workflow`).
 
