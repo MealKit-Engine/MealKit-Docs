@@ -68,3 +68,22 @@ msgstr "더 보기"
 msgid "Suites, variants, random input, the multiplayer test, finding the change that broke a test and running tests without a window are under {ref}`Scenario tests <tests-in-mkqa>`."
 msgstr "스위트, 변형, 무작위 입력, 멀티플레이 테스트, 테스트를 깨뜨린 변경 찾기, 창 없이 테스트 실행하기는 {ref}`시나리오 테스트 <tests-in-mkqa>`에 있다."
 
+msgid "Balance over hundreds of matches"
+msgstr "수백 판으로 밸런스 보기"
+
+msgid "MkQA can play bot matches all night and tell you what stands out. From a command line:"
+msgstr "MkQA는 밤새 봇 매치를 돌리고 눈에 띄는 점을 알려 줄 수 있습니다. 명령줄에서 실행합니다."
+
+msgid "The report is `build/mkqa/balance.html` in the project: how long rounds take, who wins them, the win rate of each thing players start with, how often each kind of event happens (and which never do) and the numbers of the state at the end of a match. Add `--tuning game.fast.tuning` to play the same matches with a second tuning beside the first, and `--build` to build the game first. `MkQA --project <folder> --schedule 03:00 --balance 2000 --build` does it every night."
+msgstr "보고서는 프로젝트의 `build/mkqa/balance.html`입니다. 라운드가 얼마나 걸리는지, 누가 이기는지, 플레이어가 고르고 시작한 것마다의 승률, 어떤 이벤트가 몇 번 일어나는지(한 번도 없었던 것 포함), 매치가 끝났을 때의 상태 숫자가 담깁니다. `--tuning game.fast.tuning`을 붙이면 두 번째 튜닝으로 같은 매치를 돌려 나란히 보여 주고, `--build`를 붙이면 게임을 먼저 빌드합니다. `MkQA --project <folder> --schedule 03:00 --balance 2000 --build`는 매일 밤 실행합니다."
+
+msgid "Events and state numbers need nothing in the game's code. For rounds the game fills in `Headless::round`, and for win rates by choice `app/Headless.h` needs one line, `using LoadoutType = Loadout;`."
+msgstr "이벤트와 상태 숫자는 게임 코드에 아무것도 필요 없습니다. 라운드는 게임이 `Headless::round`를 채워야 하고, 고른 것별 승률은 `app/Headless.h`에 `using LoadoutType = Loadout;` 한 줄이 필요합니다."
+
+msgid "**What bots can't show:** they don't learn, plan, bluff, work as a team or look for exploits, and a scripted bot doesn't react to the match at all. The numbers say what the rules do when nobody plays well. They are good for finding things that never happen, matches that never end and large differences, and say nothing about fun or about skilled players."
+msgstr "**봇이 보여 줄 수 없는 것:** 봇은 배우거나, 계획하거나, 속이거나, 팀으로 움직이거나, 허점을 찾지 않습니다. 정해진 대로 움직이는 봇은 매치 상황에 전혀 반응하지 않습니다. 숫자는 아무도 잘하지 못할 때 규칙이 어떻게 돌아가는지를 말합니다. 한 번도 일어나지 않는 일, 끝나지 않는 매치, 큰 차이를 찾는 데는 좋지만, 재미나 숙련된 플레이어에 대해서는 아무것도 알려 주지 않습니다."
+
+msgid ""
+"MkQA --project <folder> --balance 500 --players 4\n"
+msgstr ""
+"MkQA --project <folder> --balance 500 --players 4\n"

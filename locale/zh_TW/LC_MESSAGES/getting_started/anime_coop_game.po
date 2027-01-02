@@ -1,6 +1,7 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
-# This file is distributed under the same license as the MealKit Engine package.
+# This file is distributed under the same license as the MealKit Engine
+# package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
 #
 #, fuzzy
@@ -8,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit Engine 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 22:53+0000\n"
+"POT-Creation-Date: 2027-01-02 05:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_TW\n"
@@ -35,11 +36,11 @@ msgid "You need:"
 msgstr "你需要準備："
 
 #, python-brace-format
-msgid "MealKit **0.9.112 or newer** ({doc}`installing`; if MkManager does not list it yet, tick **Settings > Get preview versions**)."
-msgstr "MealKit **0.9.112 或更新版本** （{doc}`installing`；如果 MkManager 還沒有列出它，請勾選 **設定 > 取得預覽版本** ）。"
+msgid "MealKit **0.9.122 or newer** ({doc}`installing`; if MkManager does not list it yet, tick **Settings > Get preview versions**)."
+msgstr "MealKit **0.9.122 或更新版本** （{doc}`installing`；如果 MkManager 還沒有列出它，請勾選 **設定 > 取得預覽版本** ）。"
 
-msgid "The tool **MkRender** (MkManager, **Tools** tab)."
-msgstr "工具 **MkRender** （MkManager 的 **工具** 分頁）。"
+msgid "The tool **MkRender**, 0.74.0 or newer (MkManager, **Tools** tab)."
+msgstr "工具 **MkRender** 0.74.0 或更新版本 （MkManager 的 **工具** 分頁）。"
 
 #, python-brace-format
 msgid "A text editor. Visual Studio Code is a good one ({doc}`workflow`)."
@@ -72,56 +73,27 @@ msgstr "language en\n"
 msgid "2. Put in your anime character"
 msgstr "2. 放入你的動畫角色"
 
+msgid "Download [Seed-san.vrm](https://github.com/vrm-c/vrm-specification/raw/master/samples/Seed-san/vrm/Seed-san.vrm). A character made in VRoid Studio works the same way."
+msgstr "下載 [Seed-san.vrm](https://github.com/vrm-c/vrm-specification/raw/master/samples/Seed-san/vrm/Seed-san.vrm)。用 VRoid Studio 製作的角色用法也相同。"
+
+msgid "Open **Tools > MkRender** and drop the file from your file manager onto the **Assets** window."
+msgstr "開啟 **工具 > MkRender** ，從檔案管理員把這個檔案拖放到 **資產** 視窗。"
+
+msgid "The window **Character Setup** opens. **In the game it is** says **Player model**, so leave everything as it is and press **Set up**."
+msgstr "**角色設定** 視窗會開啟。 **在遊戲中是** 顯示為 **Player model** ，所以全部維持原樣，按 **設定** 。"
+
+msgid "Press `Ctrl+S`, because the scene's light has changed too."
+msgstr "按 `Ctrl+S` 儲存，因為場景的光線也改變了。"
+
 #, python-brace-format
-msgid "Download [Seed-san.vrm](https://github.com/vrm-c/vrm-specification/raw/master/samples/Seed-san/vrm/Seed-san.vrm) and copy it to `assets/models/characters/`. A character made in VRoid Studio works the same way ({ref}`VRM avatars <vrm-avatars>`)."
-msgstr "下載 [Seed-san.vrm](https://github.com/vrm-c/vrm-specification/raw/master/samples/Seed-san/vrm/Seed-san.vrm)，並複製到 `assets/models/characters/`。用 VRoid Studio 製作的角色用法也相同（{ref}`VRM 虛擬角色 <vrm-avatars>`）。"
+msgid "An avatar has a body but no movements. Character Setup has given it those of the sample's figures, fitted to its skeleton, and it keeps the toon look and the swinging hair its author made. The list in the window says what was done. Under **Needs your hand** it mentions that Seed-san is a little shorter than the sample's hero, which doesn't matter here ({ref}`Character Setup <character-setup>`)."
+msgstr "虛擬角色有身體，但沒有動作。角色設定為它加上了範例人物的動作，並配合它的骨架；作者製作的卡通外觀和會擺動的頭髮維持不變。視窗中的清單會說明做了哪些事。 **需要手動處理** 會提到 Seed-san 比範例的主角稍矮，在這裡沒有影響（{ref}`角色設定 <character-setup>`）。"
 
-msgid "An avatar has a body but no movements. Borrow the ones of the sample's figure: make a new file `assets/models/characters/Seed-san.vrm.import` with these two lines."
-msgstr "虛擬角色有身體，但沒有動作。我們借用範例人偶的動作：新增檔案 `assets/models/characters/Seed-san.vrm.import`，寫入下面兩行。"
+msgid "Your enemies are the sample's grey figures. Make them purple so they look like shadows: in `assets/view.tuning`, replace the line that starts with `pawn.aiColor`:"
+msgstr "敵人是範例中的灰色人物。把它們改成紫色，讓它們看起來像影子：在 `assets/view.tuning` 中，取代開頭為 `pawn.aiColor` 的那一行："
 
-msgid ""
-"@format import 1\n"
-"animations models/characters/rig_figure.glb\n"
-msgstr ""
-"@format import 1\n"
-"animations models/characters/rig_figure.glb\n"
-
-msgid "The engine fits the movements to your character's skeleton when it loads it. Now tell the game to use the character. In `assets/view.tuning`, add these two lines under `pawn.bodySize`. The second one is empty on purpose: it switches off the sample's own hero."
-msgstr "引擎載入角色時，會讓這些動作套合到它的骨架上。接著讓遊戲使用這個角色。在 `assets/view.tuning` 中，於 `pawn.bodySize` 下方加入下面兩行。第二行是刻意留空的：它會停用範例自帶的主角。"
-
-msgid ""
-"pawn.model models/characters/Seed-san.vrm\n"
-"pawn.playerModel\n"
-msgstr ""
-"pawn.model models/characters/Seed-san.vrm\n"
-"pawn.playerModel\n"
-
-msgid "The sample's characters fall over like rag dolls, which needs its own hero model. Let yours walk upright: in `assets/tables/bodies.table`, change all three `movement Ragdoll` lines to `movement Capsule`."
-msgstr "範例中的角色會像布娃娃一樣癱倒，這需要專用的主角模型。讓你的角色直立行走：在 `assets/tables/bodies.table` 中，把三行 `movement Ragdoll` 全部改成 `movement Capsule`。"
-
-msgid "The sample also tints each character with its player's color, which would paint your avatar solid blue or red. Still in `assets/view.tuning`, change the colors to light ones, and make the chasers purple so they look like shadows. Replace the lines that start with `playerColors` and `pawn.aiColor`:"
-msgstr "範例還會用玩家顏色為每個角色上色，這會讓你的虛擬角色變成整片藍色或紅色。一樣在 `assets/view.tuning` 中，把顏色改成淺色，並把追兵改成紫色，讓它們看起來像影子。取代開頭為 `playerColors` 和 `pawn.aiColor` 的那些行："
-
-msgid ""
-"pawn.aiColor #6A4A9C\n"
-"playerColors[0] #FFFFFF\n"
-"playerColors[1] #FFD6D6\n"
-"playerColors[2] #D6FFD9\n"
-"playerColors[3] #FFF3C4\n"
-"playerColors[4] #EBD9FF\n"
-"playerColors[5] #FFD9EC\n"
-"playerColors[6] #CFF7F1\n"
-"playerColors[7] #FFE0C7\n"
-msgstr ""
-"pawn.aiColor #6A4A9C\n"
-"playerColors[0] #FFFFFF\n"
-"playerColors[1] #FFD6D6\n"
-"playerColors[2] #D6FFD9\n"
-"playerColors[3] #FFF3C4\n"
-"playerColors[4] #EBD9FF\n"
-"playerColors[5] #FFD9EC\n"
-"playerColors[6] #CFF7F1\n"
-"playerColors[7] #FFE0C7\n"
+msgid "pawn.aiColor #6A4A9C\n"
+msgstr "pawn.aiColor #6A4A9C\n"
 
 msgid "Press **F5**: you are playing as Seed-san."
 msgstr "按 **F5** ：現在你操控的就是 Seed-san。"
@@ -129,8 +101,8 @@ msgstr "按 **F5** ：現在你操控的就是 Seed-san。"
 msgid "3. Build the shrine"
 msgstr "3. 建造神社"
 
-msgid "Open **Tools > MkRender**. It opens the level, `assets/scenes/hills.scene`."
-msgstr "開啟 **工具 > MkRender** 。它會開啟關卡 `assets/scenes/hills.scene`。"
+msgid "MkRender still shows the level, `assets/scenes/hills.scene`."
+msgstr "MkRender 仍然顯示著關卡 `assets/scenes/hills.scene`。"
 
 msgid "![The finished level in MkRender](../_static/tutorial/level.jpg)"
 msgstr "![MkRender 中完成後的關卡](../_static/tutorial/level.jpg)"
@@ -617,9 +589,9 @@ msgstr ""
 msgid "`matchflow` runs the rounds, `dialogue` the conversations, `quest` the list of things to do, and `objects.trigger` the zones. {doc}`../manual/composing_a_game` explains the file."
 msgstr "`matchflow` 負責回合，`dialogue` 負責對話，`quest` 負責待辦事項清單，`objects.trigger` 負責區域。{doc}`../manual/composing_a_game` 有這個檔案的說明。"
 
-#, fuzzy, python-brace-format
-msgid "**The keeper.** Save a picture of the keeper, such as {download}`this one <../_static/tutorial/keeper.png>` (Seed-san by VirtualCast, Inc.), as `assets/textures/portraits/keeper.png`. From engine 0.9.117 the editor can make such a picture from your own character: `MkEditor --project <folder> --portrait models/characters/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. Make the file `assets/dialogue/shrine.dialogue`:"
-msgstr "**守社人。** 把一張守社人的圖片（例如{download}`這張 <../_static/tutorial/keeper.png>`，VirtualCast, Inc. 的 Seed-san）儲存為 `assets/textures/portraits/keeper.png`。新增檔案 `assets/dialogue/shrine.dialogue`："
+#, python-brace-format
+msgid "**The keeper.** Save a picture of the keeper, such as {download}`this one <../_static/tutorial/keeper.png>` (Seed-san by VirtualCast, Inc.), as `assets/textures/portraits/keeper.png`. From engine 0.9.117 the editor can make such a picture from your own character: `MkEditor --project <folder> --portrait models/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. Make the file `assets/dialogue/shrine.dialogue`:"
+msgstr "**守社人。** 把一張守社人的圖片（例如{download}`這張 <../_static/tutorial/keeper.png>`，VirtualCast, Inc. 的 Seed-san）儲存為 `assets/textures/portraits/keeper.png`。從引擎 0.9.117 起，編輯器可以用你自己的角色產生這樣的圖片：`MkEditor --project <folder> --portrait models/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`。新增檔案 `assets/dialogue/shrine.dialogue`："
 
 msgid ""
 "@format dialogue 1\n"

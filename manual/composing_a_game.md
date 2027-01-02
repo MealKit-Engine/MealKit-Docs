@@ -138,6 +138,17 @@ with host.thanks
 
 Any event can count for a quest. For the second objective, write `with see_the_view.2`. `dialogue.set` and `dialogue.clear` change a flag that a conversation asks about, so people talk differently once a quest is done. A wrong name of a quest or a conversation is reported when the match starts.
 
+## Conversations and quests as a graph
+
+Branches are hard to follow in a text file. **Window > Module Windows > dialogue: Story** (module `dialogue` 0.8.0, engine 0.9.122) draws all of them: a conversation is a box with its lines and choices, what is said after a choice is a box of its own, and the quests, the events that start something and the story flags are connected to them.
+
+- Click a line, a choice, a quest or a connection to change it on the right. A text that is a key of `assets/strings` shows its words, in the language you pick above the graph.
+- Pull from the dot at the right edge of a line or a choice to another conversation, to a quest or to a flag. Let go over the empty canvas to make a new conversation or quest there. To a quest, the line gets an event and the flow table gets a row that starts the quest.
+- Right-click to add lines and choices, to delete, or to play the conversation from a line without starting the game. Ctrl+Z undoes.
+- While the game runs, the line on screen and the active quests light up, with how far each objective is.
+
+The text files stay what the game reads, and both ways of working mix: the window changes only the lines an edit is about and keeps your comments, and a file you save in a text editor shows up in the graph. The conversations are written at once. Changed rows of the flow table wait until you save the table.
+
 ## Lifts and moving platforms
 
 An object with the system `objects.platform` follows a `path` drawn in the scene: there and back, around a closed line, or once each time it is called. A row calls it. `to` is the tag of the objects an action is for, here a lift with the tag `lift`:
@@ -176,7 +187,7 @@ In a match with several players the rules stay as they were at the start, becaus
 
 ## Is it fair, is it too long?
 
-**Window > More Diagnostics > Balance** plays many matches with bots and shows how long the rounds took and how often each side won. Set **Players in a match**, start it, then pick another tuning to compare. Bots don't play like people: use it to see what a number changes, not to decide what is fun.
+**Window > More Diagnostics > Balance** plays many matches with bots and shows how long the rounds took, how often each side won and what never happened. Set **Players in a match**, start it, then pick another tuning to compare. For hundreds of matches overnight use {ref}`MkQA <mkqa-balance>`. Bots don't play like people: use it to see what a number changes, not to decide what is fun.
 
 ## When something is wrong
 

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 23:06+0000\n"
+"POT-Creation-Date: 2027-01-02 05:56+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -54,8 +54,9 @@ msgstr "예제 모델(tree, rock, ring, `scenes/materials.scene`이 쓰는 텍�
 msgid "VRM avatars"
 msgstr "VRM 아바타"
 
-msgid "Put a `.vrm` file (VRM 0.x or 1.0, for example from VRoid Studio) under `assets/models/` and use it like a `.glb`, in scenes and in code. The engine reads more from it than from other models:"
-msgstr "`.vrm` 파일(VRM 0.x 또는 1.0, 예: VRoid Studio에서 만든 것)을 `assets/models/` 아래에 두고 씬과 코드에서 `.glb`처럼 쓴다. 엔진은 다른 모델보다 더 많은 것을 읽는다."
+#, python-brace-format
+msgid "Put a `.vrm` file (VRM 0.x or 1.0, for example from VRoid Studio) under `assets/models/` and use it like a `.glb`, in scenes and in code. To get a character that is ready to play, drop the file into MkRender: {ref}`Character Setup <character-setup>` gives it animations, collision and its place in the game. The engine reads more from it than from other models:"
+msgstr "`.vrm` 파일(VRM 0.x 또는 1.0, 예: VRoid Studio에서 만든 것)을 `assets/models/` 아래에 두고 씬과 코드에서 `.glb`처럼 쓴다. 바로 플레이할 수 있는 캐릭터를 얻으려면 파일을 MkRender에 끌어다 놓는다. {ref}`캐릭터 설정 <character-setup>`이 애니메이션과 충돌 모양을 넣고 게임에서 쓰게 한다. 엔진은 다른 모델보다 더 많은 것을 읽는다."
 
 msgid "**Expressions** are shape keys with the names of VRM 1.0: `happy`, `angry`, `sad`, `relaxed`, `surprised`, `blink`, and `aa`, `ih`, `ou`, `ee`, `oh` for the mouth. So `asset::setMorph(model.morphs, weights, \"happy\", 1.0f)` works, and [mouth shapes](#mouth-shapes) fit without setup. Names of VRM 0.x are translated (`joy` becomes `happy`). Rules the author set, such as a smile that stops the blinking, apply when the character is drawn. Try the expressions with the sliders under **Shape keys** in MkRender's **Look Dev** window; the rules don't apply there."
 msgstr "**표정**은 VRM 1.0 이름의 셰이프 키가 된다: `happy`, `angry`, `sad`, `relaxed`, `surprised`, `blink`, 그리고 입 모양 `aa`, `ih`, `ou`, `ee`, `oh`. 그래서 `asset::setMorph(model.morphs, weights, \"happy\", 1.0f)`가 통하고, [입 모양](#mouth-shapes)도 따로 설정할 것 없이 맞는다. VRM 0.x의 이름은 바꿔서 읽는다(`joy`는 `happy`가 된다). 웃는 동안 눈을 깜빡이지 않는 것처럼 제작자가 정한 규칙은 캐릭터를 그릴 때 적용된다. MkRender의 **룩데브** 창에 있는 **셰이프 키** 슬라이더로 표정을 시험해 볼 수 있다. 거기서는 이 규칙이 적용되지 않는다."
@@ -159,8 +160,9 @@ msgstr "**스켈레탈 애니메이션**: 아마추어가 있는 모델(Blender�
 msgid "**Sharing clips between characters**: several characters can play clips from one file, also when their skeletons differ. Export the armature with its actions and no meshes, for example to `models/moves.glb`, select an object with the character's model in MkRender and add the file under **Animation files** in the inspector. Its clips are then in the **Clip** box, and animation states and game code find them by name like the model's own. On the same skeleton, bones are matched by name; a bone the file does not move keeps the character's rest pose, so a character may have extra hair or skirt bones. If two files have a clip of the same name, the model's own clip wins, then the file added first. The poses are in memory once for all characters with the same skeleton. Only bones are shared, not the values of shape keys. The choice is saved as an `animations` line in the model's `.import` file."
 msgstr "**캐릭터끼리 클립 나눠 쓰기**: 여러 캐릭터가 파일 하나에 든 클립을 함께 쓸 수 있다. 스켈레톤이 달라도 된다. 메시 없이 아마추어와 액션만 예를 들어 `models/moves.glb`로 내보내고, MkRender에서 그 캐릭터 모델을 쓰는 물체를 선택한 뒤 인스펙터의 **Animation files**에 파일을 추가한다. 그러면 그 클립이 **Clip** 상자에 나오고, 애니메이션 상태와 게임 코드도 모델 자신의 클립처럼 이름으로 찾는다. 스켈레톤이 같으면 뼈를 이름으로 맞춘다. 파일이 움직이지 않는 뼈는 캐릭터의 기본 자세를 유지하므로, 캐릭터마다 머리카락이나 치마 뼈가 더 있어도 된다. 이름이 같은 클립이 여럿이면 모델 자신의 클립이 먼저이고, 그다음은 먼저 추가한 파일의 것이다. 스켈레톤이 같은 캐릭터가 몇이든 자세 데이터는 메모리에 한 번만 올라간다. 뼈만 나눠 쓰며 셰이프 키 값은 나눠 쓰지 않는다. 이 설정은 모델의 `.import` 파일에 `animations` 줄로 저장된다."
 
-msgid "Every 3D project has `models/animations/starter_clips.glb`: a plain figure with elbows and knees and the clips `idle`, `walk`, `run`, `sit`, `clap`, `nod` and `cheer`. Add it under **Animation files** to give them to a character. A clip whose name the character already has is left out, and a character without elbows or knees shows less of `sit` and `clap`."
-msgstr "모든 3D 프로젝트에는 `models/animations/starter_clips.glb`가 있다. 팔꿈치와 무릎이 있는 단순한 인형과 클립 `idle`, `walk`, `run`, `sit`, `clap`, `nod`, `cheer`가 들어 있다. **Animation files**에 추가하면 캐릭터에게 이 클립이 생긴다. 캐릭터에 이미 같은 이름의 클립이 있으면 그 클립은 빠지며, 팔꿈치나 무릎이 없는 캐릭터는 `sit`과 `clap`이 덜 드러난다."
+#, python-brace-format
+msgid "Every 3D project has `models/animations/starter_clips.glb`: a plain figure with elbows and knees and the clips `idle`, `walk`, `run`, `jump`, `fall`, `land`, `sit`, `clap`, `nod` and `cheer`. {ref}`Character Setup <character-setup>` adds it to a character that has no animations. By hand, add it under **Animation files** to give them to a character. A clip whose name the character already has is left out, and a character without elbows or knees shows less of `sit` and `clap`."
+msgstr "모든 3D 프로젝트에는 `models/animations/starter_clips.glb`가 있다. 팔꿈치와 무릎이 있는 단순한 인형과 클립 `idle`, `walk`, `run`, `jump`, `fall`, `land`, `sit`, `clap`, `nod`, `cheer`가 들어 있다. {ref}`캐릭터 설정 <character-setup>`은 애니메이션이 없는 캐릭터에 이 파일을 넣어 준다. 직접 하려면 **Animation files**에 추가한다. 캐릭터에 이미 같은 이름의 클립이 있으면 그 클립은 빠지며, 팔꿈치나 무릎이 없는 캐릭터는 `sit`과 `clap`이 덜 드러난다."
 
 msgid "**Characters with different skeletons**: when the file's skeleton has other bone names or proportions, its clips are fitted to the character while the model loads. For example, a VRM avatar can play the sample figure's clips. MealKit recognizes the bones from the avatar's own list (VRM) or from common names: Blender and Rigify, Mixamo, Unreal, VRoid, 3ds Max and MMD. Bones keep the character's lengths, the movement of the hips is scaled by leg length, and a T-pose and hanging arms work together. Changes in the size of a bone are left out. Feet may slide a little, and hands may not touch exactly where they did on the original character."
 msgstr "**스켈레톤이 다른 캐릭터**: 파일의 스켈레톤이 뼈 이름이나 체형에서 다르면, 모델을 불러올 때 클립을 그 캐릭터에 맞춘다. 예를 들어 VRM 아바타가 샘플 캐릭터의 클립을 재생할 수 있다. MealKit은 아바타에 든 뼈 목록(VRM)이나 흔히 쓰는 이름(Blender와 Rigify, Mixamo, Unreal, VRoid, 3ds Max, MMD)으로 뼈를 알아본다. 뼈 길이는 캐릭터의 것을 그대로 쓰고, 골반의 이동은 다리 길이에 맞춰 늘리거나 줄이며, T자 자세와 팔을 내린 자세가 섞여도 된다. 뼈의 크기 변화는 옮기지 않는다. 발이 조금 미끄러지거나, 손이 원래 캐릭터에서 닿던 곳에 정확히 닿지 않을 수 있다."
@@ -394,24 +396,143 @@ msgstr "**가상 카메라**: 게임을 보는 방법마다 **가상 카메라**
 msgid "Game code never moves the camera itself. Game view code keeps one `camera::Brain`, gives it the player's look and zoom input, the possessed Pawn's position, the feedback shake and a wall ray every frame (`BrainInput`), and only switches cameras with `setActive(name, on)` and `setPriority(name, value)`. The sandbox turns on the arena's `results` camera when the match reaches its results."
 msgstr "게임 코드는 카메라를 직접 움직이지 않는다. 게임 화면 코드는 `camera::Brain` 하나를 두고 매 프레임 플레이어의 회전·줌 입력, 조종 중인 Pawn 위치, 연출 흔들림, 벽 검사 광선을 넘기며(`BrainInput`), 카메라는 `setActive(이름, 켜기)`와 `setPriority(이름, 값)`로 바꾸기만 한다. sandbox는 매치가 결과 단계에 이르면 아레나의 `results` 카메라를 켠다."
 
-msgid "**Cutscenes** are camera animations made in Blender: animate a camera and export it as glTF into `assets/models/` (for example `models/cutscenes/intro.glb`). MealKit only plays them back; there is no timeline editor. Each cutscene is one file, `assets/cutscenes/<name>.cutscene` (the name is the file name), edited in the **Text** window:"
-msgstr "**컷신**은 Blender에서 만든 카메라 애니메이션이다: 카메라를 움직여 glTF로 `assets/models/`에 내보낸다(예: `models/cutscenes/intro.glb`). MealKit은 재생만 하고 타임라인 편집기는 없다. 컷신 하나가 파일 하나, `assets/cutscenes/<이름>.cutscene`(이름은 파일 이름)이고 [텍스트] 창에서 고친다:"
+#, python-brace-format
+msgid "**Cutscenes** put a camera, characters, moving objects, sounds, voice, effects and subtitles on one timeline. Make them in MkRender's **Cutscene** window ({doc}`scene_editor`) without writing text. Each cutscene is one file, `assets/cutscenes/<name>.cutscene` (the name is the file name):"
+msgstr "**컷신**은 카메라, 캐릭터, 움직이는 물체, 소리, 음성, 이펙트, 자막을 타임라인 하나에 놓는다. MkRender의 [컷신] 창({doc}`scene_editor`)에서 글을 쓰지 않고 만든다. 컷신 하나가 파일 하나, `assets/cutscenes/<이름>.cutscene`이다(이름은 파일 이름):"
 
 msgid ""
-"@format cutscene 1\n"
+"@format cutscene 2\n"
 "file models/cutscenes/intro.glb\n"
 "blendOut 0.6\n"
+"hidePlayers true\n"
 "event 0 CutsceneStart\n"
-"event 2.5 Whoosh\n"
+"actor Mina models/characters/mina.vrm\n"
+"  key 0 -3 0 2 turn 0 90 0\n"
+"  key 2 0 0 2 turn 0 90 0\n"
+"  anim 0 run\n"
+"  anim 2 wave once blend 0.3\n"
+"  face 2 happy 1\n"
+"object Big Gate\n"
+"  hide 3\n"
+"  show 5\n"
+"sound 2 door_open at Big Gate\n"
+"voice 2.2 mina_hello at Mina\n"
+"effect 2 spark for 3 at Mina\n"
+"subtitle 2.2 2.5 Mina: cut.hello\n"
 msgstr ""
-"@format cutscene 1\n"
+"@format cutscene 2\n"
 "file models/cutscenes/intro.glb\n"
 "blendOut 0.6\n"
+"hidePlayers true\n"
 "event 0 CutsceneStart\n"
-"event 2.5 Whoosh\n"
+"actor Mina models/characters/mina.vrm\n"
+"  key 0 -3 0 2 turn 0 90 0\n"
+"  key 2 0 0 2 turn 0 90 0\n"
+"  anim 0 run\n"
+"  anim 2 wave once blend 0.3\n"
+"  face 2 happy 1\n"
+"object Big Gate\n"
+"  hide 3\n"
+"  show 5\n"
+"sound 2 door_open at Big Gate\n"
+"voice 2.2 mina_hello at Mina\n"
+"effect 2 spark for 3 at Mina\n"
+"subtitle 2.2 2.5 Mina: cut.hello\n"
 
-msgid "`file` is the glTF file, `clip` the animation name (leave it out for the first), `blendIn` and `blendOut` the blend times from and back to the game camera, `blockInput false` lets players keep moving, and each `event <seconds> <reaction>` plays a feedback reaction. Game view code calls `Brain::playCutscene(cutscenes, \"intro\")`. In multiplayer, start a shared cutscene from something the simulation decides (a tick event or a match phase), so every player sees it on the same tick; the simulation keeps running and only input is held back. The sandbox plays `intro` during the countdown. Solo staging, like a camera on your own death, can start at once on the view side."
-msgstr "`file`은 glTF 파일, `clip`은 애니메이션 이름(첫 번째면 빼도 된다), `blendIn`과 `blendOut`은 게임 카메라에서 들어가고 돌아가는 섞는 시간, `blockInput false`면 플레이어가 계속 움직일 수 있고, `event <초> <연출>` 줄마다 연출을 낸다. 게임 화면 코드는 `Brain::playCutscene(cutscenes, \"intro\")`를 부른다. 멀티플레이에서 함께 보는 컷신은 시뮬레이션이 정한 것(틱 이벤트나 매치 단계)에서 시작해 모든 플레이어가 같은 틱에 보게 한다. 시뮬레이션은 계속 돌고 입력만 막힌다. sandbox는 카운트다운 동안 `intro`를 재생한다. 내 죽음을 비추는 카메라 같은 혼자 보는 연출은 화면 쪽에서 바로 시작해도 된다."
+msgid "Line"
+msgstr "줄"
+
+msgid "Meaning"
+msgstr "뜻"
+
+msgid "`file`, `clip`"
+msgstr "`file`, `clip`"
+
+msgid "The camera: a glTF with an animated camera, keyed in MkRender or made in Blender, and the animation's name (leave it out for the first). Without `file` the game's own camera goes on"
+msgstr "카메라: MkRender에서 키를 찍었거나 Blender에서 만든, 움직이는 카메라가 든 glTF와 애니메이션 이름(첫 번째면 생략). `file`이 없으면 게임 카메라가 그대로 간다"
+
+msgid "`blendIn`, `blendOut`"
+msgstr "`blendIn`, `blendOut`"
+
+msgid "Seconds from and back to the game camera"
+msgstr "게임 카메라에서 넘어오고 돌아가는 시간(초)"
+
+msgid "`blockInput false`"
+msgstr "`blockInput false`"
+
+msgid "Players can keep moving"
+msgstr "플레이어가 계속 움직일 수 있다"
+
+msgid "`hidePlayers true`"
+msgstr "`hidePlayers true`"
+
+msgid "The players' characters aren't drawn, for a cutscene with characters of its own. The game's drawing code asks `Brain::hidesPlayers()`"
+msgstr "플레이어 캐릭터를 그리지 않는다. 자기 캐릭터가 나오는 컷신에 쓴다. 게임의 그리기 코드가 `Brain::hidesPlayers()`로 묻는다"
+
+msgid "`length <seconds>`"
+msgstr "`length <seconds>`"
+
+msgid "How long it takes. Left out: until the last thing on it is over"
+msgstr "걸리는 시간. 생략하면 마지막 것이 끝날 때까지다"
+
+msgid "`event <seconds> <reaction>`"
+msgstr "`event <seconds> <reaction>`"
+
+msgid "Plays a feedback reaction"
+msgstr "피드백 반응을 재생한다"
+
+msgid "`actor <name> <model>`"
+msgstr "`actor <name> <model>`"
+
+msgid "A character or model that only this cutscene shows"
+msgstr "이 컷신에만 나오는 캐릭터나 모델"
+
+msgid "`object <name>`"
+msgstr "`object <name>`"
+
+msgid "An object of the scene, by its name. At the end it is back where it was"
+msgstr "씬에 있는 오브젝트의 이름. 끝나면 있던 자리로 돌아간다"
+
+msgid "The indented lines under an actor or object:"
+msgstr "배우나 오브젝트 아래에 들여 쓰는 줄:"
+
+msgid "`key <seconds> <x> <y> <z> [turn <x> <y> <z>] [scale <times>]`"
+msgstr "`key <seconds> <x> <y> <z> [turn <x> <y> <z>] [scale <times>]`"
+
+msgid "Where it is, in meters and degrees. It moves from key to key on a curve; a line `straight` makes the way straight"
+msgstr "자리(미터)와 각도(도). 키에서 키로 곡선을 따라 움직인다. `straight` 줄을 넣으면 곧게 간다"
+
+msgid "`anim <seconds> <animation> [once] [blend <seconds>]`"
+msgstr "`anim <seconds> <animation> [once] [blend <seconds>]`"
+
+msgid "The model's animation from then on. `once` stays on its last frame"
+msgstr "그때부터 모델이 재생할 애니메이션. `once`는 마지막 프레임에서 멈춘다"
+
+msgid "`face <seconds> <shape key> <weight>`"
+msgstr "`face <seconds> <shape key> <weight>`"
+
+msgid "An expression or shape key of the model, 0 to 1. Characters blink by themselves, and their mouth moves while a subtitle has their name"
+msgstr "모델의 표정이나 셰이프 키, 0에서 1까지. 캐릭터는 스스로 눈을 깜빡이고, 자막에 자기 이름이 있는 동안 입을 움직인다"
+
+msgid "`show <seconds>`, `hide <seconds>`"
+msgstr "`show <seconds>`, `hide <seconds>`"
+
+msgid "From then on it is shown or hidden"
+msgstr "그때부터 보이거나 숨는다"
+
+msgid "`sound`, `voice` and `effect` lines are `<seconds> <name> [for <seconds>] [at <object>]`: a sound event, a voice line or an effect of the project, where that actor or object is at the time. `subtitle <seconds> <how long> [<who>:] <text>` shows a line; write a key of the strings files instead of the text to have it in every language, and name the speaker with a key `speaker.<who>`. Players who turned subtitles off don't see them."
+msgstr "`sound`, `voice`, `effect` 줄은 `<초> <이름> [for <초>] [at <오브젝트>]`다: 프로젝트의 사운드 이벤트, 음성 대사, 이펙트를 그때 그 배우나 오브젝트가 있는 자리에서 낸다. `subtitle <초> <길이> [<누구>:] <글>`은 대사를 보여 준다. 모든 언어로 내려면 글 대신 문자열 파일의 키를 쓰고, 말하는 이의 이름은 `speaker.<누구>` 키로 적는다. 자막을 끈 플레이어에게는 보이지 않는다."
+
+#, python-brace-format
+msgid "All this is only for the eye and the ear. A moved object's collision stays where it was, objects attached to a moved object don't come along, and an object that the game's own code draws can't be moved (MkRender says so beside it). To have players choose an answer, start a dialogue when the cutscene is over ({doc}`modules`)."
+msgstr "모두 눈과 귀에만 쓰인다. 움직인 오브젝트의 충돌은 있던 자리에 남고, 움직인 오브젝트에 붙은 오브젝트는 따라오지 않으며, 게임 코드가 직접 그리는 오브젝트는 움직일 수 없다(MkRender가 옆에 알려 준다). 플레이어가 대답을 고르게 하려면 컷신이 끝난 뒤 대화를 시작한다({doc}`modules`)."
+
+#, python-brace-format
+msgid "Game view code calls `Brain::playCutscene(cutscenes, \"intro\")`; the sample games play one from a flow row without code ({doc}`scene_editor`). In multiplayer, start a shared cutscene from something the simulation decides (a tick event or a match phase), so every player sees it on the same tick; the simulation keeps running and only input is held back. The sandbox plays `intro` during the countdown. Solo staging, like a camera on your own death, can start at once on the view side."
+msgstr "게임 뷰 코드는 `Brain::playCutscene(cutscenes, \"intro\")`를 부른다. 샘플 게임은 코드 없이 흐름 행으로 재생한다({doc}`scene_editor`). 멀티플레이에서는 함께 보는 컷신을 시뮬레이션이 정하는 것(틱 이벤트나 매치 단계)에서 시작해야 모든 플레이어가 같은 틱에 본다. 시뮬레이션은 계속 돌고 입력만 막힌다. 샌드박스는 카운트다운 동안 `intro`를 재생한다. 내가 죽었을 때의 카메라처럼 혼자 보는 연출은 뷰 쪽에서 바로 시작해도 된다."
+
+msgid "Files of before (`@format cutscene 1`: a camera and events) play as they did."
+msgstr "예전 파일(`@format cutscene 1`: 카메라와 이벤트)은 전처럼 재생된다."
 
 msgid "**Previewing in the editor**: select a virtual camera in MkRender and choose **Editor > Look through selected camera** to see the editor's viewport through it (in edit mode there is no Pawn to follow, so a follow camera stands where it is placed). MkRender's **Preview cutscene** button (a cutscene name next to it) plays a cutscene in the editor's viewport, with its event sounds, and returns to the editor camera at the end. Esc, or looking around with the right mouse button, stops either preview."
 msgstr "**에디터에서 미리 보기**: MkRender에서 가상 카메라를 고르고 **Editor > Look through selected camera**를 고르면 에디터 뷰포트가 그 카메라 시점이 된다(편집 모드에는 따라갈 Pawn이 없어서 따라가는 카메라는 놓은 자리에 선다). MkRender의 **Preview cutscene** 버튼(옆에 컷신 이름이 있다)은 컷신 하나를 이벤트 소리와 함께 에디터 뷰포트에서 재생하고, 끝나면 에디터 카메라로 돌아온다. Esc를 누르거나 마우스 오른쪽 버튼으로 둘러보면 어느 미리 보기든 멈춘다."

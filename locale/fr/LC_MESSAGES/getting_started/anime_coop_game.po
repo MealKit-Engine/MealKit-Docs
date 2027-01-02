@@ -1,6 +1,7 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) 2026, KingProtea99 and MealKit contributors. CC BY 4.0
-# This file is distributed under the same license as the MealKit Engine package.
+# This file is distributed under the same license as the MealKit Engine
+# package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
 #
 #, fuzzy
@@ -8,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit Engine 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 22:53+0000\n"
+"POT-Creation-Date: 2027-01-02 05:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -35,11 +36,11 @@ msgid "You need:"
 msgstr "Il vous faut :"
 
 #, python-brace-format
-msgid "MealKit **0.9.112 or newer** ({doc}`installing`; if MkManager does not list it yet, tick **Settings > Get preview versions**)."
-msgstr "MealKit **0.9.112 ou plus récent** ({doc}`installing` ; si MkManager ne le propose pas encore, cochez **Paramètres > Recevoir les préversions**)."
+msgid "MealKit **0.9.122 or newer** ({doc}`installing`; if MkManager does not list it yet, tick **Settings > Get preview versions**)."
+msgstr "MealKit **0.9.122 ou plus récent** ({doc}`installing` ; si MkManager ne le propose pas encore, cochez **Paramètres > Recevoir les préversions**)."
 
-msgid "The tool **MkRender** (MkManager, **Tools** tab)."
-msgstr "L'outil **MkRender** (MkManager, onglet **Outils**)."
+msgid "The tool **MkRender**, 0.74.0 or newer (MkManager, **Tools** tab)."
+msgstr "L'outil **MkRender** 0.74.0 ou plus récent (MkManager, onglet **Outils**)."
 
 #, python-brace-format
 msgid "A text editor. Visual Studio Code is a good one ({doc}`workflow`)."
@@ -72,56 +73,27 @@ msgstr "language en\n"
 msgid "2. Put in your anime character"
 msgstr "2. Ajouter votre personnage d'anime"
 
+msgid "Download [Seed-san.vrm](https://github.com/vrm-c/vrm-specification/raw/master/samples/Seed-san/vrm/Seed-san.vrm). A character made in VRoid Studio works the same way."
+msgstr "Téléchargez [Seed-san.vrm](https://github.com/vrm-c/vrm-specification/raw/master/samples/Seed-san/vrm/Seed-san.vrm). Un personnage créé dans VRoid Studio fonctionne de la même façon."
+
+msgid "Open **Tools > MkRender** and drop the file from your file manager onto the **Assets** window."
+msgstr "Ouvrez **Outils > MkRender** et déposez le fichier depuis votre gestionnaire de fichiers sur la fenêtre **Assets**."
+
+msgid "The window **Character Setup** opens. **In the game it is** says **Player model**, so leave everything as it is and press **Set up**."
+msgstr "La fenêtre **Configuration du personnage** s'ouvre. **Dans le jeu, c'est** indique **Player model** : laissez tout tel quel et appuyez sur **Configurer**."
+
+msgid "Press `Ctrl+S`, because the scene's light has changed too."
+msgstr "Appuyez sur `Ctrl+S`, car la lumière de la scène a changé elle aussi."
+
 #, python-brace-format
-msgid "Download [Seed-san.vrm](https://github.com/vrm-c/vrm-specification/raw/master/samples/Seed-san/vrm/Seed-san.vrm) and copy it to `assets/models/characters/`. A character made in VRoid Studio works the same way ({ref}`VRM avatars <vrm-avatars>`)."
-msgstr "Téléchargez [Seed-san.vrm](https://github.com/vrm-c/vrm-specification/raw/master/samples/Seed-san/vrm/Seed-san.vrm) et copiez-le dans `assets/models/characters/`. Un personnage créé dans VRoid Studio fonctionne de la même façon ({ref}`avatars VRM <vrm-avatars>`)."
+msgid "An avatar has a body but no movements. Character Setup has given it those of the sample's figures, fitted to its skeleton, and it keeps the toon look and the swinging hair its author made. The list in the window says what was done. Under **Needs your hand** it mentions that Seed-san is a little shorter than the sample's hero, which doesn't matter here ({ref}`Character Setup <character-setup>`)."
+msgstr "Un avatar a un corps, mais pas de mouvements. La configuration lui a donné ceux des personnages de l'exemple, adaptés à son squelette, et il garde le rendu toon et les cheveux qui bougent créés par son auteur. La liste de la fenêtre indique ce qui a été fait. Sous **À faire à la main**, elle signale que Seed-san est un peu moins grande que le héros de l'exemple, ce qui n'a pas d'importance ici ({ref}`Configuration du personnage <character-setup>`)."
 
-msgid "An avatar has a body but no movements. Borrow the ones of the sample's figure: make a new file `assets/models/characters/Seed-san.vrm.import` with these two lines."
-msgstr "Un avatar a un corps, mais pas de mouvements. Empruntez ceux de la figurine de l'exemple : créez un fichier `assets/models/characters/Seed-san.vrm.import` contenant ces deux lignes."
+msgid "Your enemies are the sample's grey figures. Make them purple so they look like shadows: in `assets/view.tuning`, replace the line that starts with `pawn.aiColor`:"
+msgstr "Vos ennemis sont les personnages gris de l'exemple. Mettez-les en violet pour qu'ils ressemblent à des ombres : dans `assets/view.tuning`, remplacez la ligne qui commence par `pawn.aiColor` :"
 
-msgid ""
-"@format import 1\n"
-"animations models/characters/rig_figure.glb\n"
-msgstr ""
-"@format import 1\n"
-"animations models/characters/rig_figure.glb\n"
-
-msgid "The engine fits the movements to your character's skeleton when it loads it. Now tell the game to use the character. In `assets/view.tuning`, add these two lines under `pawn.bodySize`. The second one is empty on purpose: it switches off the sample's own hero."
-msgstr "Le moteur adapte les mouvements au squelette de votre personnage au chargement. Indiquez maintenant au jeu d'utiliser ce personnage. Dans `assets/view.tuning`, ajoutez ces deux lignes sous `pawn.bodySize`. La seconde est volontairement vide : elle désactive le héros de l'exemple."
-
-msgid ""
-"pawn.model models/characters/Seed-san.vrm\n"
-"pawn.playerModel\n"
-msgstr ""
-"pawn.model models/characters/Seed-san.vrm\n"
-"pawn.playerModel\n"
-
-msgid "The sample's characters fall over like rag dolls, which needs its own hero model. Let yours walk upright: in `assets/tables/bodies.table`, change all three `movement Ragdoll` lines to `movement Capsule`."
-msgstr "Les personnages de l'exemple s'effondrent comme des poupées de chiffon, ce qui exige leur propre modèle de héros. Laissez le vôtre marcher debout : dans `assets/tables/bodies.table`, remplacez les trois lignes `movement Ragdoll` par `movement Capsule`."
-
-msgid "The sample also tints each character with its player's color, which would paint your avatar solid blue or red. Still in `assets/view.tuning`, change the colors to light ones, and make the chasers purple so they look like shadows. Replace the lines that start with `playerColors` and `pawn.aiColor`:"
-msgstr "L'exemple teinte aussi chaque personnage avec la couleur de son joueur, ce qui peindrait votre avatar en bleu ou en rouge uni. Toujours dans `assets/view.tuning`, choisissez des couleurs claires et mettez les poursuivants en violet pour qu'ils ressemblent à des ombres. Remplacez les lignes qui commencent par `playerColors` et `pawn.aiColor` :"
-
-msgid ""
-"pawn.aiColor #6A4A9C\n"
-"playerColors[0] #FFFFFF\n"
-"playerColors[1] #FFD6D6\n"
-"playerColors[2] #D6FFD9\n"
-"playerColors[3] #FFF3C4\n"
-"playerColors[4] #EBD9FF\n"
-"playerColors[5] #FFD9EC\n"
-"playerColors[6] #CFF7F1\n"
-"playerColors[7] #FFE0C7\n"
-msgstr ""
-"pawn.aiColor #6A4A9C\n"
-"playerColors[0] #FFFFFF\n"
-"playerColors[1] #FFD6D6\n"
-"playerColors[2] #D6FFD9\n"
-"playerColors[3] #FFF3C4\n"
-"playerColors[4] #EBD9FF\n"
-"playerColors[5] #FFD9EC\n"
-"playerColors[6] #CFF7F1\n"
-"playerColors[7] #FFE0C7\n"
+msgid "pawn.aiColor #6A4A9C\n"
+msgstr "pawn.aiColor #6A4A9C\n"
 
 msgid "Press **F5**: you are playing as Seed-san."
 msgstr "Appuyez sur **F5** : vous jouez avec Seed-san."
@@ -129,8 +101,8 @@ msgstr "Appuyez sur **F5** : vous jouez avec Seed-san."
 msgid "3. Build the shrine"
 msgstr "3. Construire le sanctuaire"
 
-msgid "Open **Tools > MkRender**. It opens the level, `assets/scenes/hills.scene`."
-msgstr "Ouvrez **Outils > MkRender**. Le niveau s'ouvre, `assets/scenes/hills.scene`."
+msgid "MkRender still shows the level, `assets/scenes/hills.scene`."
+msgstr "MkRender affiche toujours le niveau, `assets/scenes/hills.scene`."
 
 msgid "![The finished level in MkRender](../_static/tutorial/level.jpg)"
 msgstr "![Le niveau terminé dans MkRender](../_static/tutorial/level.jpg)"
@@ -617,9 +589,9 @@ msgstr ""
 msgid "`matchflow` runs the rounds, `dialogue` the conversations, `quest` the list of things to do, and `objects.trigger` the zones. {doc}`../manual/composing_a_game` explains the file."
 msgstr "`matchflow` gère les manches, `dialogue` les conversations, `quest` la liste des choses à faire et `objects.trigger` les zones. {doc}`../manual/composing_a_game` explique ce fichier."
 
-#, fuzzy, python-brace-format
-msgid "**The keeper.** Save a picture of the keeper, such as {download}`this one <../_static/tutorial/keeper.png>` (Seed-san by VirtualCast, Inc.), as `assets/textures/portraits/keeper.png`. From engine 0.9.117 the editor can make such a picture from your own character: `MkEditor --project <folder> --portrait models/characters/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. Make the file `assets/dialogue/shrine.dialogue`:"
-msgstr "**Le gardien.** Enregistrez une image du gardien, par exemple {download}`celle-ci <../_static/tutorial/keeper.png>` (Seed-san de VirtualCast, Inc.), sous `assets/textures/portraits/keeper.png`. Créez le fichier `assets/dialogue/shrine.dialogue` :"
+#, python-brace-format
+msgid "**The keeper.** Save a picture of the keeper, such as {download}`this one <../_static/tutorial/keeper.png>` (Seed-san by VirtualCast, Inc.), as `assets/textures/portraits/keeper.png`. From engine 0.9.117 the editor can make such a picture from your own character: `MkEditor --project <folder> --portrait models/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. Make the file `assets/dialogue/shrine.dialogue`:"
+msgstr "**Le gardien.** Enregistrez une image du gardien, par exemple {download}`celle-ci <../_static/tutorial/keeper.png>` (Seed-san de VirtualCast, Inc.), sous `assets/textures/portraits/keeper.png`. À partir du moteur 0.9.117, l'éditeur peut créer une telle image avec votre propre personnage : `MkEditor --project <folder> --portrait models/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. Créez le fichier `assets/dialogue/shrine.dialogue` :"
 
 msgid ""
 "@format dialogue 1\n"

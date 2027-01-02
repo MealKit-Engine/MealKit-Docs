@@ -8,15 +8,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 02:24+0900\n"
+"POT-Creation-Date: 2027-01-02 05:31+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: ko\n"
 "Language-Team: ko <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Modules"
@@ -142,6 +142,10 @@ msgstr "작업용 창이 있는 모듈도 있습니다. 파일은 프로젝트�
 msgid "**hfsm > Graph** draws a character's states and the transitions between them, and edits `assets/hfsm/<name>.hfsm`. During play it lights up the states a character is in, when the game says which characters use the chart."
 msgstr "**hfsm > Graph**는 캐릭터의 상태와 상태 사이의 전환을 그리고 `assets/hfsm/<이름>.hfsm`을 편집합니다. 어떤 캐릭터가 이 차트를 쓰는지 게임이 알려 주면, 플레이 중에 캐릭터가 있는 상태를 밝게 표시합니다."
 
+#, python-brace-format
+msgid "**dialogue > Story** shows conversations and quests as connected boxes and edits them (see {doc}`composing_a_game`)."
+msgstr "**dialogue > Story**는 대화와 퀘스트를 이어진 상자로 보여 주고 편집합니다({doc}`composing_a_game` 참고)."
+
 msgid "**dialogue > Scripts** plays the conversations in `assets/dialogue/` without starting the game."
 msgstr "**dialogue > Scripts**는 게임을 시작하지 않고 `assets/dialogue/`의 대화를 재생합니다."
 
@@ -217,4 +221,3 @@ msgstr "모듈의 `.ui`나 표를 크게 바꾸려면 내 `assets/`에 복사해
 
 msgid "`remove` refuses while another module requires the module or your `source/` still includes it. It lists the modules to remove first, in order, and the include lines (`-DryRun` only shows this; `-Force` removes anyway). In the Modules window, **Remove** shows the same check before you confirm, and the module names under **Requires** and **Required by** open that module. Git keeps the old files if you need them back."
 msgstr "`remove`는 다른 모듈이 그 모듈을 필요로 하거나 `source/`가 아직 include하면 거절하고, 먼저 뺄 모듈을 순서대로, 그리고 include하는 줄을 보여 줍니다(`-DryRun`은 이것만 보여 주고, `-Force`면 그래도 지웁니다). 모듈 창의 **제거**도 확인 전에 같은 검사 결과를 보여 주고, **필요한 모듈**과 **이 모듈을 필요로 하는 모듈** 아래 이름을 누르면 그 모듈로 갑니다. 옛 파일이 다시 필요하면 git에 남아 있습니다."
-

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 16:35+0000\n"
+"POT-Creation-Date: 2027-01-02 05:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -135,14 +135,12 @@ msgstr "캐릭터와 애니메이션"
 msgid "The players are drawn with a character model, and so is a thing whose `model` has a skeleton. They stand, run and turn to where they go, without code."
 msgstr "플레이어는 캐릭터 모델로 그려지고, `model`에 스켈레톤이 있는 사물도 마찬가지다. 코드 없이도 서 있고, 달리고, 가는 쪽으로 몸을 돌린다."
 
-msgid "Put a character in `assets/models/characters`, for example a `.vrm` avatar."
-msgstr "`assets/models/characters`에 캐릭터를 넣는다. 예를 들면 `.vrm` 아바타다."
+#, python-brace-format
+msgid "Drop a character, for example a `.vrm` avatar, into MkRender and press **Set up** in the window that opens ({ref}`Character Setup <character-setup>`). It gives the character animations and makes it the players' model."
+msgstr "`.vrm` 아바타 같은 캐릭터를 MkRender에 끌어다 놓고, 열리는 창에서 **설정하기**를 누른다 ({ref}`캐릭터 설정 <character-setup>`). 캐릭터에 애니메이션이 생기고 플레이어의 모델이 된다."
 
-msgid "In the editor, open the **Tuning** window and choose it under **Character > Character model**. Leave it empty to draw boxes."
-msgstr "에디터에서 **Tuning** 창을 열고 **Character > Character model**에서 그 모델을 고른다. 비워 두면 상자로 그린다."
-
-msgid "If the model has no animations of its own, as a VRM avatar, select it in MkRender and add a file that has some under **Animation files** in the Inspector. `models/characters/rig_figure.glb` in the template has `idle`, `run` and `wave`."
-msgstr "VRM 아바타처럼 모델에 애니메이션이 없으면 MkRender에서 모델을 선택하고, 인스펙터의 **Animation files**에 애니메이션이 있는 파일을 추가한다. 템플릿의 `models/characters/rig_figure.glb`에는 `idle`, `run`, `wave`가 있다."
+msgid "To change it by hand, open the editor's **Tuning** window and choose a model under **Character > Character model**. Leave it empty to draw boxes."
+msgstr "직접 바꾸려면 에디터에서 **Tuning** 창을 열고 **Character > Character model**에서 모델을 고른다. 비워 두면 상자로 그린다."
 
 #, python-brace-format
 msgid "For a weapon, choose a model under **Weapon model**. It is held at the attach point `grip`, or in the right hand when the character has none. To show it only during some animations, press **Hold it in the game** in MkRender instead ({doc}`scene_editor`)."
@@ -196,3 +194,4 @@ msgstr "스크립트는 자신이 도는 PC의 파일을 읽거나, 연결을 �
 #, python-brace-format
 msgid "Every function and option, and how to add rules to a C++ game: {engine}`docs/RULES.md`. To let players change the look of a game with scripts, see {doc}`making_mods`."
 msgstr "모든 함수와 옵션, C++ 게임에 규칙을 넣는 방법은 {engine}`docs/RULES.md`에 있습니다. 플레이어가 스크립트로 게임의 겉모습을 바꾸게 하려면 {doc}`making_mods`를 보세요."
+
