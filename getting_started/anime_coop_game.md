@@ -1,6 +1,6 @@
 # Tutorial: an anime co-op game
 
-You will make **Star Shrine**, a small game for one to eight players: a keeper asks you to light three lanterns on a hill while shadows chase you, and you win by coming back to the shrine gate together. You write no C++. Everything is done in the editors and in a few short text files. Plan an afternoon.
+You will make **Star Shrine**, a small game for one to eight players: a keeper asks you to light three lanterns on a hill while shadows chase you, and you win when one of you comes back to the shrine gate with all three lit. You write no C++. Everything is done in the editors and in a few short text files. Plan an afternoon.
 
 ![The title screen of the finished game](../_static/tutorial/title.jpg)
 
@@ -247,7 +247,7 @@ flags 0
 end
 ```
 
-Open MkRender again, look around, and move anything you like. Then choose **View > Bake navmesh**, so the chasers know the way around what you built.
+Open MkRender again, look around, and move anything you like. Then choose **View > Bake navmesh**, so the chasers know the way around what you built. The log may list zones and spawns as missing and suggest building the Release game; this game needs neither.
 
 ## 4. Write the story
 
@@ -434,7 +434,7 @@ At the top of the editor, open the play options (the list next to the play butto
 
 A new room takes up to four players. For eight, change the line in `mealkit.project` to `game.defaultMaxPlayers 8`.
 
-To play with friends, make the game to give them: press `Ctrl+B` in the editor. The folder `export/<system>/StarShrine/` is the whole game; zip it and send it. One player chooses **Host a room**, the others **Join a room**. On the same network the room is listed by itself. Over the internet, friends type the host's address, and the host's router has to forward UDP port 27016 ({doc}`../manual/multiplayer`).
+To play with friends, make the game to give them: press `Ctrl+B` in the editor. The first export compiles the whole engine and can take a quarter of an hour or more. The folder `export/<system>/StarShrine/` is the whole game; zip it and send it. One player chooses **Host a room**, the others **Join a room**. Each guest then presses **Ready**, and the host presses **Start**. On the same network the room is listed by itself. Over the internet, friends type the host's address, and the host's router has to forward UDP port 27016 ({doc}`../manual/multiplayer`).
 
 ## Where to go next
 

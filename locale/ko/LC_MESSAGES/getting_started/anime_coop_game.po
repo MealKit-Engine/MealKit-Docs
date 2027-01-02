@@ -23,8 +23,8 @@ msgstr ""
 msgid "Tutorial: an anime co-op game"
 msgstr "튜토리얼: 애니메이션풍 협동 게임"
 
-msgid "You will make **Star Shrine**, a small game for one to eight players: a keeper asks you to light three lanterns on a hill while shadows chase you, and you win by coming back to the shrine gate together. You write no C++. Everything is done in the editors and in a few short text files. Plan an afternoon."
-msgstr "1명부터 8명까지 함께하는 작은 게임 **Star Shrine**을 만든다. 신사지기가 언덕 위의 등불 세 개를 켜 달라고 부탁하고, 그림자들이 뒤를 쫓는다. 다 같이 신사의 문으로 돌아오면 이긴다. C++은 한 줄도 쓰지 않는다. 모든 일을 에디터와 짧은 텍스트 파일 몇 개로 한다. 반나절 정도를 잡자."
+msgid "You will make **Star Shrine**, a small game for one to eight players: a keeper asks you to light three lanterns on a hill while shadows chase you, and you win when one of you comes back to the shrine gate with all three lit. You write no C++. Everything is done in the editors and in a few short text files. Plan an afternoon."
+msgstr "1명부터 8명까지 함께하는 작은 게임 **Star Shrine**을 만든다. 신사지기가 언덕 위의 등불 세 개를 켜 달라고 부탁하고, 그림자들이 뒤를 쫓는다. 셋을 모두 켠 뒤 누군가 한 명이 신사의 문으로 돌아오면 이긴다. C++은 한 줄도 쓰지 않는다. 모든 일을 에디터와 짧은 텍스트 파일 몇 개로 한다. 반나절 정도를 잡자."
 
 msgid "![The title screen of the finished game](../_static/tutorial/title.jpg)"
 msgstr "![완성한 게임의 타이틀 화면](../_static/tutorial/title.jpg)"
@@ -508,8 +508,8 @@ msgstr ""
 "flags 0\n"
 "end\n"
 
-msgid "Open MkRender again, look around, and move anything you like. Then choose **View > Bake navmesh**, so the chasers know the way around what you built."
-msgstr "MkRender를 다시 열어 둘러보고, 마음에 드는 대로 옮긴다. 그런 다음 **보기 > 내비메시 굽기**를 고른다. 그래야 추격자가 새로 지은 것을 돌아서 다닌다."
+msgid "Open MkRender again, look around, and move anything you like. Then choose **View > Bake navmesh**, so the chasers know the way around what you built. The log may list zones and spawns as missing and suggest building the Release game; this game needs neither."
+msgstr "MkRender를 다시 열어 둘러보고, 마음에 드는 대로 옮긴다. 그런 다음 **보기 > 내비메시 굽기**를 고른다. 그래야 추격자가 새로 지은 것을 돌아서 다닌다. 로그에 구역과 생성 위치가 빠졌다며 Release 빌드를 권하는 말이 나올 수 있는데, 이 게임에는 필요 없다."
 
 msgid "4. Write the story"
 msgstr "4. 이야기 쓰기"
@@ -863,8 +863,8 @@ msgid "A new room takes up to four players. For eight, change the line in `mealk
 msgstr "새 방에는 네 명까지 들어온다. 여덟 명으로 하려면 `mealkit.project`의 줄을 `game.defaultMaxPlayers 8`로 바꾼다."
 
 #, python-brace-format
-msgid "To play with friends, make the game to give them: press `Ctrl+B` in the editor. The folder `export/<system>/StarShrine/` is the whole game; zip it and send it. One player chooses **Host a room**, the others **Join a room**. On the same network the room is listed by itself. Over the internet, friends type the host's address, and the host's router has to forward UDP port 27016 ({doc}`../manual/multiplayer`)."
-msgstr "친구와 하려면 나눠 줄 게임을 만든다. 에디터에서 `Ctrl+B`를 누른다. `export/<system>/StarShrine/` 폴더가 게임 전체다. 압축해서 보낸다. 한 사람이 **방 만들기**, 나머지는 **참가하기**를 고른다. 같은 네트워크에서는 방이 저절로 목록에 나온다. 인터넷으로 할 때는 친구가 방장의 주소를 입력하고, 방장의 공유기에서 UDP 포트 27016을 포워딩해야 한다 ({doc}`../manual/multiplayer`)."
+msgid "To play with friends, make the game to give them: press `Ctrl+B` in the editor. The first export compiles the whole engine and can take a quarter of an hour or more. The folder `export/<system>/StarShrine/` is the whole game; zip it and send it. One player chooses **Host a room**, the others **Join a room**. Each guest then presses **Ready**, and the host presses **Start**. On the same network the room is listed by itself. Over the internet, friends type the host's address, and the host's router has to forward UDP port 27016 ({doc}`../manual/multiplayer`)."
+msgstr "친구와 하려면 나눠 줄 게임을 만든다. 에디터에서 `Ctrl+B`를 누른다. 처음 내보낼 때는 엔진 전체를 컴파일하므로 15분 넘게 걸릴 수 있다. `export/<system>/StarShrine/` 폴더가 게임 전체다. 압축해서 보낸다. 한 사람이 **방 만들기**, 나머지는 **참가하기**를 고른다. 그다음 참가한 사람은 각자 **준비**를 누르고, 방장이 **시작**을 누른다. 같은 네트워크에서는 방이 저절로 목록에 나온다. 인터넷으로 할 때는 친구가 방장의 주소를 입력하고, 방장의 공유기에서 UDP 포트 27016을 포워딩해야 한다 ({doc}`../manual/multiplayer`)."
 
 msgid "Where to go next"
 msgstr "다음에 할 일"
