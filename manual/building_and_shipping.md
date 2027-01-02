@@ -1,5 +1,9 @@
 # Building and shipping
 
+```{note}
+Windows and Linux are the supported platforms. macOS, browser, Android and iOS builds are **experimental**: they may have faults that Windows and Linux do not.
+```
+
 ## Build configurations
 
 | Command | Folder | What it is for |

@@ -2,7 +2,8 @@
 
 ## Running
 
-- Windows 10 1803 or later, or Linux (X11 and Vulkan; the editor and game both run there), Android (Vulkan, arm64) or a WebGPU browser for web builds.
+- Windows 10 1803 or later, or Linux (X11 and Vulkan; the editor and game both run there).
+- Experimental: games on Android (Vulkan, arm64), in a WebGPU browser, on iOS and on macOS. These may have faults that Windows and Linux do not.
 - **A GPU with Direct3D 12 Shader Model 6.6 and resource binding tier 3** (or, on the Vulkan backend, Vulkan 1.1 with descriptor indexing) (Intel 11th generation (Xe) integrated graphics and newer have it). This is what the renderer's bindless design needs, not a performance target: there is no minimum spec beyond it. The game checks this at startup and, if the GPU falls short, exits with the reason and the driver version. Bindless resources (Shader Model 6.6) are used from the texture work onward.
 - On x64, a CPU with SSE4.2.
 
