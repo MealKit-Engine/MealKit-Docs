@@ -281,6 +281,24 @@ msgstr "들어오는 플레이어는 호스트가 지금 틱의 월드 스냅샷
 msgid "In game code, joins and leaves arrive as an engine command in `World::step` (`sim::readPresence`). A new slot also carries that player's match start data (`p.readLoadout`). See `applyCommands` and `setPresence` in the sample. Try it with `tools\\mp_test.ps1 -Headless -Clients 2 -Ticks 3000 -LateJoin`."
 msgstr "게임 코드에서는 들어오기와 끊김이 `World::step` 안에서 엔진 명령으로 옵니다(`sim::readPresence`). 새 슬롯에는 그 플레이어의 매치 시작 데이터도 함께 옵니다(`p.readLoadout`). 샘플의 `applyCommands`와 `setPresence`를 보세요. `tools\\mp_test.ps1 -Headless -Clients 2 -Ticks 3000 -LateJoin`으로 시험해 볼 수 있습니다."
 
+msgid "Leaving the app in a match"
+msgstr "매치 중에 앱을 벗어날 때"
+
+msgid "A phone stops an app that goes to the background, for a call or a look at a message. The game tells the others just before, and the match waits for that player for `awayPauseSeconds` in `mealkit.project` (5 seconds unless you change it, 60 at most). The host's value counts."
+msgstr "전화가 오거나 메시지를 보느라 앱이 백그라운드로 가면 휴대폰이 앱을 멈춥니다. 게임은 그 직전에 다른 플레이어들에게 알리고, 매치는 `mealkit.project`의 `awayPauseSeconds` 동안 그 플레이어를 기다립니다(바꾸지 않으면 5초, 최대 60초). 호스트의 값이 적용됩니다."
+
+msgid "**Back in time**: the match goes on where it stopped."
+msgstr "**시간 안에 돌아오면**: 매치가 멈춘 곳에서 이어집니다."
+
+msgid "**Away for longer**: the others play on, and the player's slot gets empty input. If it was the host, the next player takes over as in {ref}`host-leaves`."
+msgstr "**더 오래 자리를 비우면**: 다른 플레이어들은 계속하고, 그 플레이어의 자리는 빈 입력을 받습니다. 호스트였다면 {ref}`host-leaves`에서처럼 다음 플레이어가 이어받습니다."
+
+msgid "**Coming back later**: the player joins the running match again by themselves, in their old slot, also when another player is the host by then. The screen shows the connecting phase for a moment."
+msgstr "**나중에 돌아오면**: 그 플레이어는 원래 자리로 진행 중인 매치에 저절로 다시 참가합니다. 그사이 다른 플레이어가 호스트가 되었어도 마찬가지입니다. 화면에는 잠시 연결 중 단계가 보입니다."
+
+msgid "With `awayPauseSeconds 0` nobody waits. The way back also works without a notice: after a connection that was gone for more than 10 seconds, a program that hung, or a broken line to the relay server. Game code needs nothing for it: `phase()` goes from `Running` to `Connecting` and back, as for anyone who joins late. Try it with the headless option `--away-at 300:12`, which stops a player at tick 300 for 12 seconds."
+msgstr "`awayPauseSeconds 0`이면 아무도 기다리지 않습니다. 알림이 없었어도 다시 돌아올 수 있습니다. 10초 넘게 연결이 끊겼거나, 프로그램이 멈췄거나, 릴레이 서버와의 연결이 끊긴 경우입니다. 게임 코드는 따로 할 일이 없습니다. 늦게 참가하는 플레이어와 똑같이 `phase()`가 `Running`에서 `Connecting`으로 갔다가 돌아옵니다. 헤드리스 옵션 `--away-at 300:12`로 시험해 보세요. 300틱에서 플레이어를 12초 동안 멈춥니다."
+
 msgid "Finding a desync"
 msgstr "디싱크 찾기"
 

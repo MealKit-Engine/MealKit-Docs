@@ -458,6 +458,12 @@ msgstr "`--dedicated`"
 msgid "Host a dedicated server (with `--host`): it holds slot 0 without playing, `--players` counts clients (at most 7), `--auto-start <n>` is the minimum that starts the match, and it exits when the last client leaves (one match per process). No host migration: if it dies the match ends"
 msgstr "전용 서버로 연다(`--host`와 함께): 플레이하지 않고 슬롯 0만 차지하며, `--players`는 클라이언트 수(최대 7), `--auto-start <n>`은 매치를 시작하는 최소 인원이고, 마지막 클라이언트가 나가면 끝난다(프로세스당 매치 하나). 호스트 이전은 없고, 죽으면 매치가 끝난다"
 
+msgid "`--away-at <t>[:<s>]`"
+msgstr "`--away-at <t>[:<s>]`"
+
+msgid "Stop at tick t for s seconds (10 without `:s`), as a phone app in the background does (awayPauseSeconds test)"
+msgstr "휴대폰 앱이 백그라운드로 갈 때처럼 t틱에서 s초 동안 멈춘다(`:s`가 없으면 10초, awayPauseSeconds 시험)"
+
 msgid "`--abort-host-at <t>`"
 msgstr "`--abort-host-at <t>`"
 

@@ -245,8 +245,8 @@ msgstr "모델, 머티리얼, 스프라이트 텍스처는 ASTC로 패킹된다.
 msgid "Screens keep clear of the notch and the home bar. Game code reads those edges with `input.safeArea()`."
 msgstr "화면 UI는 노치와 홈 바를 피해서 놓인다. 게임 코드는 그 여백을 `input.safeArea()`로 읽는다."
 
-msgid "iOS stops a game that is in the background. When the host of a match leaves the app, the match stops for everyone."
-msgstr "iOS는 백그라운드에 있는 게임을 멈춘다. 매치의 호스트가 앱을 벗어나면 모두의 매치가 멈춘다."
+msgid "iOS stops a game that is in the background, and so does Android. In a match the others wait a few seconds for that player and then play on ({ref}`leaving-the-app`)."
+msgstr "iOS는 백그라운드에 있는 게임을 멈추며, Android도 마찬가지다. 매치에서는 다른 플레이어들이 몇 초 동안 그 플레이어를 기다린 뒤 계속한다({ref}`leaving-the-app`)."
 
 msgid "Build profiles"
 msgstr "빌드 프로필"
