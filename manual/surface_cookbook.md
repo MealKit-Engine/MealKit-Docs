@@ -120,6 +120,12 @@ To move vertices from the graph, connect three numbers to `offset` on the Surfac
 
 **Save** writes `assets/shaders/<name>.matgraph` and, from it, `<name>.surface.hlsl`. Put that name on a material as you would any surface shader. A running MkEditor reloads it, shows its errors and counts its cost. Edit the graph, not the generated file. A surface shader you wrote by hand is never overwritten.
 
+### Subgraphs
+
+A subgraph is a group of nodes that you reuse as a single node in other material graphs. Select some nodes, right-click and choose **Make subgraph**, or start an empty one with the button next to **New graph**. Inside a subgraph, each **Subgraph input** node adds a named input to the node (a number, two numbers, three numbers such as a color, or the mesh's UV, with a default value), and each **Subgraph output** node adds a named output. This needs MkRender 0.79.0 or newer.
+
+Add the subgraph to any graph from the right-click **Subgraph** menu, and double-click the node to edit it. When you save a subgraph, MkRender rewrites the shaders of all materials that use it. Subgraphs are stored as `assets/shaders/<name>.sub.matgraph`. They can contain other subgraphs, but not themselves. If a subgraph file is missing, the material shows an error and keeps its last shader. A file changed outside MkRender, for example by an update from version control, rewrites nothing by itself: open the materials that use it and save them.
+
 ## VS Code
 
 Install the extension **Shader validator** (`antaalt.shader-validator`) and open the project folder in VS Code, not a single file. When the project has surface shaders, MkEditor writes:
