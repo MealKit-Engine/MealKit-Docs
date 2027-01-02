@@ -563,6 +563,12 @@ msgstr "`--capture <png>`"
 msgid "Save a screenshot before exiting"
 msgstr "종료 전 스크린샷 저장"
 
+msgid "`--hidden`, `--mute`"
+msgstr "`--hidden`, `--mute`"
+
+msgid "Never show the window, nor those of the other players, while it still draws (no sound either); or only turn the sound off"
+msgstr "창을 띄우지 않고 그리기만 한다. 다른 플레이어 창도 뜨지 않고 소리도 나지 않는다. `--mute`는 소리만 끈다"
+
 msgid "`--view-mode <n>`"
 msgstr "`--view-mode <n>`"
 

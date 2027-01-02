@@ -537,6 +537,7 @@ In the Stats window, **RenderDoc capture** takes a frame when MkRender was start
 | `--file <scene\|model>` | Open this file |
 | `--select <id>[,<id>...]` | Select objects |
 | `--frames <n>`, `--capture <png>` | Exit after n frames, saving a screenshot |
+| `--hidden` | Never show the window; it still draws |
 | `--check-scene <file>` | Read and write a scene in memory and report whether it comes back the same |
 | `--check-prefabs <project>` | List broken links to prefabs and placed scenes, and scenes and prefabs that are behind. The exit code is 1 if there are any |
 | `--update-prefabs <project>` | Bring those scenes and prefabs up to date without a window |

@@ -106,6 +106,7 @@ Window options (`--bot`, `--vsync`, `--fps`, `--size`, `--debug`, `--mute`, `--d
 | `--frames <n>` | Exit after n frames |
 | `--check-files`, `--check-file <file>` | Check the project's table, bindings, feedback, animation, cutscene and composition files, or one, without a window (exit 1 on an error) |
 | `--capture <png>` | Save a screenshot before exiting |
+| `--hidden`, `--mute` | Never show the window, nor those of the other players, while it still draws (no sound either); or only turn the sound off |
 | `--view-mode <n>` | Start in a view mode: 1 wireframe, 2 normals, 3 LOD level, 4 overdraw, 5 material features, and more numbers for the lighting debug views of MkRender ({doc}`../manual/editor`) |
 | `--gpu-capture` | Load RenderDoc or PIX if installed: the Profiler window's camera button and `F11` capture the next frame |
 | `--play`, `--play-menus`, `--players <n>`, `--bot` | Start play mode (`--play-menus` goes through the game's menus), with several players and bot input |
