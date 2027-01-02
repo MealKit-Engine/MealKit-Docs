@@ -108,6 +108,40 @@ A scatter layer paints thousands of copies of one model, such as grass, rocks or
 - **Paint**: with the layer selected and the brush on, drag with the left mouse button. Copies land on whatever is below. Hold Shift (or pick **Erase**) to remove them. Each stroke is one undo step.
 - The copies are saved to `assets/terrain/<scene>_<id>.scatter` when you save the scene. Make one layer per model.
 
+### Placement rules
+
+Placement rules fill a level for you: "trees on gentle slopes, none near paths". They belong to a scatter layer and use its **Model**, **Density** and size range.
+
+1. Add a scatter layer (**Add > Scatter layer**) and choose its **Model** under **Fields**.
+2. Click **Fill by rules** in the inspector. The usual rules are already on: terrain only, slopes up to 30 degrees, and some distance to paths, objects, water and spawn points.
+3. Click **Place**. From then on, every change of a rule places again at once (**Update live**), as one undo step. The line below the buttons says how many were placed and which rules turned spots down.
+
+**Place as** decides what the copies are:
+
+- **Looks only**: copies in the scatter layer, for grass and flowers. Players walk through them. Up to 100,000 in a layer.
+- **Solid objects (collide)** or **Decoration objects**: each one is an object of the scene, in the folder `Placed by rules/<layer>`, for trees and rocks. You can select and move them. Up to 2,000 in a layer.
+
+| Rule | What it does |
+|---|---|
+| **Only on terrain** | Off: also on floors, roofs and other objects |
+| **Only inside** | Only inside a closed path or an area box. Draw a path around a wood and choose it |
+| **Slope**, **Height** | Only on ground this steep, or between these world heights |
+| **Only on layer**, **Not on layer** | Where a ground layer is painted on the terrain, or where it isn't, such as a painted dirt road |
+| **Path distance**, **Object distance**, **Spawn distance** | This far from every path object, from walls and other objects, and from spawn points |
+| **Near paths** | Only this close to a path, for bushes and lamps along a road |
+| **Above water** | Inside a water box, only on ground this much higher than the surface |
+| **Layer distance** | This far from what the scatter layers above this one in the Hierarchy hold |
+| **In groups** | Groups with open ground between them |
+| **Variation** | Another number gives another arrangement |
+
+**Your own changes stay.** When the rules run again, whatever you painted, moved, turned or colored stays as it is, and spots you erased or moved something away from stay empty. **Fill emptied spots** lets the rules use those again. **Take away** removes only what the rules placed.
+
+**The same rules give the same result.** Where things go depends only on the rules and the scene, so after you move a road, only the things near it change. After you changed the terrain or moved paths and buildings, run **Edit > Run all placement rules**.
+
+What the rules placed last is kept in `assets/terrain/<scene>_<id>_placed.scatter`. Commit it together with the scene: without it, everything counts as placed by hand. During a co-edit session a layer's rules can run again, but not for the first time, and **Update live** is off.
+
+This needs MkRender 0.72.0 or newer. A game with a scene module older than 0.13.0 plays such a scene the same, but logs a warning about the unknown fields `rules` and `placed`.
+
 ## Sprites
 
 A sprite is an image placed in the world, the way 2D games draw characters, backgrounds and props. Sprites are only for looks: they don't collide and are not part of the multiplayer content check.
