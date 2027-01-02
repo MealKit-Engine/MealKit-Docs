@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 05:56+0000\n"
+"POT-Creation-Date: 2027-01-02 14:39+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -776,6 +776,18 @@ msgstr "데칼"
 
 msgid "**Add > Decal** places a box that projects a picture onto every surface inside it, along the box's green axis: signs on a wall, dirt, road markings, scorch marks. Pick the picture (a PNG with transparency) in the inspector. The box's width and depth are the picture's size, and its height is how far it reaches through surfaces; turn the box to put the picture on a wall. **Order** decides which decal is on top where two overlap, and **Fades out at this distance** saves work in big levels. Decals are drawn without lighting, and the game shows them with no code or project setting."
 msgstr "**추가 > 데칼**은 상자를 하나 놓고, 상자의 초록 축을 따라 그 안의 모든 표면에 그림을 비춘다: 벽의 표지판, 때, 도로 표시, 그을음 자국. 그림(투명한 부분이 있는 PNG)은 인스펙터에서 고른다. 상자의 가로와 세로가 그림의 크기이고, 높이는 표면을 얼마나 깊이 지나가는지이다. 벽에 붙이려면 상자를 돌린다. 두 데칼이 겹치는 곳에서는 **순서**가 높은 쪽이 위에 오고, **카메라에서 이 거리만큼 멀어지면 사라짐**은 큰 레벨에서 일을 덜어 준다. 데칼은 조명을 받지 않으며, 게임은 코드나 프로젝트 설정 없이 데칼을 보여 준다."
+
+msgid "Particle effects"
+msgstr "파티클 효과"
+
+msgid "**Add > Particle effect** places an effect in the level: the flames of a brazier, mist over a waterfall, falling petals. Pick the effect in the inspector. The list has the files of the project's `assets/effects`, which you make in MkFx. The object's position says where it plays and turning it turns the effect; its size doesn't matter."
+msgstr "**추가 > 파티클 효과**는 레벨에 효과를 놓아요. 화로의 불꽃, 폭포의 물안개, 떨어지는 꽃잎 같은 것들이에요. 인스펙터에서 효과를 고르면 돼요. 목록에는 MkFx에서 만드는 프로젝트의 `assets/effects` 파일이 나와요. 오브젝트의 위치가 재생되는 곳이고, 돌리면 효과도 돌아가요. 크기는 상관없어요."
+
+msgid "The view plays the effect as the game does, with its light, while you move the object or save the file in MkFx. **View > Play particle effects** switches this off. An effect that doesn't loop plays again after a second in the view, so that you can look at it; in the game it plays once when the level starts. Three things only show in the game: particles that bounce off the level (they pass through it in the view), effects that start on the surface of a model (the view starts them in a ball) and particle shaders of your own."
+msgstr "뷰는 게임처럼 빛까지 함께 효과를 재생해요. 오브젝트를 옮기거나 MkFx에서 파일을 저장하는 동안에도 계속 보여요. **보기 > 파티클 효과 재생**으로 끌 수 있어요. 반복하지 않는 효과는 살펴볼 수 있도록 뷰에서 1초 뒤에 다시 재생돼요. 게임에서는 레벨이 시작할 때 한 번만 재생돼요. 세 가지는 게임에서만 보여요. 레벨에 부딪혀 튕기는 파티클(뷰에서는 통과해요), 모델 표면에서 시작하는 효과(뷰에서는 공 모양 안에서 시작해요), 직접 만든 파티클 셰이더예요."
+
+msgid "The game plays the effects with no code. An engine from before placed effects draws a box where the object is; MkRender says so on the object."
+msgstr "게임은 코드 없이 효과를 재생해요. 배치한 효과를 모르는 이전 엔진은 오브젝트가 있는 곳에 상자를 그리고, MkRender가 그 오브젝트에 알려 줘요."
 
 msgid "Lights"
 msgstr "조명"
