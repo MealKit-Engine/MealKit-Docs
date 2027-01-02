@@ -20,7 +20,7 @@ A file in your mod replaces the game's file with the same path, as a whole: a st
 | Images and skins | `.png` | An image editor |
 | Scenes and levels | `assets/**/*.scene` | A text editor, or MkRender |
 
-3D models (`.glb`, `.vrm`), camera files and HDR images need one more step, described below. A mod can carry view scripts (see "Scripts" below), but it can't change the rules of a match: that needs simulation scripting, which the engine doesn't have yet.
+3D models (`.glb`, `.vrm`), camera files and HDR images need one more step, described below. A mod can carry view scripts (see "Scripts" below), which can't change the match. In a game whose rules are written in Luau ({doc}`rules_in_luau`), a mod can replace the rules files, and everyone in the match then needs that mod. A mod can't change C++ code.
 
 ## 1. Start a mod folder
 

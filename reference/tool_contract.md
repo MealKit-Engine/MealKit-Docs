@@ -36,13 +36,16 @@ row hit
 | `anim` | `assets/animation/*.anim` |
 | `cutscene` | `assets/cutscenes/*.cutscene` |
 | `dialogue` | `assets/dialogue/*.dialogue` (read by the `dialogue` source module) |
-| `scene` | `assets/scenes/*.scene` (now version 5; older versions still read) |
+| `scene` | `assets/scenes/*.scene` (now version 6; older versions still read) |
 | `prefab` | `assets/prefabs/*.prefab` |
 | `scatter` | `assets/terrain/*.scatter` |
 | `effect` | `assets/effects/*.fx` (edited in MkFx) |
 | `compose` | `assets/game.compose` ({doc}`../manual/composing_a_game`) |
 | `profile` | `profiles/*.profile` (build profiles, {ref}`build-profiles`) |
 | `module` | `modules/<name>/module.txt` ({doc}`../manual/modules`) |
+| `import` | `<model file>.import` |
+| `material` | `assets/**/*.material` |
+| `ui-test` | `art/ui/tests/*.uitest` (MkUI click tests) |
 | `ui` | `assets/ui/*.ui` |
 | `strings` | `assets/strings/<language>.txt` |
 | `tool` | `mealkit-tool.txt` (below) |

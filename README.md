@@ -32,7 +32,7 @@ that are missing or outdated (they show in English meanwhile). To translate more
 ## Branches
 
 There is only `main`, which describes the current engine (`ENGINE_VERSION` = the engine's current MINOR).
-Older versions are not kept; the 0.4 documentation is the tag `docs-0.4`. MealKit stays a 0.x beta, so no per-version branches are planned. A Read the Docs build is configured in `.readthedocs.yaml` (one project for English, one for the Korean translation), and `.github/workflows/docs.yml` runs the checks in CI.
+Older versions are not kept; the 0.4 documentation is the tag `docs-0.4`. MealKit is a 0.x beta until 1.0. From 1.0 each engine MINOR gets a branch of its own (`1.0`, `1.1`): engine messages then link to `/en/<MAJOR.MINOR>/`. A Read the Docs build is configured in `.readthedocs.yaml` (one project for English, one for the Korean translation), and `.github/workflows/docs.yml` runs the checks in CI.
 
 ## License
 
