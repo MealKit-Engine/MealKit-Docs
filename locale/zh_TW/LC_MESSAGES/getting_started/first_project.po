@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit Engine 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 15:33+0000\n"
+"POT-Creation-Date: 2027-01-02 00:53+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_TW\n"
@@ -86,6 +86,7 @@ msgstr "兩種方式都會依 `templates/project` 填入檔案（`mealkit.projec
 msgid "Upgrading a project"
 msgstr "升級專案"
 
-msgid "The engine version is in the engine's `VERSION` file. When the project template changes, the version goes up, and the editor suggests upgrading a project when it opens one. `tools\\upgrade_project.ps1 -Project <folder>` replaces only template files you have not changed (tracked by hashes in `.mealkit-template`) and leaves your changed files next to the new version as `.new`."
+#, fuzzy
+msgid "The engine version is in the engine's `VERSION` file. When the project template changes, the version goes up, and the editor suggests upgrading a project when it opens one. `tools\\upgrade_project.ps1 -Project <folder>` replaces only template files you have not changed (tracked by hashes in `.mealkit-template`) and leaves your changed files next to the new version as `.new`. It also updates the engine modules in the project's `modules/` to the engine's versions, because older copies may not build against a newer engine; files you changed in them are kept the same way, and `-KeepModules` leaves the modules as they are."
 msgstr "引擎版本記錄在引擎的 `VERSION` 檔案中。專案範本有變動時版本號會提高，編輯器開啟專案時會建議升級。`tools\\upgrade_project.ps1 -Project <folder>` 只會取代你沒有修改過的範本檔案（透過 `.mealkit-template` 中的雜湊追蹤），你改過的檔案會保留，新版本則以 `.new` 放在旁邊。"
 

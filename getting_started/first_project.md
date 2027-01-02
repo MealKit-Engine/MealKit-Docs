@@ -37,4 +37,4 @@ The project's `CMakeLists.txt` includes `cmake/MealKit.cmake` and creates the ga
 ## Upgrading a project
 
 The engine version is in the engine's `VERSION` file. When the project template changes, the version goes up, and the editor suggests upgrading a project when it opens one.
-`tools\upgrade_project.ps1 -Project <folder>` replaces only template files you have not changed (tracked by hashes in `.mealkit-template`) and leaves your changed files next to the new version as `.new`.
+`tools\upgrade_project.ps1 -Project <folder>` replaces only template files you have not changed (tracked by hashes in `.mealkit-template`) and leaves your changed files next to the new version as `.new`. It also updates the engine modules in the project's `modules/` to the engine's versions, because older copies may not build against a newer engine; files you changed in them are kept the same way, and `-KeepModules` leaves the modules as they are.

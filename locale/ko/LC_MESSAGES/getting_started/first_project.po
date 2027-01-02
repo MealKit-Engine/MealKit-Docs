@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 12:54+0000\n"
+"POT-Creation-Date: 2027-01-02 00:53+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -83,6 +83,6 @@ msgstr "어느 쪽이든 `templates/project`의 파일(`mealkit.project`, `CMake
 msgid "Upgrading a project"
 msgstr "프로젝트 업그레이드"
 
-msgid "The engine version is in the engine's `VERSION` file. When the project template changes, the version goes up, and the editor suggests upgrading a project when it opens one. `tools\\upgrade_project.ps1 -Project <folder>` replaces only template files you have not changed (tracked by hashes in `.mealkit-template`) and leaves your changed files next to the new version as `.new`."
-msgstr "엔진 버전은 엔진의 `VERSION` 파일에 있다. 프로젝트 템플릿이 바뀌면 버전이 올라가고, 에디터는 프로젝트를 열 때 업그레이드를 권한다. `tools\\upgrade_project.ps1 -Project <폴더>`는 고치지 않은 템플릿 파일만 바꾸고(`.mealkit-template`의 해시로 안다), 고친 파일은 새 버전을 `.new`로 옆에 남긴다."
+msgid "The engine version is in the engine's `VERSION` file. When the project template changes, the version goes up, and the editor suggests upgrading a project when it opens one. `tools\\upgrade_project.ps1 -Project <folder>` replaces only template files you have not changed (tracked by hashes in `.mealkit-template`) and leaves your changed files next to the new version as `.new`. It also updates the engine modules in the project's `modules/` to the engine's versions, because older copies may not build against a newer engine; files you changed in them are kept the same way, and `-KeepModules` leaves the modules as they are."
+msgstr "엔진 버전은 엔진의 `VERSION` 파일에 있다. 프로젝트 템플릿이 바뀌면 버전이 올라가고, 에디터는 프로젝트를 열 때 업그레이드를 권한다. `tools\\upgrade_project.ps1 -Project <폴더>`는 고치지 않은 템플릿 파일만 바꾸고(`.mealkit-template`의 해시로 안다), 고친 파일은 새 버전을 `.new`로 옆에 남긴다. 프로젝트 `modules/`의 엔진 모듈도 엔진의 버전으로 올린다. 오래된 사본은 새 엔진에서 빌드되지 않을 수 있기 때문이다. 그 안에서 고친 파일도 같은 방식으로 남기고, `-KeepModules`를 주면 모듈은 그대로 둔다."
 
