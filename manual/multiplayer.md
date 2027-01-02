@@ -254,8 +254,8 @@ Valve's terms do not allow the Steamworks SDK in the repository. Download it you
 
 Epic's terms do not allow the EOS SDK in the repository either. EOS lobbies and P2P work on every platform, so cross-play matches use EOS.
 
-1. Download the EOS SDK from https://dev.epicgames.com/portal and put the contents of its `SDK` folder at `third_party/eos/sdk` (`Include`, `Lib`, `Bin`). Windows and Linux (x64) builds use it.
-2. In the developer portal, create a product and a client (Peer2Peer policy). Write its five values into `third_party/eos/credentials.txt`, one per line:
+1. Download the EOS SDK (the C SDK) from https://dev.epicgames.com/portal and put the contents of its `SDK` folder (`Include`, `Lib`, `Bin`) at `third_party/eos/sdk` in your game project. Windows and Linux (x64) builds use it.
+2. In the developer portal, create a product. Under **Product Settings** > **Clients**, add a client with a new client policy of the type **Peer2Peer**. Write the five values shown under the SDK credentials of the product settings into the project's `third_party/eos/credentials.txt`, one per line:
    ```
    ProductId: ...
    SandboxId: ...
@@ -263,13 +263,15 @@ Epic's terms do not allow the EOS SDK in the repository either. EOS lobbies and 
    ClientId: ...
    ClientSecret: ...
    ```
-3. Run `build.bat EOS`. The build log shows `online backend EOS`, and the SDK's library (`EOSSDK-Win64-Shipping.dll`, `libEOSSDK-Linux-Shipping.so`) is placed next to the executable.
-4. `build\windows\EOS\bin\sandbox.exe --steam` logs in (no Epic account, a device ID) and creates a lobby. The lobby shows its six-digit **room code**. On another PC, type the code in the join screen, or start `sandbox.exe --steam-join <code>`. In the menu, **Play online** creates such a lobby.
+3. Build the project as usual (`build.bat Export`, or **Build > Shipping Build** in the editor). The build log shows `online backend EOS`, and the SDK's library (`EOSSDK-Win64-Shipping.dll`, `libEOSSDK-Linux-Shipping.so`) is placed next to the executable. If a file is missing, the build goes on without Epic and a warning names the file.
+4. Start the exported game. In the menu, **Play online** creates a room, and the lobby shows its six-digit **room code**. On another PC, type the code in the join screen. Players need no Epic account: the game logs in with a device ID. From the command line, `<game>.exe --steam` opens such a room and `<game>.exe --steam-join <code>` enters it.
 
-- `third_party/eos/` is in `.gitignore`, so the client secret never goes into the repository. It is built into the game exe, as EOS expects for game clients.
+- `third_party/eos/` is in the `.gitignore` of new projects, so the client secret never goes into the repository. In a project made before engine 0.9.121, add the line `third_party/eos/` yourself. The secret is built into the game exe, as EOS expects for game clients.
+- The same two places in the engine folder (`third_party/eos/sdk`, `third_party/eos/credentials.txt`) count for every project that has no own copy, and for the engine's samples (`build.bat EOS`). The project's copy comes first. A project with its own `credentials.txt` uses Epic even when a Steamworks SDK is there.
+- The game starts without waiting for the login, so **Play online** appears a moment after the menu. Without internet it keeps trying and the button appears once the login works.
 - Two game processes on one PC are the same EOS user. Test joining with two PCs.
 - When the Steamworks SDK is also in `third_party/steamworks/sdk`, the EOS build logs in with the **Steam account** (a Steam web API ticket) and `I` opens the Steam invite window. A friend who accepts joins the EOS lobby by its code. The match itself always goes over EOS. This needs Steam under **Identity Providers** in the Epic developer portal (your Steam app ID and its publisher Web API key, so your own Steam app, not 480). Without it the log says `Steam login failed` and the game logs in with the device ID instead.
-- Login and lobby creation have been verified with SDK 1.19.2. Joining from a second PC and the Linux build have not been verified yet.
+- Login and lobby creation have been verified with SDK 1.19.2 on Windows. Joining from a second PC and the Linux build have only run against a stand-in for the SDK so far, not against Epic's service.
 
 ### Crossplay settings
 
