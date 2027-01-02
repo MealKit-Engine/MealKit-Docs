@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  MealKit\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 08:10+0000\n"
+"POT-Creation-Date: 2027-01-02 02:27+0000\n"
 "PO-Revision-Date: 2026-10-18 16:00+0900\n"
 "Last-Translator: KingProtea99\n"
 "Language: ko\n"
@@ -53,8 +53,8 @@ msgstr ""
 msgid "Every player must run **the same game version** (the same simulation code, built for the same kind of platform) **with the same data** (scene, models, tuning, project settings, tables). Otherwise joining is refused and the player is told why: for example \"Your game version differs from the host (yours 1.2 / host 1.3)\" or \"Your game data differs from the host: tuning\". The version is shown on the title screen and in the lobby, and rooms of another version are marked in the join list."
 msgstr "모든 플레이어가 **같은 게임 버전**(같은 시뮬레이션 코드, 같은 종류의 플랫폼용 빌드)을 **같은 데이터**(씬, 모델, 튜닝, 프로젝트 설정, 표)로 돌려야 한다. 아니면 참가가 거부되고 이유를 알려 준다: 예를 들어 \"게임 버전이 방장과 다릅니다 (내 1.2 / 방장 1.3)\", \"게임 데이터가 방장과 다릅니다: 튜닝\". 버전은 타이틀 화면과 로비에 보이고, 참가 목록에서 다른 버전의 방은 표시된다."
 
-msgid "To connect from another PC over UDP, allow `sandbox.exe` in the host's firewall, and set up port forwarding across the internet. With Steam neither is needed."
-msgstr "UDP로 다른 PC에서 접속하려면 호스트 방화벽에서 `sandbox.exe`를 허용해야 하고, 인터넷 너머라면 포트 포워딩이 필요하다. Steam을 쓰면 둘 다 필요 없다."
+msgid "To connect from another PC over UDP, allow `sandbox.exe` in the host's firewall. Across the internet, see \"Playing over the internet\" below."
+msgstr "UDP로 다른 PC에서 접속하려면 호스트 방화벽에서 `sandbox.exe`를 허용해야 한다. 인터넷 너머라면 아래 \"인터넷으로 플레이하기\"를 본다."
 
 msgid "To test with several windows on one PC, use `--host --local` so the firewall prompt does not appear. Rooms hosted with `--local` are announced on 127.0.0.1 only, so other windows on the same PC still list them."
 msgstr "한 PC에서 창 여러 개로 시험할 때는 `--host --local`을 써서 방화벽 확인 창이 뜨지 않게 한다. `--local`로 연 방은 127.0.0.1로만 알려도 같은 PC의 다른 창 목록에는 나온다."
@@ -75,6 +75,63 @@ msgstr "방은 로비에서 기다리는 동안 1초마다 같은 네트워크�
 #, python-brace-format
 msgid "Game controls in the example: `WASD` or a gamepad's left stick move, `Space` jump, left click push, right drag or right stick camera, wheel zoom, `F8` debug shockwave (development builds only), `Enter` chat, `Esc` or `Start` pause menu, `V` vsync, `F12` screenshot. The bindings are in `assets/input.bindings` (see {doc}`input`)."
 msgstr "예제 조작: `WASD`나 게임패드 왼쪽 스틱 이동, `Space` 점프, 왼쪽 클릭 밀치기, 오른쪽 드래그나 오른쪽 스틱 카메라, 휠 줌, `F8` 디버그 충격파(개발 빌드만), `Enter` 채팅, `Esc`나 `Start` 일시정지 메뉴, `V` 수직동기, `F12` 스크린샷. 바인딩은 `assets/input.bindings`에 있다({doc}`input` 참고)."
+
+msgid "Playing over the internet"
+msgstr "인터넷으로 플레이하기"
+
+msgid "Players in different homes each sit behind a router that lets nobody in. Three ways lead past it:"
+msgstr "다른 집에 있는 플레이어는 각자 공유기 뒤에 있고, 공유기는 밖에서 오는 접속을 막는다. 이를 넘는 방법은 세 가지다:"
+
+msgid "Way"
+msgstr "방법"
+
+msgid "What players do"
+msgstr "플레이어가 할 일"
+
+msgid "What you need"
+msgstr "개발자가 준비할 것"
+
+#, python-brace-format
+msgid "Epic Online Services ({ref}`eos`)"
+msgstr "Epic Online Services ({ref}`eos`)"
+
+msgid "The host picks **Play online** and tells the others the six-digit **room code**"
+msgstr "방장이 **온라인으로 하기**를 고르고 여섯 자리 **방 코드**를 알려 준다"
+
+msgid "A free product in Epic's developer portal, and its SDK in your build. Players need no account"
+msgstr "Epic 개발자 포털의 무료 제품과, 빌드에 넣을 SDK. 플레이어는 계정이 필요 없다"
+
+#, python-brace-format
+msgid "Your own relay server ({ref}`browser-multiplayer`)"
+msgstr "직접 운영하는 중계 서버 ({ref}`browser-multiplayer`)"
+
+msgid "The host picks **Host a room** and tells the others the room code"
+msgstr "방장이 **방 만들기**를 고르고 방 코드를 알려 준다"
+
+msgid "A server that runs `tools/relay.py`. It also carries browser games"
+msgstr "`tools/relay.py`를 돌리는 서버. 브라우저 게임도 함께 연결한다"
+
+#, python-brace-format
+msgid "Steam ({ref}`steamworks`)"
+msgstr "Steam ({ref}`steamworks`)"
+
+msgid "The host invites friends in the Steam window"
+msgstr "방장이 Steam 창에서 친구를 초대한다"
+
+msgid "The Steamworks SDK, and for a release your own Steam app"
+msgstr "Steamworks SDK. 출시할 때는 내 Steam 앱도 필요하다"
+
+msgid "With none of them a room is reached by address: that works on the same network, in a virtual network (VPN), or when the host forwards the game's UDP port in their router."
+msgstr "셋 다 없으면 주소로 접속한다. 같은 네트워크나 가상 네트워크(VPN) 안에서, 또는 방장이 공유기에서 게임의 UDP 포트를 포워딩했을 때 된다."
+
+msgid "The lobby of the `screens` module shows the room code with a **Copy** button. In the join screen, the text field takes a code (`123456` or `123 456`) or an address."
+msgstr "`screens` 모듈의 로비에는 방 코드와 **복사** 버튼이 나온다. 참가 화면의 입력 칸은 코드(`123456`, `123 456`)나 주소를 받는다."
+
+msgid "A game with its own screens reads `ctx.match.roomCode()` (0: this room has no code) and passes what the player typed to `ctx.match.join(text)`. `joinsByCode()` says whether codes work in this build. When a room can't be opened or entered, `phase()` is `Ended` and `openFailure()` says which of the two it was."
+msgstr "화면을 직접 만든 게임은 `ctx.match.roomCode()`를 읽고(0이면 코드가 없는 방), 플레이어가 입력한 것을 `ctx.match.join(text)`에 넘긴다. `joinsByCode()`는 이 빌드에서 코드를 쓸 수 있는지 알려 준다. 방을 열지 못했거나 들어가지 못했으면 `phase()`가 `Ended`가 되고, 둘 중 어느 쪽인지는 `openFailure()`가 알려 준다."
+
+msgid "When a relay is configured, codes are those of the relay, also in a build with Epic Online Services."
+msgstr "중계 서버를 설정하면 코드는 중계 서버의 코드다. Epic Online Services가 든 빌드에서도 같다."
 
 msgid "Screen flow"
 msgstr "화면 흐름"
@@ -448,8 +505,8 @@ msgstr "Epic Online Services (크로스플레이)"
 msgid "Epic's terms do not allow the EOS SDK in the repository either. EOS lobbies and P2P work on every platform, so cross-play matches use EOS."
 msgstr "EOS SDK도 Epic 약관상 저장소에 넣을 수 없다. EOS 로비와 P2P는 모든 플랫폼에서 되므로 크로스플레이 매치는 EOS를 쓴다."
 
-msgid "Download the EOS SDK from https://dev.epicgames.com/portal and put the contents of its `SDK` folder at `third_party/eos/sdk` (`Include`, `Lib`, `Bin`)."
-msgstr "https://dev.epicgames.com/portal 에서 EOS SDK를 받아 그 안의 `SDK` 폴더 내용(`Include`, `Lib`, `Bin`)을 `third_party/eos/sdk`에 둔다."
+msgid "Download the EOS SDK from https://dev.epicgames.com/portal and put the contents of its `SDK` folder at `third_party/eos/sdk` (`Include`, `Lib`, `Bin`). Windows and Linux (x64) builds use it."
+msgstr "https://dev.epicgames.com/portal 에서 EOS SDK를 받아 그 안의 `SDK` 폴더 내용(`Include`, `Lib`, `Bin`)을 `third_party/eos/sdk`에 둔다. Windows와 Linux(x64) 빌드가 쓴다."
 
 msgid "In the developer portal, create a product and a client (Peer2Peer policy). Write its five values into `third_party/eos/credentials.txt`, one per line:"
 msgstr "개발자 포털에서 제품과 클라이언트(Peer2Peer 정책)를 만들고, 그 값 다섯 개를 한 줄에 하나씩 `third_party/eos/credentials.txt`에 적는다:"
@@ -467,11 +524,11 @@ msgstr ""
 "ClientId: ...\n"
 "ClientSecret: ...\n"
 
-msgid "Run `build.bat EOS`. The build log shows `online backend EOS`, and `EOSSDK-Win64-Shipping.dll` is placed next to the executable."
-msgstr "`build.bat EOS`를 실행한다. 빌드 로그에 `online backend EOS`가 나오고, `EOSSDK-Win64-Shipping.dll`이 실행 파일 옆에 놓인다."
+msgid "Run `build.bat EOS`. The build log shows `online backend EOS`, and the SDK's library (`EOSSDK-Win64-Shipping.dll`, `libEOSSDK-Linux-Shipping.so`) is placed next to the executable."
+msgstr "`build.bat EOS`를 실행한다. 빌드 로그에 `online backend EOS`가 나오고, SDK의 라이브러리(`EOSSDK-Win64-Shipping.dll`, `libEOSSDK-Linux-Shipping.so`)가 실행 파일 옆에 놓인다."
 
-msgid "`build\\windows\\EOS\\bin\\sandbox.exe --steam` logs in (no Epic account, a device ID) and creates a lobby. The log shows a six-digit **lobby code**. On another PC, `sandbox.exe --steam-join <code>` joins it."
-msgstr "`build\\windows\\EOS\\bin\\sandbox.exe --steam`이 로그인하고(Epic 계정 없이 기기 ID로) 로비를 만든다. 로그에 여섯 자리 **로비 코드**가 나온다. 다른 PC에서 `sandbox.exe --steam-join <코드>`로 들어온다."
+msgid "`build\\windows\\EOS\\bin\\sandbox.exe --steam` logs in (no Epic account, a device ID) and creates a lobby. The lobby shows its six-digit **room code**. On another PC, type the code in the join screen, or start `sandbox.exe --steam-join <code>`. In the menu, **Play online** creates such a lobby."
+msgstr "`build\\windows\\EOS\\bin\\sandbox.exe --steam`이 로그인하고(Epic 계정 없이 기기 ID로) 로비를 만든다. 로비에 여섯 자리 **방 코드**가 나온다. 다른 PC에서는 참가 화면에 코드를 입력하거나 `sandbox.exe --steam-join <코드>`로 시작한다. 메뉴에서는 **온라인으로 하기**가 이런 로비를 만든다."
 
 msgid "`third_party/eos/` is in `.gitignore`, so the client secret never goes into the repository. It is built into the game exe, as EOS expects for game clients."
 msgstr "`third_party/eos/`는 `.gitignore`에 있어 클라이언트 비밀값이 저장소에 들어가지 않는다. 비밀값은 게임 exe 안에 들어간다(EOS가 게임 클라이언트에 기대하는 방식)."
@@ -482,8 +539,8 @@ msgstr "한 PC의 게임 프로세스 둘은 같은 EOS 사용자다. 참가 시
 msgid "When the Steamworks SDK is also in `third_party/steamworks/sdk`, the EOS build logs in with the **Steam account** (a Steam web API ticket) and `I` opens the Steam invite window. A friend who accepts joins the EOS lobby by its code. The match itself always goes over EOS. This needs Steam under **Identity Providers** in the Epic developer portal (your Steam app ID and its publisher Web API key, so your own Steam app, not 480). Without it the log says `Steam login failed` and the game logs in with the device ID instead."
 msgstr "`third_party/steamworks/sdk`에 Steamworks SDK도 있으면 EOS 빌드는 **Steam 계정**(Steam 웹 API 티켓)으로 로그인하고, `I`가 Steam 초대 창을 연다. 초대를 받아들인 친구는 코드로 EOS 로비에 들어온다. 매치 자체는 항상 EOS로 간다. 이렇게 하려면 Epic 개발자 포털의 **Identity Providers**에 Steam을 넣어야 한다(내 Steam 앱 ID와 그 앱의 퍼블리셔 Web API 키, 그래서 480이 아닌 내 Steam 앱). 없으면 로그에 `Steam login failed`가 나오고 기기 ID로 대신 로그인한다."
 
-msgid "Login and lobby creation have been verified with SDK 1.19.2. Joining from a second PC has not been verified yet."
-msgstr "로그인과 로비 만들기는 SDK 1.19.2로 확인했다. 다른 PC에서 들어오기는 아직 확인하지 않았다."
+msgid "Login and lobby creation have been verified with SDK 1.19.2. Joining from a second PC and the Linux build have not been verified yet."
+msgstr "로그인과 로비 만들기는 SDK 1.19.2로 확인했다. 다른 PC에서 들어오기와 Linux 빌드는 아직 확인하지 않았다."
 
 msgid "Crossplay settings"
 msgstr "크로스플레이 설정"
@@ -571,8 +628,8 @@ msgstr "웹 빌드는 웹 빌드, 그리고 Linux 빌드와 함께 할 수 있�
 msgid "Desktop games use the relay when `game.relayNativeUrl` (a `ws://host:port` address, without TLS) is set, or when started with `--relay <address>`. With `--cert`, add `--plain-port 27021` to the relay for them; both ports share the rooms."
 msgstr "데스크톱 게임은 `game.relayNativeUrl`(TLS 없는 `ws://호스트:포트` 주소)을 설정했거나 `--relay <주소>`로 실행하면 중계 서버를 쓴다. `--cert`를 쓰는 중계 서버에는 데스크톱용으로 `--plain-port 27021`을 추가한다. 두 포트는 방을 공유한다."
 
-msgid "With that set, the desktop menu's **host a room** also opens a relay room: its code is in the window title and the host's first chat line. The join screen takes a six-digit code or an IP address as before, and `--host` without `--relay` still opens a direct room."
-msgstr "이렇게 설정하면 데스크톱 메뉴의 **방 만들기**도 중계 방을 연다. 코드는 창 제목과 방장의 첫 채팅 줄에 나온다. 참가 화면은 여섯 자리 코드나 예전처럼 IP 주소를 받고, `--relay` 없는 `--host`는 그대로 직접 접속 방을 연다."
+msgid "With that set, the desktop menu's **host a room** also opens a relay room: its code is in the lobby, the window title and the host's first chat line. The join screen takes a six-digit code or an IP address as before, and `--host` without `--relay` still opens a direct room."
+msgstr "이렇게 설정하면 데스크톱 메뉴의 **방 만들기**도 중계 방을 연다. 코드는 로비, 창 제목, 방장의 첫 채팅 줄에 나온다. 참가 화면은 여섯 자리 코드나 예전처럼 IP 주소를 받고, `--relay` 없는 `--host`는 그대로 직접 접속 방을 연다."
 
 msgid "A background tab keeps running (on a Web Worker's timer). A browser may still suspend or close background tabs to save memory or power, so the host keeps the tab in front when it can."
 msgstr "백그라운드 탭도 계속 실행된다(Web Worker의 타이머 사용). 다만 브라우저가 메모리나 전력을 아끼려고 백그라운드 탭을 멈추거나 닫을 수 있으므로, 방장은 가능하면 탭을 앞에 둔다."
