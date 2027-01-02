@@ -37,7 +37,7 @@ Your enemies are the sample's grey figures. Make them purple so they look like s
 pawn.aiColor #6A4A9C
 ```
 
-The editor reads `view.tuning` only when it starts, so close the editor and double-click the project in MkManager again. Press **F5** and start a solo game as before: you are playing as Seed-san.
+The editor takes the change as soon as you save the file. Press **F5** and start a solo game as before: you are playing as Seed-san.
 
 ## 3. Build the shrine
 
@@ -414,9 +414,9 @@ Press **F5** and start a solo game as before. The keeper greets you, and the lis
 
 ![A lantern, the quest list and a choice](../_static/tutorial/lantern.jpg)
 
-You can change the tables, `game.compose`, the dialogue and the quests while you play alone: save, and the running game takes them. If a file has a mistake, a message names the line and the game keeps the old one. `view.tuning` is different: the editor reads it when it starts.
+You can change the tables, `game.compose`, the dialogue, the quests and `view.tuning` while you play alone: save, and the running game takes them. If a file has a mistake, a message names the line and the game keeps the old one. After a change to `view.tuning`, the editor asks about **Play Changes** when you stop: choose **Keep**.
 
-The console warns that the scene has no goal area. That is fine: your rules end the round.
+The console warns that the scene has no goal area, and that some of Seed-san's expressions also change materials. Both are fine: your rules end the round, and the faces still move.
 
 Bring all three lanterns to light and go back to the gate.
 
