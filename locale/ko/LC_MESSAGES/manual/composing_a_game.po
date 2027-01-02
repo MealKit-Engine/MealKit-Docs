@@ -8,15 +8,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 22:53+0000\n"
+"POT-Creation-Date: 2027-01-02 05:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: ko\n"
 "Language-Team: ko <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Composing a game from modules"
@@ -129,6 +129,30 @@ msgstr ""
 
 msgid "Rows have no branches and no loops: if a row is not enough, ask for a new system instead of a longer row (below)."
 msgstr "행에는 분기도 반복도 없습니다. 행 하나로 부족하면 더 긴 행 대신 새 시스템을 부탁하세요(아래)."
+
+msgid "The rows as a graph"
+msgstr "행을 그래프로 보기"
+
+msgid "**Assets > Data > Event Graph** shows the same rows as connected boxes. A blue box is an event, a green one an action (violet for conversations, amber for quests), and every line between them is one row of the table. A yellow box in between is a second event the row also needs."
+msgstr "**Assets > Data > Event Graph**는 같은 행을 연결된 상자로 보여 줍니다. 파란 상자는 이벤트, 초록 상자는 동작이고(대화는 보라색, 퀘스트는 호박색), 그 사이의 선 하나가 표의 한 행입니다. 사이에 있는 노란 상자는 그 행에 함께 필요한 두 번째 이벤트입니다."
+
+msgid "**Add**: right-click the empty area and choose an event. Pull a line from the dot at its right edge and choose what should happen."
+msgstr "**추가**: 빈 곳을 오른쪽 클릭해 이벤트를 고릅니다. 오른쪽 가장자리의 점에서 선을 끌어 무슨 일이 일어날지 고릅니다."
+
+msgid "**Change**: click an action and edit its fields in the **Inspector**. Pull a line from another event to the action to make it wait for that one. Right-click a box for the rest: which conversation or quest it is about, which object or name the event must come from, a second event it needs."
+msgstr "**변경**: 동작을 클릭하고 **Inspector**에서 값을 고칩니다. 다른 이벤트에서 그 동작으로 선을 끌면 그 이벤트를 기다리게 됩니다. 나머지는 상자를 오른쪽 클릭합니다. 어느 대화나 퀘스트인지, 이벤트가 어느 오브젝트나 이름에서 와야 하는지, 함께 필요한 두 번째 이벤트가 무엇인지 정합니다."
+
+msgid "**Remove**: select a box or a line and press Delete. Ctrl+Z brings it back."
+msgstr "**삭제**: 상자나 선을 선택하고 Delete를 누릅니다. Ctrl+Z로 되돌립니다."
+
+msgid "**Dashed lines** lead from an action to the events it may cause, such as a quest that starts here and is completed there. They are found by name and can't be edited; **What may follow** hides them."
+msgstr "**점선**은 동작에서 그 동작이 일으킬 수 있는 이벤트로 이어집니다. 여기서 시작해 저기서 끝나는 퀘스트가 그 예입니다. 이름으로 찾은 것이라 편집할 수 없으며, **What may follow**로 숨깁니다."
+
+msgid "**While you play**, events and actions light up as they happen, and `x3` beside the name of a row says how often it ran. An action that stays dark after its yellow box lit up is still missing the second event. In a solo match your edits go into the running game."
+msgstr "**플레이하는 동안** 이벤트와 동작이 일어날 때마다 상자에 불이 들어오고, 행 이름 옆의 `x3`은 몇 번 실행됐는지 알려 줍니다. 노란 상자에 불이 들어온 뒤에도 동작이 어둡다면 두 번째 이벤트가 아직 없는 것입니다. 혼자 하는 경기에서는 편집한 내용이 실행 중인 게임에 바로 들어갑니다."
+
+msgid "A red edge marks a row the match would refuse; hold the mouse on the box to read why. Moving boxes changes nothing in the game."
+msgstr "빨간 테두리는 경기가 거부할 행을 나타냅니다. 상자에 마우스를 올리면 이유가 나옵니다. 상자를 옮겨도 게임은 달라지지 않습니다."
 
 msgid "Conversations"
 msgstr "대화"
@@ -409,4 +433,3 @@ msgstr "플레이어가 보고 듣는 것."
 
 msgid "How to tell that it works. The developer turns this into tests."
 msgstr "제대로 되는지 아는 방법. 개발자가 이것을 테스트로 만듭니다."
-

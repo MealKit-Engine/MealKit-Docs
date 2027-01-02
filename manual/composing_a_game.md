@@ -53,6 +53,18 @@ amount 3
 
 Rows have no branches and no loops: if a row is not enough, ask for a new system instead of a longer row (below).
 
+### The rows as a graph
+
+**Assets > Data > Event Graph** shows the same rows as connected boxes. A blue box is an event, a green one an action (violet for conversations, amber for quests), and every line between them is one row of the table. A yellow box in between is a second event the row also needs.
+
+- **Add**: right-click the empty area and choose an event. Pull a line from the dot at its right edge and choose what should happen.
+- **Change**: click an action and edit its fields in the **Inspector**. Pull a line from another event to the action to make it wait for that one. Right-click a box for the rest: which conversation or quest it is about, which object or name the event must come from, a second event it needs.
+- **Remove**: select a box or a line and press Delete. Ctrl+Z brings it back.
+- **Dashed lines** lead from an action to the events it may cause, such as a quest that starts here and is completed there. They are found by name and can't be edited; **What may follow** hides them.
+- **While you play**, events and actions light up as they happen, and `x3` beside the name of a row says how often it ran. An action that stays dark after its yellow box lit up is still missing the second event. In a solo match your edits go into the running game.
+
+A red edge marks a row the match would refuse; hold the mouse on the box to read why. Moving boxes changes nothing in the game.
+
 ## Conversations
 
 With `dialogue` under `kind Match`, a conversation is a text file in `assets/dialogue`, written like a play:
