@@ -19,13 +19,13 @@ The character is **Seed-san** by VirtualCast, Inc., the sample avatar of the VRM
 3. Double-click the project. The editor opens and builds the game code, which takes several minutes the first time. Wait until **Game code build** in the status bar at the bottom is gone.
 4. Press **F5** to play what you start with: a hill, grass, chasers and a goal. On the title screen press any key, then choose **Play solo** and **Start**. Walk with `W` `A` `S` `D`, jump with `Space`, and hold the right mouse button to turn the camera. Press **F5** again to stop.
 
-The folder of your project is where all the files below go. Paths such as `assets/game.compose` are inside it; MkManager shows the folder under the project's name. Make any folder in a path that is not there yet. The game's default language is the `language` line in `mealkit.project`: `language en` is English, `language ko` Korean.
+The folder of your project is where all the files below go. Paths such as `assets/game.compose` are inside it; MkManager shows the folder under the project's name. Make any folder in a path that is not there yet. The game's default language is the `language` line in `mealkit.project`: `language en` is English, `language ko` Korean. A new project says `en`; set it to the language you write your game's text in.
 
 ## 2. Put in your anime character
 
 Download [Seed-san.vrm](https://github.com/vrm-c/vrm-specification/raw/master/samples/Seed-san/vrm/Seed-san.vrm). A character made in VRoid Studio works the same way.
 
-1. Open **Tools > MkRender** and drop the file from your file manager onto the **Assets** window.
+1. In the editor, open **Tools > MkRender** and drop the file from your file manager onto the **models** heading in the **Assets** window at the bottom. The file goes into the folder you drop it on, and the steps below expect `assets/models/Seed-san.vrm`.
 2. The window **Character Setup** opens. **In the game it is** says **Player model**, so leave everything as it is and press **Set up**.
 3. Press `Ctrl+S`, because the scene's light has changed too.
 
@@ -45,12 +45,12 @@ MkRender still shows the level, `assets/scenes/hills.scene`.
 
 ![The finished level in MkRender](../_static/tutorial/level.jpg)
 
-**Clear the old goal.** In the list on the left, select **Goal**, the six **Goal Plank** objects and **Chasers Goal** (hold `Ctrl` while you click) and press `Delete`. Select **Chasers Middle** and, in the **Inspector** on the right, set **Position** to `12`, `4.5`, `14`.
+**Clear the old goal.** In the list on the left, select **Goal**, the six **Goal Plank** objects and **Chasers Goal** (hold `Ctrl` while you click) and press `Delete`. Select **Chasers Middle** and, in the **Inspector** on the right, set **Position** to `12`, `4.5`, `14` (double-click a number to type it).
 
 **Make the first zone.** A zone is an invisible box that notices when a player walks in.
 
 1. Press **+** above the list and choose **Zone**, at the bottom under **Game**.
-2. In the Inspector, set **Name** to `Lantern 1`, **Position** to `-18`, `-0.5`, `-18` (double-click a number to type it), **Scale** to `4`, `3`, `4` and **Tag** to `lantern_1`. The middle number of **Position** is the height, and `-0.5` puts the box on the ground at this spot.
+2. In the Inspector, set **Name** to `Lantern 1`, **Position** to `-18`, `-0.5`, `-18`, **Scale** to `4`, `3`, `4` and **tag** (under **Fields**) to `lantern_1`. The middle number of **Position** is the height, and `-0.5` puts the box on the ground at this spot.
 3. Press `Ctrl+S` to save.
 
 ![A zone and its tag in the Inspector](../_static/tutorial/zone.jpg)
@@ -289,7 +289,7 @@ order
 
 `matchflow` runs the rounds, `dialogue` the conversations, `quest` the list of things to do, and `objects.trigger` the zones. {doc}`../manual/composing_a_game` explains the file.
 
-**The keeper.** Save a picture of the keeper, such as {download}`this one <../_static/tutorial/keeper.png>` (Seed-san by VirtualCast, Inc.), as `assets/textures/portraits/keeper.png`. From engine 0.9.117 the editor can make such a picture from your own character: `MkEditor --project <folder> --portrait models/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. Make the file `assets/dialogue/shrine.dialogue`:
+**The keeper.** Save a picture of the keeper, such as {download}`this one <../_static/tutorial/keeper.png>` (Seed-san by VirtualCast, Inc.), as `assets/textures/portraits/keeper.png`. From engine 0.9.117 the editor can also make such a picture from your own character, from a terminal: `MkEditor --project <folder> --portrait models/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. `MkEditor` is in `build/<system>/Editor/bin/` inside the engine's folder, which the `engine` line of `mealkit.project` names; `<folder>` is your project's folder. Make the file `assets/dialogue/shrine.dialogue`:
 
 ```text
 @format dialogue 1
@@ -410,7 +410,7 @@ Finally, give the game its name: in `assets/strings/en.txt`, change the line `ga
 
 ## 5. Play it
 
-Press **F5**. The keeper greets you, and the list of lanterns is on the right. Start a solo game as before and click to shove the shadows away.
+Press **F5** and start a solo game as before. The keeper greets you, and the list of lanterns is on the right. Click to shove the shadows away. Playing alone, the round is lost as soon as you go down, because nobody is there to lift you up.
 
 ![A lantern, the quest list and a choice](../_static/tutorial/lantern.jpg)
 
@@ -428,7 +428,7 @@ Too hard or too easy? **Data > Tuning > Game** in the editor has the chasers' sp
 
 ## 6. Play together
 
-Set the player count to 2 in the play options at the top of the editor and press **F5** to try the game with two at once on your PC. The editor checks that both stay the same and says **In sync**.
+At the top of the editor, open the play options (the list next to the play button, which says **Solo**), choose **2 players** and press **F5** to try the game with two at once on your PC. A second window opens, played by a bot: it walks around on its own, so a lantern may light without you. Untick **Bots in player windows** in the same list if you want to play the second window yourself. The editor checks that both stay the same and says **In sync**.
 
 ![Two players in the editor](../_static/tutorial/two-players.jpg)
 
