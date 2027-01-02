@@ -1172,6 +1172,12 @@ msgstr "`--frames <n>`, `--capture <png>`"
 msgid "Exit after n frames, saving a screenshot"
 msgstr "n 프레임 뒤 스크린샷을 저장하고 끝내기"
 
+msgid "`--hidden`"
+msgstr "`--hidden`"
+
+msgid "Never show the window; it still draws"
+msgstr "창을 띄우지 않고 그리기만 한다"
+
 msgid "`--check-scene <file>`"
 msgstr "`--check-scene <file>`"
 
