@@ -43,8 +43,8 @@ msgstr "`F1`로 오버레이를 켜고 끈다(`--debug-ui`는 켠 채로 시작)
 msgid "Test build for a phone"
 msgstr "휴대폰용 시험 빌드"
 
-msgid "`pwsh tools/ios_simulator.ps1 -DebugUi`, or `MEALKIT_PHONE_DEBUG_UI=1` in the environment of `build.ps1` for `IosSimulator`, `IosExport` and `AndroidExport`. Four fingers on the screen show or hide the overlay, and its **Console** button opens the console. Don't ship such a build"
-msgstr "`pwsh tools/ios_simulator.ps1 -DebugUi`, 또는 `IosSimulator`, `IosExport`, `AndroidExport`를 `build.ps1`로 빌드할 때 환경 변수 `MEALKIT_PHONE_DEBUG_UI=1`. 네 손가락을 화면에 대면 오버레이가 나타나거나 사라지고, **Console** 단추가 콘솔을 연다. 이 빌드는 출시하지 않는다"
+msgid "`pwsh tools/ios_simulator.ps1 -DebugUi`, or `MEALKIT_PHONE_DEBUG_UI=1` in the environment of `build.ps1` for `IosSimulator`, `IosExport` and `AndroidExport`. Four fingers on the screen show or hide the overlay, a bar at the bottom: a tap on it shows the numbers and the **Console** button. Don't ship such a build"
+msgstr "`pwsh tools/ios_simulator.ps1 -DebugUi`, 또는 `IosSimulator`, `IosExport`, `AndroidExport`를 `build.ps1`로 빌드할 때 환경 변수 `MEALKIT_PHONE_DEBUG_UI=1`. 네 손가락을 화면에 대면 오버레이가 화면 아래의 막대로 나타나거나 사라지고, 막대를 두드리면 숫자와 **Console** 단추가 보인다. 이 빌드는 출시하지 않는다"
 
 msgid "Editor play mode"
 msgstr "에디터 플레이 모드"
