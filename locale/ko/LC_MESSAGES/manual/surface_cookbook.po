@@ -275,3 +275,14 @@ msgstr "`build/editor/surface_preamble.hlsl`: 엔진이 표면 셰이더 앞에 
 msgid "Both hold paths on your PC, and git ignores them. A settings file you already had is left alone: delete it to let the editor write one. Open MkEditor again after adding a parameter. The preamble has the parameters of every shader together, so VS Code does not report a parameter that only another shader declares; MkEditor does."
 msgstr "둘 다 이 PC의 경로가 들어 있고 git에서 제외됩니다. 원래 있던 설정 파일은 건드리지 않으니, 에디터가 새로 쓰게 하려면 지우세요. 매개변수를 추가한 뒤에는 MkEditor를 다시 여세요. 프리앰블에는 모든 셰이더의 매개변수가 함께 들어 있어서, 다른 셰이더에만 선언된 매개변수를 써도 VS Code는 알리지 않고 MkEditor가 알립니다."
 
+#: ../../manual/surface_cookbook.md
+msgid "Subgraphs"
+msgstr "서브그래프"
+
+#: ../../manual/surface_cookbook.md
+msgid "A subgraph is a group of nodes that you reuse as a single node in other material graphs. Select some nodes, right-click and choose **Make subgraph**, or start an empty one with the button next to **New graph**. Inside a subgraph, each **Subgraph input** node adds a named input to the node (a number, two numbers, three numbers such as a color, or the mesh's UV, with a default value), and each **Subgraph output** node adds a named output. This needs MkRender 0.79.0 or newer."
+msgstr "서브그래프는 다른 머티리얼 그래프에서 노드 하나처럼 다시 쓰는 노드 묶음입니다. 노드를 몇 개 선택하고 마우스 오른쪽 버튼을 눌러 **Make subgraph**를 고르거나, **New graph** 옆의 버튼으로 빈 서브그래프를 만듭니다. 서브그래프 안에서 **Subgraph input** 노드는 이름 있는 입력(숫자 하나, 둘, 색 같은 셋, 또는 메시의 UV. 기본값을 가집니다)을, **Subgraph output** 노드는 이름 있는 출력을 하나씩 더합니다. MkRender 0.79.0 이상이 필요합니다."
+
+#: ../../manual/surface_cookbook.md
+msgid "Add the subgraph to any graph from the right-click **Subgraph** menu, and double-click the node to edit it. When you save a subgraph, MkRender rewrites the shaders of all materials that use it. Subgraphs are stored as `assets/shaders/<name>.sub.matgraph`. They can contain other subgraphs, but not themselves. If a subgraph file is missing, the material shows an error and keeps its last shader. A file changed outside MkRender, for example by an update from version control, rewrites nothing by itself: open the materials that use it and save them."
+msgstr "오른쪽 버튼 메뉴의 **Subgraph**에서 어느 그래프에든 서브그래프를 넣고, 노드를 두 번 눌러 편집합니다. 서브그래프를 저장하면 MkRender가 그것을 쓰는 모든 머티리얼의 셰이더를 다시 씁니다. 서브그래프는 `assets/shaders/<name>.sub.matgraph`에 저장됩니다. 다른 서브그래프를 담을 수 있지만 자기 자신은 담을 수 없습니다. 서브그래프 파일이 없으면 머티리얼은 오류를 표시하고 마지막 셰이더를 유지합니다. 버전 관리에서 받아 온 경우처럼 MkRender 밖에서 바뀐 파일은 저절로 다시 써지지 않으니, 그것을 쓰는 머티리얼을 열어 저장하세요."
