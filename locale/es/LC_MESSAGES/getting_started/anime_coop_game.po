@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit Engine 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 10:19+0000\n"
+"POT-Creation-Date: 2027-01-02 15:56+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -92,7 +92,7 @@ msgstr "Tus enemigos son las figuras grises del ejemplo. Ponlas en morado para q
 msgid "pawn.aiColor #6A4A9C\n"
 msgstr "pawn.aiColor #6A4A9C\n"
 
-msgid "The editor reads `view.tuning` only when it starts, so close the editor and double-click the project in MkManager again. Press **F5** and start a solo game as before: you are playing as Seed-san."
+msgid "The editor takes the change as soon as you save the file. Press **F5** and start a solo game as before: you are playing as Seed-san."
 msgstr ""
 
 msgid "3. Build the shrine"
@@ -827,10 +827,10 @@ msgid "A lantern, the quest list and a choice"
 msgstr "Un farol, la lista de misiones y una elección"
 
 #, fuzzy
-msgid "You can change the tables, `game.compose`, the dialogue and the quests while you play alone: save, and the running game takes them. If a file has a mistake, a message names the line and the game keeps the old one. `view.tuning` is different: the editor reads it when it starts."
+msgid "You can change the tables, `game.compose`, the dialogue, the quests and `view.tuning` while you play alone: save, and the running game takes them. If a file has a mistake, a message names the line and the game keeps the old one. After a change to `view.tuning`, the editor asks about **Play Changes** when you stop: choose **Keep**."
 msgstr "Puedes cambiar los archivos de texto y las tablas mientras juegas a solas: guarda y el juego en marcha los aplica. Si un archivo tiene un error, un mensaje indica la línea y el juego conserva el anterior."
 
-msgid "The console warns that the scene has no goal area. That is fine: your rules end the round."
+msgid "The console warns that the scene has no goal area, and that some of Seed-san's expressions also change materials. Both are fine: your rules end the round, and the faces still move."
 msgstr ""
 
 msgid "Bring all three lanterns to light and go back to the gate."
