@@ -199,17 +199,56 @@ They play wherever a model is drawn with its `asset::DeformState`, like swinging
 
 Game code never moves the camera itself. Game view code keeps one `camera::Brain`, gives it the player's look and zoom input, the possessed Pawn's position, the feedback shake and a wall ray every frame (`BrainInput`), and only switches cameras with `setActive(name, on)` and `setPriority(name, value)`. The sandbox turns on the arena's `results` camera when the match reaches its results.
 
-**Cutscenes** are camera animations made in Blender: animate a camera and export it as glTF into `assets/models/` (for example `models/cutscenes/intro.glb`). MealKit only plays them back; there is no timeline editor. Each cutscene is one file, `assets/cutscenes/<name>.cutscene` (the name is the file name), edited in the **Text** window:
+**Cutscenes** put a camera, characters, moving objects, sounds, voice, effects and subtitles on one timeline. Make them in MkRender's **Cutscene** window ({doc}`scene_editor`) without writing text. Each cutscene is one file, `assets/cutscenes/<name>.cutscene` (the name is the file name):
 
 ```text
-@format cutscene 1
+@format cutscene 2
 file models/cutscenes/intro.glb
 blendOut 0.6
+hidePlayers true
 event 0 CutsceneStart
-event 2.5 Whoosh
+actor Mina models/characters/mina.vrm
+  key 0 -3 0 2 turn 0 90 0
+  key 2 0 0 2 turn 0 90 0
+  anim 0 run
+  anim 2 wave once blend 0.3
+  face 2 happy 1
+object Big Gate
+  hide 3
+  show 5
+sound 2 door_open at Big Gate
+voice 2.2 mina_hello at Mina
+effect 2 spark for 3 at Mina
+subtitle 2.2 2.5 Mina: cut.hello
 ```
 
-`file` is the glTF file, `clip` the animation name (leave it out for the first), `blendIn` and `blendOut` the blend times from and back to the game camera, `blockInput false` lets players keep moving, and each `event <seconds> <reaction>` plays a feedback reaction. Game view code calls `Brain::playCutscene(cutscenes, "intro")`. In multiplayer, start a shared cutscene from something the simulation decides (a tick event or a match phase), so every player sees it on the same tick; the simulation keeps running and only input is held back. The sandbox plays `intro` during the countdown. Solo staging, like a camera on your own death, can start at once on the view side.
+| Line | Meaning |
+|---|---|
+| `file`, `clip` | The camera: a glTF with an animated camera, keyed in MkRender or made in Blender, and the animation's name (leave it out for the first). Without `file` the game's own camera goes on |
+| `blendIn`, `blendOut` | Seconds from and back to the game camera |
+| `blockInput false` | Players can keep moving |
+| `hidePlayers true` | The players' characters aren't drawn, for a cutscene with characters of its own. The game's drawing code asks `Brain::hidesPlayers()` |
+| `length <seconds>` | How long it takes. Left out: until the last thing on it is over |
+| `event <seconds> <reaction>` | Plays a feedback reaction |
+| `actor <name> <model>` | A character or model that only this cutscene shows |
+| `object <name>` | An object of the scene, by its name. At the end it is back where it was |
+
+The indented lines under an actor or object:
+
+| Line | Meaning |
+|---|---|
+| `key <seconds> <x> <y> <z> [turn <x> <y> <z>] [scale <times>]` | Where it is, in meters and degrees. It moves from key to key on a curve; a line `straight` makes the way straight |
+| `anim <seconds> <animation> [once] [blend <seconds>]` | The model's animation from then on. `once` stays on its last frame |
+| `face <seconds> <shape key> <weight>` | An expression or shape key of the model, 0 to 1. Characters blink by themselves, and their mouth moves while a subtitle has their name |
+| `show <seconds>`, `hide <seconds>` | From then on it is shown or hidden |
+
+`sound`, `voice` and `effect` lines are `<seconds> <name> [for <seconds>] [at <object>]`: a sound event, a voice line or an effect of the project, where that actor or object is at the time. `subtitle <seconds> <how long> [<who>:] <text>` shows a line; write a key of the strings files instead of the text to have it in every language, and name the speaker with a key `speaker.<who>`. Players who turned subtitles off don't see them.
+
+All this is only for the eye and the ear. A moved object's collision stays where it was, objects attached to a moved object don't come along, and an object that the game's own code draws can't be moved (MkRender says so beside it). To have players choose an answer, start a dialogue when the cutscene is over ({doc}`modules`).
+
+Game view code calls `Brain::playCutscene(cutscenes, "intro")`; the sample games play one from a flow row without code ({doc}`scene_editor`). In multiplayer, start a shared cutscene from something the simulation decides (a tick event or a match phase), so every player sees it on the same tick; the simulation keeps running and only input is held back. The sandbox plays `intro` during the countdown. Solo staging, like a camera on your own death, can start at once on the view side.
+
+Files of before (`@format cutscene 1`: a camera and events) play as they did.
 
 **Previewing in the editor**: select a virtual camera in MkRender and choose **Editor > Look through selected camera** to see the editor's viewport through it (in edit mode there is no Pawn to follow, so a follow camera stands where it is placed). MkRender's **Preview cutscene** button (a cutscene name next to it) plays a cutscene in the editor's viewport, with its event sounds, and returns to the editor camera at the end. Esc, or looking around with the right mouse button, stops either preview.
 
