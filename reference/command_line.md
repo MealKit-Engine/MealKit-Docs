@@ -23,6 +23,9 @@ The example game is called `sandbox`. In a game project, the executables carry t
 | `--size <w> <h>` | Window size |
 | `--render-scale <s>` | Fixed 3D resolution scale 0.25 to 1 (dynamic resolution off) |
 | `--debug` | Turn on the D3D12 debug layer |
+| `--quality <0-2>` | Graphics preset for this run: 0 low, 1 medium, 2 high (over the player's setting) |
+| `--touch` | The mouse is a finger, to try the on-screen controls ({doc}`../manual/input`) |
+| `--user-folder <folder>` | Read and write saves, settings and keys there instead of in the player's folder |
 | `--local` | Host on 127.0.0.1 only (testing on one PC) |
 | `--threads <n>` | Physics worker threads (default: automatic) |
 | `--auto-start <n>` | Host: start when n players are in the lobby |
@@ -37,6 +40,7 @@ The example game is called `sandbox`. In a game project, the executables carry t
 | `--fixed-fps <n>` | Every frame is 1/n seconds of game time however long it takes to draw, and nothing loads in the background, so the pictures of two runs can be compared (picture tests) |
 | `--frames <n>` | Draw n frames and exit (screens outside a match, such as the title) |
 | `--ui-press <frame:node,...>` | Press the UI widget with that node name at that frame (screen flow tests, e.g. `20:start,50:solo`) |
+| `--play-input <frame:action,...>` | At that frame move the pointer (`x y` on a 1920 x 1080 screen), `click` or press a key (screen flow tests) |
 | `--gpu-capture` | Load RenderDoc or PIX if installed; `F11` captures the next frame (development builds, {doc}`../manual/editor`) |
 | `--gpu-capture-at <frame>` | Capture that frame without opening RenderDoc (tests) |
 | `--perf-title` | Show performance numbers in the window title (development builds always do) |
@@ -61,7 +65,7 @@ The example game is called `sandbox`. In a game project, the executables carry t
 | `--new-mod <name>`, `--make-mod <folder> [--mod-out <file.pak>]` | Write a mod skeleton, or pack a mod folder into a `.pak`, and exit |
 | `--publish-mod <pack>` | Upload a mod pack to the Steam Workshop and exit (with `--workshop-id`, `--workshop-preview`, `--workshop-note`, `--workshop-public`) |
 | `--extract-asset <path> [--extract-to <folder>]` | Write the game's own file, a folder of them or `all` out of its pack, and exit |
-| `--cook <out.pak> [--cook-web]` | Cook the assets the game reaches into a pack and exit (development builds; the Export build runs it) |
+| `--cook <out.pak> [--cook-web\|--cook-android]` | Cook the assets the game reaches into a pack and exit (development builds; the Export build runs it) |
 | `--pack <file.pak>` | Play from this pack instead of the assets folder (default: the `.pak` next to the exe) |
 | `--modules` | List the engine modules built into the executable, in dependency order, and exit |
 | `--lang <code>` | Language of the game text (`assets/strings/<code>.txt`, default: `language` in `mealkit.project`) |
@@ -80,6 +84,7 @@ The example game is called `sandbox`. In a game project, the executables carry t
 | `--abort-host-at <t>` | The first player who took over as host exits at tick t without closing the session (host migration test) |
 | `--replay-inputs <file>` | Replay a recorded match and compare every tick hash (no network) |
 | `--verify-job <file>` [`--verify-max-ticks <n>`] | Verify one uploaded recording from its inputs alone; prints one `VERIFY` line (exit 0 ok, 2 recorded hashes differ, 3 rejected, 1 error) |
+| `--state-trace <file>` [`--state-trace-every <n>`] | With `--replay-inputs`: write every state value every n ticks (default 30), to compare runs field by field |
 | `--test <file>` [`--update-expected`] | Run a scenario test (`tests/*.scenario`) and check state values |
 | `--project <folder>` | Read `assets/` and `modules/` from this project folder instead of the one the program was built from |
 | `--bots <n>` | A match with n scripted players in one process, without a session (balance runs) |
@@ -123,7 +128,8 @@ Window options (`--bot`, `--vsync`, `--fps`, `--size`, `--debug`, `--mute`, `--d
 | `--list-tools` | Print the tools the Tools menu finds and exit (no window) |
 | `--bodies <n>`, `--debug` | As in the game |
 | `--scene <file>`, `--window <W>x<H>` | Open this scene; window size (default 1600x900) |
-| `--tuning`, `--composition` | Start with the Tuning or Composition page open |
+| `--tuning`, `--composition`, `--problems` | Start with the Tuning, Composition or Problems page open |
+| `--theme <name>` | Use this editor theme for this run only |
 | `--asset-grid`, `--asset-select <path>`, `--open-asset <path>`, `--compact`, `--layout <n>` | Asset browser and layout options for automated captures |
 | `--cutscene <name>`, `--palette <text>`, `--command <name>`, `--input <name>`, `--pixel <x,y>`, `--lookdev-material <n>`, `--lookdev-pixel <x,y>` | Further options for automated captures and tests |
 | `--coedit-host <port>`, `--coedit-join <addr:port>` | Start a table co-edit session at launch (automated runs) |

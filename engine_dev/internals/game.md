@@ -33,7 +33,7 @@ The same game class is used in two ways:
 - **The editor** loads it from a game DLL through `game::GameModule`, a table of plain function pointers returned by `mealkitGetGameModule` (the `MEALKIT_GAME_MODULE` macro). {doc}`editor` lists the entries.
 - **The shipped exe** links the game class directly. `gameModuleOf<GameClass>` builds the same table, so the exe main reads object types, tuning type and tables the same way the editor does.
 
-`kApiVersion` (now 20) is raised whenever the promise across the DLL boundary changes. The comment above it lists what each version added. The editor refuses a DLL whose version differs.
+`kApiVersion` (now 36) is raised whenever the promise across the DLL boundary changes. The comment above it lists what each version added. The editor refuses a DLL whose version differs.
 
 Optional types are found at compile time. If the game class declares `ProjectSettingsType`, `ViewTuningType` or `EventType`, the matching module entry returns its type information; otherwise it returns `nullptr`. This uses C++20 `requires` expressions, so a game declares only what it uses.
 
