@@ -31,10 +31,10 @@ There is no backend switch at run time. {engine}`engine/CMakeLists.txt` compiles
 | Backend | File | When |
 |---|---|---|
 | Steam | {engine}`modules/online-steam/src/mealkit/online/OnlineSteam.cpp` | A game build (not the Editor build) where `third_party/steamworks/sdk` has `public/steam/steam_api.h` and `redistributable_bin/win64/steam_api64.lib`. CMake defines `MEALKIT_STEAM=1`, links `steam_api64.lib` and copies `steam_api64.dll` next to the game exe. |
-| EOS | {engine}`modules/online-eos/src/mealkit/online/OnlineEOS.cpp` | A game build where `third_party/eos/sdk` has `Include/eos_sdk.h` and `Lib/EOSSDK-Win64-Shipping.lib` (Linux x64: `Bin/libEOSSDK-Linux-Shipping.so`), and `third_party/eos/credentials.txt` exists. CMake defines `MEALKIT_EOS=1`, writes the portal values into `EosCredentials.h` in the build folder, links the SDK and copies the SDK's library next to the game exe. |
+| EOS | {engine}`modules/online-eos/src/mealkit/online/OnlineEOS.cpp` | A game build where `third_party/eos/sdk` has `Include/eos_sdk.h` and `Lib/EOSSDK-Win64-Shipping.lib` (Linux x64: `Bin/libEOSSDK-Linux-Shipping.so`), and `third_party/eos/credentials.txt` exists. CMake defines `MEALKIT_EOS=1`, writes the portal values into `EosCredentials.h` in the build folder, links the SDK and copies the SDK's library next to the game exe. Each of the two is looked up in the game project's `third_party/` first, then in the engine's (`mealkit_sdk_path`). |
 | None | {engine}`modules/online/src/mealkit/online/OnlineNone.cpp` | Every other build: no SDK, or the Editor build. |
 
-The CMake option `MEALKIT_ONLINE` picks the backend: `Auto` (default) uses Steam when its SDK is there, otherwise EOS, otherwise none. `Steam` and `EOS` force one and stop the configure step when its files are missing. `build.bat EOS` builds into `build\windows\EOS` with `-DMEALKIT_ONLINE=EOS`.
+The CMake option `MEALKIT_ONLINE` picks the backend: `Auto` (default) uses EOS when the project has its own `credentials.txt`, then Steam when its SDK is there, then EOS, otherwise none. `Steam` and `EOS` force one and stop the configure step when its files are missing. `build.bat EOS` builds into `build\windows\EOS` with `-DMEALKIT_ONLINE=EOS`.
 The SDKs are not in the repository, so a fresh checkout always builds with "none". The Editor build never uses an online backend, because multiplayer play in the editor connects its player windows over local UDP.
 Because all files implement the same class, game code is the same for every backend. Console services (stage 5) will be more files of the same kind.
 
@@ -102,7 +102,9 @@ From there on, the lockstep session does not know whether it runs over Steam or 
 
 `OnlineEOS.cpp` wraps the Epic Online Services SDK:
 
-- `init()` calls `EOS_Initialize` and `EOS_Platform_Create` with the values from `credentials.txt`, then logs in with **EOS Connect and a device ID**, so players need no Epic account. The first login on a PC creates the device ID and the EOS user. `init()` waits for the login for up to 15 seconds.
+- `init(maxWaitSeconds)` calls `EOS_Initialize` and `EOS_Platform_Create` with the values from `credentials.txt`, then logs in with **EOS Connect and a device ID**, so players need no Epic account. The first login on a PC creates the device ID and the EOS user. The game passes 0 and goes on at once: `update()` finishes the login and tries again after 30 seconds, then ever more slowly up to 5 minutes, and `available()` turns true when it is done. Only a start with `--steam` or `--steam-join` waits, for up to 15 seconds.
+- A Connect login ends after about an hour. `EOS_Connect_AddNotifyAuthExpiration` announces that, and the backend logs in again with the same kind of account while the match goes on.
+- Lobby calls answer later. `leaveLobby()` raises a counter, and an answer to an older request is thrown away: a lobby that was entered after the player gave up is left again.
 - `net::Address::userId` is a 64-bit hash of the Product User ID string. The backend keeps a table from hash to Product User ID, filled from lobby members and received packets.
 - `createLobby` creates a lobby and sets the attribute `MKCODE` to a random six-digit code. `lobbyId()` returns that code, and `joinLobby(code)` searches for the lobby with that attribute and joins it. `lobbyCodes()` is true, so `MatchService::roomCode()` shows that code and `join` takes it. `inviteFriends()` writes the code to the log, because there is no friend list without Epic accounts.
 - `setLobbyOwner` calls `EOS_Lobby_PromoteMember`.
