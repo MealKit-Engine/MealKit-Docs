@@ -39,8 +39,8 @@ msgstr "필요한 것:"
 msgid "MealKit **0.9.123 or newer** ({doc}`installing`; if MkManager does not list it yet, tick **Settings > Get preview versions**)."
 msgstr "MealKit **0.9.123 이상** ({doc}`installing`. MkManager에 아직 보이지 않으면 **설정 > 미리 보기 버전 받기**를 켠다)."
 
-msgid "The tool **MkRender**, 0.74.0 or newer (MkManager, **Tools** tab)."
-msgstr "도구 **MkRender** 0.74.0 이상 (MkManager의 **도구** 탭)."
+msgid "The tool **MkRender**, 0.74.1 or newer (MkManager, **Tools** tab)."
+msgstr "도구 **MkRender** 0.74.1 이상 (MkManager의 **도구** 탭)."
 
 #, python-brace-format
 msgid "A text editor. Visual Studio Code is a good one ({doc}`workflow`)."

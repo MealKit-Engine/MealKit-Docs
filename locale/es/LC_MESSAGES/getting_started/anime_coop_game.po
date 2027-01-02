@@ -39,8 +39,8 @@ msgstr "Necesitas:"
 msgid "MealKit **0.9.123 or newer** ({doc}`installing`; if MkManager does not list it yet, tick **Settings > Get preview versions**)."
 msgstr "MealKit **0.9.123 o posterior** ({doc}`installing`; si MkManager aún no lo muestra, marca **Ajustes > Recibir versiones preliminares**)."
 
-msgid "The tool **MkRender**, 0.74.0 or newer (MkManager, **Tools** tab)."
-msgstr "La herramienta **MkRender** 0.74.0 o posterior (MkManager, pestaña **Herramientas**)."
+msgid "The tool **MkRender**, 0.74.1 or newer (MkManager, **Tools** tab)."
+msgstr "La herramienta **MkRender** 0.74.1 o posterior (MkManager, pestaña **Herramientas**)."
 
 #, python-brace-format
 msgid "A text editor. Visual Studio Code is a good one ({doc}`workflow`)."

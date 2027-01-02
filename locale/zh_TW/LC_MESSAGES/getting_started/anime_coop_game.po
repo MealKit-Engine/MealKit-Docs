@@ -39,8 +39,8 @@ msgstr "你需要準備："
 msgid "MealKit **0.9.123 or newer** ({doc}`installing`; if MkManager does not list it yet, tick **Settings > Get preview versions**)."
 msgstr "MealKit **0.9.123 或更新版本** （{doc}`installing`；如果 MkManager 還沒有列出它，請勾選 **設定 > 取得預覽版本** ）。"
 
-msgid "The tool **MkRender**, 0.74.0 or newer (MkManager, **Tools** tab)."
-msgstr "工具 **MkRender** 0.74.0 或更新版本 （MkManager 的 **工具** 分頁）。"
+msgid "The tool **MkRender**, 0.74.1 or newer (MkManager, **Tools** tab)."
+msgstr "工具 **MkRender** 0.74.1 或更新版本 （MkManager 的 **工具** 分頁）。"
 
 #, python-brace-format
 msgid "A text editor. Visual Studio Code is a good one ({doc}`workflow`)."
