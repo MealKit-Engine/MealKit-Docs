@@ -733,6 +733,55 @@ msgstr "**모든 글자는 글꼴에 있어야 한다.** 게임을 빌드하기 
 msgid "The example uses Pretendard (SIL Open Font License) for Korean and English."
 msgstr "예제는 한국어와 영어에 Pretendard(SIL Open Font License)를 쓴다."
 
+msgid "Drafts in other languages"
+msgstr "다른 언어의 초벌 번역"
+
+msgid "Write the text in your project's language, then let an AI assistant or a translator make first drafts of the other languages. `tools/translate.ps1` in the engine folder keeps track of what needs a translation and what a person has reviewed. It translates nothing itself and sends your text nowhere."
+msgstr "글은 프로젝트의 언어로 쓰고, 다른 언어의 초벌 번역은 AI 도우미나 번역가에게 맡깁니다. 엔진 폴더의 `tools/translate.ps1`은 번역이 필요한 줄과 사람이 검토한 줄을 기록합니다. 스스로 번역하지 않으며 게임의 글을 어디에도 보내지 않습니다."
+
+msgid "With [MealKit-MCP](tools.md), ask the assistant for drafts, for example \"draft the Japanese and French text\". Without an assistant:"
+msgstr "[MealKit-MCP](tools.md)를 쓰면 도우미에게 \"일본어와 프랑스어 초벌 번역을 해 줘\"처럼 부탁하면 됩니다. 도우미 없이는 이렇게 합니다."
+
+msgid ""
+"tools\\translate.ps1 status  -Project D:\\Games\\MyGame\n"
+"tools\\translate.ps1 todo    -Project D:\\Games\\MyGame -Language ja -Out ja.json\n"
+"tools\\translate.ps1 write   -Project D:\\Games\\MyGame -Language ja -From drafts.json\n"
+"tools\\translate.ps1 approve -Project D:\\Games\\MyGame -Language ja -Keys menu.start,hud.score\n"
+msgstr ""
+"tools\\translate.ps1 status  -Project D:\\Games\\MyGame\n"
+"tools\\translate.ps1 todo    -Project D:\\Games\\MyGame -Language ja -Out ja.json\n"
+"tools\\translate.ps1 write   -Project D:\\Games\\MyGame -Language ja -From drafts.json\n"
+"tools\\translate.ps1 approve -Project D:\\Games\\MyGame -Language ja -Keys menu.start,hud.score\n"
+
+#, python-brace-format
+msgid "`todo` lists the lines that are new or whose source text changed, with the comment above each one, so a short comment helps the translator. `drafts.json` is one object of keys and translated text: `{\"menu.start\": \"...\"}`. `status` also accepts `-Languages all` to count what every language lacks."
+msgstr "`todo`는 새로 생겼거나 원문이 바뀐 줄을 각 줄 위의 주석과 함께 보여 줍니다. 짧은 주석을 달아 두면 번역하는 쪽에 도움이 됩니다. `drafts.json`은 키와 번역문을 담은 객체 하나입니다: `{\"menu.start\": \"...\"}`. `status`에 `-Languages all`을 주면 모든 언어에 빠진 줄을 셉니다."
+
+msgid "The rules:"
+msgstr "규칙은 다음과 같습니다."
+
+msgid "`write` adds lines as **drafts** and records them in `art/translations/<language>.txt`. Keep that folder in version control. The game doesn't ship it."
+msgstr "`write`는 줄을 **초벌 번역**으로 넣고 `art/translations/<language>.txt`에 기록합니다. 이 폴더는 버전 관리에 넣어 두세요. 게임에는 포함되지 않습니다."
+
+msgid "A line you wrote by hand, approved, or edited is **reviewed** and is never overwritten. When its source text changes, a new draft is kept beside it as a suggestion. `approve -Keys ... -UseSuggestion` takes the suggestion, and `approve -Keys ...` keeps your line."
+msgstr "직접 썼거나 승인했거나 고친 줄은 **검토됨**이며 덮어쓰지 않습니다. 원문이 바뀌면 새 초벌 번역을 그 옆에 제안으로 보관합니다. `approve -Keys ... -UseSuggestion`은 제안을 받아들이고, `approve -Keys ...`는 지금 줄을 그대로 둡니다."
+
+msgid "`approve -All` marks every up-to-date draft as reviewed."
+msgstr "`approve -All`은 원문이 바뀌지 않은 초벌 번역을 모두 검토됨으로 표시합니다."
+
+msgid "Run `track` once on a project that already has translations, so that later changes of their source show."
+msgstr "이미 번역이 있는 프로젝트에서는 `track`을 한 번 실행하세요. 그래야 이후에 원문이 바뀐 것이 드러납니다."
+
+#, python-brace-format
+msgid "A line is refused when its `{name}` places or `<1>` tags differ from the source, or when it has a character that none of your fonts has. For Japanese or Chinese, first add a font that has those characters to `assets/fonts`. A translation much longer than its source gets a warning."
+msgstr "`{name}` 자리나 `<1>` 태그가 원문과 다르거나, 어느 글꼴에도 없는 글자가 있는 줄은 거절됩니다. 일본어나 중국어는 먼저 그 글자가 있는 글꼴을 `assets/fonts`에 넣으세요. 원문보다 훨씬 긴 번역에는 경고가 나옵니다."
+
+msgid "MkUI's `--layout-check --game-lang ja` lists text that doesn't fit its screen."
+msgstr "MkUI의 `--layout-check --game-lang ja`는 화면에 다 들어가지 않는 글을 보여 줍니다."
+
+msgid "`check` goes through every translated line and fails on a mistake."
+msgstr "`check`는 번역된 모든 줄을 살펴보고 잘못이 있으면 실패합니다."
+
 msgid "Names of your fields in the editor"
 msgstr "에디터에 보이는 필드 이름"
 
@@ -756,4 +805,3 @@ msgstr "콘텐츠 해시"
 
 msgid "When the scene's collision data, model files, tuning values, simulation tables or dialogue scripts (`assets/dialogue/`) change, the content hash changes. Peers using different data are refused when they connect. View tuning and display-only tables are not included."
 msgstr "씬 충돌 데이터, 모델 파일, 튜닝 값, 시뮬레이션 표, 대화 대본(`assets/dialogue/`)이 바뀌면 콘텐츠 해시가 바뀐다. 다른 데이터를 쓰는 피어는 접속이 거부된다. 화면용 튜닝과 화면 전용 표는 들어가지 않는다."
-
