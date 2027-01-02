@@ -617,9 +617,9 @@ msgstr ""
 msgid "`matchflow` runs the rounds, `dialogue` the conversations, `quest` the list of things to do, and `objects.trigger` the zones. {doc}`../manual/composing_a_game` explains the file."
 msgstr "`matchflow` 負責回合，`dialogue` 負責對話，`quest` 負責待辦事項清單，`objects.trigger` 負責區域。{doc}`../manual/composing_a_game` 有這個檔案的說明。"
 
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "**The keeper.** Save a picture of the keeper, such as {download}`this one <../_static/tutorial/keeper.png>` (Seed-san by VirtualCast, Inc.), as `assets/textures/portraits/keeper.png`. From engine 0.9.117 the editor can make such a picture from your own character: `MkEditor --project <folder> --portrait models/characters/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`. Make the file `assets/dialogue/shrine.dialogue`:"
-msgstr "**守社人。** 把一張守社人的圖片（例如{download}`這張 <../_static/tutorial/keeper.png>`，VirtualCast, Inc. 的 Seed-san）儲存為 `assets/textures/portraits/keeper.png`。新增檔案 `assets/dialogue/shrine.dialogue`："
+msgstr "**守社人。** 把一張守社人的圖片（例如{download}`這張 <../_static/tutorial/keeper.png>`，VirtualCast, Inc. 的 Seed-san）儲存為 `assets/textures/portraits/keeper.png`。從引擎 0.9.117 起，編輯器可以用你自己的角色製作這樣的圖片：`MkEditor --project <folder> --portrait models/characters/Seed-san.vrm <folder>/assets/textures/portraits/keeper.png`。新增檔案 `assets/dialogue/shrine.dialogue`："
 
 msgid ""
 "@format dialogue 1\n"
