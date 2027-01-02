@@ -135,9 +135,6 @@ msgstr "![MkRender에서 본 완성한 레벨](../_static/tutorial/level.jpg)"
 msgid "The finished level in MkRender"
 msgstr "MkRender에서 본 완성한 레벨"
 
-msgid "**Clear the old goal.** In the list on the left, select **Goal**, the six **Goal Plank** objects and **Chasers Goal** (hold `Ctrl` while you click) and press `Delete`. Select **Chasers Middle** and, in the **Inspector** on the right, set **Position** to `12`, `2.34`, `14`."
-msgstr "**원래 목표 지점 치우기.** 왼쪽 목록에서 **Goal**, **Goal Plank** 여섯 개, **Chasers Goal**을 고르고(`Ctrl`을 누른 채 클릭) `Delete`를 누른다. **Chasers Middle**을 고르고 오른쪽 **인스펙터**에서 **위치**를 `12`, `2.34`, `14`로 한다."
-
 msgid "**Make the first zone.** A zone is an invisible box that notices when a player walks in."
 msgstr "**첫 구역 만들기.** 구역은 플레이어가 들어오면 알아채는 보이지 않는 상자다."
 
@@ -851,9 +848,6 @@ msgstr "![등불, 퀘스트 목록, 선택지](../_static/tutorial/lantern.jpg)"
 msgid "A lantern, the quest list and a choice"
 msgstr "등불, 퀘스트 목록, 선택지"
 
-msgid "You can change the tables while you play alone: save, and the running game takes them. If a file has a mistake, a message names the line and the game keeps the old one. `view.tuning` is different: the editor reads it when it starts."
-msgstr "혼자 플레이하는 동안에도 표를 고칠 수 있다. 저장하면 실행 중인 게임이 받아들인다. 파일에 실수가 있으면 몇 번째 줄인지 알려 주고 이전 내용을 계속 쓴다. `view.tuning`은 다르다. 에디터가 시작할 때 읽는다."
-
 msgid "The console warns that the scene has no goal area. That is fine: your rules end the round."
 msgstr "콘솔에는 씬에 목표 영역이 없다는 경고가 나온다. 괜찮다. 작성한 규칙이 라운드를 끝낸다."
 
@@ -908,4 +902,10 @@ msgstr "MkRender로 나만의 언덕을 만들고({doc}`../manual/scene_editor`)
 #, python-brace-format
 msgid "Add a rule of your own in code ({doc}`first_gameplay`)."
 msgstr "코드로 나만의 규칙을 더해 본다 ({doc}`first_gameplay`)."
+
+msgid "You can change the tables, `game.compose`, the dialogue and the quests while you play alone: save, and the running game takes them. If a file has a mistake, a message names the line and the game keeps the old one. `view.tuning` is different: the editor reads it when it starts."
+msgstr "혼자 플레이하는 동안에도 표, `game.compose`, 대화, 퀘스트를 고칠 수 있다. 저장하면 실행 중인 게임이 받아들인다. 파일에 실수가 있으면 몇 번째 줄인지 알려 주고 이전 내용을 계속 쓴다. `view.tuning`은 다르다. 에디터가 시작할 때 읽는다."
+
+msgid "**Clear the old goal.** In the list on the left, select **Goal**, the six **Goal Plank** objects and **Chasers Goal** (hold `Ctrl` while you click) and press `Delete`. Select **Chasers Middle** and, in the **Inspector** on the right, set **Position** to `12`, `4.5`, `14`."
+msgstr "**원래 목표 지점 치우기.** 왼쪽 목록에서 **Goal**, **Goal Plank** 여섯 개, **Chasers Goal**을 고르고(`Ctrl`을 누른 채 클릭) `Delete`를 누른다. **Chasers Middle**을 고르고 오른쪽 **인스펙터**에서 **위치**를 `12`, `4.5`, `14`로 한다."
 

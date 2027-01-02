@@ -63,7 +63,7 @@ Open **Tools > MkRender**. It opens the level, `assets/scenes/hills.scene`.
 
 ![The finished level in MkRender](../_static/tutorial/level.jpg)
 
-**Clear the old goal.** In the list on the left, select **Goal**, the six **Goal Plank** objects and **Chasers Goal** (hold `Ctrl` while you click) and press `Delete`. Select **Chasers Middle** and, in the **Inspector** on the right, set **Position** to `12`, `2.34`, `14`.
+**Clear the old goal.** In the list on the left, select **Goal**, the six **Goal Plank** objects and **Chasers Goal** (hold `Ctrl` while you click) and press `Delete`. Select **Chasers Middle** and, in the **Inspector** on the right, set **Position** to `12`, `4.5`, `14`.
 
 **Make the first zone.** A zone is an invisible box that notices when a player walks in.
 
@@ -432,7 +432,7 @@ Press **F5**. The keeper greets you, and the list of lanterns is on the right. S
 
 ![A lantern, the quest list and a choice](../_static/tutorial/lantern.jpg)
 
-You can change the tables while you play alone: save, and the running game takes them. If a file has a mistake, a message names the line and the game keeps the old one. `view.tuning` is different: the editor reads it when it starts.
+You can change the tables, `game.compose`, the dialogue and the quests while you play alone: save, and the running game takes them. If a file has a mistake, a message names the line and the game keeps the old one. `view.tuning` is different: the editor reads it when it starts.
 
 The console warns that the scene has no goal area. That is fine: your rules end the round.
 

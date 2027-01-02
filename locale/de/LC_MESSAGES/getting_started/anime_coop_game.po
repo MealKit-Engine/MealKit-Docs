@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit Engine 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 05:34+0000\n"
+"POT-Creation-Date: 2027-01-02 06:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -135,7 +135,8 @@ msgstr "![Das fertige Level in MkRender](../_static/tutorial/level.jpg)"
 msgid "The finished level in MkRender"
 msgstr "Das fertige Level in MkRender"
 
-msgid "**Clear the old goal.** In the list on the left, select **Goal**, the six **Goal Plank** objects and **Chasers Goal** (hold `Ctrl` while you click) and press `Delete`. Select **Chasers Middle** and, in the **Inspector** on the right, set **Position** to `12`, `2.34`, `14`."
+#, fuzzy
+msgid "**Clear the old goal.** In the list on the left, select **Goal**, the six **Goal Plank** objects and **Chasers Goal** (hold `Ctrl` while you click) and press `Delete`. Select **Chasers Middle** and, in the **Inspector** on the right, set **Position** to `12`, `4.5`, `14`."
 msgstr "**Das alte Ziel entfernen.** Wählen Sie in der Liste links **Goal**, die sechs Objekte **Goal Plank** und **Chasers Goal** aus (halten Sie beim Klicken `Ctrl` gedrückt) und drücken Sie `Delete`. Wählen Sie **Chasers Middle** aus und setzen Sie rechts im **Inspektor** die **Position** auf `12`, `2.34`, `14`."
 
 msgid "**Make the first zone.** A zone is an invisible box that notices when a player walks in."
@@ -855,7 +856,7 @@ msgid "A lantern, the quest list and a choice"
 msgstr "Eine Laterne, die Questliste und eine Auswahl"
 
 #, fuzzy
-msgid "You can change the tables while you play alone: save, and the running game takes them. If a file has a mistake, a message names the line and the game keeps the old one. `view.tuning` is different: the editor reads it when it starts."
+msgid "You can change the tables, `game.compose`, the dialogue and the quests while you play alone: save, and the running game takes them. If a file has a mistake, a message names the line and the game keeps the old one. `view.tuning` is different: the editor reads it when it starts."
 msgstr "Während Sie allein spielen, können Sie die Textdateien und Tabellen ändern: Speichern Sie, und das laufende Spiel übernimmt sie. Enthält eine Datei einen Fehler, nennt eine Meldung die Zeile, und das Spiel behält die alte Fassung."
 
 msgid "The console warns that the scene has no goal area. That is fine: your rules end the round."

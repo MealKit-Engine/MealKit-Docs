@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit Engine 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 05:34+0000\n"
+"POT-Creation-Date: 2027-01-02 06:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -135,7 +135,8 @@ msgstr "![MkRenderで見た完成したレベル](../_static/tutorial/level.jpg)
 msgid "The finished level in MkRender"
 msgstr "MkRenderで見た完成したレベル"
 
-msgid "**Clear the old goal.** In the list on the left, select **Goal**, the six **Goal Plank** objects and **Chasers Goal** (hold `Ctrl` while you click) and press `Delete`. Select **Chasers Middle** and, in the **Inspector** on the right, set **Position** to `12`, `2.34`, `14`."
+#, fuzzy
+msgid "**Clear the old goal.** In the list on the left, select **Goal**, the six **Goal Plank** objects and **Chasers Goal** (hold `Ctrl` while you click) and press `Delete`. Select **Chasers Middle** and, in the **Inspector** on the right, set **Position** to `12`, `4.5`, `14`."
 msgstr "**古いゴールを消す。** 左の一覧で **Goal** 、6つの **Goal Plank** オブジェクト、 **Chasers Goal** を選択し(`Ctrl`を押しながらクリック)、`Delete`を押します。 **Chasers Middle** を選択し、右側の **インスペクター** で **位置** を`12`、`2.34`、`14`にします。"
 
 msgid "**Make the first zone.** A zone is an invisible box that notices when a player walks in."
@@ -855,7 +856,7 @@ msgid "A lantern, the quest list and a choice"
 msgstr "灯籠、クエスト一覧、選択肢"
 
 #, fuzzy
-msgid "You can change the tables while you play alone: save, and the running game takes them. If a file has a mistake, a message names the line and the game keeps the old one. `view.tuning` is different: the editor reads it when it starts."
+msgid "You can change the tables, `game.compose`, the dialogue and the quests while you play alone: save, and the running game takes them. If a file has a mistake, a message names the line and the game keeps the old one. `view.tuning` is different: the editor reads it when it starts."
 msgstr "1人でプレイしている間は、テキストファイルやテーブルを変更できます。保存すると、実行中のゲームに反映されます。ファイルに誤りがあると、該当の行を示すメッセージが表示され、ゲームは以前の内容を使い続けます。"
 
 msgid "The console warns that the scene has no goal area. That is fine: your rules end the round."

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MealKit Engine 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 05:34+0000\n"
+"POT-Creation-Date: 2027-01-02 06:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -135,7 +135,8 @@ msgstr "![MkRender 中完成后的关卡](../_static/tutorial/level.jpg)"
 msgid "The finished level in MkRender"
 msgstr "MkRender 中完成后的关卡"
 
-msgid "**Clear the old goal.** In the list on the left, select **Goal**, the six **Goal Plank** objects and **Chasers Goal** (hold `Ctrl` while you click) and press `Delete`. Select **Chasers Middle** and, in the **Inspector** on the right, set **Position** to `12`, `2.34`, `14`."
+#, fuzzy
+msgid "**Clear the old goal.** In the list on the left, select **Goal**, the six **Goal Plank** objects and **Chasers Goal** (hold `Ctrl` while you click) and press `Delete`. Select **Chasers Middle** and, in the **Inspector** on the right, set **Position** to `12`, `4.5`, `14`."
 msgstr "**清除原有目标。** 在左侧列表中，选中 **Goal** 、六个 **Goal Plank** 对象和 **Chasers Goal** （按住 `Ctrl` 点击），然后按 `Delete`。选中 **Chasers Middle** ，在右侧的 **检查器** 中把 **位置** 设为 `12`、`2.34`、`14`。"
 
 msgid "**Make the first zone.** A zone is an invisible box that notices when a player walks in."
@@ -855,7 +856,7 @@ msgid "A lantern, the quest list and a choice"
 msgstr "灯笼、任务列表和对话选项"
 
 #, fuzzy
-msgid "You can change the tables while you play alone: save, and the running game takes them. If a file has a mistake, a message names the line and the game keeps the old one. `view.tuning` is different: the editor reads it when it starts."
+msgid "You can change the tables, `game.compose`, the dialogue and the quests while you play alone: save, and the running game takes them. If a file has a mistake, a message names the line and the game keeps the old one. `view.tuning` is different: the editor reads it when it starts."
 msgstr "单人游玩时，你可以一边玩一边修改文本文件和表格：保存后，运行中的游戏就会读取它们。如果文件有错误，会有消息指出出错的行，游戏则继续使用旧内容。"
 
 msgid "The console warns that the scene has no goal area. That is fine: your rules end the round."
