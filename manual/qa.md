@@ -23,6 +23,21 @@ A screen check or a scene picture needs another tool (MkUI or MkRender). Without
 
 Press `F9` in the game to save a bug report. **Reports** lists them with crashes and finished matches. **Open in Editor** plays the report's recording and pauses where it was made, and **Save as Scenario** turns it into a test. See {ref}`Working on reports as a team <reports-as-a-team>`. Crash reports of shipped games: {doc}`building_and_shipping`.
 
+(mkqa-balance)=
+## Balance over hundreds of matches
+
+MkQA can play bot matches all night and tell you what stands out. From a command line:
+
+```text
+MkQA --project <folder> --balance 500 --players 4
+```
+
+The report is `build/mkqa/balance.html` in the project: how long rounds take, who wins them, the win rate of each thing players start with, how often each kind of event happens (and which never do) and the numbers of the state at the end of a match. Add `--tuning game.fast.tuning` to play the same matches with a second tuning beside the first, and `--build` to build the game first. `MkQA --project <folder> --schedule 03:00 --balance 2000 --build` does it every night.
+
+Events and state numbers need nothing in the game's code. For rounds the game fills in `Headless::round`, and for win rates by choice `app/Headless.h` needs one line, `using LoadoutType = Loadout;`.
+
+**What bots can't show:** they don't learn, plan, bluff, work as a team or look for exploits, and a scripted bot doesn't react to the match at all. The numbers say what the rules do when nobody plays well. They are good for finding things that never happen, matches that never end and large differences, and say nothing about fun or about skilled players.
+
 ## More
 
 Suites, variants, random input, the multiplayer test, finding the change that broke a test and running tests without a window are under {ref}`Scenario tests <tests-in-mkqa>`.

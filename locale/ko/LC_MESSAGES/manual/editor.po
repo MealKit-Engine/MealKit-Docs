@@ -185,8 +185,8 @@ msgstr "**인스펙터**: 오른쪽 칸은 마지막에 고른 것의 속성을 
 msgid "**Diagnostics**: **Window** opens Console, Build Output, Profiler and Simulation State; **More Diagnostics** has Memory, Sound Monitor, Tests and Balance."
 msgstr "**진단**: **창**에서 콘솔, 빌드 출력, 프로파일러, 시뮬레이션 상태를 열고, **진단 더 보기**에 메모리, 사운드 모니터, 테스트, 밸런스가 있다."
 
-msgid "**Balance**: plays bot matches in the background and shows the averages of the state numbers, how long rounds lasted and how often each side won. **Players in a match** sets how many bots play together. Pick another tuning to compare it with the one in use."
-msgstr "**Balance**: 뒤에서 봇 매치를 돌려 상태 숫자의 평균, 라운드가 이어진 시간, 편마다 이긴 비율을 보여 줍니다. **Players in a match**는 함께 플레이할 봇의 수입니다. 다른 튜닝을 고르면 지금 쓰는 튜닝과 비교합니다."
+msgid "**Balance**: plays bot matches in the background and shows how long rounds lasted, how often each side won, what players started with and how often that won, what happened how often (and what never did) and the averages of the state numbers. Every match is played differently. **Players in a match** sets how many bots play together. Pick another tuning to compare it with the one in use."
+msgstr "**Balance**: 뒤에서 봇 매치를 돌려 라운드가 이어진 시간, 편마다 이긴 비율, 플레이어가 고르고 시작한 것과 그 승률, 어떤 일이 몇 번 일어났는지(한 번도 없었던 일 포함), 상태 숫자의 평균을 보여 줍니다. 매치는 저마다 다르게 진행됩니다. **Players in a match**는 함께 플레이할 봇의 수입니다. 다른 튜닝을 고르면 지금 쓰는 튜닝과 비교합니다."
 
 #, python-brace-format
 msgid "**Rules during play**: in a solo match, saving `assets/game.compose`, a table, the flow table or a dialogue script changes the running match (see {doc}`composing_a_game`)."
